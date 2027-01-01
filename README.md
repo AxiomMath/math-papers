@@ -1,6 +1,6 @@
 # Axiom Math papers
 
-Papers by Axiom Math and its researchers, produced with AxiomProver, Axiom Math's research harness, and posted on Hexagon or arXiv. They are grouped by subject. Some are authored by Axiom Math; the rest are by Axiom researchers who used AxiomProver in the research or in a Lean formalization.
+Papers by Axiom Math and its researchers, produced with AxiomProver, Axiom Math's research harness, and posted on Hexagon or arXiv or released in this repository. They are grouped by subject. Some are authored by Axiom Math; the rest are by Axiom researchers who used AxiomProver in the research or in a Lean formalization.
 
 Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted source files, and a README with the abstract and a BibTeX entry (PDF+src). Papers posted under a license that does not permit redistribution have a README only, with the abstract, links, and BibTeX (link).
 
@@ -98,6 +98,12 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 
 | Title | Authors | Venue | Date | Files |
 |---|---|---|---|---|
+| [Explicit upper bound for finite k-existentially complete triangle-free graphs](combinatorics/ectf-graphs/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [Explicit nice grid diagrams for twelve small fibered knots](combinatorics/nice-grid-diagrams/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [Linear growth of the paint-number threshold for Kₘ,ₘ ∨ Kₖ](combinatorics/paint-number-threshold/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [The exact threshold for the multiplicative permutation Tutte inequality on simple graphs](combinatorics/permutation-tutte-threshold/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [The sharp 9/8 projection-area inequality for convex bodies in three and five dimensions](combinatorics/projection-area-inequality/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [An explicit rational window-and-table pair with αβ < 89377/100000](combinatorics/window-and-table-pair/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
 | [The achromatic number of cubic residue graphs](combinatorics/achromatic-cubic-residue-graphs/) | Axiom Math | [hexagon:2612.07689v1](https://hexagonmath.org/2612.07689v1) | Dec 25, 2026 | PDF+src |
 | [Cyclotomic orthomorphisms and the spectrum of maximally nonassociative quasigroups](combinatorics/cyclotomic-orthomorphisms/) | Axiom Math | [hexagon:2612.07688v1](https://hexagonmath.org/2612.07688v1) | Dec 25, 2026 | PDF+src |
 | [Permutations destroying arithmetic progressions in finite abelian groups](combinatorics/progression-destroying-permutations/) | Axiom Math | [hexagon:2612.07644v1](https://hexagonmath.org/2612.07644v1) | Dec 25, 2026 | PDF+src |
@@ -112,6 +118,7 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 
 | Title | Authors | Venue | Date | Files |
 |---|---|---|---|---|
+| [An improved Kolmogorov-distance rate for distinct partial sums of random orderings of finite abelian groups](probability-and-dynamics/distinct-partial-sums/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
 | [Correspondence between open KPZ equation and JT gravity](probability-and-dynamics/open-kpz-jt-gravity/) | P. Ghosal et al. | [arXiv:2612.22774v1](https://arxiv.org/abs/2612.22774v1) | Dec 14, 2026 | PDF+src |
 | [Quantum unique ergodicity and the critical crossover for 1-d Gaussian band matrices](probability-and-dynamics/band-matrix-que/) | P. Ghosal, G. Remy | [arXiv:2611.15085v1](https://arxiv.org/abs/2611.15085v1) | Nov 11, 2026 | PDF+src |
 | [Cutoff for the Adjacent Transposition Shuffle on a Cycle](probability-and-dynamics/cycle-cutoff/) | C. Defant | [arXiv:2609.40076v1](https://arxiv.org/abs/2609.40076v1) | Sep 30, 2026 | link |

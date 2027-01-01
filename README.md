@@ -112,6 +112,7 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 
 | Title | Authors | Venue | Date | Files |
 |---|---|---|---|---|
+| [Correspondence between open KPZ equation and JT gravity](probability-and-dynamics/open-kpz-jt-gravity/) | P. Ghosal et al. | [arXiv:2612.22774v1](https://arxiv.org/abs/2612.22774v1) | Dec 14, 2026 | PDF+src |
 | [Quantum unique ergodicity and the critical crossover for 1-d Gaussian band matrices](probability-and-dynamics/band-matrix-que/) | P. Ghosal, G. Remy | [arXiv:2611.15085v1](https://arxiv.org/abs/2611.15085v1) | Nov 11, 2026 | PDF+src |
 | [Cutoff for the Adjacent Transposition Shuffle on a Cycle](probability-and-dynamics/cycle-cutoff/) | C. Defant | [arXiv:2609.40076v1](https://arxiv.org/abs/2609.40076v1) | Sep 30, 2026 | link |
 | [Proof of the Lyons–White Conjecture](probability-and-dynamics/lyons-white-conjecture/) | C. Defant, K. Ono | [arXiv:2608.27708v1](https://arxiv.org/abs/2608.27708v1) | Aug 27, 2026 | PDF+src |

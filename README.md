@@ -1,8 +1,8 @@
-# Math papers produced with AxiomProver
+# Axiom Math papers
 
-Research papers produced with AxiomProver, Axiom Math's research harness, that have been posted publicly on Hexagon or arXiv, grouped by subject. Some are authored by Axiom Math and some by human authors who used AxiomProver in the research or in a Lean formalization.
+Papers by Axiom Math and its researchers, produced with AxiomProver, Axiom Math's research harness, and posted on Hexagon or arXiv. They are grouped by subject. Some are authored by Axiom Math; the rest are by Axiom researchers who used AxiomProver in the research or in a Lean formalization.
 
-Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted source files and a README with the abstract and a BibTeX entry (PDF+src). Papers posted under a license that does not permit redistribution have a README only, with the abstract, links and BibTeX (link).
+Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted source files, and a README with the abstract and a BibTeX entry (PDF+src). Papers posted under a license that does not permit redistribution have a README only, with the abstract, links, and BibTeX (link).
 
 ## Arithmetic statistics
 
@@ -30,7 +30,6 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 | [Simple critical zeros for families of L-functions of SLₙ(ℤ) Hecke–Maass cusp forms: n ≥ 4](l-functions-and-modular-forms/sln-critical-zeros/) | Axiom Math | [hexagon:2612.09718v2](https://hexagonmath.org/2612.09718v2) | Dec 27, 2026 | PDF+src |
 | [Simple critical zeros for families of L-functions of SLₙ(ℤ) Hecke–Maass cusp forms: n = 2, 3](l-functions-and-modular-forms/sl2-sl3-critical-zeros/) | Axiom Math | [hexagon:2612.09715v2](https://hexagonmath.org/2612.09715v2) | Dec 27, 2026 | PDF+src |
 | [Odd-order and simple critical zeros of GL₂ L-functions](l-functions-and-modular-forms/gl2-critical-zeros/) | Axiom Math | [hexagon:2612.09714v2](https://hexagonmath.org/2612.09714v2) | Dec 27, 2026 | PDF+src |
-| [Hilbert Modularity of Finite-Field Hypergeometric Functions I: Deep-Cusp Results for Prime Denominators](l-functions-and-modular-forms/hilbert-modularity-hypergeometric/) | M. Tripathi, A. Goswami | [hexagon:2612.04816v1](https://hexagonmath.org/2612.04816v1) | Dec 20, 2026 | link |
 | [Effective Quantum Unique Ergodicity for PSL₂(ℤ)\ℍ](l-functions-and-modular-forms/effective-que-modular-surface/) | J. Thorner | [hexagon:2612.02139v1](https://hexagonmath.org/2612.02139v1) | Dec 14, 2026 | PDF+src |
 | [The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields](l-functions-and-modular-forms/erh-totally-real-fields/) | Axiom Math | [hexagon:2611.01389v1](https://hexagonmath.org/2611.01389v1) | Nov 29, 2026 | PDF+src |
 | [An asymptotic Jensen-Polya criterion for GRH](l-functions-and-modular-forms/jensen-polya-criterion-grh/) | K. Ono | [arXiv:2610.38870v1](https://arxiv.org/abs/2610.38870v1) | Oct 28, 2026 | PDF+src |
@@ -45,11 +44,6 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 | [The Parity of the Partition Function and the Arithmetic of Eta Powers](partitions-and-q-series/partition-parity-eta-powers/) | Axiom Math | [hexagon:2612.06195v1](https://hexagonmath.org/2612.06195v1) | Dec 22, 2026 | PDF+src |
 | [On the Modularity of Eulerian Series](partitions-and-q-series/eulerian-series-modularity/) | K. Ono | [arXiv:2612.32683v1](https://arxiv.org/abs/2612.32683v1) | Dec 20, 2026 | PDF+src |
 | [Prescribing the parity of partition numbers](partitions-and-q-series/prescribing-partition-parity/) | K. Ono | [arXiv:2612.23506v1](https://arxiv.org/abs/2612.23506v1) | Dec 15, 2026 | PDF+src |
-| [New lower bounds for even and odd values of the partition function](partitions-and-q-series/partition-parity-lower-bounds/) | L. Wang | [arXiv:2611.10899v2](https://arxiv.org/abs/2611.10899v2) | Nov 7, 2026 | link |
-| [The smallest-parts function and elliptic curves](partitions-and-q-series/smallest-parts-elliptic-curves/) | A. Singh | [arXiv:2611.04387v1](https://arxiv.org/abs/2611.04387v1) | Nov 3, 2026 | PDF+src |
-| [Ramanujan-type congruences for the smallest parts function](partitions-and-q-series/smallest-parts-congruences/) | L. Rolen | [arXiv:2611.04178v1](https://arxiv.org/abs/2611.04178v1) | Nov 3, 2026 | link |
-| [On sign patterns of Fourier coefficients of theta quotients](partitions-and-q-series/theta-quotient-sign-patterns/) | K. Banerjee, K. Bringmann, B. Heim, B. Kane | [arXiv:2610.41569v1](https://arxiv.org/abs/2610.41569v1) | Oct 30, 2026 | PDF+src |
-| [Class polynomial obstructions to canonical congruences for the smallest parts function](partitions-and-q-series/smallest-parts-class-polynomials/) | L. Rolen | [arXiv:2610.27145v1](https://arxiv.org/abs/2610.27145v1) | Oct 19, 2026 | link |
 | [Rogers–Ramanujan identities from the geometry of Xᵃ = Yᵇ](partitions-and-q-series/rogers-ramanujan-geometry/) | Y. Huang, K. Lau, K. Ono | [arXiv:2609.20567v2](https://arxiv.org/abs/2609.20567v2) | Sep 17, 2026 | PDF+src |
 | [Algebraic geometric framework of Rogers–Ramanujan identities](partitions-and-q-series/rogers-ramanujan-algebraic-geometry/) | Y. Huang, K. Lau, K. Ono, P. Paule | [arXiv:2608.15219v1](https://arxiv.org/abs/2608.15219v1) | Aug 15, 2026 | PDF+src |
 | [Modularity of Point Counts for the Curves Xᵃ = Yᵇ: New Rogers–Ramanujan Identities](partitions-and-q-series/point-counts-rogers-ramanujan/) | K. Lau, K. Ono | [arXiv:2608.05480v1](https://arxiv.org/abs/2608.05480v1) | Aug 6, 2026 | PDF+src |
@@ -68,7 +62,6 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 |---|---|---|---|---|
 | [The abc…d-conjecture and beyond](diophantine-and-elementary-number-theory/abcd-conjecture/) | A. Granville | [hexagon:2612.06917v2](https://hexagonmath.org/2612.06917v2) | Dec 24, 2026 | PDF+src |
 | [A sum formula for finite subspaces in function fields and extensions of the abc-conjecture](diophantine-and-elementary-number-theory/abc-function-field-sum-formula/) | A. Granville | [arXiv:2611.39170v1](https://arxiv.org/abs/2611.39170v1) | Nov 29, 2026 | PDF+src |
-| [Arithmetic of Jacobi polynomials](diophantine-and-elementary-number-theory/jacobi-polynomials-arithmetic/) | K. H. Nguyen Dang | [hexagon:2610.00468v2](https://hexagonmath.org/2610.00468v2) | Oct 22, 2026 | PDF+src |
 | [Explicit positive lower density for the Collatz Conjecture](diophantine-and-elementary-number-theory/collatz-lower-density/) | K. Lau | [hexagon:2610.00249v2](https://hexagonmath.org/2610.00249v2) | Oct 14, 2026 | PDF+src |
 | [Integer values of tan(arctan 1 + arctan 2 + ⋯ + arctan n) are rare](diophantine-and-elementary-number-theory/tan-arctan-integer-values/) | K. Ono | [arXiv:2607.05739v1](https://arxiv.org/abs/2607.05739v1) | Jul 7, 2026 | link |
 | [Four-digit Kaprekar dynamics in odd bases](diophantine-and-elementary-number-theory/kaprekar-dynamics-odd-bases/) | E. Chen, K. Ono, R. Schwartz, D. Thakur | [arXiv:2606.20439v3](https://arxiv.org/abs/2606.20439v3) | Jun 18, 2026 | PDF+src |
@@ -112,7 +105,6 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 | [Log-Concavity in Narayana Transforms and Stack-Sorting Fibers](combinatorics/narayana-log-concavity/) | C. Defant | [arXiv:2611.13479v2](https://arxiv.org/abs/2611.13479v2) | Nov 10, 2026 | link |
 | [On a conjecture of Han and Xiong for fractional Gaussian binomial coefficients](combinatorics/han-xiong-gaussian-binomials/) | K. Ono | [arXiv:2608.00323v1](https://arxiv.org/abs/2608.00323v1) | Jul 31, 2026 | PDF+src |
 | [Record compositions of alternating permutations and noncommutative symmetric functions](combinatorics/record-compositions-alternating-permutations/) | E. Chen, K. Ono, M. Mogielnicki | [arXiv:2607.12873v1](https://arxiv.org/abs/2607.12873v1) | Jul 14, 2026 | link |
-| [A quadratic form generalization of rational dinv](combinatorics/quadratic-form-rational-dinv/) | Y. Huang | [arXiv:2604.13238v1](https://arxiv.org/abs/2604.13238v1) | Apr 14, 2026 | PDF+src |
 | [Dead ends in square-free digit walks](combinatorics/square-free-digit-walks/) | E. Chen et al. | [arXiv:2602.05095v2](https://arxiv.org/abs/2602.05095v2) | Feb 4, 2026 | PDF+src |
 | [Fel's Conjecture on Syzygies of Numerical Semigroups](combinatorics/fel-conjecture-numerical-semigroups/) | E. Chen et al. | [arXiv:2602.03716v2](https://arxiv.org/abs/2602.03716v2) | Feb 3, 2026 | PDF+src |
 
@@ -120,8 +112,8 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 
 | Title | Authors | Venue | Date | Files |
 |---|---|---|---|---|
-| [Correspondence between open KPZ equation and JT gravity](probability-and-dynamics/open-kpz-jt-gravity/) | P. Ghosal et al. | [arXiv:2612.22774v1](https://arxiv.org/abs/2612.22774v1) | Dec 14, 2026 | PDF+src |
 | [Quantum unique ergodicity and the critical crossover for 1-d Gaussian band matrices](probability-and-dynamics/band-matrix-que/) | P. Ghosal, G. Remy | [arXiv:2611.15085v1](https://arxiv.org/abs/2611.15085v1) | Nov 11, 2026 | PDF+src |
+| [Cutoff for the Adjacent Transposition Shuffle on a Cycle](probability-and-dynamics/cycle-cutoff/) | C. Defant | [arXiv:2609.40076v1](https://arxiv.org/abs/2609.40076v1) | Sep 30, 2026 | link |
 | [Proof of the Lyons–White Conjecture](probability-and-dynamics/lyons-white-conjecture/) | C. Defant, K. Ono | [arXiv:2608.27708v1](https://arxiv.org/abs/2608.27708v1) | Aug 27, 2026 | PDF+src |
 | [On the paucity of lattice triangles](probability-and-dynamics/paucity-of-lattice-triangles/) | D. K. Angdinata et al. | [arXiv:2603.23928v2](https://arxiv.org/abs/2603.23928v2) | Mar 25, 2026 | PDF+src |
 

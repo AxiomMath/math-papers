@@ -1,0 +1,48 @@
+\subsection{Algebraic proof of a modular form inequality for universal optimality of Leech lattice}
+\label{subsec:application_universalineq}
+
+The last application is the new algebraic proof of the inequality \eqref{eqn:inequality3b}, which was the main motivation of this work.
+The inequality is closely related to the extremal quasimodular form $X_{12, 1}$, and becomes a direct consequence of Corollary \ref{cor:polymod_X121}.
+\begin{lemma}
+    \label{lem:inequality3b}
+    The inequality \eqref{eqn:inequality3b} is equivalent to the monotonicity of the function $t \mapsto t^{11} X_{12, 1}(it)$ on $(0, \infty)$.
+    Especially, it follows from Corollary \ref{cor:polymod_X121}.
+\end{lemma}
+\begin{proof}
+    Recall that (see \cite[Table 1]{lee2024algebraic})
+    \[
+    X_{12, 1} = \frac{-12 E_2 E_4 E_6 + 5 E_4^3 + 7 E_6^2}{3991680} \Leftrightarrow-12 E_2 E_4 E_6 + 5 E_4^3 + 7 E_6^2 = 3991680 X_{12, 1}.
+    \]
+    By \cite[Theorem 4.3]{lee2024algebraic}, we have
+    \[
+    X_{12, 1}' = 2 X_{6, 1} X_{8, 1} = 2 \cdot \frac{E_2 E_4 - E_6}{720} \cdot \frac{- E_2 E_6 + E_4^2}{1008} = \frac{11}{3991680} (-E_2^2 E_4 E_6 + E_2 E_4^3 + E_2 E_6^2 - E_4^2 E_6).
+    \]
+    Using this, one can express $\what{\cE}_{1, 0}$ and $\what{\cE}_{1, 1}$ in terms of $X_{12, 1}$ and $X_{12, 1}'$:
+    \begin{align*}
+        \what{\cE}_{1, 0} &= 12 \pi i \left(- E_2 E_4 E_6 + E_6^2 + \frac{5}{12} (E_4^3 - E_6^2)\right) = \pi i \cdot (12 E_2 E_4 E_6 + 5 E_4^3 + 7 E_6^2) = \pi i \cdot 3991680 X_{12, 1} \\
+        \what{\cE}_{1, 1} &= 2 \pi^2 (E_2^2 E_4 E_6 - 2 E_2 E_6^2 - E_2 (E_4^3 - E_6^2) + E_4^2 E_6) = -\frac{2 \pi^2}{11} \cdot 3991680 X_{12, 1}'
+    \end{align*}
+    and
+    \[
+        i\what{\cE}_{1}(it) = -t \what{\cE}_{1, 1}(it) + i \what{\cE}_{1, 0}(it) = 3991680 \pi \left(\frac{2 \pi t}{11} X_{12, 1}'(it) - X_{12, 1}(it)\right) = -362880 \pi t^{-10} \cdot \frac{\dd}{\dd t}(t^{11} X_{12, 1}(it))
+    \]
+    which proves the claim.
+\end{proof}
+
+
+Figure \ref{fig:3b} shows the graphs of $t \mapsto t^{11} X_{12, 1}(it)$ and $t \mapsto X_{12, 1}(it) / X_{12, 1}'(it)$, where the former is monotone decreasing and the latter is monotone increasing.
+By \eqref{eqn:extremallimit2}, we have
+\[
+\lim_{t \to 0^+} t^{11} X_{12, 1}(it) = \frac{6(-1)^{\frac{12}{2}}\beta_{10}}{\pi} = \frac{1}{55400 \pi}
+\]
+and the tangent line of the latter at $t = 0$ is $l(t) := \frac{2\pi t}{11}$.
+We leave it as future work to give simpler proofs of the other inequalities (1), (2), and (3a) of \cite[p. 1067]{cohn2022universal}.
+
+\begin{figure}[h]%
+    \centering
+    \subfloat[\centering $t^{11}X_{12, 1}(it)$]{{\includesvg[width=0.45\textwidth]{images/3b_1.svg}}}%
+    \qquad
+    \subfloat[\centering $X_{12, 1}(it) / X_{12, 1}'(it)$]{{\includesvg[width=0.45\textwidth]{images/3b_2.svg}}}%
+    \caption{Graphs of $t \mapsto t^{11} X_{12, 1}(it)$ and $t \mapsto X_{12, 1}(it) / X_{12, 1}'(it)$ with asymptotes as $t \to 0^+$ and $t \to \infty$.}%
+    \label{fig:3b}%
+\end{figure}

@@ -1,0 +1,81 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "polymodineq.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "refs.bib"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/3b_1_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/3b_1_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/3b_2_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/3b_2_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/X81_1_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/X81_1_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/X81_2_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/X81_2_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t8X101_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t8X101_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t8_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t8_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t9X101_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t9X101_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t9_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/t9_svg-tex.pdf_tex"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

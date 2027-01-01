@@ -1,0 +1,36 @@
+\documentclass[10pt,reqno]{amsproc}
+
+% Page setup
+\usepackage{fullpage}
+\linespread{1.2}
+% \setlength{\parskip}{1em}
+\raggedbottom
+
+\input{src/preamble.tex}
+
+\title{Inequalities involving polynomials and quasimodular forms}
+\author{Seewoo Lee}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In this paper, we study inequalities involving polynomials and quasimodular forms.
+More precisely, we focus on the monotonicity of the functions of the form $t \mapsto t^m F(it)$ where $F$ is a quasimodular form and $m > 0$.
+As an application, we construct infinitely many positive quasimodular forms of level $> 1$.
+We also give alternative proofs of modular form inequalities used in the proof of optimality of Leech lattice packing and universal optimality of the lattice by Cohn, Kumar, Miller, Radchenko, and Viazovska.
+\end{abstract}
+
+\input{src/1intro}
+\input{src/2preliminaries.tex}
+\input{src/3monotonicity.tex}
+\input{src/4applications.tex}
+\input{src/5conclusion.tex}
+\input{src/appendix.tex}
+
+\bibliographystyle{plain} % We choose the "plain" reference style
+\bibliography{refs} % Entries are in the refs.bib file
+
+\end{document}

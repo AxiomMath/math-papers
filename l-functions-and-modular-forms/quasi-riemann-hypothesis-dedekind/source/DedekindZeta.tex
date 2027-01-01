@@ -1,0 +1,1700 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{mathtools,amssymb,amsthm,mathrsfs,aliascnt}
+\usepackage{booktabs,longtable,enumitem}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{28,66,105}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={A refinement of the zero-free region for Dedekind zeta functions},
+  pdfsubject={The general-field scope and numerical refinement of OpenAI's adelic argument}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\frakp}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,d}
+\newcommand{\mi}{\frac{1}{2\pi i}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setlist{itemsep=3pt,topsep=6pt}
+
+\title{Report:  A Quasi-Riemann hypothesis for Dedekind zeta functions}
+\author{Investigators:  Dean Cureton and Jesse Thorner}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Recent work on Artin's primitive root conjecture establishes a zero-free half-plane $\mathrm{Re}\,s>1-10^{-6}$ for finite-order Hecke $L$-functions over cyclotomic fields containing $e^{2\pi i/12}$.  Following their strategy, we prove that if $K$ is any number field, then the Dedekind zeta function  $\zeta_K(s)$ does not vanish in the half-plane $\mathrm{Re}\,s>31/32$.  As a corollary, the $L$-function of any finite-order Hecke character defined over $K$ also does not vanish in the half-plane $\mathrm{Re}\,s > 31/32$, wherever it is holomorphic.  These results were proved and formalized in Lean using AxiomProver.  Compared to the work on Artin's primitive root conjecture, the hardest part was the formalization of the work of Kazhdan and Patterson on metaplectic forms in order to accommodate all number fields.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Recent work on Dirichlet $L$-functions}
+
+The Riemann zeta function is defined by an absolutely convergent Dirichlet series that factors as an Euler product over primes $p$:
+\[
+ \zeta(s)=\sum_{n\ge1}\frac{1}{n^{s}}
+         =\prod_p\frac{1}{1-p^{-s}}\qquad(\Rea s>1).
+\]
+Riemann proved that $\xi(s)=s(1-s)\Gamma(\frac{s}{2})\pi^{-s/2}\zeta(s)$ is entire and satisfies $\xi(s)=\xi(1-s)$.  We may therefore identify $\zeta(s)$ with its analytic continuation when $\Rea s \leq 1$.  The zeros of $\zeta(s)$ govern the distribution of primes through the (conditionally convergent) explicit formula: if $x\geq 2$ is not a prime power, then
+\[
+\sum_{k=1}^{\infty}\sum_{p^k\leq x}\log p = x - \sum_{\zeta(\rho)=0}\frac{x^{\rho}}{\rho}-\frac{\zeta'}{\zeta}(0).
+\]
+Zeros are counted with multiplicity, with the nontrivial zeros summed by symmetric truncation in height; the trivial-zero sum converges absolutely.  See \cite[Chapters 17--18]{Davenport}.
+
+In 1896, Hadamard and de la Vall\'ee Poussin independently proved that $\zeta(s)\neq 0$ in the half-plane $\Rea s\geq 1$, from which one deduces the prime number theorem
+\[
+\#\{p\leq x\} \sim \int_2^x\frac{dt}{\log t}.
+\]
+If $\theta<1$ is a fixed constant such that $\zeta(s)\neq 0$ for $\Rea s>\theta$, then
+\[
+\#\{p\leq x\} = \int_2^x\frac{dt}{\log t} + O(x^{\theta}\log x).
+\]
+The Riemann hypothesis asserts that $\theta=\frac{1}{2}$ is permissible.  Platt and Trudgian rigorously verified that $\zeta(s)\neq 0$ when $\Rea s>\frac{1}{2}$ and $|\Ima s|\leq 3\cdot 10^{12}$ \cite{PlattTrudgian}.
+
+In 1957, I.\ M.\ Vinogradov \cite{Vinogradov} and N.\ M.\ Korobov \cite{Korobov} independently proved that there exists an absolute constant $c>0$ such that
+\[
+ \zeta(\sigma+it)\ne0,\qquad
+ \sigma\ge1-\frac{1}{c(\log|t|)^{2/3}(\log\log|t|)^{1/3}},\qquad |t|\geq 3.
+\]
+Ford proved that \(c=49.13\) is permissible when $|t|$ is suitably large, and \(c=57.54\) for all $t$ \cite[Theorems 1 and 5]{Ford}, from which one can prove
+\[
+\#\{p\leq x\}=\int_2^x\frac{dt}{\log t}+O\Big(x\exp\Big(-0.2098\frac{(\log x)^{3/5}}{(\log\log x)^{1/5}}\Big)\Big).
+\]
+See also Khale's explicit Vinogradov--Korobov zero-free region for Dirichlet $L$-functions \cite{Khale}.
+
+OpenAI has released two proofs of nonvanishing in a fixed half-plane: $\Rea s>7/8$ in \cite{OpenAISeven} and $\Rea s>11/12$ in the shorter argument \cite{OpenAIQRH}. Both also treat Dirichlet $L$-functions and finite-order Hecke $L$-functions over $\Q(\sqrt{-3})$. Their conclusion replaces a boundary tending to $\Rea s = 1$ with a fixed boundary of the form $\Rea s = 1-\theta$, a monumental advance.
+
+\subsection{The main result}
+
+Let \(K\) be a number field and \(\OO_K\) its ring of integers, a Dedekind domain.  Let $\mathfrak{a}$ (resp.\,$\mathfrak{p}$) denote a nonzero (resp.\,nonzero prime) ideal of \(\OO_K\).  The norm of $\mathfrak{a}$ is \(\N\mathfrak a=|\OO_K/\mathfrak a|\).  Unique factorization of nonzero ideals gives
+\begin{equation}
+ \zeta_K(s)=\sum_{\mathfrak a}\frac{1}{\N\mathfrak a^{s}}
+          =\prod_{\mathfrak p}\frac{1}{1-\N\mathfrak p^{-s}},
+ \qquad \Rea s>1.
+ \label{eq:dedekind-definition}
+\end{equation}
+For $K=\Q$ this is the Riemann zeta function. More generally, if $K=\mathbb{Q}(e^{2\pi i/m})$, abelian class-field theory gives
+\[
+ \zeta_{\Q(e^{2\pi i/m})}(s)=\zeta(s) \prod_{\substack{\chi\pmod{m} \\ \textup{$\chi$ nontrivial}}}L(s,\chi^*),
+\]
+where $\chi^*$ is the primitive Dirichlet character inducing $\chi$. In particular, the common zero-free half-plane proved below for Dedekind zeta functions also holds for the Riemann zeta function and Dirichlet $L$-functions.
+
+Let $D_K$ be the absolute discriminant of $K$, and let $r_1$ and $r_2$ count real embeddings and pairs of complex embeddings $K\hookrightarrow\mathbb{C}$, so that $[K:\Q]=r_1+2r_2$. The function $\zeta_K$ continues meromorphically to $\C$, with a simple pole at one.  Moreover, the function
+\begin{equation}
+ \xi_K(s)=s(1-s)D_K^{s/2}
+ [\pi^{-s/2}\Gamma(s/2)]^{r_1}
+ [2(2\pi)^{-s}\Gamma(s)]^{r_2}\zeta_K(s)
+ \label{eq:completed-dedekind}
+\end{equation}
+is entire and satisfies the functional equation
+\begin{equation}
+ \xi_K(s)=\xi_K(1-s).
+ \label{eq:dedekind-functional-equation}
+\end{equation}
+We may therefore identify $\zeta_K$ with its analytic continuation via $\xi_K$ when $\Rea s \leq 1$.
+
+The zeros of $\zeta_K$ govern the distribution of prime ideals. Define $c_K^{(0)}$ by the Laurent expansion
+\[
+ \frac{\zeta_K'}{\zeta_K}(s)=\frac{\mathop{\mathrm{ord}}_{s=0}\zeta_K(s)}{s}+c_K^{(0)}+O(s)
+ \qquad(s\longrightarrow0).
+\]
+If $x\geq 2$ is not the norm of a power of a prime ideal, then we have the following (conditionally convergent) explicit formula:
+\[
+ \sum_{k\ge1}\sum_{\N\mathfrak p^k\le x}\log\N\mathfrak p
+ =x-\sum_{\substack{\zeta_K(\rho)=0\\\rho\ne0}}\frac{x^\rho}{\rho}
+       -c_K^{(0)}-(\log x)\mathop{\mathrm{ord}}_{s=0}\zeta_K(s).
+\]
+As before, zeros are counted with multiplicity, with the nontrivial zeros summed by symmetric truncation in height; the trivial-zero sum converges absolutely. The constant Laurent coefficient is needed because $\zeta_K$ may vanish at zero.\
+
+Landau \cite{Landau} proved that the ideas of Hadamard and de la Valle{\'e} Poussin generalize to Dedekind zeta functions, so $\zeta_K(s)\neq 0$ for $\Rea s \geq 1$.  This leads to
+\[
+\#\{\mathrm{N}\mathfrak{p}\leq x\}\sim \int_2^x\frac{dt}{\log t}.
+\]
+If there exists a constant $\theta<1$ such that $\zeta_K(s)\neq 0$ for $\Rea s>\theta$, then
+\[
+\#\{\mathrm{N}\mathfrak{p}\leq x\}=\int_2^x\frac{dt}{\log t}+O(x^{\theta}\log(D_K x^{[K:\Q]})).
+\]
+
+The Vinogradov--Korobov method also gives zero-free regions for Dedekind zeta functions.  In 1968, A. V. Sokolovski\u{\i} \cite{Sokolovskii} proved that for all number fields $K$, there exists a constant $c_K>0$ such that
+\[
+ \zeta_K(\sigma+it)\ne0\qquad 
+ \sigma\ge1-\frac{c_K}{(\log(|t|+3))^{2/3}(\log\log(|t|+3))^{1/3}},
+\]
+from which one can deduce that there exists another constant $c_K'>0$ such that
+\[
+\#\{\mathrm{N}\mathfrak{p}\leq x\}=\int_2^x\frac{dt}{\log t}+O_K\Big(x \exp\Big(-c_K'\frac{(\log x)^{3/5}}{(\log\log x)^{1/5}}\Big)\Big).
+\]
+See also the related work of K.\ M.\ Bartz \cite{BartzI,BartzII}, Hinz \cite{Hinz}, and Coleman \cite{Coleman}.
+
+OpenAI proved that the $L$-function of any finite-order Hecke character defined over cyclotomic fields containing the group $\mu_{12}$ of twelfth roots of unity does not vanish when $\Rea s>1-10^{-6}$ \cite[Theorem 1.2]{OpenAIPrimitive}.  By abelian factorization and descent, they obtain the same zero-free half-plane for the Kummer fields considered in \cite[Section~9]{OpenAIPrimitive}.  Building on \cite{OpenAIPrimitive}, we prove the following result.
+
+\begin{theorem}
+\label{thm:dedekind}
+If $K$ is any number field, then $\zeta_K(s)\neq 0$ when $\Rea s > 31/32$ and $s\ne1$.
+\end{theorem}
+
+By abelian class field theory, \cref{thm:dedekind} immediately implies the following result.
+
+\begin{corollary}
+\label{cor:Hecke}
+If $\chi$ is a finite-order Hecke character defined over a number field $K$, then its Hecke $L$-function $L(s,\chi,K)$ does not vanish when $\Rea s>31/32$, wherever it is holomorphic.
+\end{corollary}
+
+\subsection*{Acknowledgements}
+
+We thank Ken Ono for his helpful comments.  The AxiomProver engineering team is Letong Hong (principal investigator), Vasily Ilin, Andranik Kurghinyan, Simon Mahns, Dhruv Rajan, Karun Ram, Shubho Sengupta (principal investigator), and Aleksey Tsaplin.
+
+\section{Summary of the strategy}
+
+\subsection{The reciprocal and the required saving}
+\label{sec:comparison-overview}
+
+Fix a number field \(F\) containing \(\mu_{12}\). Following \cite[Sections 4--8]{OpenAIPrimitive}, we reduce nonvanishing of \(\zeta_F\) to a bound for a smoothed reciprocal.
+
+Let \(S\) be a fixed finite set of places containing all infinite places, and write \(\zeta_F^S\) for \(\zeta_F\) with the finite Euler factors at \(S\) omitted. For the moment, let \(H\) be a holomorphic, nowhere-zero function on \(\Rea s>2/3\), with \(H\) and its reciprocal bounded on every closed half-plane strictly inside this region. The Poisson calculation will specify it as the product in \eqref{eq:principal-factor}.
+
+We write \(\int_{(c)}\) for an integral upward along \(\Rea s=c\), and \(\widehat g(s)=\int_0^\infty g(x)x^{s-1}\,dx\) for the Mellin transform of a function on \((0,\infty)\). Additive Fourier transforms on products of local fields use \eqref{eq:fourier-convention}. Therefore, a hat denotes a Mellin transform for functions of a positive real variable and an additive transform for functions on those products.
+
+For \(Z>0\), define the absolutely convergent integral
+\begin{equation}
+ f(Z)=\mi\int_{(2)} Z^{s-61/100}e^{(s-5/6)^2}
+               \frac{H(s)}{\zeta_F^S(s)}\dd s.
+ \label{eq:f-definition}
+\end{equation}
+Its Mellin transform satisfies
+\begin{equation}
+ \int_0^\infty f(Z)Z^{-s+61/100}\,\frac{dZ}{Z}
+      =e^{(s-5/6)^2}\frac{H(s)}{\zeta_F^S(s)}.
+ \label{eq:strategy-mellin}
+\end{equation}
+Initially, \eqref{eq:strategy-mellin} holds on the line \(\Rea s=2\); \cref{prop:mellin} gives the convergence and continuation argument. The numerator has no zeros. Consequently, holomorphic continuation of this transform excludes zeros of the denominator.
+
+The goal is to prove that if \(\eps>0\), then
+\begin{equation}
+ |f(Z)|\ll_\eps Z^{287/800+\eps}\qquad(Z\ge2).
+ \label{eq:overview-target}
+\end{equation}
+Here \(F,S,H\), and hence \(f\), are fixed before \(\eps\) is chosen. The shift \(61/100\) in \eqref{eq:f-definition} means that this bound continues the transform to \(\Rea s>61/100+287/800=31/32\). Equivalently, the saving from the power \(Z^{1-61/100}\) corresponding to \(s=1\) is
+\begin{equation}
+ \frac{39}{100}-\frac{287}{800}=\frac1{32}.
+ \label{eq:gap}
+\end{equation}
+Both \eqref{eq:overview-target} and the nonvanishing of \(H\) are needed; a zero of the numerator could cancel the pole produced by a zero of \(\zeta_F^S(s)\).
+
+The weighted average constructed in \cref{sec:average-overview} gives \eqref{eq:overview-target} through two evaluations. The cubic transformation supplies an upper bound, while Poisson summation identifies a principal term proportional to \(f\). Both evaluations use the same arithmetic data and smoothing functions, fixed independently of \(\eps\).
+
+\subsection{Nonvanishing in \texorpdfstring{$\Rea s > 11/12$}{\Rea s > 11/12}}
+\label{sec:credits}
+
+We describe the shorter argument of \cite{OpenAIQRH}, emphasizing the cubic transformation on which it depends. Throughout this subsection, \(F=\Q(\sqrt{-3})\), and \(\eta\) is a fixed finite-order Hecke character of \(F\). For the conclusion concerning the Riemann zeta function, take \(\eta=\one\) and use
+\[
+ L(s,\one,F)=\zeta_F(s)=\zeta(s)L(s,\chi_{-3}),
+\]
+where \(\chi_{-3}\) is the primitive quadratic Dirichlet character modulo \(3\). Thus nonvanishing of \(\zeta_F\) implies nonvanishing of \(\zeta\); the same argument with characters induced by Dirichlet characters gives the Dirichlet \(L\)-function conclusion \cite[Section 3]{OpenAIQRH}.
+
+The proof estimates the M\"obius coefficients of the reciprocal by averaging auxiliary sextic twists. Every ideal \(\mathfrak a\) prime to \(3\) has a unique primary generator \(a\equiv1\pmod3\). For \(\mathfrak a\) prime to \(6\), put \(\chi_{\mathfrak a}(u)=(u/a)_6\), the sextic residue symbol, extended by zero when \((u,a)\ne1\), and fix a finite set \(S\) containing the primes above \(6\) and those dividing the conductor of \(\eta\). For the ideal M\"obius function \(\mu_F\), a fixed \(W\in C_c^\infty(0,\infty)\), and \(D\ge2\), define, for \(u\in\OO_F\),
+\begin{equation}
+ A_u(D)=\sum_{(\mathfrak a,S)=\OO_F}
+ \mu_F(\mathfrak a)\eta(\mathfrak a)\chi_{\mathfrak a}(u)
+ W\!\left(\frac{\N\mathfrak a}{D}\right).
+ \label{eq:eleven-mobius-sum}
+\end{equation}
+The central estimate is
+\begin{equation}
+ \sum_{\substack{u\in\OO_F\\0<\N(u)\le H}}|A_u(D)|^2
+ \ll_{\eta,S,W,\kappa,\eps}D^{1+\eps}H,
+ \qquad H=D^{1+\kappa},\quad 0<\kappa\le\tfrac1{10},
+ \label{eq:eleven-mobius-square}
+\end{equation}
+where \(\N(u)=\N(u\OO_F)\) \cite[Proposition 3.1]{OpenAIQRH}. There are \(\asymp H\) values of \(u\) in this range, so the estimate gives square-root cancellation in sums of length \(D\), on average over \(u\). The argument has the following ingredients.
+
+\begin{enumerate}[itemsep=6pt]
+\item \textbf{Poisson summation and Gauss--Jacobi identities.} Poisson summation in the averaging variable \(u\) replaces the sextic characters in \eqref{eq:eleven-mobius-square} by their finite Fourier transforms, which are sextic Gauss sums. Classical Gauss--Jacobi identities, in the form used by Heath-Brown \cite[equation (2)]{HBCubic}, combine these Gauss sums with the M\"obius coefficients to give cubic Gauss sums, multiplied by a fixed angular character and fixed ray-class factors \cite[Section 4 and Appendix A.1]{OpenAIQRH}. After the diagonal terms and common divisors have been separated, the required estimate is therefore a mean square of weighted cubic Gauss sums; this is the reason for introducing sextic twists in \eqref{eq:eleven-mobius-sum}.
+
+\item \textbf{Cubic theta coefficients and completion by cubes.} Kubota's theory and Patterson's construction provide a cubic theta function whose squarefree Fourier coefficients are given explicitly in terms of normalized cubic Gauss sums \cite{Kubota}, \cite[Theorem 8.1]{Patterson}. The full Fourier expansion also contains indices of the form \((\sqrt{-3})^{-3}cb^3\), where \(c,b\) are primary and \(c\) is squarefree; the ideals generated by \(c\) and \(b\) may share primes. Following Dunn--Radziwi\l\l's completion by cube factors, OpenAI adjoins these terms so that the sum obtained in item~(1) becomes part of a weighted sum of Fourier coefficients to which the theta transformation applies \cite[Lemma 5.4 and Proposition 5.3]{DR}, \cite[Sections 5.1 and 6.1]{OpenAIQRH}. Heath-Brown and Patterson had used the connection between cubic Gauss sums and theta coefficients in their study of Kummer sums at prime arguments \cite{HBP}.
+
+\item \textbf{Theta transformation and the quadratic large sieve.} Dunn--Radziwi\l\l{} give explicit Fourier expansions of the same cubic theta function at the cusps reached by the transformation \cite[Section 5 and Appendix A]{DR}; OpenAI incorporates the fixed ray-class twists in \cite[Appendix A.2]{OpenAIQRH}. These formulas show how the character dependence changes: if the twisting parameter \(h\) is squarefree, then at a prime \(\mathfrak p\mid(h)\) the finite Fourier factor and the theta factor combine as
+\[
+ \chi_{\mathfrak p}^{-1}\chi_{\mathfrak p}^{-2}
+   =\chi_{\mathfrak p}^{-3}=\chi_{\mathfrak p}^{3}.
+\]
+The transformed coefficients are therefore twisted by quadratic characters \cite[Proposition 6.2]{OpenAIQRH}. A sum originally supported at norm scale \(X\) has transformed scale \(\N(h)^2/X\), and, after fixing the ray class of \(h\), its coefficient sequence and smooth weight are independent of \(h\) \cite[Lemma 6.3]{OpenAIQRH}. Goldmakher--Louvel's quadratic large sieve, extending Heath-Brown's real-character estimate, can now average these sums over \(h\) \cite{HBQuadratic}, \cite[Theorem 1.1 and Corollary 1.2]{GL}. For two squarefree ideal ranges of lengths \(M\) and \(N\), this sieve costs \((M+N)(MN)^\eps\); combining it with Cauchy--Schwarz in the cube variable gives the completed mean-square estimate in \cite[Proposition 5.2]{OpenAIQRH}, including the extra terms needed when \(h\) is not squarefree.
+
+\item \textbf{Removing the cubes and closing the mean-square argument.} The estimate in item~(3) concerns the completed theta expansion, whereas \eqref{eq:eleven-mobius-square} requires the original squarefree coefficients. One cannot discard the added terms, since different cube contributions may cancel. M\"obius inversion removes them, following Dunn--Radziwi\l\l{} \cite[Proposition 5.3 and equation (8.2)]{DR}, with earlier related completions in Patterson \cite[Theorem 6.1]{Patterson} and Heath-Brown \cite[Section 3]{HBCubic}. The completed estimate suffices for small cube divisors; for larger divisors, applying it directly loses too much. OpenAI instead uses two further Poisson transformations to express the remaining mean squares in terms of the same family at smaller norm scales, and induction completes the proof of \eqref{eq:eleven-mobius-square} \cite[Sections 5.3--5.6 and 7]{OpenAIQRH}.
+
+\item \textbf{Sixth powers recover the untwisted M\"obius sum.} Let \(p\) be the primary generator of a prime ideal \(\mathfrak p\notin S\). Since a sextic character is trivial on sixth powers away from its modulus,
+\begin{equation}
+ \chi_{\mathfrak a}(p^6)=\one_{\mathfrak p\nmid\mathfrak a},
+ \qquad A_{p^6}(D)=A_1(D)+O_W(D/\N\mathfrak p).
+ \label{eq:eleven-sixth-powers}
+\end{equation}
+Landau's prime ideal theorem supplies \(\asymp H^{1/6}/\log H\) such primes with \(\tfrac12H^{1/6}<\N\mathfrak p\le H^{1/6}\) \cite{Landau}. Their sixth powers are distinct terms of \eqref{eq:eleven-mobius-square}; averaging \eqref{eq:eleven-sixth-powers} over them gives
+\[
+ |A_1(D)|^2\ll_{\eta,S,W,\kappa,\eps}
+ D^{1+\eps}H^{5/6}+D^2H^{-1/3}.
+\]
+With \(H=D^{1+\kappa}\), the first term gives exponent \(11/12+5\kappa/12+\eps\) for \(A_1(D)\). Taking \(\kappa\) and the mean-square loss sufficiently small for each requested \(\eps>0\) yields
+\begin{equation}
+ A_1(D)\ll_{\eta,S,W,\eps}D^{11/12+\eps}
+ \label{eq:eleven-mobius-saving}
+\end{equation}
+as in \cite[Section 3]{OpenAIQRH}.
+
+\item \textbf{Mellin continuation excludes zeros.} Write \(L^S(s,\eta,F)\) for the Euler product with the factors at \(S\) omitted, and put \(\widehat W(s)=\int_0^\infty W(y)y^s\,dy/y\). Termwise integration in \(\Rea s>1\) gives
+\begin{equation}
+ \int_0^\infty A_1(D)D^{-s}\,\frac{dD}{D}
+   =\frac{\widehat W(s)}{L^S(s,\eta,F)}.
+ \label{eq:eleven-mellin}
+\end{equation}
+The bound \eqref{eq:eleven-mobius-saving} makes the left side holomorphic for \(\Rea s>11/12\), since \(A_1(D)\) vanishes for sufficiently small \(D\). At any hypothetical zero \(\rho\) in this half-plane, choose \(W(y)=y^{-\rho}\phi(y)\), where \(\phi\) is nonnegative, smooth, compactly supported, and not identically zero; then \(\widehat W(\rho)>0\), contradicting \eqref{eq:eleven-mellin} \cite[Section 3]{OpenAIQRH}. The omitted Euler factors are nonzero for \(\Rea s>0\), so restoring them preserves the conclusion.
+\end{enumerate}
+
+We emphasize that Dunn--Radziwi\l\l's unconditional coefficient and cusp formulas are essential inputs in items~(2)--(4), while their GRH-conditional asymptotic for prime Gauss sums is not used.
+
+The improvement from \(11/12\) to \(7/8\) refines the cubic method by introducing additional prime averages and subtracting rescaled averages to cancel the parts of local Euler factors independent of the varying sextic character \cite[Sections 12 and 16]{OpenAISeven}. The sharper exponent also requires stronger second and fourth moments and a more precise count of characters whose \(L\)-functions have zeros near one \cite[Lemmas 17.1 and 18.1 and Proposition 19.2]{OpenAISeven}. Extending these character-dependent local calculations and moment estimates would impose further requirements beyond the cubic transformation and quadratic sieve, making this refinement less suited to the present work on Dedekind zeta functions.
+
+\subsection{The passage to general Dedekind zeta functions}
+\label{sec:extension-ideas}
+
+The preceding argument identifies the central arithmetic feature: cubic theta summation turns sextic twists into a family controlled by a quadratic large sieve. OpenAI's adelic construction in \cite[Sections 3--8]{OpenAIPrimitive} uses this feature in a different comparison. It estimates one weighted average of completed theta sums twice: theta summation gives an upper bound, while Poisson summation produces a principal term containing a reciprocal Hecke $L$-function. The cube factors are retained, and zero detection controls the other Poisson terms. This argument therefore does not require a general-field version of the M\"obius mean square \eqref{eq:eleven-mobius-square}.
+
+Although \cite[Theorem 1.2]{OpenAIPrimitive} is stated for cyclotomic fields, the constructions used in its proof are already formulated in terms of ideals, local fields, and adeles. We take $F=K(\zeta_{12})$, with $K$ arbitrary, and explain which field hypotheses those constructions use. We use the principal-character case of the cited argument to study $\zeta_F$. The conclusion for all finite-order Hecke characters in \cref{cor:Hecke} will then follow from \cref{thm:dedekind} by class-field factorization. The six ingredients below are supplied by the cited argument and its classical sources; the sharper detector and enlarged Euler domains are proved in \cref{sec:detector,sec:poisson}. The cyclotomic theorem alone does not imply the general-field statement: each use of its proofs must be justified under the weaker field hypothesis. We make those checks below and alongside the corresponding statements in \crefrange{sec:arithmetic}{sec:comparison}, and then improve the numerical choices in the comparison.
+
+\begin{enumerate}[itemsep=6pt]
+\item \textbf{Ideal generators, units, and reciprocity.} Over $\Q(\sqrt{-3})$, primary generators identify ideals with a discrete set of elements. Over $F$, ideals need not be principal and the unit group may be infinite. OpenAI handles both points by choosing a finite set $S$ containing the infinite places, the primes above $6$, the ramified data, and enough primes to generate the ideal class group \cite[Lemmas 3.1--3.2]{OpenAIPrimitive}. Every ideal of $R=\OO_{F,S}$ is then principal, and generators are considered modulo $\Gamma=(R^\times)^6$. Dirichlet's $S$-unit theorem makes the norm-one quotient compact, so generators can be chosen with bounded shape. Kummer theory and Hilbert reciprocity give a complementary subgroup of local sixth-power classes on which the Hilbert pairing is trivial; this makes reciprocity symmetric for the chosen generators \cite[Chapters I, V and VI]{Neukirch}, \cite{Weil}. These facts hold for any number field containing $\mu_{12}$: that inclusion also makes $-1$ a sixth power, as required by the alternating pairing. No assumption on the class number or on the rank of the unit group remains.
+
+\item \textbf{Gauss-sum phases and the desired Euler coefficient.} The Poisson calculation must produce $-1$, the first coefficient of a reciprocal Euler factor of $\zeta_F$. Let $\gamma_j(\mathfrak p)$ denote the normalized Gauss sum of the $j$-th power of the sextic residue character, using the trace additive character. OpenAI constructs a unitary Hecke character $\vartheta$ with
+\begin{equation}
+ \gamma_1(\mathfrak p)\gamma_2(\mathfrak p)\vartheta(\mathfrak p)
+       =-1\qquad(\mathfrak p\notin S)
+ \label{eq:intro-phase-correction}
+\end{equation}
+\cite[Lemma 3.4]{OpenAIPrimitive}. Its cubic part is the pullback of the Jacobi-sum character over $\Q(\zeta_3)$ by $N_{F/\Q(\zeta_3)}$. Davenport--Hasse lifting identifies its prime values through residue-field norms \cite{DH}; Weil's quadratic indices and their product formula supply the remaining sign \cite{WeilIndex}. Both operations are valid for a nonnormal extension. Thus the phase correction needed to produce $1/\zeta_F$ is available over our $F$.
+
+\item \textbf{A theta function with the required Fourier coefficients.} The adelic argument uses Kazhdan--Patterson's cubic exceptional representation, constructed as a residue of an Eisenstein series \cite[Section II.1 and Theorem II.2.1]{KP}. Their Whittaker results, with the published correction, allow Fourier coefficients to be factored into local coefficients \cite[Corollary I.3.6 and Theorem II.2.5]{KP}, \cite{KPErratum}. A Whittaker functional extracts a Fourier coefficient associated with a fixed additive character; its uniqueness fixes the factorization up to scalars. For the cubic cover used here, with determinant parameter $c=2$, Cai--Fan--She's formulation gives dimension one also at places above three \cite[Proposition 2.2]{CFS}. OpenAI fixes the scalars, calculates the exterior coefficients, and constructs the fixed local weights in \cite[Proposition 5.1, Corollary 5.2, Lemmas 5.3--5.5 and Appendix A]{OpenAIPrimitive}. These are general local and adelic constructions. They need the roots of unity and the arithmetic choices in item~(1), rather than a cyclotomic description of $F$. In particular, exact Gaussian smoothing and the terms whose squarefree and cube factors share primes are part of the cited construction.
+
+\item \textbf{The complete transformed sum and its quadratic sieve.} OpenAI's local reflection formula changes the interaction between two varying squarefree ideals into a quadratic residue symbol \cite[Lemmas 6.2--6.3]{OpenAIPrimitive}. Its proof also treats higher powers in the twisting parameter and retains the zero values of characters at common primes. Goldmakher--Louvel's quadratic large sieve is already a number-field theorem, extending Heath-Brown's real-character estimate \cite{HBQuadratic}, \cite[Theorem 1.1]{GL}. To apply it, one must check reciprocity with finitely many class parameters and the primitive conductor of products of characters. These checks are supplied in \cite[Lemma 6.4]{OpenAIPrimitive}: two coprime squarefree indices in the same local class give a product character whose exterior conductor is exactly their product. This uses quadratic Kummer theory over $F$ and the fixed local classes at $S$. Summing the higher-power contributions then gives the complete reflected moment in \cite[Proposition 4.1]{OpenAIPrimitive}; no new large-sieve inequality is needed.
+
+\item \textbf{Tate's Fourier analysis and the Poisson evaluation.} Tate's thesis treats the finite congruence sums and infinite-place integrals within one Fourier theory, with self-dual measures fixing their normalizations \cite{Tate}. Its local zeta integrals identify Euler and gamma factors, and global Poisson summation yields the functional equation of Hecke $L$-functions. This theory applies to every number field. We recall its relevant consequences in \cref{sec:glone-essentials}, keeping the introductory discussion here to its role in the comparison.
+
+OpenAI's Poisson evaluation produces a principal term containing
+\[
+ \frac{H(s)}{\zeta_F^S(s)},
+\]
+where $S$ indicates omitted finite Euler factors. The product $H$ consists of the remaining local corrections \cite[Proposition 7.3]{OpenAIPrimitive}. Identity \eqref{eq:intro-phase-correction} identifies the desired first coefficient, while the full calculation retains common-prime terms and determines $H$. The explicit factors of $H$ are holomorphic and nowhere zero for $\Rea s>2/3$; see \eqref{eq:principal-factor}. Their estimates depend on the residue-field norm and unitary character values, so the same noncancellation holds over our $F$.
+
+\item \textbf{Zero detection and dependence on the field.} Other Poisson frequencies introduce varying Hecke $L$-functions in the denominator. OpenAI combines the conductor large sieve with a M\"obius-polynomial zero detector to bound the number of characters having a zero in a rectangle near one \cite[Lemma 8.1 and Proposition 8.2]{OpenAIPrimitive}. The classical inputs are Huxley's additive sieve and Hecke's analytic theory, in Tate's formulation \cite{Huxley,Hecke,Tate}. The exceptional characters retain contours to the right of one; for the others, a reciprocal bound permits a finite contour segment to move left. The degree of $F$ enters the polynomial growth in height. The cited proof chooses the height cutoff after that exponent is fixed, then uses enough decay of the fixed smooth weights to bound the horizontal integrals \cite[Section 8.2]{OpenAIPrimitive}. This order of choices allows field-dependent constants and thresholds without changing the saving in the norm variable.
+\end{enumerate}
+
+These observations identify the broader scope of the existing argument. Its weighted average and Gaussian smoothing are those of \cite{OpenAIPrimitive}. We change the unequal norm scales to \eqref{eq:scales}, retain the conductor dependence in convexity, and use the sharper detector and enlarged Euler domains below. The resulting upper-bound exponent and principal-term exponent differ by the saving \eqref{eq:gap}. The refinement retains an arbitrary $\eps>0$ in the upper bound, with all functions and weights fixed independently of $\eps$. All Poisson remainders have a larger saving. The argument in \cref{prop:mellin} therefore yields the strict open half-plane of width $1/32$; it makes no assertion on the boundary.
+
+Finally, $F/K$ is abelian of degree at most four. By class field theory, $\zeta_F(s)/\zeta_K(s)$ factors as a product of entire Hecke $L$-functions of the nontrivial characters of $\Gal(F/K)$ \cite[Chapter VII]{Neukirch}. A zero of $\zeta_K$ away from one would also be a zero of $\zeta_F$. We give this short descent explicitly in \cref{sec:statement}; the same principle is used for noncyclotomic Kummer fields in \cite[Section 9]{OpenAIPrimitive}.
+
+\section{Dedekind zeta functions}
+\label{sec:dedekind-essentials}
+
+The proof of \cref{thm:dedekind} uses three classical properties of Dedekind zeta functions: the M\"obius series for the reciprocal, meromorphic continuation and the functional equation, and factorization under abelian extension. The first identifies the coefficients to estimate, the second supplies analytic bounds, and the third passes from a field containing the required roots of unity to an arbitrary field.  We record the classical facts needed for these steps. Standard sources are Neukirch, Weil, and Iwaniec--Kowalski \cite{Neukirch,Weil,IK}. In this section \(K\) is arbitrary. Write \(n=[K:\Q]=r_1+2r_2\), where \(r_1\) counts real embeddings and \(r_2\) counts pairs of complex embeddings, and let \(D_K\) be the absolute discriminant.
+
+\subsection{Ideals, Euler factors, and convergence}
+
+The Dirichlet series and Euler product in \eqref{eq:dedekind-definition} converge absolutely and locally uniformly for \(\Rea s>1\). The ideal norm is multiplicative. If \(p\OO_K=\prod_{j=1}^g\mathfrak p_j^{e_j}\), with \(\N\mathfrak p_j=p^{f_j}\), the factor above \(p\) is \(\prod_j(1-p^{-f_js})^{-1}\), and \(\sum_j e_jf_j=n\). This includes ramified primes. For real \(\sigma>1\), \(\zeta_K(\sigma)\le\zeta(\sigma)^n\).
+
+The ideal M\"obius function \(\mu_K\) vanishes on ideals divisible by a square of a prime ideal and equals \((-1)^j\) on products of \(j\) distinct prime ideals. For \(\Rea s>1\), taking the reciprocal and logarithmic derivative of \eqref{eq:dedekind-definition} gives
+\[
+ \frac1{\zeta_K(s)}=\sum_{\mathfrak a}
+       \frac{\mu_K(\mathfrak a)}{\N\mathfrak a^s},\qquad
+ -\frac{\zeta_K'}{\zeta_K}(s)=\sum_{\mathfrak a}
+       \frac{\Lambda_K(\mathfrak a)}{\N\mathfrak a^s},
+\]
+where \(\Lambda_K(\mathfrak p^j)=\log\N\mathfrak p\), with zero values elsewhere. The fact that $\zeta_K$ is holomorphic away from a simple pole at $s=1$ gives \(\#\{\mathfrak a:\N\mathfrak a\le x\}\ll_K x\), and partial summation gives \(\sum_{\N\mathfrak a\le x}\N\mathfrak a^{-1}\ll_K\log(2x)\). All constants in these elementary estimates may depend on \(K\).
+
+\subsection{Continuation, the residue, and the functional equation}
+
+Hecke's analytic theory continues \(\zeta_K\) meromorphically to \(\C\), with a single, simple pole at one. The analytic class number formula gives its positive residue:
+\[
+ \kappa_K:=\Res_{s=1}\zeta_K(s)
+   =\frac{2^{r_1}(2\pi)^{r_2}h_KR_K}{w_K\sqrt{D_K}}.
+\]
+Here \(h_K\) is the class number, \(R_K\) the regulator, and \(w_K\) the number of roots of unity in \(K\). We use \(R_K=1\) when the unit rank is zero.
+
+The completed function \(\xi_K\) in \eqref{eq:completed-dedekind} is of order one and satisfies the functional equation \eqref{eq:dedekind-functional-equation}. For its gamma factors, we use the standard notation
+\[
+ \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ \Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s).
+\]
+The factor \(s(1-s)\) in \eqref{eq:completed-dedekind} cancels the simple poles at zero and one of the product \(D_K^{s/2}\Gamma_{\R}(s)^{r_1}\Gamma_{\C}(s)^{r_2}\zeta_K(s)\). The gamma factors record the real and complex embeddings, and the discriminant records the arithmetic lattice's covolume. One classical proof applies Poisson summation to lattices in ideal classes; Tate's thesis gives the adelic formulation \cite{Tate}.
+
+\subsection{Finite Euler factors and abelian factorization}
+\label{sec:finite-euler}
+
+For a fixed finite set \(S\) of places, write \(S_f\) for its finite places. Superscript \(S\) means that the finite Euler factors in \(S\) are omitted. Thus
+\[
+ \zeta_K^S(s)=\zeta_K(s)\prod_{\mathfrak p\in S_f}
+                         (1-\N\mathfrak p^{-s}),\qquad
+ R_S:=\Res_{s=1}\zeta_K^S(s)
+       =\kappa_K\prod_{\mathfrak p\in S_f}(1-\N\mathfrak p^{-1})>0.
+\]
+The removed factors have zeros only on \(\Rea s=0\), so this operation preserves zero-free statements in positive half-planes.
+
+For an abelian extension \(L/K\), class-field theory gives
+\[
+ \zeta_L(s)=\zeta_K(s)\prod_{\substack{\chi\in\widehat{\Gal(L/K)} \\ \textup{\(\chi\) nontrivial}}}L(s,\chi,K).
+\]
+The factors are the Hecke functions defined in the next section. All factors in the product over \(\chi\) are entire. A zero of \(\zeta_K\), away from one, therefore persists in \(\zeta_L\). This is the descent principle in \eqref{eq:descent}. No general Artin holomorphy conjecture is needed for our abelian descent.
+
+\section{Hecke characters, their \texorpdfstring{$L$}{L}-functions, and large sieves}
+\label{sec:glone-essentials}
+
+Hecke characters are the automorphic forms on \(\mathrm{GL}(1)\), the multiplicative group of a number field. We recall their ideal and idelic descriptions, the analytic properties of their \(L\)-functions, and the three large-sieve estimates used below. The application of the quadratic sieve requires a particular family of characters; its hypotheses are checked in \cref{sec:quadratic-family}.
+
+\subsection{Hecke characters in ideal and idelic language}
+
+A ray-class character modulo a modulus \(\mathfrak m\) is a character of the group of fractional ideals prime to its finite part, trivial on principal ideals \((a)\) with \(a\equiv1\) modulo that part and positive at the real places included in \(\mathfrak m\). It has finite order. Its conductor is the smallest modulus through which it factors; the inducing character of that conductor is called primitive. Allowing a prescribed character on principal ideals at infinity gives the more general Hecke characters, or Gr\"ossencharaktere, introduced by Hecke \cite{Hecke}.
+
+Let \(K_v\) be the completion at a place \(v\). The adele ring \(\A_K\) is the restricted product of the \(K_v\), with respect to \(\OO_v\) at finite places; its idele group \(\A_K^\times\) is the restricted product of \(K_v^\times\) with respect to \(\OO_v^\times\). Thus an idele is a local unit at almost every finite place. The quotient by the diagonal group \(K^\times\) imposes the global compatibility of the local characters.
+
+Equivalently, a unitary Hecke character is a continuous homomorphism
+\[
+\eta:K^\times\backslash\A_K^\times\to\{z:|z|=1\}.
+\]
+Its local characters are trivial on \(\OO_v^\times\) at almost all finite places. At an unramified prime set \(\eta(\mathfrak p)=\eta_v(\varpi_v)\), where \(\varpi_v\) is a uniformizer; this extends multiplicatively to ideals outside the conductor. Triviality on \(K^\times\) relates ideal values to the local components at the omitted places. Let \(\OO_{K,S}\) be the ring of elements integral outside \(S\). When \(S\) contains the infinite places and all ramification of \(\eta\), for \(a\in K^\times\) we have
+\[
+ \eta(a\OO_{K,S})=\prod_{v\in S}\eta_v(a)^{-1}.
+\]
+This identity is why ideal sums can be combined with Fourier analysis on \(K_S=\prod_{v\in S}K_v\).
+
+At complex places we use \(|z|_v=|z|^2\). At a real place a unitary character is \(\operatorname{sgn}(x)^{a_v}|x|^{it_v}\); at a complex place it is \((z/|z|)^{m_v}|z|_v^{it_v}\), with \(a_v\in\{0,1\}\), \(m_v\in\Z\), and real \(t_v\). Finite-order characters have \(t_v=0\) everywhere and \(m_v=0\) at complex places. The character \(\eta\) in \(L(s,\eta,K)\) has finite order. The auxiliary character used to correct the cubic Gauss-sum phases has nontrivial angular type, so the proof also needs this broader class of unitary characters.
+
+For a prime-power modulus, a character is extended by zero on nonunits. Even a power that becomes the principal character keeps this zero extension. This convention preserves coprimality conditions and is essential in both the Poisson and theta expansions.
+
+\subsection{Hecke \texorpdfstring{$L$}{L}-functions and analytic bounds}
+
+For a primitive finite-order \(\eta\) of finite conductor \(\mathfrak f\), put
+\[
+ L(s,\eta,K)=\sum_{\mathfrak a}
+      \frac{\eta(\mathfrak a)}{\N\mathfrak a^s}
+   =\prod_{\mathfrak p\nmid\mathfrak f}
+      (1-\eta(\mathfrak p)\N\mathfrak p^{-s})^{-1}.
+\]
+These expressions converge absolutely for \(\Rea s>1\). Its reciprocal has coefficients \(\mu_K(\mathfrak a)\eta(\mathfrak a)\). Hecke's continuation theorem makes it entire unless \(\eta\) is principal, when it is \(\zeta_K\). With the real parities \(a_v\in\{0,1\}\) of \(\eta\),
+\[
+ \Lambda(s,\eta,K)=(D_K\N\mathfrak f)^{s/2}
+   \prod_{v\ \mathrm{real}}\Gamma_{\R}(s+a_v)
+   \prod_{v\ \mathrm{complex}}\Gamma_{\C}(s)L(s,\eta,K)
+\]
+satisfies \(\Lambda(s,\eta,K)=\varepsilon(\eta)\Lambda(1-s,\bar\eta,K)\), where \(|\varepsilon(\eta)|=1\). Hecke's theory and Tate's local zeta integrals are the sources of this statement \cite{Hecke,Tate}.
+
+For fixed archimedean type the analytic conductor has size \(D_K\N\mathfrak f(2+|t|)^n\), up to fixed factors. Convexity, obtained from the functional equation and the Phragm\'en--Lindel\"of principle, gives the conductor-dependent bound
+\[
+ |L(\sigma+it,\eta,K)|\ll_{K,\eps}
+      \N\mathfrak f^{(1-\sigma)/2+\eps}(2+|t|)^{A_K}
+       \quad(0\le\sigma\le1)
+\]
+for nonprincipal finite-order characters, with some fixed \(A_K\) independent of \(\eps\); see the deduction in \cref{sec:detector}. On the remaining fixed strips we use polynomial height bounds and absolute convergence to the right of one. For the principal character, \eqref{eq:dedekind-functional-equation} gives a polynomial height bound for \((s-1)\zeta_K(s)\), with the pole removed. The contour argument needs a bound for \(1/L\) as well. \Cref{lem:detector} obtains it on a smaller rectangle after excluding characters with a zero in the larger rectangle; the growth bound for \(L\) alone would not give this conclusion.
+
+When \(S\) contains the conductor, \(L^S(s,\eta,K)\) omits precisely the finite Euler factors indexed by \(S_f\). Extra omissions at primes dividing an element \(u\) can enlarge bounds, or reciprocal bounds, by at most \(\N (u)^\eps\) on a fixed positive-real-part strip. Indeed, separating finitely many small primes bounds the products of \(1+Q^{-\sigma_0}\) and \((1-Q^{-\sigma_0})^{-1}\) by that amount. This observation does not discard the zero-extension convention.
+
+\subsection{Reciprocity and the three large sieves}
+
+When \(K\) contains the relevant roots of unity, Kummer theory associates characters to extensions \(K(\sqrt[k]{u})/K\). Hilbert reciprocity relates the local power-residue symbols; their conductor outside primes above \(k\) is tame and is supported on primes where the valuation of \(u\) is not divisible by \(k\). These are classical consequences of local and global class-field theory \cite{Neukirch,Weil}. Our choices making the symbols symmetric on ideal generators are given in \cref{sec:arithmetic}.
+
+Three different sieve estimates occur. In each, constants may depend on the fixed field, local data, and box shape. The summation parameters and coefficients are the varying data. An additive large sieve bounds sums against separated additive phases. For \(S\)-integers in a balanced box, the form needed in \cref{sec:probe} is
+\[
+ \sum_{m\in\mathcal B_N}
+    \left|\sum_{\alpha}b_\alpha\e(m\alpha)\right|^2
+       \ll (N+V^2)\sum_\alpha|b_\alpha|^2,
+\]
+where \(\e\) is a fixed additive character, \(\mathcal B_N\) is a fixed-shape box of volume comparable to \(N\), and the reduced fractions \(\alpha\) have denominator norm at most \(V\). Huxley established the number-field additive large-sieve framework \cite{Huxley}. We use the form in \cite[Lemma 7.1]{OpenAIPrimitive}; \cref{sec:probe} records the normalization and explains why the cited Fourier-majorant argument applies over our field.
+
+A conductor large sieve, obtained by expanding primitive multiplicative characters into Gauss sums and applying the additive sieve, gives
+\[
+ \sum_{\omega}\left|\sum_{\N\mathfrak n\le N}
+                         b_{\mathfrak n}\omega(\mathfrak n)\right|^2
+  \ll_\eps (N+U^2)(NU)^\eps\sum_{\mathfrak n}|b_{\mathfrak n}|^2.
+\]
+Here the characters are distinct and primitive, have conductor norm \(O(U)\), and their components at the fixed places lie in a fixed finite list. The dependence on \(U^2\) is sufficient for the zero-density estimate in \cref{lem:detector}. We use \cite[Lemma 8.1]{OpenAIPrimitive}; \cref{sec:detector} explains its reduction to the additive sieve and checks the dependence on the field.
+
+The stronger quadratic large sieve exploits the special reciprocity of quadratic characters. Goldmakher and Louvel's Theorem 1.1 \cite{GL}, extending Heath-Brown's quadratic method \cite{HBQuadratic}, gives
+\[
+ \sum_{\substack{\mathfrak d\ \mathrm{squarefree}\\\N\mathfrak d\le D}}
+ \left|\sum_{\substack{\mathfrak c\ \mathrm{squarefree}\\\N\mathfrak c\le C}}
+       b_{\mathfrak c}\Xi_{\mathfrak d}(\mathfrak c)\right|^2
+ \ll_\eps (C+D)(CD)^\eps\sum_{\mathfrak c}|b_{\mathfrak c}|^2.
+\]
+Here \(\Xi_{\mathfrak d}\) denotes the quadratic Hecke character indexed by the squarefree ideal \(\mathfrak d\). This estimate requires their Hecke-family axioms, including finite class data, reciprocity, and a primitive-conductor condition for products of characters. In \cref{sec:quadratic-family} we verify these conditions for our Kummer family before using the theorem. The difference between \(C+D\) here and the conductor sieve's \(N+U^2\) is the analytic reason to transform the original sextic interaction into a quadratic one. The transformation provides the quadratic family to which the cited theorem applies.
+
+\section{The cubic ingredients and the proof strategy}
+\label{sec:cubic-essentials}
+
+The function \(f\) and the required bound \eqref{eq:overview-target} were introduced in \cref{sec:comparison-overview}. Following \cite[Sections 4--8]{OpenAIPrimitive}, we now define the character sum and the fixed weighted average that produce this bound. The cubic transformation and Poisson summation estimate the same average in two ways.
+
+\subsection{The zero-free statement and abelian descent}
+\label{sec:statement}
+
+Write \(\mu_m\) for the group of \(m\)-th roots of unity. We apply the argument of \cite{OpenAIPrimitive} with the principal Hecke character. With the field hypotheses checked in \cref{sec:extension-ideas} and the numerical choices refined below, it gives the following statement. Abelian descent then gives \cref{thm:dedekind}; the general Hecke conclusion is deduced separately in the proof of \cref{cor:Hecke}.
+
+\begin{theorem}
+\label{thm:mu12}
+Let \(F\) be a number field containing \(\mu_{12}\). Then \(\zeta_F(s)\ne0\) for \(\Rea s>31/32\) and \(s\ne1\).
+\end{theorem}
+
+\Cref{prop:mellin} derives \cref{thm:mu12} from two estimates for the fixed average defined in \cref{sec:average-overview}. \Cref{prop:field-scope}, whose proof is completed in \cref{sec:comparison}, establishes those estimates over every \(F\supset\mu_{12}\). We first give the descent from \cref{thm:mu12} to \cref{thm:dedekind}.
+
+\begin{proof}[Proof of \cref{thm:dedekind}]
+Set \(F=K(\zeta_{12})\). The extension \(F/K\) is abelian of degree at most four: its Galois group embeds in \(\Gal(\Q(\zeta_{12})/\Q)\). Abelian class-field factorization gives
+\begin{equation}
+ \zeta_F(s)=\zeta_K(s)
+   \prod_{\substack{\chi\in\widehat{\Gal(F/K)}\\\chi\ne1}}
+                    L(s,\chi,K).
+ \label{eq:descent}
+\end{equation}
+Every nonprincipal factor on the right is entire. A zero of \(\zeta_K\) away from one would therefore be a zero of \(\zeta_F\), contrary to \cref{thm:mu12}. No assumption on the normal closure of \(K\), and no higher-dimensional Artin holomorphy theorem, is used.
+\end{proof}
+
+\subsection{Cubic Gauss sums and coefficient normalizations}
+\label{sec:cube-completion}
+
+Let \(k\) be a finite field of cardinality \(Q\equiv1\pmod3\), let \(\rho:k^\times\to\mu_3\) have order three, and let \(\psi\) be a nontrivial additive character. Extend \(\rho\) by zero at zero. Its Gauss and Jacobi sums are
+\[
+ G(\rho)=\sum_{x\in k}\rho(x)\psi(x),\qquad
+ J(\rho,\rho)=\sum_{x\in k}\rho(x)\rho(1-x).
+\]
+Finite Fourier orthogonality gives \(|G(\rho)|=Q^{1/2}\), and multiplying out gives
+\[
+ G(\rho)^2=J(\rho,\rho)G(\bar\rho),\qquad
+ (Q^{-1/2}G(\rho))^3=Q^{-1/2}J(\rho,\rho).
+\]
+These are classical Gauss--Jacobi identities; Davenport and Hasse's lifting relation transfers them compatibly through finite-field extensions \cite{DH}. Their phases, rather than just their absolute values, determine the reciprocal Euler factor in this proof.
+
+The completion by cubes described in \cref{sec:credits}, item~(2), uses Patterson's Fourier-coefficient formula \cite[Theorem 8.1]{Patterson}. To compare the classical series over \(\Q(\zeta_3)\) with the adelic normalization, we absorb the fixed factor \((\sqrt{-3})^{-3}\) into the local data at the prime above \(3\). Away from that prime, the Fourier indices have the form \(cn^3\), with \(c\) squarefree; the ideals generated by \(c\) and \(n\) may share prime factors.
+
+For the use of these coefficients in estimates for cubic Gauss sums, see Heath-Brown--Patterson \cite{HBP}, Heath-Brown \cite{HBCubic}, and Dunn--Radziwi\l\l{} \cite{DR}.
+
+\subsection{The completed character sum}
+\label{sec:family-overview}
+
+The cubic summation formula will be applied to the sums \(B_m(Z)\) defined below. Their definition requires compatible ideal generators and a correction to the Gauss-sum phase; these are constructed in \cref{lem:generators,lem:corrections}. Enlarge the fixed set \(S\) as specified in \cref{sec:arithmetic}, and put
+\[
+ R=\OO_{F,S},\qquad U_S=R^\times,\qquad \Gamma=U_S^6,
+ \qquad F_S=\prod_{v\in S}F_v.
+\]
+An exterior ideal is an ideal of \(R\), identified with an ideal of \(F\) supported outside \(S\). Unless fractional ideals are specified, our ideal sums run over nonzero integral exterior ideals. Write \(q_{\mathfrak a}=\N\mathfrak a\). A Roman letter such as \(c\) denotes an allowed generator of the corresponding ideal \(\mathfrak c\): these generators are chosen multiplicatively modulo \(\Gamma\), with the reciprocity convention of \eqref{eq:reciprocity}.
+
+At an exterior prime \(\frakp\), let \(\chi_{\frakp}\) be the sextic residue character and put \(\chi_{\mathfrak a}(m)=\prod_{\frakp\mid\mathfrak a}\chi_{\frakp}(m)^{v_{\frakp}(\mathfrak a)}\). Every character power is extended by zero on nonunits, even when its exponent is divisible by six. Thus the twist excludes precisely the primes shared by \(mR\) and \(\mathfrak a\). Let \(\e\) be the trace additive character on \(F_S\), fixed in \cref{sec:measures}. For squarefree \(\mathfrak c\), the normalized sums \(\gamma_j(\mathfrak c)\) are defined in \eqref{eq:gauss-definition}; explicitly,
+\[
+ \gamma_j(\mathfrak c)=q_{\mathfrak c}^{-1/2}
+      \sum_{x\bmod\mathfrak c}\chi_{\mathfrak c}(x)^j\e(x/c).
+\]
+The fixed unitary Hecke character \(\vartheta\) is chosen in \cref{lem:corrections} so that \(\gamma_1(\frakp)\gamma_2(\frakp)\vartheta(\frakp)=-1\). It makes the first local coefficient produced by Poisson summation equal to that of \(1/\zeta_F^S(s)\).
+
+We use a Gaussian weight in the logarithm of the ideal norm. Let
+\begin{equation}
+ P_G(x)=\frac{1}{2\sqrt\pi}\exp\left(-\frac{(\log x)^2}{4}\right),
+ \qquad \widehat P_G(s)=e^{s^2}.
+ \label{eq:gaussian-weight}
+\end{equation}
+For \(m\in R\setminus\{0\}\), put
+\begin{equation}
+ B_m(Z)=\sum_{\substack{\mathfrak c\ \mathrm{squarefree}\\\mathfrak n}}
+   \frac{\gamma_2(\mathfrak c)}{q_{\mathfrak c}^{1/2}q_{\mathfrak n}}
+   \vartheta(\mathfrak c\mathfrak n^3)
+   \chi_{\mathfrak c\mathfrak n^3}(m)
+   P_G\left(\frac{q_{\mathfrak c}q_{\mathfrak n}^3}{Z}\right).
+ \label{eq:B}
+\end{equation}
+All ideals are exterior. The ideals \(\mathfrak c\) and \(\mathfrak n\) may share primes. The Gaussian gives absolute convergence for every fixed \(Z>0\). Moreover \(B_{\gamma m}=B_m\) for \(\gamma\in\Gamma\).
+
+The coefficient \(\gamma_2(\mathfrak c)/(q_{\mathfrak c}^{1/2}q_{\mathfrak n})\) is the normalized exterior theta coefficient in \eqref{eq:global-coefficient}.
+
+\subsection{Kubota's cover and Patterson's theta series}
+
+Cubic theta functions transform with an additional cube-root-of-unity multiplier. Kubota's metaplectic construction incorporates this multiplier in a threefold central extension of the matrix group \cite{Kubota}. Patterson constructs the corresponding cubic theta series as a residue of an Eisenstein series \cite{Patterson}.
+
+The Weyl matrix \(w=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) interchanges the two cusps. Expressing the same automorphic function before and after multiplication by \(w\) gives a transformation formula. Finite additive Fourier inversion first inserts the desired multiplicative character twist; the cusp transformation then changes its arithmetic form. Constant terms must be treated along with nonzero Fourier coefficients. In the general-field construction, averaging against a nontrivial angular character at a complex place makes the constant term vanish. This cancellation is part of \cite[Lemma 6.1]{OpenAIPrimitive}.
+
+In the \(11/12\) argument, the transformation uses Dunn--Radziwi\l\l's coefficient and cusp formulas \cite[Section 5 and Appendix A]{DR}, with the fixed ray-class twists treated in \cite[Appendix A.2]{OpenAIQRH}. The completion and subsequent removal of cubes are described in \cref{sec:credits}, items~(2)--(4).
+
+\subsection{Kazhdan--Patterson over a general number field}
+
+Over a general field containing \(\mu_3\), the appropriate object is the cubic exceptional representation constructed by Kazhdan and Patterson \cite{KP}. Their global Eisenstein-residue construction and local representation theory replace a direct appeal to the explicit Eisenstein-integer theta series. We use their work together with its correction \cite{KPErratum}.
+
+Write \(n(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\), and let \(\pi_v\) be a local representation. A Whittaker functional \(\lambda_v\) obeys \(\lambda_v(\pi_v(n(x))\varphi)=\psi_v(x)\lambda_v(\varphi)\). It extracts a Fourier coefficient. Uniqueness means that all such functionals are scalar multiples of one another; it is what allows a global coefficient to factor into local coefficients after one consistent normalization. Such uniqueness is not automatic for metaplectic covers. For the cubic rank-two setting here we choose Kazhdan--Patterson's determinant parameter \(c=2\). In the notation of Cai, Fan and She \cite[Proposition 2.2]{CFS},
+\[
+ d=\frac3{\gcd(1+4c,3)}=1,
+\]
+so the relevant Whittaker space has dimension one, including at places above three. Their modern formulation relies on Kazhdan--Patterson; it is not a second independent proof of that theory.
+
+At unramified finite places the spherical Whittaker coefficients vanish unless the index has valuation \(0\) or \(1\pmod3\). At complex places the Whittaker functions are expressed in terms of Bessel functions. At the finitely many remaining places one chooses fixed smooth vectors. OpenAI uses these existence and uniqueness results to fix the coefficient phases and prove the reflection formula \cite[Sections 5--6 and Appendix A]{OpenAIPrimitive}. We record the resulting statements in \cref{lem:normalization,prop:reflection}, with the Hilbert-symbol convention \eqref{eq:effective-cocycle}. This distinction matters because a scalar or conjugation error would change the Euler product used to detect zeros.
+
+\subsection{The weighted average}
+\label{sec:average-overview}
+
+To obtain a principal term containing \(1/\zeta_F^S\) by Poisson summation, we average \(B_m(Z)\) against additive Gauss sums at a second scale. The squared norm of this additive factor determines the bound obtained from Cauchy--Schwarz. For \(Z\ge2\), fix
+\begin{equation}
+\begin{gathered}
+ \alpha_0=\frac{67}{100},\qquad \beta_0=\frac{151}{400},\qquad
+ X=Z^{\alpha_0},\qquad Y=Z^{\beta_0},\\
+ M_0=\alpha_0+\beta_0=\frac{419}{400},\qquad
+ h_0=1-\alpha_0=\frac{33}{100}.
+\end{gathered}
+ \label{eq:scales}
+\end{equation}
+At finite places use \(|\varpi_v|_v=\N v^{-1}\), and at complex places use the square of the ordinary modulus. For \(y\in F_S^\times\), put \(|y|_S=\prod_{v\in S}|y_v|_v\) and \(F_S^1=\{y:|y|_S=1\}\). The element \(\ell_T\) has finite components one and complex components \(T^{1/[F:\Q]}\), so \(|\ell_T|_S=T\). The quotient \(F_S^1/\Gamma\) is compact. We use the self-dual additive measures for \(\e\), the Fourier convention \(\widehat W_0(y)=\int_{F_S}W_0(x)\e(-xy)\,dx\), and the multiplicative disintegration \(d^\times y=dt\,dT/T\) for \(y=t\ell_T\). These conventions are recorded in \cref{sec:measures}.
+
+Choose a nonzero, nonnegative \(W_1\in C_c^\infty(0,\infty)\). Choose a tensor Bruhat--Schwartz function \(W_0\), compactly supported in \(F_S^\times\), for which
+\begin{equation}
+ \widehat W_0(0)=0,\qquad M(1/6)\ne0,\qquad
+ M(z)=\int_{F_S^\times}\widehat W_0(y)|y|_S^z\dd^\times y.
+ \label{eq:probe-weights}
+\end{equation}
+Here a Bruhat--Schwartz function is smooth and rapidly decreasing at infinite places, and locally constant with compact support at finite places. The condition \(\widehat W_0(0)=0\) removes the zero Poisson frequency; \(M(1/6)\ne0\) keeps the principal residue. The construction in \cref{sec:weight-construction} satisfies both conditions with fixed weights, independently of \(\eps\).
+
+For an exterior ideal \(\mathfrak s=sR\) and \(k\in R\), set
+\[
+ g_{\mathfrak s}(k)=\sum_{d\bmod\mathfrak s}
+          \chi_{\mathfrak s}(d)\e(kd/s).
+\]
+For \(X,Y,Z>0\), define
+\begin{equation}
+\begin{split}
+ I(X,Y,Z)={}&\int_{F_S^1/\Gamma}\frac1Y\sum_{\mathfrak s}
+ W_1(q_{\mathfrak s}/Y)\frac1{\sqrt{q_{\mathfrak s}X}}\\
+ &\quad\times\sum_{m\in R\setminus\{0\}}q_{\mathfrak s}^{-1/2}g_{\mathfrak s}(-m)
+ W_0\left(\frac m{t\ell_{q_{\mathfrak s}X}}\right)B_m(Z)\,dt.
+\end{split}
+ \label{eq:probe}
+\end{equation}
+We sum over nonzero \(m\) explicitly because \(B_m\) is defined there; the support of \(W_0\) excludes zero in the original average. The change \(m\mapsto\gamma m\), \(\gamma\in\Gamma\), shows that the integrand descends to the quotient. Set \(I_Z=I(Z^{\alpha_0},Z^{\beta_0},Z)\), with \(\alpha_0,\beta_0\) as in \eqref{eq:scales}. This is the average used in both estimates that follow.
+
+\subsection{How cubic reflection exposes a quadratic sieve}
+
+The summand in \eqref{eq:B} contains both a cubic Gauss coefficient and a sextic twist. The theta transformation changes the latter to a quadratic interaction between the varying squarefree ideals. At a prime dividing \(mR\) exactly once, it leaves the first power of the sextic character and forces the transformed frequency to have valuation \(-2\). The spherical coefficient at a prime dividing the squarefree coefficient index contributes exponent \(-4\). Reciprocity combines these exponents:
+\[
+ 1-4\equiv3\pmod6.
+\]
+The resulting quadratic symbol is displayed in \eqref{eq:quadratic-pairing} and proved in \cite[Lemma 6.2]{OpenAIPrimitive}. Higher prime powers in \(mR\) require additional terms. Shared primes must also retain the zero values imposed by the characters. \Cref{prop:moment} accounts for these terms when applying Goldmakher--Louvel's inequality.
+
+A balanced annular set at scale \(T\) is a set \(R\cap\ell_T\mathcal B\), where \(\mathcal B\subset F_S^\times\) is fixed and compact. Its elements have norm comparable to \(T\), and their normalized shapes stay in \(\mathcal B\). At the fixed scale \(M_0=419/400\), the required estimate, obtained from the proof of \cite[Proposition 4.1]{OpenAIPrimitive} as explained in \cref{sec:moment}, is
+\[
+ \sum_{m\in R\cap\ell_{Z^{M_0}}\mathcal B}|B_m(Z)|^2
+       \ll_\eps Z^{2M_0-1+\eps}.
+\]
+In \eqref{eq:probe}, the elements \(m\) have norm comparable to \(XY=Z^{M_0}\). After the common normalization \((XY)^{-1/2}\), the additive factor has squared norm \(O(Y^{-1})\), as shown in \eqref{eq:additive-square-bound} by the additive large sieve. Cauchy--Schwarz then gives
+\[
+ |I_Z|\ll_\eps XY^{1/2}Z^{-1/2+\eps}.
+\]
+Inserting \eqref{eq:scales} yields
+\begin{equation}
+ |I_Z|\ll_\eps Z^{287/800+\eps}.
+ \label{eq:overview-upper}
+\end{equation}
+The quadratic inequality is Goldmakher--Louvel's; OpenAI verifies its application to the complete reflected family in \cite[Lemmas 6.3--6.4]{OpenAIPrimitive}. We recall the character structure and the treatment of higher prime powers in \cref{sec:quadratic-interaction,sec:moment}, explaining why those verifications apply over $F$.
+
+\subsection{The reciprocal in the Poisson evaluation}
+
+Poisson summation of \eqref{eq:probe} produces nonzero frequencies, which \cref{lem:kummer} writes uniquely as \(ur^6\), modulo sixth powers of units. Here the ideal generated by \(u\) has prime exponents between zero and five. For \(u=1\), two zeta factors occur in the numerator of \eqref{eq:euler-factorization}; taking their residues leaves the reciprocal \(1/\zeta_F^S(s)\). The identity \eqref{eq:target-coefficient} supplies the first Euler coefficient \(-1\); the remaining local terms form \(H\). The local formula in \cref{lem:principal-nonzero} shows that this correction cannot cancel a pole.
+
+For \(u\ne1\), \cref{lem:detector} counts the denominator characters with a zero in a rectangle near one. The corresponding contours remain to the right of one. For every other character, the reciprocal bound in \eqref{eq:good-reciprocal} permits a finite segment of the contour to move left. Direct estimates control small frequencies, and the fixed smooth weights control large frequencies. With the ranges in \cref{sec:comparison}, the result is
+\begin{equation}
+ I_Z=c_0f(Z)+O\left(Z^{717/2000}\right),\qquad c_0\ne0,
+ \label{eq:overview-identity}
+\end{equation}
+The nonzero scalar is given by \eqref{eq:principal-scalar}. Since \(717/2000<287/800\), combining \eqref{eq:overview-identity} with \eqref{eq:overview-upper} gives \eqref{eq:overview-target}. The Mellin argument then excludes zeros in the stated half-plane.
+
+Both estimates follow the comparison of \cite[Proposition 7.2 and Section 8.3]{OpenAIPrimitive}, with the new scales, detector, and contours justified below. The field checks in \cref{sec:extension-ideas} explain the retained inputs over every $F\supset\mu_{12}$. The next section passes the new saving $1/32$ through Mellin continuation. The shorter $11/12$ proof uses the different comparison described in \cref{sec:credits}.
+
+\section{Mellin continuation}
+\label{sec:mellin}
+
+We retain the Mellin argument of \cite[Section 8.3]{OpenAIPrimitive}, allowing the upper-bound loss to be arbitrarily small. This proves the analytic implication described in \cref{sec:comparison-overview}: the two estimates for \(I_Z\), together with a nonzero correction factor, exclude zeros of \(\zeta_F^S(s)\).
+
+\begin{proposition}
+\label{prop:mellin}
+Suppose \cref{eq:overview-upper,eq:overview-identity,eq:f-definition} hold for every \(\eps>0\), with \(I_Z,f,H,c_0\) and all defining weights fixed independently of \(\eps\). Suppose also that \(H\) and its reciprocal are bounded on every closed half-plane \(\Rea s\ge\sigma_0>2/3\). Then \cref{thm:mu12} follows.
+\end{proposition}
+
+\begin{proof}
+Since \(717/2000<287/800\), the two estimates imply
+\begin{equation}
+ f(Z)\ll_\eps Z^{287/800+\eps}\qquad(Z\ge2).
+ \label{eq:f-growth}
+\end{equation}
+For \(0<Z\le1\), move the line in \eqref{eq:f-definition} arbitrarily far to the right. The reciprocal Euler product is absolutely convergent there; \(H\) is bounded, and the Gaussian decays in height. Thus
+\begin{equation}
+ f(Z)=O_A(Z^A)\qquad\text{for every }A>0.
+ \label{eq:f-small}
+\end{equation}
+Define
+\begin{equation}
+ T(s)=\int_0^\infty f(Z)Z^{-s+61/100}\,\frac{dZ}{Z}.
+ \label{eq:mellin-continuation}
+\end{equation}
+This integral is holomorphic for \(\Rea s>31/32\), since \(61/100+287/800=31/32\). Indeed, on a compact subset of that half-plane let \(d>0\) be the minimum distance to its boundary. Choose \(\eps=d/2\) in \eqref{eq:f-growth}. The large-\(Z\) integrand is then \(O(Z^{-d/2})\), uniformly on the compact set. At zero use \eqref{eq:f-small}. Both bounds remain integrable after multiplication by any fixed power of \(\log Z\). They justify locally uniform differentiation in \eqref{eq:mellin-continuation}.
+
+To identify the transform without an interchange of two unbounded contour integrals, put \(Z=e^t\). On the original line \eqref{eq:f-definition} becomes
+\[
+ e^{-(2-61/100)t}f(e^t)
+  =\frac1{2\pi}\int_\R e^{i\tau t}
+       e^{(2+i\tau-5/6)^2}
+       \frac{H(2+i\tau)}{\zeta_F^S(2+i\tau)}\dd\tau.
+\]
+The right integrand is rapidly decreasing; the left side is integrable by the endpoint bounds. Fourier inversion gives
+\[
+ T(s)=e^{(s-5/6)^2}\frac{H(s)}{\zeta_F^S(s)}.
+\]
+First this holds on \(\Rea s=2\), then throughout \(\Rea s>1\), and finally meromorphically on \(\Rea s>31/32\). The numerator is nowhere zero there. A zero of the denominator would give a pole of \(T\), contradicting its holomorphy. The pole of \(\zeta_F^S\) at one gives only a zero of its reciprocal. The finitely removed Euler factors have zeros on \(\Rea s=0\), so restoring them does not change the conclusion.
+\end{proof}
+
+Here \(\eps\) is chosen after the compact set. Thus the bound for every \(\eps>0\) in \eqref{eq:f-growth} gives the open half-plane, without any assertion of uniformity at its boundary.
+
+\section{Arithmetic choices over a general field}
+\label{sec:arithmetic}
+
+Throughout the rest of the proof, \(F\supset\mu_{12}\) is fixed and \([F:\Q]=2r\). Such an \(F\) is totally imaginary. It need not be Galois over \(\Q\) or a CM field.
+
+\subsection{The additional field checks}
+\label{sec:field-checks}
+
+The theorem in \cite{OpenAIPrimitive} assumes that $F$ is cyclotomic. We use its proofs under the weaker assumption $\mu_{12}\subset F$. To justify that use, we must check the constructions as well as the inequalities: a cited estimate for a family over a cyclotomic field does not, by itself, estimate the corresponding family over $F$.
+
+\begin{proposition}
+\label{prop:field-scope}
+Let $F$ be any number field containing $\mu_{12}$. The arithmetic data, local vectors, and weights defining $B_m$ and $I_Z$ can be chosen, independently of $\eps$, so that the estimates \eqref{eq:overview-upper} and \eqref{eq:overview-identity} hold. The principal correction $H$ and its reciprocal are bounded on every closed half-plane $\Rea s\ge\sigma_0>2/3$. Constants and thresholds may depend on $F$ and the fixed data.
+\end{proposition}
+
+The additional issues, and the checks that resolve them, are the following.
+\begin{enumerate}
+\item The class group, infinite unit group, and ramified places must permit the same generator and measure conventions. We check these in \cref{sec:measures}; the phase corrections in \cref{lem:corrections} must also exist without a normality or CM assumption.
+\item The prescribed coefficients must belong to one global theta representation, with compatible local normalizations. The rational compatibility and the treatment of all complex and ramified places are checked in \cref{sec:theta}; the reflected functions must retain their fixed weights and finite class dependence.
+\item The transformed characters must satisfy the number-field quadratic-sieve hypotheses, including the exact primitive conductor of a product. \Cref{sec:quadratic-family} checks this, and \cref{sec:moment} checks that higher prime powers and ideal counting preserve the full moment estimate.
+\item Poisson summation must give the same reciprocal Euler factor, with a nonzero principal correction. The normalization in \cref{sec:probe} and the local factors in \cref{sec:poisson} provide these checks, including primes shared by the summation indices.
+\item The conductor and height estimates must preserve the numerical exponents when $[F:\Q]$ varies. \Cref{sec:detector,sec:comparison} track the field dependence, the order of the height choices, and the independence of the fixed weights from $\eps$.
+\end{enumerate}
+We carry out these checks alongside the cited statements, then assemble the proof of \cref{prop:field-scope} in \cref{sec:comparison}. No uniformity in the field is required for this deduction.
+
+\subsection{Norms, measures and allowed generators}
+\label{sec:measures}
+
+At a finite place use \(|\varpi_v|_v=\N v^{-1}\); at a complex place use the square of the ordinary modulus. Fix the standard trace additive character \(\psi:F\backslash\A_F\to\C^\times\) and its self-dual additive measures. On \(F_S\) this gives \(\e(x)=\prod_{v\in S}\psi_v(x_v)\) and
+\begin{equation}
+ \widehat f(y)=\int_{F_S}f(x)\e(-xy)\,dx.
+ \label{eq:fourier-convention}
+\end{equation}
+This is the additive Fourier convention in \eqref{eq:probe-weights} and in the Poisson formula \eqref{eq:lattice-poisson}. Choose \(S\) to contain the infinite places, the places over six, the conductors of the additive data, the exceptional places of the theta tensor chosen in \cref{sec:theta}, the fixed small primes excluded in \cite[Proposition 7.3]{OpenAIPrimitive}, and enough primes to kill the ideal class group. The preliminary theta tensor is chosen before this enlargement; none of the following choices is used to obtain its existence.
+
+Write
+\[
+ R=\OO_{F,S},\quad U_S=R^\times,\quad \Gamma=U_S^6,\quad
+ F_S=\prod_{v\in S}F_v,\quad
+ F_S^1=\{y\in F_S^\times:|y|_S=1\}.
+\]
+As in \cref{sec:family-overview}, an \emph{exterior ideal} is supported outside \(S\). We write \(q_{\mathfrak a}=\N\mathfrak a\). Lowercase Roman letters denote generators of the corresponding fraktur ideals. For \(a\in F^\times\), the product formula gives \(q_a:=|a|_S=\N(aR)\). Let \(\ell_T\) have finite components one and component \(T^{1/(2r)}\) at each complex place; then \(|\ell_T|_S=T\).
+
+Use arithmetic local reciprocity and the convention
+\[
+ (a,b)_{n,v}=\frac{\operatorname{Art}_v(b)(a^{1/n})}{a^{1/n}},
+ \qquad
+ H_S(x,y)=\prod_{v\in S}(x_v,y_v)_{6,v}.
+\]
+For \(y\in F_S^\times\), write \([y]\) for its class in \(\mathcal V=F_S^\times/F_S^{\times6}\). For a unit \(u\) at a tame place, \((u,\varpi)_{n,v}\equiv u^{(q_v-1)/n}\pmod v\).
+
+\begin{lemma}
+\label{lem:generators}
+In \(\mathcal V=F_S^\times/F_S^{\times6}\), the image \(E\) of \(U_S/U_S^6\) is a maximal isotropic subgroup for \(H_S\). It admits an isotropic complement \(B\), so \(\mathcal V=E\oplus B\). Every exterior fractional ideal has a generator whose class lies in \(B\), unique modulo \(\Gamma\). Such generators can be chosen with \(a/\ell_{q_{\mathfrak a}}\) in one fixed compact subset of \(F_S^1\).
+\end{lemma}
+
+This is the generator construction in \cite[Lemmas 3.1--3.2]{OpenAIPrimitive}. The proof uses the trivial $S$-class group, the $S$-unit theorem, local Kummer duality, and Hilbert reciprocity. For $\ell=2,3$, the dimension calculation is
+\[
+ \dim_{\mathbb F_\ell}(F_S^\times/F_S^{\times\ell})=2|S_f|+2r,
+ \qquad
+ \dim_{\mathbb F_\ell}(U_S/U_S^\ell)=|S_f|+r.
+\]
+The first identity uses $\sum_{v\mid\ell}[F_v:\Q_\ell]=2r$; the second is the $S$-unit theorem. A unit locally an $\ell$-th power at $S$ would give an everywhere unramified Kummer extension split at $S$, hence a quotient of the trivial $S$-class group. This proves that the unit classes inject. Hilbert reciprocity makes their image isotropic, and the displayed dimensions make it maximal. Since $-1\in F^{\times6}$, the pairing is alternating and admits the required complement. Compactness of $F_S^1/\Gamma$ gives the bounded representatives. Each input is valid for the present $F$; cyclotomicity is not used.
+
+We call the generators in \cref{lem:generators} \emph{allowed}, and \emph{balanced} when the compactness condition is imposed. Allowed generators multiply modulo \(\Gamma\). These choices let us apply local Fourier analysis to ideal sums while keeping the multiplicity of generators bounded.
+
+\subsection{Residue symbols and Gauss corrections}
+
+At an exterior prime \(\frakp\), define \(\chi_{\frakp}(x)\equiv x^{(q_{\frakp}-1)/6}\pmod{\frakp}\) on units, and extend by zero to nonunits. Every power of this character, \emph{including exponent zero}, has that zero extension. Put \(\chi_{\mathfrak a}(x)=\prod_{\frakp\mid\mathfrak a} \chi_{\frakp}(x)^{v_{\frakp}(\mathfrak a)}\), with \(\chi_R=1\). Exact reciprocity for allowed generators reads
+\begin{equation}
+ \chi_{\mathfrak a}(b)=\chi_{\mathfrak b}(a),\qquad
+ \chi_{\mathfrak a}(\epsilon)=H_S(\epsilon,a)^{-1}\quad(\epsilon\in U_S).
+ \label{eq:reciprocity}
+\end{equation}
+The first equality includes the common-prime case, when both sides are zero. For coprime arguments it follows from the product formula for the Hilbert symbol and isotropy of \(B\).
+
+With the additive character \(\e\) fixed in \cref{sec:measures}, for squarefree \(\mathfrak c\), define
+\begin{equation}
+ \gamma_j(\mathfrak c)=q_{\mathfrak c}^{-1/2}
+       \sum_{x\bmod\mathfrak c}\chi_{\mathfrak c}(x)^j\e(x/c).
+ \label{eq:gauss-definition}
+\end{equation}
+Changing an allowed generator by a sixth-power unit leaves this unchanged. At a prime its additive character is primitive, and \(\chi_{\frakp}(-1)=1\), since \(q_{\frakp}\equiv1\pmod{12}\).
+
+The principal term of the Poisson calculation contains \(\gamma_1(\frakp)\gamma_2(\frakp)\). Its phase must be corrected to give \(-1\), the first coefficient of a reciprocal Euler factor of \(\zeta_F\). The following lemma supplies a Hecke character with exactly this correction.
+
+\begin{lemma}
+\label{lem:corrections}
+There are a unitary Hecke character \(\Lambda\) and a finite-order Hecke character \(G\), unramified outside \(S\), such that
+\begin{equation}
+ \gamma_2(\frakp)^3=-\Lambda(\frakp),\quad
+ G(\frakp)=\overline{\chi_{\frakp}(4)}\gamma_3(\frakp),\quad
+ \gamma_1(\frakp)\gamma_2(\frakp)=-\Lambda(\frakp)G(\frakp).
+ \label{eq:gauss-corrections}
+\end{equation}
+At every complex place \(\Lambda\) has purely angular exponent \(1\) or \(-1\). In particular, for
+\begin{equation}
+ \vartheta=\overline\Lambda\,\overline G,
+ \qquad
+ \gamma_1(\frakp)\gamma_2(\frakp)\vartheta(\frakp)=-1.
+ \label{eq:target-coefficient}
+\end{equation}
+\end{lemma}
+
+The construction and identities are \cite[Lemma 3.4]{OpenAIPrimitive}. To see their field dependence, put $E_0=\Q(\zeta_3)$. The cubic character is
+\[
+ \Lambda=\Lambda_{E_0}\circ N_{F/E_0},
+\]
+where $\Lambda_{E_0}$ is the normalized primary-generator character. Davenport--Hasse lifting proves the first identity in \eqref{eq:gauss-corrections} prime by prime, for arbitrary residue degrees \cite{DH}. Weil's quadratic index has multiplicative defect given by the quadratic Hilbert symbol; on the allowed generator classes that defect is trivial by isotropy, giving the finite-order correction $G$ \cite{WeilIndex}. The Gauss-sum duplication identity then gives the last identity. Neither the norm pullback nor the index product formula requires $F/E_0$ to be normal.
+
+\begin{lemma}
+\label{lem:kummer}
+Choose a representative set \(\mathcal U\), modulo \(\Gamma\), of nonzero \(S\)-integers with exterior valuations in \(\{0,\ldots,5\}\), including one. Every nonzero frequency modulo \(\Gamma\) has a unique expression \(u r^6\), with \(u\in\mathcal U\) and \(r\) an allowed generator of an exterior ideal. The inducing primitive Hecke characters \(\chi_\bullet(u)\) are distinct, only \(u=1\) induces the principal character, and
+\[
+ \N\cond(\chi_\bullet(u))\ll_{F,S}q_u.
+\]
+\end{lemma}
+See \cite[Lemma 3.3]{OpenAIPrimitive}. Dividing exterior valuations by six gives the frequency decomposition, and Kummer theory identifies equality of characters with equality modulo $F^{\times6}$. The fixed local power classes at $S$ bound the ramified conductor there. In particular, the denominator characters for $u\ne1$ in \eqref{eq:euler-factorization} are nonprincipal.
+
+\section{Global realization and reflection of the cubic family}
+\label{sec:theta}
+
+OpenAI realizes the coefficients of $B_m(Z)$ in a global theta vector and transforms the resulting sum \cite[Sections 5--6]{OpenAIPrimitive}. Finite Fourier inversion inserts the sextic twist, and invariance under the rational Weyl element gives the transformation. The construction keeps the coefficient phases and Gaussian smoothing throughout, since the Poisson calculation must later evaluate the same sum. The resulting interaction between the squarefree ideals is the quadratic symbol in \eqref{eq:quadratic-pairing}.
+
+\subsection{The cited representation and the fixed vector}
+
+We use the cubic exceptional representation with determinant parameter \(c=2\) in Kazhdan--Patterson's notation. The classical inputs are their local exceptional quotient and its spherical vector \cite[Theorem I.2.9]{KP}, tame Whittaker uniqueness \cite[Corollary I.3.6]{KP}, the global automorphic residue and restricted tensor product \cite[Section II.1 and Theorem II.2.1]{KP}, and the nonzero global Whittaker functional and uniqueness at every place \cite[Theorem II.2.5]{KP}. The representations at complex places are described in \cite[Theorems I.6.4--I.6.5]{KP}. The correction \cite{KPErratum} is part of these inputs: we do not use its withdrawn auxiliary spherical-functional vanishing assertion. In the modern formulation of \cite[Proposition 2.2]{CFS}, the dimension parameter is \(d=3/\gcd(1+4c,3)=1\), including at the wild places.
+
+The uniqueness statement at primes above three is supplied by the cited KP/CFS results. The formal proof treats these primes together. For each such place, take the twisted Jacquet quotient of the chosen local representation, namely the quotient on which the upper unipotent subgroup acts by the prescribed additive character. A nonzero global Fourier coefficient supplies a pure tensor on which the induced linear functional is nonzero.
+
+To prove that this functional is injective, insert a vector in its kernel using compactly supported Kirillov sections. Local uniqueness at the remaining places makes every nonconstant Fourier coefficient of the resulting automorphic function vanish on upper-triangular translates. The constant term requires a separate argument. Each inserted section is a finite sum of differences between a section and one of its unipotent translates. To see this, decompose it into finitely many pieces supported where a suitable additive-character multiplier differs from one, and divide each piece by that multiplier minus one. For every upper-triangular translate, the constant-term integral kills these differences: the upper-triangular group normalizes the upper unipotent subgroup, and Haar measure on \(F\backslash\A_F\) is translation invariant. Fourier uniqueness and injectivity of the chosen global realization therefore make the tensor-product functional injective. Fixing all but one of the nonzero tensor factors embeds each Jacquet quotient in \(\C\), proving that it has dimension one. Its dual gives the required local Fourier functionals. The constant-term vanishing here concerns the inserted subspace.
+
+Local Whittaker uniqueness gives a product formula on the restricted tensor product, using vectors finite under maximal compact subgroups at infinity. To extend the formula to smooth archimedean translates, we need continuity of the automorphic realization. The following argument proves the required estimate from the local intertwiner and Kazhdan--Patterson's residual inner-product formula.
+
+Fix all local vectors except at one complex place. Let \(V^\infty\) be its smooth local model and \(V^{\mathrm{fin}}\) the subspace finite under a maximal compact subgroup. In the compact realization used here, identify these with smooth functions on the sphere \(\mathbb S^2\) and finite sums of spherical harmonics, respectively. For \(u=\sum_{\ell\ge0}u_\ell\), where \(u_\ell\) has harmonic degree \(\ell\), use the Sobolev seminorms
+\[
+ p_m(u)^2=\sum_{\ell\ge0}(1+\ell)^{2m}
+                 \|u_\ell\|_{L^2(\mathbb S^2)}^2
+ \qquad(m=0,1,\ldots).
+\]
+These seminorms define the smooth topology. For \(u\in V^{\mathrm{fin}}\), let \(\Theta(u)\) be the corresponding automorphic residue. All such residues have one fixed finite level, since only an archimedean vector varies.
+
+\begin{lemma}
+\label{lem:smooth-realization}
+For every compact subset \(C\) of the adelic group and every product \(D\) of right-invariant archimedean derivatives, there are an integer \(m\ge0\) and a constant \(A>0\) such that
+\begin{equation}
+ \sup_{g\in C}|(D\Theta(u))(g)|\le A p_m(u)
+       \qquad(u\in V^{\mathrm{fin}}).
+ \label{eq:smooth-realization-bound}
+\end{equation}
+The constants and the order \(m\) may depend on \(C,D\), the field, and the fixed local vectors.
+\end{lemma}
+
+\begin{proof}
+We first bound the inducing section used to form \(\Theta(u)\). Let \(\mathcal J\) be the complex standard intertwiner from the inducing model to the chosen local model \cite[Section I.6]{KP}. In their common compact realization it acts on degree-\(\ell\) spherical harmonics by a positive scalar \(a_\ell\). If \(P_\ell\) is the Legendre polynomial normalized by \(P_\ell(1)=1\), the Funk--Hecke formula and Rodrigues' formula give
+\begin{equation}
+ \frac{a_\ell}{a_0}
+ =\frac{\int_{-1}^{1}(1-t)^{-2/3}P_\ell(t)\,dt}
+        {\int_{-1}^{1}(1-t)^{-2/3}\,dt}
+ =\prod_{j=1}^{\ell}\frac{j-1/3}{j+1/3},\qquad a_0>0.
+ \label{eq:complex-intertwiner-eigenvalues}
+\end{equation}
+The product is empty when \(\ell=0\). Since
+\[
+ \frac{j+1/3}{j-1/3}\le\frac{j+1}{j}\qquad(j\ge1),
+\]
+\eqref{eq:complex-intertwiner-eigenvalues} gives \(a_\ell^{-1}\le a_0^{-1}(1+\ell)\). Thus the inducing lift \(\mathcal J^{-1}u\) satisfies
+\begin{equation}
+ p_m(\mathcal J^{-1}u)\le a_0^{-1}p_{m+1}(u).
+ \label{eq:complex-intertwiner-lift}
+\end{equation}
+This establishes continuity of the lift directly in the smooth topology.
+
+Let \(\varphi_u\) be the global inducing section with varying local factor \(\mathcal J^{-1}u\). The residue constant term is obtained by applying the product of local intertwiners \cite[Proposition II.1.2]{KP}; its varying factor is therefore \(u\). On compact sets the other local factors are bounded and fixed. Sobolev embedding on \(\mathbb S^2\), together with \eqref{eq:complex-intertwiner-lift}, bounds both \(\varphi_u\) and this constant term by a fixed multiple of \(p_m(u)\), for some \(m\).
+
+Kazhdan--Patterson's residual inner-product formula \cite[Theorem II.1.4]{KP} expresses \(\|\Theta(u)\|_{L^2}^2\) as a pairing of \(\varphi_u\) with the residual constant term. Here the automorphic norm is taken modulo the center with the fixed unitary central character, as required by that theorem. At the fixed finite level, the boundary pairing is a finite sum of integrals over compact sets of cusp parameters; finiteness of the cusp classes and compactness of the norm-one torus quotient make its total measure finite. Bounding the two factors by the preceding seminorm estimates gives
+\begin{equation}
+ \|\Theta(u)\|_{L^2}\ll p_m(u).
+ \label{eq:residual-l2-bound}
+\end{equation}
+
+Right differentiation commutes with taking the residue. A derivative at the varying complex place applies a Lie algebra operator to \(u\); a derivative at another archimedean place replaces its fixed vector by a derivative of that vector. These local differential operators are continuous for the seminorms \(p_m\). Applying \eqref{eq:residual-l2-bound} to the finitely many resulting tensors shows that, for each archimedean differential operator \(D'\),
+\begin{equation}
+ \|D'\Theta(u)\|_{L^2}\ll_{D'}p_{m(D')}(u).
+ \label{eq:residual-derivative-l2}
+\end{equation}
+The finite level remains fixed.
+
+Finally, cover the image of \(C\) in the fixed-level automorphic quotient by finitely many local charts. The Euclidean Sobolev inequality on these charts, with order exceeding half their real dimension, gives a finite set \(\mathcal D\) of archimedean differential operators such that
+\[
+ \sup_{g\in C}|(D\Theta(u))(g)|
+ \ll_{C,D}\sum_{D'\in\mathcal D}\|D'\Theta(u)\|_{L^2}.
+\]
+The chart measures and quotient Haar measure are comparable on these compact sets. Using \eqref{eq:residual-derivative-l2} and taking the largest of the finitely many seminorm orders proves \eqref{eq:smooth-realization-bound}.
+\end{proof}
+
+By \cref{lem:smooth-realization} and density of \(V^{\mathrm{fin}}\), the residue map extends continuously to \(V^\infty\), with convergence of every derivative on compact sets. When all complex factors vary, the same argument bounds the supremum by \(A\prod_{v\mid\infty}p_{m_v}(u_v)\), so their smooth extensions can be taken simultaneously. The Lie algebra identities extend by continuity; integrating them along one-parameter subgroups gives equivariance for smooth translates. Integration against the fixed additive character over the compact quotient \(F\backslash\A_F\) then gives a continuous Whittaker functional agreeing with the original Fourier integral on \(V^{\mathrm{fin}}\). Local uniqueness supplies the same product formula on smooth vectors. This gives the factorization used to identify the coefficients of \(B_m(Z)\), whose mean square is estimated in \cref{prop:moment}.
+
+Write
+\[
+ a(y)=\begin{pmatrix}y&0\\0&1\end{pmatrix},\quad
+ n(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix},\quad
+ \bar n(x)=\begin{pmatrix}1&0\\x&1\end{pmatrix},\quad
+ w=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The scalar section is central and split, since its commutator exponent is \(1+4c=9\). We work on the scalar quotient. Fix the genuine embedding so that the effective diagonal multiplier is
+\begin{equation}
+ \mathcal C_v(x,y)=(x,y)_{6,v}^2,
+ \qquad \mathcal C_{\frakp}(p,u)=\chi_{\frakp}(u)^{-2}.
+ \label{eq:effective-cocycle}
+\end{equation}
+This is one global convention, not a prime-by-prime choice. On the center of the covering torus prescribe the exceptional datum below. Here \(s(g)\) denotes the fixed section into the cover and \(\iota\) its genuine central character:
+\[
+ \omega_v\bigl(\zeta\,s(\operatorname{diag}(x^3,y^3))s(zI)\bigr)
+      =\iota(\zeta)|x^3/y^3|_v^{1/6}.
+\]
+It is trivial on split scalars and has the exceptional value \(|t|_v\) on \(\operatorname{diag}(t^3,t^{-3})\). The product formula and the compatible inducing construction in \cite[Section II.1]{KP} give the rational automorphic realization.
+
+The global compatibility check in \cite[Appendix A.1]{OpenAIPrimitive} also applies to a nonnormal $F$. A rational ratio that is a cube in every completion is a cube in $F$: otherwise its Kummer extension would have a nonsplit prime by Chebotarev. The product formula then makes the displayed norm datum trivial on the rational subgroup. Thus the passage from local exceptional representations to one global automorphic representation uses no automorphisms of $F/\Q$. At infinity, every place is complex, and the pullback character $\Lambda$ has angular exponent $1$ or $-1$ at each place. The local constructions treat both signs, so a CM hypothesis is unnecessary.
+
+\begin{lemma}
+\label{lem:normalization}
+The automorphic vector can be normalized so that its exterior local Whittaker functions satisfy, for a unit \(u\),
+\[
+ W_{\frakp}(a(p^e u))=\chi_{\frakp}(u)^{2e}
+ \begin{cases}
+  0,&e<0,\\
+  Q^{-k},&e=3k,\\
+  Q^{-k-1/2}g_{2,\frakp},&e=3k+1,\\
+  0,&e=3k+2,
+ \end{cases}
+ \quad Q=q_{\frakp},
+\]
+where \(g_{2,\frakp}=\gamma_2(\frakp)\). Consequently, for allowed \(A=cn^3\),
+\begin{equation}
+ \prod_{\frakp\notin S}W_{\frakp}(a(A))
+       =\frac{\gamma_2(\mathfrak c)}{q_{\mathfrak c}^{1/2}q_{\mathfrak n}}.
+ \label{eq:global-coefficient}
+\end{equation}
+The product vanishes on all other exterior ideal shapes.
+\end{lemma}
+
+These are the normalized coefficients of \cite[Proposition 5.1, Corollary 5.2 and Appendix A]{OpenAIPrimitive}. Kazhdan--Patterson supplies the global automorphic representation and local Whittaker uniqueness; OpenAI fixes the remaining scalar by a nonzero global Fourier coefficient and performs the local calculation in the convention \eqref{eq:effective-cocycle}. The local expressions depend on $Q$ and the residue character. The Chinese-remainder factors give \eqref{eq:global-coefficient}, including primes shared by $\mathfrak c$ and $\mathfrak n$. The same calculation applies at every exterior place of our $F$.
+
+Let \(\mathscr L_S(y)=\prod_{v\in S}\vartheta_v(y_v)^{-1}\). It is trivial on \(U_S\) and satisfies \(\mathscr L_S(A)=\vartheta(AR)\) for allowed \(A\). Write \(m=\epsilon_m m_0\), with \(m_0\) allowed, and let \(\upsilon=\epsilon_m\Gamma\in U_S/\Gamma\). Set
+\[
+ \mathscr L_\upsilon(y)=\mathscr L_S(y)H_S(\epsilon_m,y)^{-1}.
+\]
+It is independent of the representative of \(\upsilon\), trivial on \(U_S\), and has angular exponent \(m_v=1\) or \(-1\) at each complex place. There is a fixed \(S\)-vector with Whittaker function
+\[
+ f_\upsilon(y)=\one_{\prod_{v\in S_f}U_v}(y_f)
+     \prod_{v\mid\infty}|y_v|_v\,
+       \omega_{m_v}(y_v)K_{1/3}(c_v|y_v|_v^{1/2}),
+\]
+where \(\omega_j(z)=(z/|z|)^j\), \(c_v>0\) is fixed by the local additive character, and \(U_v\) is a sufficiently small open subgroup of local sixth powers. At finite places one obtains the indicator by upper-unipotent Fourier projection. At a complex place one takes a normalized complex linear combination of the two real upper-unipotent Lie derivatives of the spherical Whittaker function. The finite cutoff, complex-place functions, and bounds after Weyl translation are constructed in \cite[Lemmas 5.3--5.5]{OpenAIPrimitive}, using Kazhdan--Patterson's complex Whittaker theory. Let \(\theta_\upsilon\) be the automorphic form with this \(S\)-vector and the exterior spherical vectors of \cref{lem:normalization}.
+
+For \(x>0\), let the set of elements of norm \(x\) be \(X_x=\{y\in F_S^\times:|y|_S=x\}\). Disintegrate the fixed multiplicative measure as \(d^\times y=d_x^\times y\,dx/x\), and define
+\[
+ V(x)=\int_{X_x}\mathscr L_\upsilon(y)^{-1}f_\upsilon(y)\,d_x^\times y.
+\]
+The angular factors cancel, so this is the same positive radial function for every \(\upsilon\). For \(\Rea s>-5/6\), the defining Mellin integral converges and gives
+\begin{equation}
+ \widehat V(s)=C_0A_0^s[\Gamma(s+5/6)\Gamma(s+7/6)]^r,
+ \quad C_0,A_0>0.
+ \label{eq:V-Mellin}
+\end{equation}
+The reciprocal of the gamma-factor expression in \eqref{eq:V-Mellin} extends to an entire function. In the following definition, \(1/\widehat V(s)\) denotes this continuation. The fixed kernel
+\begin{equation}
+ \mathcal K(T)=\mi\int_{(\sigma)}
+                \frac{e^{s^2}}{\widehat V(s)}T^s\dd s
+ \quad\text{satisfies}\quad
+ \int_0^\infty\mathcal K(T)V(xT)\,\frac{dT}{T}=P_G(x).
+ \label{eq:exact-smoothing}
+\end{equation}
+The line parameter \(\sigma\) in \eqref{eq:exact-smoothing} may be any real number: the continued integrand has no poles, and Gaussian decay permits shifting the contour. The kernel has rapid decay at both endpoints and every absolute Mellin moment is finite. To verify the convolution identity, choose \(\sigma>-5/6\), interchange the absolutely convergent integrals, and use \(\int_0^\infty V(xT)T^s\,dT/T=x^{-s}\widehat V(s)\). The factors \(\widehat V(s)\) cancel, leaving Mellin inversion for the Gaussian \eqref{eq:gaussian-weight}. Thus the transformed average retains the Gaussian in \eqref{eq:B}.
+
+\subsection{An exact reflected expression}
+
+For each \(\frakp\mid mR\), let \(j_{\frakp}\in\{0,\ldots,5\}\) represent \(v_{\frakp}(mR)\bmod6\), and put \(Q=q_{\frakp}\). In the finite sums that follow, \(v\) runs over \(R/\frakp\). For \(j\ne0\), define
+\[
+ \tau_{\frakp,j}=\sum_{v\ne0}\chi_{\frakp}(v)^{-j}\psi_{\frakp}(v/p),
+ \qquad
+ \alpha_{\frakp,j}(v)=\tau_{\frakp,j}^{-1}\chi_{\frakp}(v)^{-j}
+       \quad(v\ne0),\qquad \alpha_{\frakp,j}(0)=0.
+\]
+For \(j=0\), use \(\alpha_{\frakp,0}(0)=1-Q^{-1}\) and \(\alpha_{\frakp,0}(v)=-Q^{-1}\) for \(v\ne0\). Finite Fourier inversion says
+\[
+ \sum_{v\bmod\frakp}\alpha_{\frakp,j}(v)\psi_{\frakp}(tv/p)
+       =\chi_{\frakp}(t)^j.
+\]
+In particular, the character still vanishes on nonunits when \(v_{\frakp}(mR)\) is divisible by six.
+
+For \(\nu\in F^\times\), define the product of the transformed exterior coefficients by
+\begin{align}
+ \mathcal E_m(\nu)
+  ={}&\prod_{\frakp\mid mR}
+       \left[\sum_{v\bmod\frakp}\alpha_{\frakp,j_{\frakp}}(v)
+                 W_{\frakp}(a(\nu)wn(v/p))\right]
+       \prod_{\substack{\mathfrak q\notin S\\\mathfrak q\nmid mR}}
+                  W_{\mathfrak q}(a(\nu)).
+ \label{eq:E-local}
+\end{align}
+The next proposition transforms the sums \(B_m(Z)\) with their specified coefficients and Gaussian weight. The transformed weights, denoted by \(\Phi_{\upsilon,\kappa}\), belong to a fixed finite family. Their uniformity in \(m\) and \(Z\) is needed when \cref{prop:moment} averages over \(m\).
+
+\begin{proposition}
+\label{prop:reflection}
+There is a fixed finite family of functions \(\Phi_{\upsilon,\kappa}\in C^2((0,\infty),\C)\), \(\kappa\in\mathcal V\), such that
+\begin{equation}
+ B_m(Z)=\sum_{\nu\in F^\times/\Gamma}
+       \mathcal E_m(\nu)\mathscr L_\upsilon(\nu)^{-1}
+                        \Phi_{\upsilon,[\nu]}(Z|\nu|_S).
+ \label{eq:reflection}
+\end{equation}
+The sum converges absolutely. For every \(A>0\), \(j\in\{0,1,2\}\), and \(x>0\),
+\begin{equation}
+ |(x\partial_x)^j\Phi_{\upsilon,\kappa}(x)|
+              \ll_{A,j}\min(x^{1/8},x^{-A}).
+ \label{eq:profile-bound}
+\end{equation}
+These functions and the implied constants depend only on the fixed field and data.
+\end{proposition}
+
+This is the form of \cite[Lemmas 6.1--6.3]{OpenAIPrimitive} needed here. Derivative bounds through order two suffice for the Mellin separation in \cref{sec:moment}. Finite Fourier inversion inserts the sextic twist, rational automorphy identifies the two cusp expansions, and the fixed angular character kills their constant terms. The exact smoothing \eqref{eq:exact-smoothing} recovers the Gaussian defining $B_m$. The local calculation and the bounds for the finitely many $S$-profiles then give \eqref{eq:reflection} and \eqref{eq:profile-bound}. Rational automorphy is over $F$. At an exterior prime, $\mu_{12}\subset F$ gives $Q\equiv1\pmod{12}$, exactly the residue-field condition in the local calculation. The remaining places are in the fixed finite set $S$. Their local sixth-power class groups are finite, and $F_S^1/\Gamma$ is compact by \cref{lem:generators}. Consequently unfolding removes the continuous shape of a generator and leaves only finitely many class-dependent profiles. The complex-place estimates apply at each of the $r$ complex places; their product changes constants and gamma-factor multiplicities, while exact Gaussian smoothing remains available by \eqref{eq:exact-smoothing}. These checks give the same fixed profile bounds over $F$, without a Galois or CM hypothesis.
+
+\subsection{Why the reflected interaction is quadratic}
+\label{sec:quadratic-interaction}
+
+Separate the primes dividing \(mR\) exactly once from those dividing it to higher powers:
+\begin{equation}
+ mR=\mathfrak h\mathfrak d,\qquad
+ \mathfrak h\ \text{powerful},\quad
+ \mathfrak d\ \text{squarefree},\quad
+ (\mathfrak h,\mathfrak d)=1.
+ \label{eq:powerful-decomposition}
+\end{equation}
+An ideal is powerful if each nonzero prime exponent is at least two. At a prime dividing \(\mathfrak d\), the local formula in \cite[Lemma 6.2 and Appendix A]{OpenAIPrimitive} forces the transformed frequency to have valuation \(-2\) and leaves the first power of the sextic character. At each prime dividing \(\mathfrak h\), separate the terms with \(v=0\) and \(v\ne0\) in \eqref{eq:E-local}. Let \(\mathfrak f\mid\rad(\mathfrak h)\) be the product of primes at which the term with \(v\ne0\) is chosen; these include every prime with \(j_{\frakp}\ne0\).
+
+For each such choice, the transformed frequency has the unique form
+\[
+ \nu=\epsilon\frac{a_{\mathfrak f}c n^3}{(df)^2},\quad
+ \epsilon\in U_S/\Gamma,\quad
+ \supp(\mathfrak a_{\mathfrak f})\subseteq\supp(\mathfrak f),\quad
+ (\mathfrak c\mathfrak n,\mathfrak d\mathfrak f)=1,
+\]
+with \(\mathfrak c\) squarefree and the exponents of \(\mathfrak a_{\mathfrak f}\) congruent to zero or one modulo three. Different choices can give the same frequency, but their contributions remain separate in the finite Fourier sum.
+
+The only arithmetic factor depending jointly on the varying squarefree ideals \(\mathfrak d\) and \(\mathfrak c\) is
+\begin{equation}
+ \prod_{\substack{\frakp\mid\mathfrak d\\\mathfrak q\mid\mathfrak c}}
+       \chi_{\frakp}(q)\chi_{\mathfrak q}(p)^{-4}
+           =\chi_{\mathfrak d}(c)^3.
+ \label{eq:quadratic-pairing}
+\end{equation}
+The exponent \(1\) comes from reflection at a prime dividing \(\mathfrak d\). The exponent \(-4\) comes from \((df)^{-2}\) in the spherical unit factor at a prime dividing \(\mathfrak c\). Reciprocity combines them into exponent \(3\pmod6\), allowing the quadratic large sieve to be applied.
+
+After fixing \(\mathfrak h,\mathfrak f,\mathfrak a_{\mathfrak f},\mathfrak n\) and the finite power classes, each term has the form
+\begin{equation}
+ \frac{\omega\rho(\mathfrak d)\lambda(\mathfrak c)}
+      {q_{\mathfrak c}^{1/2}q_{\mathfrak n}}
+       \chi_{\mathfrak d}(c)^3
+ \Phi\left(\frac{Zq_{\mathfrak a_{\mathfrak f}}q_{\mathfrak c}
+                         q_{\mathfrak n}^3}
+                       {q_{\mathfrak d}^2q_{\mathfrak f}^2}\right),
+ \label{eq:separated-reflection}
+\end{equation}
+where \(\rho\) depends only on \(\mathfrak d\), \(\lambda\) only on \(\mathfrak c\), and \(\omega\) only on the fixed data. They satisfy \(|\rho|,|\lambda|\le1\) and \(|\omega|\le\beta_{\mathfrak f}(\mathfrak a_{\mathfrak f})\), where the multiplicative majorant \(\beta\) is given by
+\begin{equation}
+ \beta_{\frakp}(0)=1,\quad
+ \beta_{\frakp}(1+3k)=Q^{-k},\quad
+ \beta_{\frakp}(3k)=Q^{1/2-k}\ (k\ge1),\quad
+ \beta_{\frakp}(2+3k)=0.
+ \label{eq:beta}
+\end{equation}
+The restrictions \((\mathfrak d,\mathfrak h\mathfrak n)=1\) and \((\mathfrak c\mathfrak n,\mathfrak f)=1\) remain in force. The quadratic symbol vanishes when \(\mathfrak d\) and \(\mathfrak c\) share a prime. The condition \((\mathfrak d,\mathfrak n)=1\) must be imposed separately, while \(\mathfrak c\) and \(\mathfrak n\) may share primes.
+
+\section{The reflected mean square}
+\label{sec:moment}
+
+Fix a compact subset $\mathcal B\subset F_S^\times$, and put
+\[
+ \mathcal M_Z=R\cap\ell_{Z^{M_0}}\mathcal B,
+ \qquad M_0=419/400.
+\]
+For $m\in\mathcal M_Z$, let $mR=\mathfrak h(m)\mathfrak d(m)$ be the powerful--squarefree decomposition \eqref{eq:powerful-decomposition}.
+
+\begin{proposition}
+\label{prop:moment}
+For every $\eps>0$, $Z\ge2$, and dyadic lengths $P,D\ge1$,
+\begin{equation}
+ \sum_{\substack{m\in\mathcal M_Z\\
+ P\le q_{\mathfrak h(m)}<2P\\D\le q_{\mathfrak d(m)}<2D}}
+       |B_m(Z)|^2
+   \ll_\eps Z^\eps P^{1/2}\left(D+\frac{D^2P}{Z}\right).
+ \label{eq:moment}
+\end{equation}
+Consequently,
+\[
+ \sum_{m\in\mathcal M_Z}|B_m(Z)|^2
+      \ll_\eps Z^{2M_0-1+\eps}.
+\]
+The constants may depend on $F,S$ and $\mathcal B$. The estimates are uniform when $\mathcal B$ is multiplied by elements of a fixed compact subset of $F_S^1$.
+\end{proposition}
+
+\subsection{Checking the quadratic family}
+\label{sec:quadratic-family}
+
+For squarefree \(\mathfrak c\), let \(\Xi_{\mathfrak c}\) be the primitive quadratic Hecke character of \(F(\sqrt c)/F\), with \(c\) allowed. This is well-defined since \(\Gamma\) consists of squares. Its conductor is \(\mathfrak c\mathfrak s_{\mathfrak c}\), with \(\mathfrak s_{\mathfrak c}\) dividing a fixed \(S\)-ideal. At exterior primes its values are \(\chi_\bullet(c)^3\). Classify \(\mathfrak c\) by its allowed generator's \(S\)-square class. The class map is multiplicative, finite, and trivial on a sufficiently deep principal ray subgroup. If two coprime squarefree ideals have the same class, their product character is trivial at \(S\) and has primitive conductor exactly their product. Exact reciprocity gives the required symmetric pairing outside \(S\).
+
+These are the checks in \cite[Lemma 6.4]{OpenAIPrimitive} of Definition 1 of Goldmakher--Louvel, including the primitive-conductor product condition. Their Theorem 1.1 gives
+\begin{equation}
+ \sum_{\substack{\mathfrak d\ \mathrm{squarefree}\\q_{\mathfrak d}\le D}}
+  \left|\sum_{\substack{\mathfrak c\ \mathrm{squarefree}\\q_{\mathfrak c}\le C}}
+          z_{\mathfrak c}\chi_{\mathfrak d}(c)^3\right|^2
+ \ll_b (CD)^b(C+D)\sum_{\mathfrak c}|z_{\mathfrak c}|^2
+ \quad(b>0).
+ \label{eq:quadratic-sieve}
+\end{equation}
+Apply the theorem first to the full family. Restrictions on \(\mathfrak d\) can then be imposed by discarding nonnegative terms in the outer sum, and restrictions on \(\mathfrak c\) by setting the corresponding coefficients to zero.
+
+\subsection{The full moment and its field hypotheses}
+
+\Cref{prop:moment} has the form of \cite[Proposition 4.1]{OpenAIPrimitive}, with a different fixed support exponent. That proposition states the cyclotomic case at the old scale; the applicability of its proof to our $F$ and scale follows from the checks below. Its proof in \cite[Section 6]{OpenAIPrimitive} combines \eqref{eq:separated-reflection} with \eqref{eq:quadratic-sieve}; we retain that proof.
+
+Two details explain why the complete sum is controlled. First, the transformed weight restricts the effective norm of the coefficient index to $D^2P/Z$, up to an arbitrarily small power of $Z$. The separation of the two ideal variables must preserve this decay uniformly. Fix the auxiliary ideals and power classes as in \eqref{eq:separated-reflection}, and restrict to \(C\le q_{\mathfrak c}<2C\) and \(D\le q_{\mathfrak d}<2D\). Then
+\[
+ \log(q_{\mathfrak c}/C)-2\log(q_{\mathfrak d}/D)
+       \in[-2\log2,\log2].
+\]
+Choose a fixed \(b_0\in C_c^\infty(\R)\) equal to one on this interval. For any profile \(\Phi\) in \cref{prop:reflection} and \(v>0\), put
+\[
+ G_v(x)=b_0(x)\Phi(ve^x),\qquad
+ \widetilde G_v(t)=\int_\R G_v(x)e^{-itx}\,dx.
+\]
+The product rule and \eqref{eq:profile-bound} give \(\|G_v\|_1+\|G_v''\|_1\ll_A\min(v^{1/8},v^{-A})\). Two integrations by parts therefore yield
+\begin{equation}
+ \int_\R|\widetilde G_v(t)|\,dt
+       \ll_A\min(v^{1/8},v^{-A})\qquad(A>0),
+ \label{eq:localized-fourier-bound}
+\end{equation}
+uniformly in \(v\) and in the finite profile index. In \eqref{eq:separated-reflection}, take \(v=Zq_{\mathfrak a_{\mathfrak f}}Cq_{\mathfrak n}^3/(D^2q_{\mathfrak f}^2)\). Fourier inversion expresses its profile factor as the integral of \(\widetilde G_v(t)(q_{\mathfrak c}/C)^{it}(q_{\mathfrak d}/D)^{-2it}\), with measure \(dt/(2\pi)\). Both powers have modulus one. Minkowski's inequality and \eqref{eq:quadratic-sieve} therefore bound the separated sums without changing their coefficient norms, while \eqref{eq:localized-fourier-bound} retains the decay in \(v\) needed to sum over the auxiliary ideals.
+
+Second, the local majorants \eqref{eq:beta} are summable over the higher prime powers. The number of powerful ideals of norm at most $P$ is $O_F(P^{1/2})$, since each has a unique form $\mathfrak r^2\mathfrak s^3$ with $\mathfrak s$ squarefree. These facts account for $P^{1/2}(D+D^2P/Z)$ in \eqref{eq:moment}. The coprimality restrictions in \eqref{eq:separated-reflection} remain in force throughout.
+
+The support exponent enters the proof in \cite[Section 6.4, equations (6.42)--(6.45)]{OpenAIPrimitive} only through bounds of the form \(P\ll Z^{M_0}\), \(L\ll Z^{2M_0-1}\), and \(DR_0\ll Z^{3M_0-1+\delta}\). For any fixed \(M_0>1\), increase the decay order of the same profiles and choose the auxiliary losses so that
+\[
+ \delta+2M_0\delta_1+(3M_0-1+\delta)\delta_2+\delta_3<\eps.
+\]
+Thus \eqref{eq:moment} holds at \(M_0=419/400\), without changing any profile. For each nonempty dyad, \(PD\ll Z^{M_0}\), and
+\[
+ P^{1/2}D\ll Z^{M_0}\le Z^{2M_0-1},\qquad
+ P^{1/2}\frac{D^2P}{Z}=\frac{(PD)^2}{ZP^{1/2}}
+       \ll Z^{2M_0-1}.
+\]
+Summing \(O((\log Z)^2)\) dyads proves the second estimate of \cref{prop:moment}. The family verification immediately above is the one in \cite[Lemma 6.4]{OpenAIPrimitive}. It uses quadratic extensions, the finite $S$-square classes, and symmetric reciprocity for allowed generators. Ideal counting and bounded multiplicity of balanced generators hold over any fixed number field. Consequently both estimates hold for our $F$, with field-dependent constants and arbitrary $\eps>0$.
+
+\section{The additive large sieve and the theta bound}
+\label{sec:probe}
+
+The average \(I_Z\) and all of its weights were fixed in \cref{sec:average-overview}. We recall the cited weight construction and additive estimate, then combine them with \cref{prop:moment}. Throughout this section \(X,Y,M_0\) have the values in \eqref{eq:scales}.
+
+\subsection{Additive normalization and the cited sieve}
+
+Use the character and self-dual measures of \eqref{eq:fourier-convention}. The lattice \(R\subset F_S\) is self-dual of covolume one. Indeed, apply adelic duality to \(F\subset\A_F\), with the self-dual indicators of \(\OO_v\) outside \(S\); strong approximation identifies the remaining quotient with \(F_S/R\). Consequently
+\begin{equation}
+ \sum_{m\in aR}f(m)=q_{aR}^{-1}
+                \sum_{h\in a^{-1}R}\widehat f(h),\qquad
+ |a|_S=q_{aR}.
+ \label{eq:lattice-poisson}
+\end{equation}
+These are the standard additive-duality conventions of Tate and Weil \cite{Tate,Weil}.
+
+For distinct reduced fractions $\alpha=d/s$ modulo $R$, with $q_{sR}\le V$, the additive estimate is
+\begin{equation}
+ \sum_{m\in R\cap\ell_N\mathcal B}
+       \left|\sum_\alpha b_\alpha\e(m\alpha)\right|^2
+       \ll_{F,S,\mathcal B}(N+V^2)\sum_\alpha|b_\alpha|^2.
+ \label{eq:additive-sieve}
+\end{equation}
+Here $\mathcal B\subset F_S^\times$ is a fixed compact balanced set. This is \cite[Lemma 7.1]{OpenAIPrimitive}, using Huxley's number-field additive-sieve method \cite{Huxley}. The product formula separates two reduced fractions by at least $V^{-2}$ in product norm. A Fourier majorant on the balanced set then gives $N+V^2$, with the degree of $F$ absorbed in the constant. The proof therefore supplies the same norm exponents for our $F$.
+
+\subsection{Construction and Mellin bounds for the fixed weights}
+\label{sec:weight-construction}
+
+The choice in \eqref{eq:probe-weights} and the contour bounds are those used in \cite[Section 7]{OpenAIPrimitive}. We recall why the two required conditions on $W_0$ are compatible. Choose any nonzero, nonnegative \(W_1\in C_c^\infty(0,\infty)\). It remains to construct \(W_0\). The first condition in \eqref{eq:probe-weights} removes the zero Poisson frequency; the second makes the principal residue nonzero. For \(0<s<1\), Tate's local zeta identity identifies the Fourier-side Mellin functional with a nonzero multiple of pairing the original function against \(|y|_v^{1-s}\dd^\times y\). At one complex place, subtract two radial annular bumps to make the additive integral zero while keeping the pairing at \(s=1/6\) nonzero. The two functionals are not proportional. At other places choose nonnegative annular bumps. This proves the assertion without an assumed nonzero residue.
+
+The function \(M\) is holomorphic for \(\Rea z>0\) and rapidly decreasing vertically on compact positive real strips. Boundedness of \(\widehat W_0\) handles zero, Schwartz decay handles infinity, and logarithmic integration by parts at a complex place handles height. The Mellin transform \(\widehat W_1(w)\) has rapid vertical decay on every fixed real strip. Normalize \(\dd^\times y=(dT/T)\,dt\) for \(y=t\ell_T\), \(t\in F_S^1\), and use the induced measure on \(F_S^1/\Gamma\).
+
+For \eqref{eq:probe}, compactness of \(F_S^1/\Gamma\) permits bounded representatives. On those representatives the element sum has finite support, and the ideal series defining \(B_m\) is absolutely convergent. Thus the fixed average is well-defined before either transformation is applied.
+
+\subsection{Combining the additive and theta estimates}
+
+For a bounded representative \(t\) of \(F_S^1/\Gamma\), write the additive factor in \eqref{eq:probe} as
+\[
+ A_t(m;X,Y)=\frac1Y\sum_{\mathfrak s}
+ W_1(q_{\mathfrak s}/Y)\frac{g_{\mathfrak s}(-m)}{q_{\mathfrak s}\sqrt X}
+ W_0\!\left(\frac{m}{t\ell_{q_{\mathfrak s}X}}\right).
+\]
+Thus \(I(X,Y,Z)\) is the integral of \(\sum_{m\ne0}A_t(m;X,Y)B_m(Z)\) over the quotient. We estimate the two factors in this sum by Cauchy--Schwarz.
+
+\begin{proposition}
+\label{prop:probe-bound}
+With the field, characters, local data, and weights in \eqref{eq:probe-weights} fixed as just constructed, for every \(\eps>0\),
+\[
+ |I_Z|:=|I(Z^{\alpha_0},Z^{\beta_0},Z)|\ll_\eps Z^{287/800+\eps}.
+\]
+\end{proposition}
+\begin{proof}
+This follows the deduction in \cite[Proposition 7.2]{OpenAIPrimitive} at the new scales. Expand the smooth weight in \(\log(q_{\mathfrak s}/Y)\) by Fourier inversion. Two integrations by parts make the resulting suprema summable. Before the common normalization \((XY)^{-1/2}\), the coefficient of each reduced fraction \(d/s\) is of size \(Y^{-1}q_{\mathfrak s}^{-1/2}\). The sum of coefficient squares is \(O(Y^{-1})\): there are \(O_F(Y)\) denominator ideals and at most \(q_{\mathfrak s}\) reduced residues for each. Apply \eqref{eq:additive-sieve} with \(N\asymp XY\), \(V\asymp Y\). The square norm of the normalized additive factor is
+\begin{equation}
+ \sum_{m\in R\setminus\{0\}}|A_t(m;X,Y)|^2
+ \ll (XY)^{-1}(XY+Y^2)Y^{-1}\ll Y^{-1},
+ \label{eq:additive-square-bound}
+\end{equation}
+since \(\beta_0<\alpha_0\). By \cref{prop:moment}, the sum of \(|B_m(Z)|^2\) over the support of the additive weight is \(O_\eps(Z^{2M_0-1+\eps})\). Cauchy--Schwarz, followed by integration over the compact quotient, gives
+\[
+ |I_Z|\ll_\eps Z^{M_0-1/2-\beta_0/2+\eps}
+                 =Z^{287/800+\eps}.\qedhere
+\]
+\end{proof}
+
+\section{Poisson summation and the Euler product}
+\label{sec:poisson}
+
+The second evaluation of $I_Z$ is \cite[Proposition 7.3 and Section 8]{OpenAIPrimitive}. We record the resulting frequency series and Euler product, since they identify the reciprocal whose poles are excluded. The finite Fourier calculation, including the common-prime terms, is used by citation.
+
+\subsection{The frequency series and its factorization}
+
+For an exterior modulus \(\mathfrak s=sR\), a theta index \(A=cn^3\), and a frequency \(h\in R\), define
+\[
+ \mathcal P(s,A,h)=
+ \sum_{\substack{d\bmod\mathfrak s\\h\equiv Ad\pmod{\mathfrak s}}}
+ \chi_{\mathfrak s}(d)
+ \sum_{v\bmod AR}\chi_{AR}(v)
+                 \e\left(\frac{(h-Ad)v}{sA}\right).
+\]
+
+The unit ideal contributes one term equal to one, and all characters retain their zero values on nonunits. This finite sum is the one in \cite[Section 7]{OpenAIPrimitive}; it is defined without a coprimality assumption on $s$ and $A$.
+
+With $V_0(T)=\int_{F_S^1}\widehat W_0(t\ell_T)\,dt$, invert the Gaussian, \(W_1\), and \(V_0\), and write the first Mellin variable as \(\xi+z-1\). With \(h=ur^6\) as in \cref{lem:kummer}, the result is
+\[
+\begin{split}
+ I(X,Y,Z)={}&\mi\int_{\Rea\xi=4}\mi\int_{\Rea w=4}\mi\int_{\Rea z=2}
+ X^{1/2-z}Z^{\xi+z-1}Y^{w-1}\\
+ &\quad\times e^{(\xi+z-1)^2}M(z)\widehat W_1(w)
+            \sum_{u\in\mathcal U}q_u^{-z}
+            \mathcal F_u(\xi,w,z)\dd z\dd w\dd\xi,
+\end{split}
+\]
+where \(q_u=|u|_S\) and
+\[
+\begin{split}
+ \mathcal F_u(\xi,w,z)=
+ \sum_{\substack{\mathfrak c\ \mathrm{squarefree}\\
+                         \mathfrak n,\mathfrak s,\mathfrak r}}
+ &\gamma_2(\mathfrak c)\vartheta(\mathfrak c\mathfrak n^3)
+ \mathcal P(s,cn^3,ur^6) q_{\mathfrak c}^{-1/2-\xi}
+ q_{\mathfrak n}^{-1-3\xi}q_{\mathfrak s}^{-w}q_{\mathfrak r}^{-6z}.
+\end{split}
+\]
+
+The zero frequency vanishes because $\widehat W_0(0)=0$. Unfolding sixth-power unit orbits against the norm-one quotient gives $V_0$, whose Mellin transform is $M$. These operations, and absolute convergence on the initial lines, are justified in \cite[Section 7]{OpenAIPrimitive} using Tate's Poisson formula and the fixed local measures. They hold over any $F$ with the arithmetic choices of \cref{sec:arithmetic}.
+
+The local calculation factors the series as follows:
+\begin{equation}
+ \mathcal F_u(\xi,w,z)=
+ \frac{\zeta_F^S(6z)L^S(w,\chi_\bullet(u),F)}
+      {L^S(\xi,\overline{\chi_\bullet(u)},F)}
+ H_u(\xi,w,z).
+ \label{eq:euler-factorization}
+\end{equation}
+Write \(x=\Rea\xi\), \(y=\Rea w\), and \(z_0=\Rea z\). The product \(H_u=\prod_{p\notin S}H_{u,p}\) is holomorphic in the domain
+\begin{equation}
+\begin{gathered}
+ x,y,z_0>0,\qquad
+ 6z_0+y>1,\quad x+6z_0>1,\quad x+y>1,\\
+ x+y+6z_0>2,\qquad 6x+6z_0>5,\\
+ x>\tfrac12,\qquad
+ 3x>2+\max(0,\tfrac12-y).
+\end{gathered}
+ \label{eq:correction-regions}
+\end{equation}
+On any closed subregion with fixed positive lower bounds for these coordinates and margins, \(H_u\ll_\eps q_u^\eps\), uniformly in height.
+
+Here $H_u$ is the product of the local correction factors in \cite[Proposition 7.3]{OpenAIPrimitive}; the larger domain follows directly from its local formulas (7.19)--(7.22). At a prime not dividing $u$, put \(Q=\N\mathfrak p\). The local variables satisfy
+\[
+ |V|=Q^{-6z_0},\quad |W|=Q^{-y},\quad
+ |D_1|=Q^{-x},\quad |E_1|=Q^{4-6x-6z_0}.
+\]
+The coefficient of \(Q^{-\xi}\) is \(-\overline{\chi_{\mathfrak p}(u)}\) by \eqref{eq:target-coefficient}. After extracting the three \(L\)-factors, the local formula gives
+\[
+ H_{u,p}-1\ll |VW|+|D_1V|+|D_1W|
+                  +Q|D_1WV|+|E_1|.
+\]
+The five inequalities on the first two lines of \eqref{eq:correction-regions} make this \(O(Q^{-1-\delta_H})\) for some \(\delta_H>0\). All local denominators are bounded away from zero on a region with fixed margins.
+
+At a prime dividing \(u\), the exterior valuation of \(u\) is between one and five. The leading nonconstant term is \(O(Q^{1-x-y})\); the remaining shell exponents in the same local calculation are
+\[
+ (\tfrac12-x)e_0+(2-3x)\ell
+       +(\tfrac12-y)k-6z_0m,
+ \quad e_0,k\in\{0,1\},\quad \ell,m\ge0,\quad e_0+3\ell>0.
+\]
+The positive-shell coefficients vanish for \(k\ge2\). If \(\ell=0\), the largest exponent is \(\max(\tfrac12-x,1-x-y)<0\). If \(\ell\ge1\), it is at most \(2-3x+\max(0,\tfrac12-y)<0\), and the \(\ell,m\) sums are geometric. Thus \(H_{u,p}=1+O(Q^{-\delta_H})\), after possibly decreasing \(\delta_H\). Normal convergence away from \(u\) and
+\[
+ \prod_{p\mid u}(1+C Q^{-\delta_H})\ll_\eps q_u^\eps
+\]
+prove the assertions. For the last bound, absorb each sufficiently large prime factor into \(Q^\eps\), and the finitely many smaller primes into the constant. These estimates use only \(Q\) and unitary character values, so they apply over our \(F\) without further enlargement of \(S\).
+
+The lowest nonprincipal corner used below is \((x,y,z_0)=(0.8801,0.12,0.4)\). The five convergence margins are respectively \(1.52,2.2801,0.0001,1.4001,2.6806\), and the last two margins are \(0.3801,0.2603\). The principal remainder corners \((1+10^{-7},0.9,1/6+10^{-7})\) and \((1+10^{-7},1,0.05)\) also satisfy \eqref{eq:correction-regions}, as do all \((4,4,z_0)\) with \(z_0\ge2\). Decreasing each coordinate of any of these corners by \(10^{-6}\) preserves all inequalities, so the contours have open neighborhoods with fixed margins. The domain \eqref{eq:correction-regions} is convex: its last inequality is equivalent to \(3x>2\) and \(3x+y>5/2\). Therefore \eqref{eq:euler-factorization} continues meromorphically from the initial region throughout this domain; the original frequency series need not converge there. Nonvanishing of the full three-variable correction is unnecessary; it is the principal specialization that must not cancel a pole.
+
+\subsection{Noncancellation of the principal term}
+
+At \((u,w,z)=(1,1,1/6)\), set \(H(s)=H_1(s,1,1/6)\). The coefficient \(-1\) in \eqref{eq:target-coefficient} identifies \(1/\zeta_F^S(s)\). To ensure that \(H\) cannot cancel one of its poles, we need the full local factor. OpenAI's local calculation \cite[Proposition 7.3 and Section 8.3]{OpenAIPrimitive} gives
+\begin{equation}
+ H_p(s)=(1-Q^{-2})
+ \frac{1-(1-Q^{-1})Q^{-s}-\vartheta(p)^6Q^{2-6s}}
+ {(1-\vartheta(p)^6Q^{3-6s})(1-Q^{-s})}.
+ \label{eq:principal-factor}
+\end{equation}
+\begin{lemma}
+\label{lem:principal-nonzero}
+The product \(H\) is holomorphic and nowhere zero for \(\Rea s>2/3\). It and its reciprocal are bounded on every \(\Rea s\ge\sigma_0>2/3\).
+\end{lemma}
+\begin{proof}
+At a prime of norm $Q$, put $r=Q^{-1}$, $D=Q^{-s}$, and $E=\vartheta(p)^6Q^{3-6s}$. Each local factor is holomorphic and nonzero already for \(\sigma=\Rea s>1/2\). Its denominators have \(|D|,|E|<1\), while the nonconstant part of its numerator has modulus at most
+\[
+ (1-r)|D|+r|E|\le(1-r)Q^{-1/2}+r<1.
+\]
+Uniformly for \(\sigma\ge\sigma_0>2/3\), subtraction of one gives
+\[
+ H_p(s)-1\ll_{\sigma_0}
+                Q^{-2}+Q^{-1-\sigma_0}+Q^{3-6\sigma_0}.
+\]
+Each exponent is less than \(-1\). Summing over prime ideals proves normal convergence. A convergent logarithm for the tail and the nonzero finitely many initial factors prove nonvanishing and the two uniform bounds. No extra removal of small primes is needed.
+\end{proof}
+
+
+\section{The conductor sieve and zero detection}
+\label{sec:detector}
+
+For nonprincipal frequencies the denominator in \eqref{eq:euler-factorization} varies with \(u\). We first show that few of these denominators have a zero in a small rectangle near one. Only after excluding those characters will we move a contour left of one. The resulting reciprocal bound is therefore conditional only on the exclusion of these exceptional characters.
+
+\subsection{A conductor sieve from the additive sieve}
+
+For \(u\ne1\), let \(\omega_u\) be the primitive character inducing \(\overline{\chi_\bullet(u)}\). By \cref{lem:kummer} these characters are nonprincipal and distinct. On a dyadic interval \(U\le q_u<2U\), they have conductor norm \(O_{F,S}(U)\) and components at \(S\) in a fixed finite list. Ideal counting and the finite choice of unit classes give \(O_{F,S}(U)\) such frequencies \(u\).
+
+For any family with these properties,
+\begin{equation}
+ \sum_\omega\left|\sum_{\N\mathfrak n\le N}
+                     b_{\mathfrak n}\omega(\mathfrak n)\right|^2
+ \ll_\eps (N+U^2)(NU)^\eps\sum_{\mathfrak n}|b_{\mathfrak n}|^2.
+ \label{eq:conductor-sieve}
+\end{equation}
+This is \cite[Lemma 8.1]{OpenAIPrimitive}. Fixing the components at $S$, expanding the primitive exterior character by its Gauss sum, and using finite character orthogonality reduces it to the dual of \eqref{eq:additive-sieve}. Balanced generators and the fixed $S$-data contribute only field-dependent constants and arbitrarily small power losses. Thus the proof is unchanged for our $F$.
+
+Hecke's functional equation and conductor-aspect convexity give, for some fixed \(A_F\),
+\begin{equation}
+ |L(\sigma+it,\omega_u,F)|\ll_\eps
+           U^{(1-\sigma)/2+\eps}(2+|t|)^{A_F}
+            \quad(0\le\sigma\le1)
+ \label{eq:height-bound}
+\end{equation}
+for nonprincipal \(\omega_u\), with \(A_F\) independent of the loss. To retain the \(\sigma\)-dependence, let \(Q_c=1+\N\cond(\omega_u)\) and \(0<d\le1/10\). The functional equation and absolute convergence give uniform boundary bounds \(Q_c^{1/2+d}(2+|t|)^{A_F}\) at \(\sigma=-d\) and \(O_{F,d}(1)\) at \(\sigma=1+d\). Apply Phragm\'en--Lindel\"of on this strip to \(Q_c^{(s-1-d)/2}L(s,\omega_u,F)\). The conductor powers cancel on both boundaries, giving
+\[
+ |L(\sigma+it,\omega_u,F)|\ll_{F,d}
+ Q_c^{(1+d-\sigma)/2}(2+|t|)^{A_F}.
+\]
+Choose \(d/2\le\eps\) and use \(Q_c\ll_{F,S}U\) to obtain \eqref{eq:height-bound}. On other fixed strips, polynomial height bounds suffice; the principal character is handled by \((s-1)\zeta_F(s)\). Omitting the extra factors at primes dividing \(u\) costs \(q_u^\eps\), as explained in \cref{sec:glone-essentials}. The field's degree affects the height exponent, but not the conductor exponent \((1-\sigma)/2\).
+
+\subsection{Detecting a hypothetical zero}
+
+\begin{lemma}
+\label{lem:detector}
+Choose \(0<\rho<\min(10^{-4},10^{-3}/(A_F+1))\). There is \(U_0\ge2\) such that, on each dyadic interval \(U\le q_u<2U\) with \(U\ge U_0\), the set \(\mathcal E(U)\) of frequencies \(u\ne1\) whose primitive denominator has a zero in
+\[
+ \Rea s\ge0.88,\qquad |\Ima s|\le4U^\rho
+\]
+has size \(O_{F,S}(U^{317/500})\). The sets \(\mathcal E(U)\) are defined independently of \(\eps\). For every \(\eps>0\) there is \(U_\eps\ge U_0\) such that, whenever \(U\ge U_\eps\), all frequencies \(u\ne1\) in that interval outside \(\mathcal E(U)\) satisfy
+\begin{equation}
+ \left|L^S(\xi,\overline{\chi_\bullet(u)},F)^{-1}\right|
+  \ll_\eps U^\eps
+       \quad(\Rea\xi\ge0.8801,\ |\Ima\xi|\le2U^\rho).
+ \label{eq:good-reciprocal}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We modify the detector in \cite[Proposition 8.2]{OpenAIPrimitive}. Fix
+\[
+ \sigma_0=\frac{22}{25},\quad q=\frac95,\quad c=\frac1{100},
+ \quad r=\frac{131}{50},\quad r'=\frac{21}{8}.
+\]
+For all integral ideals, including those meeting \(S\), put
+\[
+ D_U(s,\omega)=\sum_{\N\mathfrak d\le U^q}
+       \mu_F(\mathfrak d)\omega(\mathfrak d)(\N\mathfrak d)^{-s},
+ \qquad
+ a_U(\mathfrak n)=\sum_{\substack{\mathfrak d\mid\mathfrak n\\
+                                  \N\mathfrak d\le U^q}}\mu_F(\mathfrak d).
+\]
+Then \(a_U(1)=1\), \(a_U(\mathfrak n)=0\) for \(1<\N\mathfrak n\le U^q\), and \(|a_U(\mathfrak n)|\ll_\eta(\N\mathfrak n)^\eta\) for every \(\eta>0\). Complete multiplicativity, with zero values at conductor primes, gives \(LD_U=\sum_{\mathfrak n}a_U(\mathfrak n)\omega(\mathfrak n)(\N\mathfrak n)^{-s}\) in absolute convergence. The coefficients \(a_U\) are independent of \(\omega\).
+
+At a zero \(\beta+i\gamma\) with \(\sigma_0\le\beta\le1\) and \(|\gamma|\le4U^\rho\), exponential Mellin inversion gives
+\[
+ \sum_{\mathfrak n}a_U(\mathfrak n)\omega(\mathfrak n)
+    (\N\mathfrak n)^{-\beta-i\gamma}e^{-\N\mathfrak n/U^r}
+ =\mi\int_{(2)}L(\beta+i\gamma+v,\omega,F)
+    D_U(\beta+i\gamma+v,\omega)\Gamma(v)U^{rv}\,dv.
+\]
+There are no zeros with \(\beta>1\). Move the line to \(\Rea v=c-\beta\in[-0.99,-0.87]\). Only the gamma pole at zero is crossed, and its residue vanishes because \(L(\beta+i\gamma,\omega,F)=0\); the pole at \(-1\) is not crossed. The \(L\)-function is entire and the gamma factor controls the horizontal limits. Ideal counting bounds \(D_U(c+it,\omega)\ll U^{q(1-c)}\), and \eqref{eq:height-bound} bounds the shifted integral by
+\[
+ U^{q(1-c)+(1-c)/2+r(c-\sigma_0)+\eta}(2+|\gamma|)^{A_F}
+ =U^{-3/1250+\eta}(2+|\gamma|)^{A_F}=o(1).
+\]
+Here one may take \(\eta=1/10000\), since \(A_F\rho<1/1000\).
+
+The unit coefficient on the left is \(1+o(1)\). The terms with norm above \(U^{r'}\) are bounded by a fixed power of \(U\) times \(\exp(-U^{r'-r}/2)=\exp(-U^{1/200}/2)\). Thus the sum over \(U^q<\N\mathfrak n\le U^{r'}\) has modulus bounded below. Splitting into \(O(\log U)\) dyads and applying partial summation to the decreasing weight \(t^{\sigma_0-\beta}e^{-t/U^r}\) forces a dyad \(U^q/2<N\le U^{r'}\) on which
+\[
+ \max_{N\le y\le2N}
+ \left|\sum_{N<\N\mathfrak n\le y}
+ a_U(\mathfrak n)\omega(\mathfrak n)
+                  (\N\mathfrak n)^{-\sigma_0-i\gamma}\right|
+       \gg(\log U)^{-1}.
+\]
+The squared coefficient mass is \(O_\eta(N^{1-2\sigma_0+\eta})\). To make \eqref{eq:conductor-sieve} maximal in \(y\), order the ideals by norm and decompose prefixes into binary intervals; this costs only logarithmic factors. To allow varying \(\gamma\), use, for each resulting polynomial \(P_\omega\),
+\[
+ \sup_{t\in[j,j+1]}|P_\omega(t)|^2
+ \ll\int_{j-1}^{j+2}
+       (|P_\omega(t)|^2+|P'_\omega(t)|^2)\,dt.
+\]
+The derivative inserts only \(\log\N\mathfrak n\). The height range therefore costs \(O(U^\rho)\) and logarithms. Both terms of the conductor sieve are needed, since \(q<2\):
+\[
+ (N+U^2)N^{1-2\sigma_0}
+ =N^{2-2\sigma_0}+U^2N^{1-2\sigma_0}
+ \ll U^{63/100}+U^{79/125}.
+\]
+Use loss \(1/100000\) in the sieve and in the coefficient-mass estimate. Since \(N\ll U^{r'}\), their combined \(U\)-power cost is at most \((1+2r')/100000=1/16000\). Absorb all logarithms into \(U^{1/10000}\). Chebyshev's inequality then bounds the exceptional count by a constant times
+\[
+ U^{79/125+\rho+1/16000+1/10000}
+       \ll U^{317/500}.
+\]
+Distinctness of the primitive characters transfers this to the count of frequencies.
+
+For the reciprocal bound, put \(T=U^\rho\) and take a nonexceptional character. For \(|t|\le2T\), the disk centered at \(2+it\) with radius \(1.11995\) lies inside the zero-free rectangle for sufficiently large \(U\). Choose the analytic logarithm of \(L\) agreeing with the Euler logarithm at the center. Convexity bounds its real part above by \(O_F(\log U)\); Borel--Carath\'eodory bounds its modulus by \(O_F(\log U)\) on radius \(1.119925\). On radius \(0.999\), absolute convergence bounds the Euler logarithm by \(O_F(1)\). The three-circles theorem gives, on radius \(1.1199\),
+\[
+ |\log L(s,\omega,F)|\ll_F(\log U)^\theta,\qquad
+ \theta=\frac{\log(1.1199/0.999)}
+              {\log(1.119925/0.999)}<1.
+\]
+These disks reach \(\Rea s=0.8801\); absolute convergence covers the remaining right half-plane. Hence \(1/L\ll_\eps U^\eps\). The extra omitted Euler factors cost another arbitrarily small power, proving \eqref{eq:good-reciprocal}. The exceptional sets are unchanged when these losses vary.
+\end{proof}
+
+This is a zero-density argument for the auxiliary family, not an assumption of zero-freeness for the target function. The principal frequency $u=1$ is treated separately in \cref{sec:comparison}.
+
+\section{Contour comparison and the numerical refinement}
+\label{sec:comparison}
+
+We follow the contour comparison of \cite[Sections 8.2--8.3]{OpenAIPrimitive}, with the new scales, detector, and Euler domains established above. We record the altered contours and their margins. Together with the arbitrary loss in the theta bound, these changes improve the width from $1/6000$ to $1/32$.
+
+\subsection{The principal term and the other frequencies}
+
+For a contour with real coordinates \(x,y,z_0\), the external power of \(Z\) in the triple Mellin integral is
+\begin{equation}
+ E(x,y,z_0)=\frac{\alpha_0}{2}+x-1+h_0z_0+\beta_0(y-1).
+ \label{eq:contour-exponent}
+\end{equation}
+Put \(\delta=10^{-7}\) and \(x_1=1+\delta\). For \(u=1\), first move to \((x,y,z_0)=(x_1,x_1,1/6+\delta)\). Move \(w\) to \(0.9\), taking the residue at one; in that residue move \(z\) to \(0.05\), taking the residue at \(1/6\). The two remainder contours are
+\[
+ (x_1,0.9,1/6+\delta),\qquad (x_1,1,0.05).
+\]
+The denominator remains in absolute convergence. The double residue has exponent \(s-61/100\) and gives \(c_0f(Z)\), where
+\begin{equation}
+ c_0=\frac{R_S^2}{6}M(1/6)\widehat W_1(1)\ne0.
+ \label{eq:principal-scalar}
+\end{equation}
+Here $R_S=\Res_{s=1}\zeta_F^S(s)>0$. The nonvanishing of $M(1/6)$ was part of the fixed choice of $W_0$, and $\widehat W_1(1)>0$. The residue therefore gives exactly the function in \eqref{eq:f-definition}, with the correction factor \eqref{eq:principal-factor}.
+
+For the other frequencies, split into dyads \(U\le q_u<2U\) on the initial absolutely convergent lines. Deform each finite dyadic sum before resumming. Use direct estimates for \(U\le Z^{1/5}\). In
+\[
+ Z^{1/5}<U\le Z^{3301/10000},
+\]
+the exceptional set from \cref{lem:detector} keeps its denominator contour at \(x_1\); the remaining characters permit a finite segment to move to \(\Rea\xi=0.8801\). For all these rows use \(\Rea w=3/25\), \(\Rea z=2/5\). Move \(\xi\), then \(z\), then \(w\); no numerator pole is crossed for nonprincipal rows. All moves stay in \eqref{eq:correction-regions}.
+
+On the \(w\)-line, \eqref{eq:height-bound} costs \(U^{11/25+\eps}\), while \(q_u^{-z}\) supplies \(U^{-2/5}\). Thus a subset of \(O(U^\nu)\) rows contributes
+\[
+ \ll_\eps Z^{E(x_1,3/25,2/5)}U^{\nu+1/25+\eps}.
+\]
+Relative to the principal reference exponent \(C(1)=39/100\),
+\[
+ E(x_1,3/25,2/5)-C(1)=-0.2552+\delta.
+\]
+Small rows use \(\nu=1\), and exceptional intermediate rows use \(\nu=317/500\). Good intermediate rows move only \(|\Ima\xi|\le U^\rho\) to \(x_g=0.8801\), where \eqref{eq:good-reciprocal} gives
+\[
+ \ll_\eps Z^{E(x_g,3/25,2/5)}U^{26/25+\eps},
+ \qquad E(x_g,3/25,2/5)-C(1)=-0.3751.
+\]
+The endpoint powers of \(U\) give the savings in \cref{tab:margins}.
+
+The only degree-dependent issue is growth in height. First fix \(A_F\), then choose \(\rho\) as in \cref{lem:detector}. The fixed weights satisfy, on the real strips in use,
+\[
+ |e^{(\xi+z-1)^2}M(z)\widehat W_1(w)|
+ \ll_A e^{-(\Ima\xi+\Ima z)^2}
+       (1+|\Ima z|)^{-A}(1+|\Ima w|)^{-A}.
+\]
+Increasing \(A\) absorbs the polynomial growth of the numerator factors. Convolution with the Gaussian then gives arbitrary decay in the remaining \(\xi\)-height. The horizontal segments of the finite move and the discarded original tails contribute, for any chosen \(A_1\),
+\[
+ \ll_{A_1,\eps}Z^{E(x_1,3/25,2/5)}
+          U^{26/25+\eps-\rho A_1}.
+\]
+On the horizontal segments the reciprocal is bounded by \eqref{eq:good-reciprocal}; on the original tails it is bounded by absolute convergence at \(x_1>1\). Since \(U>Z^{1/5}\), choosing \(A_1>10/\rho\) makes these negligible. This chooses a decay estimate, not different weights.
+
+For \(U>Z^{3301/10000}\), return to the initial dyadic integral, keep \(x=y=4\), and move \(z\) right to the fixed line \(50000\). No pole is crossed. Absolute convergence of the \(L\)-factors and \eqref{eq:correction-regions} give a dyadic bound
+\[
+ \ll_\eps Z^{4.4675+0.33\cdot50000}U^{1-50000+\eps}.
+\]
+The dyads sum geometrically; at their lower endpoint the exponent of \(Z\), before small losses, is
+\[
+ 4.4675+0.33\cdot50000+
+       \frac{3301}{10000}(1-50000)=-0.2024.
+\]
+The slight gap \(3301/10000-h_0=10^{-4}\) is what makes this rightward shift effective.
+
+\subsection{Keeping the full margin}
+
+The exact savings before arbitrarily small power losses are recorded in \cref{tab:margins}. Choose the losses in all Poisson bounds, including the conversions of \(U^\eps\) into powers of \(Z\) and the dyadic logarithms, so that their combined cost is less than \(1/4000\). The least Poisson saving is \(7949/250000\), and
+\[
+ \frac{7949}{250000}-\frac1{4000}>\frac{63}{2000}>\frac1{32}.
+\]
+Enlarge the threshold for \(Z\) so that every intermediate dyad meets the reciprocal thresholds for these losses. Bounded \(Z\) is absorbed into the constants. Hence the comparison gives
+\begin{equation}
+ I_Z=c_0f(Z)+O\left(Z^{717/2000}\right).
+ \label{eq:final-comparison}
+\end{equation}
+The constants and the threshold in $Z$ may depend on $F$ and the fixed data. All defining weights are fixed independently of the loss in the theta estimate.
+
+\begin{table}[htbp]
+\centering
+\caption{Savings with the revised scales and contours, measured from $39/100$.}
+\label{tab:margins}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Contribution & Saving\\
+\midrule
+Theta-side upper bound & \(1/32\)\\
+Principal \(w\)-remainder & \(37749867/1000000000\)\\
+Principal \(z\)-remainder & \(384999/10000000\)\\
+Small frequencies & \(471999/10000000\)\\
+Exceptional intermediate frequencies & \(2617/80000\)\\
+Nonexceptional central integrals & \(7949/250000\)\\
+Large frequencies & \(1481/2500\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Use \cref{prop:probe-bound} for each $\eps>0$. Since $c_0\ne0$ and $717/2000<287/800$, \eqref{eq:final-comparison} gives $f(Z)\ll_\eps Z^{287/800+\eps}$. For any compact subset of $\Rea s>31/32$, one can choose $\eps$ smaller than its distance to the boundary. This is precisely the hypothesis used in \cref{prop:mellin}; no estimate on the boundary is required.
+
+\begin{proof}[Proof of \cref{prop:field-scope}]
+The construction in \cref{sec:measures} chooses one fixed $S$ and compatible generators over $F$. \Cref{lem:corrections} gives the norm-pullback and Weil-index corrections, so the target identity \eqref{eq:target-coefficient} holds at every exterior prime. The rational compatibility check in \cref{sec:theta} supplies the global theta representation, and the local and complex-place checks following \cref{prop:reflection} give the same completed family and fixed transformed weights as in the cited proof.
+
+The primitive-conductor verification in \cref{sec:quadratic-family} permits Goldmakher--Louvel's sieve. The higher-power bounds, support-exponent check, and ideal counting in \cref{sec:moment} then give \cref{prop:moment} over $F$ at the new scale. With the additive normalization of \cref{sec:probe}, this proves \eqref{eq:overview-upper}. The Poisson and local-factor checks in \cref{sec:poisson} identify the second evaluation and give the enlarged correction domains and the required bounds for $H$ and its reciprocal. Finally, the conductor-dependent convexity estimate and replacement detector in \cref{sec:detector} permit the contour comparison proved in this section, giving \eqref{eq:final-comparison}, which is \eqref{eq:overview-identity}.
+
+All arithmetic data, local vectors, and smoothing functions were fixed before choosing the losses in these estimates. Shrinking those losses changes implied constants and thresholds, not $B_m$, $I_Z$, or $f$. Thus the two bounds concern the same fixed functions for every $\eps>0$, as required.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:mu12}]
+\Cref{prop:field-scope} establishes the two estimates for the same fixed average and weights over $F$. The local factor in \cref{lem:principal-nonzero} is holomorphic and nowhere zero in the required half-plane. Thus \cref{prop:mellin} gives $\zeta_F(s)\ne0$ for $\Rea s>31/32$ and $s\ne1$. Restoring the finite Euler factors preserves this assertion, and the pole at one causes no obstruction. The descent in \eqref{eq:descent} gives \cref{thm:dedekind}.
+\end{proof}
+
+\section{Proof of \cref{cor:Hecke}}
+
+Let $\chi$ be a finite-order Hecke character over $K$. For the trivial character the claim is \cref{thm:dedekind}. Otherwise, let $r>1$ be its order. Global class-field theory associates to $\ker\chi$ a cyclic extension $L/K$ of degree $r$, with
+\[
+ \zeta_L(s)=\zeta_K(s)\prod_{j=1}^{r-1}L(s,\chi^j,K).
+\]
+Every factor in the product is entire. Away from $s=1$, a zero of $L(s,\chi,K)$ would therefore be a zero of $\zeta_L(s)$, contrary to \cref{thm:dedekind}. At $s=1$, take the ratio of the simple poles of the two zeta functions to obtain
+\[
+ \prod_{j=1}^{r-1}L(1,\chi^j,K)
+   =\frac{\Res_{s=1}\zeta_L(s)}{\Res_{s=1}\zeta_K(s)}\ne0.
+\]
+Thus $L(1,\chi,K)\ne0$ as well. If the character is represented with a modulus larger than its conductor, the extra omitted Euler factors have zeros only on $\Rea s=0$, so they do not affect the assertion.
+
+\section{AxiomProver Lean certificate}
+
+This paper was written using human-AI collaboration with AxiomProver.  The investigators set the direction and made the mathematical judgments, and they take full responsibility for the correctness of the results. AxiomProver is an AI system for mathematical research through formal proof, currently under development at Axiom Math.  Theorem \ref{thm:dedekind} was formalized with AxiomProver in Lean. The repository contains the formal statements, proofs, and instructions for checking the certificate:
+\begin{center}
+\url{https://github.com/AxiomMath/DedekindZetaZeroFree}
+\end{center}
+The challenge file gives the definitions. The solution proves the stated targets. The repository reports successful verification with the Lean comparator.
+
+The formal proof includes the cubic rank-two metaplectic constructions needed from Kazhdan and Patterson \cite{KP,KPErratum} over number fields containing \(\mu_{12}\). Abelian descent then gives the result for arbitrary number fields. In contrast, OpenAI \cite[Section~9]{OpenAIPrimitive} uses abelian factorization and descent to pass from its result on zero-free regions for Hecke $L$-functions over cyclotomic fields to a zero-free region for the Dedekind-zeta functions of Kummer fields \(\Q(e^{2\pi i/q},a^{1/q})\).
+
+\begin{thebibliography}{99}
+
+\bibitem{BartzI}
+K. M. Bartz, \emph{An effective order of Hecke--Landau zeta functions near the line $\sigma=1$, I}, Acta Arith. \textbf{50} (1988), 183--193. \href{https://doi.org/10.4064/aa-50-2-183-193}{doi:10.4064/aa-50-2-183-193}.
+
+\bibitem{BartzII}
+K. M. Bartz, \emph{An effective order of Hecke--Landau zeta functions near the line $\sigma=1$, II (some applications)}, Acta Arith. \textbf{52} (1989), 163--170. \href{https://doi.org/10.4064/aa-52-2-163-170}{doi:10.4064/aa-52-2-163-170}.
+
+\bibitem{BGL}
+V. Blomer, L. Goldmakher, and B. Louvel, \emph{$L$-functions with $n$-th-order twists}, Int. Math. Res. Not. (2014), no. 7, 1925--1955. \href{https://doi.org/10.1093/imrn/rns257}{doi:10.1093/imrn/rns257}.
+
+\bibitem{CFS}
+L. Cai, Y. Fan, and D. She, \emph{Co-periods and central symmetric cube $L$-values}, preprint (2025), \href{https://arxiv.org/abs/2507.15279}{arXiv:2507.15279}.
+
+\bibitem{Coleman}
+M. D. Coleman, \emph{A zero-free region for the Hecke $L$-functions}, Mathematika \textbf{37} (1990), 287--304. \href{https://doi.org/10.1112/S0025579300013000}{doi:10.1112/S0025579300013000}.
+
+\bibitem{Davenport}
+H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+
+\bibitem{DH}
+H. Davenport and H. Hasse, \emph{Die Nullstellen der Kongruenzzetafunktionen in gewissen zyklischen F\"allen}, J. Reine Angew. Math. \textbf{172} (1934), 151--182.
+
+\bibitem{DR}
+A. Dunn and M. Radziwi\l\l, \emph{Bias in cubic Gauss sums: Patterson's conjecture}, Ann. of Math. (2) \textbf{200} (2024), 967--1057. \href{https://doi.org/10.4007/annals.2024.200.3.3}{doi:10.4007/annals.2024.200.3.3}.
+
+\bibitem{Ford}
+K. Ford, \emph{Zero-free regions for the Riemann zeta function}, in \emph{Number Theory for the Millennium, II}, A K Peters, 2002, 25--56. Corrected version, 18 February 2025: \href{https://arxiv.org/abs/1910.08205v5}{arXiv:1910.08205v5}.
+
+\bibitem{GZ}
+P. Gao and L. Zhao, \emph{Moments and one level density of sextic Hecke $L$-functions}, Funct. Approx. Comment. Math. \textbf{70} (2024), no. 1, 7--28. \href{https://doi.org/10.7169/facm/2057}{doi:10.7169/facm/2057}.
+
+\bibitem{GL}
+L. Goldmakher and B. Louvel, \emph{A quadratic large sieve inequality over number fields}, Math. Proc. Cambridge Philos. Soc. \textbf{154} (2013), 193--212. \href{https://doi.org/10.1017/S0305004112000370}{doi:10.1017/S0305004112000370}.
+
+\bibitem{Hecke}
+E. Hecke, \emph{Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen, I, II}, Math. Z. \textbf{1} (1918), 357--376; \textbf{6} (1920), 11--51.
+
+\bibitem{HBQuadratic}
+D. R. Heath-Brown, \emph{A mean value estimate for real character sums}, Acta Arith. \textbf{72} (1995), 235--275.
+
+\bibitem{HBCubic}
+D. R. Heath-Brown, \emph{Kummer's conjecture for cubic Gauss sums}, Israel J. Math. \textbf{120} (2000), 97--124.
+
+\bibitem{HBP}
+D. R. Heath-Brown and S. J. Patterson, \emph{The distribution of Kummer sums at prime arguments}, J. Reine Angew. Math. \textbf{310} (1979), 111--130.
+
+\bibitem{Hinz}
+J. G. Hinz, \emph{Eine Erweiterung des nullstellenfreien Bereiches der Heckeschen Zetafunktion und Primideale in Idealklassen}, Acta Arith. \textbf{38} (1980), 209--254.
+
+\bibitem{Huxley}
+M. N. Huxley, \emph{The large sieve inequality for algebraic number fields}, Mathematika \textbf{15} (1968), 178--187.
+
+\bibitem{IK}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, American Mathematical Society Colloquium Publications 53, AMS, 2004.
+
+\bibitem{Khale}
+T. Khale, \emph{An explicit Vinogradov--Korobov zero-free region for Dirichlet $L$-functions}, Q. J. Math. \textbf{75} (2024), no. 1, 299--332. \href{https://doi.org/10.1093/qmath/haae010}{doi:10.1093/qmath/haae010}.
+
+\bibitem{KP}
+D. A. Kazhdan and S. J. Patterson, \emph{Metaplectic forms}, Publ. Math. IH\'ES \textbf{59} (1984), 35--142. \href{https://doi.org/10.1007/BF02698770}{doi:10.1007/BF02698770}.
+
+\bibitem{KPErratum}
+D. A. Kazhdan and S. J. Patterson, \emph{Corrections to ``Metaplectic forms''}, Publ. Math. IH\'ES \textbf{62} (1985), 203. \href{https://doi.org/10.1007/BF02698809}{doi:10.1007/BF02698809}.
+
+\bibitem{Korobov}
+N. M. Korobov, \emph{Estimates of trigonometric sums and their applications}, Uspekhi Mat. Nauk \textbf{13} (1958), no. 4(82), 185--192 (Russian).
+
+\bibitem{Kubota}
+T. Kubota, \emph{On Automorphic Functions and the Reciprocity Law in a Number Field}, Lectures in Mathematics, Kyoto University 2, Kinokuniya, Tokyo, 1969.
+
+\bibitem{Landau}
+E. Landau, \emph{Neuer Beweis des Primzahlsatzes und Beweis des Primidealsatzes}, Math. Ann. \textbf{56} (1903), 645--670.
+
+\bibitem{LO}
+J. C. Lagarias and A. M. Odlyzko, \emph{Effective versions of the Chebotarev density theorem}, in \emph{Algebraic Number Fields}, A. Fr\"ohlich (ed.), Academic Press, 1977, 409--464.
+
+\bibitem{Neukirch}
+J. Neukirch, \emph{Algebraic Number Theory}, translated by N. Schappacher, Grundlehren der mathematischen Wissenschaften 322, Springer, 1999.
+
+\bibitem{DLMF}
+F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical Functions}, Section 10.43, \href{https://dlmf.nist.gov/10.43.E19}{equation 10.43.19}.
+
+\bibitem{OpenAISeven}
+OpenAI, \emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\Re(s)>7/8$}, preprint, 30 September 2026. \href{https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026}{Version consulted: OpenAI mathematics repository}.
+
+\bibitem{OpenAIQRH}
+OpenAI, \emph{The Quasi-Riemann Hypothesis}, shorter proof of the $11/12$ region, 5 October 2026, \texttt{paper2.pdf}. \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf}{Version consulted: OpenAI mathematics repository}.
+
+\bibitem{OpenAIPrimitive}
+OpenAI, \emph{Primitive Roots for Every Admissible Integer Base}, preprint, 4 October 2026. \href{https://github.com/openai/math/blob/main/preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/primitive-roots-all-integer-bases.pdf}{OpenAI mathematics repository}.
+
+\bibitem{Patterson}
+S. J. Patterson, \emph{A cubic analogue of the theta series}, J. Reine Angew. Math. \textbf{296} (1977), 125--161.
+
+\bibitem{PlattTrudgian}
+D. J. Platt and T. S. Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull. Lond. Math. Soc. \textbf{53} (2021), no. 3, 792--797. \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+
+\bibitem{Sokolovskii}
+A. V. Sokolovski\u{\i}, \emph{A theorem on the zeros of Dedekind's zeta-function and the distance between ``neighbouring'' prime ideals}, Acta Arith. \textbf{13} (1968), 321--334 (Russian).
+
+\bibitem{Stark}
+H. M. Stark, \emph{Some effective cases of the Brauer--Siegel theorem}, Invent. Math. \textbf{23} (1974), 135--152.
+
+\bibitem{Tate}
+J. T. Tate, \emph{Fourier analysis in number fields and Hecke's zeta-functions}, Ph.D. thesis, Princeton University, 1950; reprinted in \emph{Algebraic Number Theory}, J. W. S. Cassels and A. Fr\"ohlich (eds.), Academic Press, 1967, 305--347.
+
+\bibitem{Vinogradov}
+I. M. Vinogradov, \emph{A new estimate of the function $\zeta(1+it)$}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{22} (1958), 161--164 (Russian).
+
+\bibitem{Weil}
+A. Weil, \emph{Basic Number Theory}, 3rd ed., Grundlehren der mathematischen Wissenschaften 144, Springer, 1974.
+
+\bibitem{WeilIndex}
+A. Weil, \emph{Sur certains groupes d'op\'erateurs unitaires}, Acta Math. \textbf{111} (1964), 143--211.
+
+\end{thebibliography}
+
+
+
+
+\end{document}

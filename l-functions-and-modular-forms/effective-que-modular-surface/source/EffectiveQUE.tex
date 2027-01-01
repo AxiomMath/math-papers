@@ -1,0 +1,896 @@
+\documentclass[12pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\flushbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\author{Axiom Math\\
+Lead Investigator:  Jesse Thorner}
+\title[Effective quantum unique ergodicity]{Effective quantum unique ergodicity for $\mathrm{PSL}_2(\mathbb{Z})\backslash\mathbb{H}$}
+\date{}
+\begin{document}
+%\begin{abstract}
+%We establish a logarithmic rate of convergence in quantum unique ergodicity for Hecke--Maa{\ss} cusp forms on the modular surface.
+%\end{abstract}
+\maketitle
+\section{Introduction}
+
+\subsection{Main results}
+
+Let $\HH$ be the upper half-plane, and put $\Gamma=\mathrm{PSL}_2(\Z)$. Write $X=\Gamma\backslash\HH$ for the modular surface.  The hyperbolic area measure on $X$ is $d\mu=y^{-2}dx\,dy$.  Note that $\mu(X)=\pi/3$.  The inner product on $L^2(X,d\mu)$ is
+\[
+ \langle f,g\rangle=\int_X f(z)\overline{g(z)}\,d\mu(z),\qquad z=x+iy.
+\]
+Write $C_c^\infty(X)$ for the space of smooth functions $\Psi\colon X\to\mathbb{C}$ with compact support. The nonnegative Laplace--Beltrami operator on $X$ is $\Delta=-y^2(\partial_x^2+\partial_y^2)$.  Fix an orthonormal basis $\mathcal{B}$ of the cuspidal subspace of $L^2(X,d\mu)$ consisting of Hecke--Maa{\ss} cusp forms. Throughout, $\phi$ denotes an element of $\mathcal{B}$. We write $\Delta\phi=(\tfrac14+t_\phi^2)\phi$ with $t_\phi>0$ \cite[Theorem~11.4]{Iwaniec}.
+
+If $\psi$ solves the free Schr\"odinger equation $i\partial_t\psi=\Delta\psi$ on $X$ with initial state $\phi$, then $\psi(t,z)=\exp(-it(1/4+t_\phi^2))\phi(z)$. Thus, $\phi$ represents a stationary state with probability density $|\phi(z)|^2$. If $\Psi\in C_c^\infty(X)$ is a real-valued position observable, then its expectation in that state is $\langle \Psi,|\phi|^2\rangle$. The arithmetic quantum unique ergodicity (AQUE) conjecture of Rudnick and Sarnak \cite{RS}, proved by Lindenstrauss and Soundararajan \cite{Lindenstrauss,SoundQUE}, states that if $\Psi\in C_c^\infty(X)$, then
+\begin{equation}\label{intro:diagonal}
+ \lim_{t_{\phi}\to\infty}\langle \Psi,|\phi|^2\rangle =\frac{\langle \Psi,1\rangle}{\langle 1,1\rangle}=\frac{3}{\pi}\langle \Psi,1\rangle.
+\end{equation}
+Thus, as $t_{\phi}\to\infty$, the probability measures $|\phi|^2\,d\mu$ converge weakly to $(3/\pi)\,d\mu$.  An effective rate of convergence in \eqref{intro:diagonal}, uniform in the observable $\Psi$, tells us how far the $L^2$ mass that an eigenstate $\phi$ of energy $\tfrac14+t_\phi^2$ assigns to an injective geodesic ball $B$ can deviate from the normalized hyperbolic area of $B$.  Bisain, Humphries, Mandelshtam, Walsh, and Wang \cite[Theorem~1.1]{BHMWW} prove that if the generalized Lindel{\"o}f hypothesis holds for certain $\mathrm{GL}_3$ and $\mathrm{GL}_2\times\mathrm{GL}_3$ $L$-functions, then
+\[
+\langle \Psi,|\phi|^2\rangle  =\frac{3}{\pi}\langle \Psi,1\rangle +O_{\Psi}(t_\phi^{-1/2+o(1)}).
+\]
+By the work in \cite[Theorem~1.2]{LS}, the exponent $-1/2$ cannot be lowered uniformly for all $\Psi$.
+
+For $M\ge1$, let $C_c^\infty(X,M)$ consist of the functions $\Psi\in C_c^\infty(X)$ whose lifts to $\HH$ satisfy
+\begin{equation}\label{intro:derivative-bound}
+ y^{a+b}|\partial_x^a\partial_y^b\Psi(x+iy)|\le M^{a+b}
+\end{equation}
+for all $x+iy\in\HH$ and all nonnegative integers $a,b$ with $a+b\le2$.  Our main result is the first unconditional rate of convergence in \eqref{intro:diagonal}.
+
+\begin{theorem}
+\label{intro:thm}
+If $\phi\in\mathcal{B}$, $M\ge1$, and $\Psi\in C_c^\infty(X,M)$, then
+\begin{equation}\label{intro:result}
+\langle \Psi,|\phi|^2\rangle
+=\frac{3}{\pi}\langle \Psi,1\rangle+O(M^2 
+ (\log t_\phi)^{-1/10^{41}}).
+\end{equation}
+\end{theorem}
+\begin{remark*}
+No attempt has been made to optimize the exponent of $\log t_{\phi}$.	
+\end{remark*}
+
+For holomorphic cuspidal Hecke eigenforms of even weight $k$ on $\mathrm{SL}_2(\Z)$, the analogous AQUE theorem is due to Holowinsky and Soundararajan \cite{HolHolo,HS,SoundWeak}. Wattanawanichkul \cite[Theorem~1.1]{Watt} obtained the rate $O(M^{(23-2\sqrt{3})/12}(\log k)^{-7/2+2\sqrt{3}+o(1)})$. Her proof uses the Ramanujan--Petersson bound for holomorphic forms.
+
+It follows from work of Young \cite[Proposition~1.5]{YoungThin} that if the same Lindel{\"o}f hypotheses hold, then the discrepancy over injective geodesic balls $B\subseteq X$ (see \cite{LS})
+\begin{equation}
+\label{eqn:LuoSarnakDiscrepancy}
+\sup_{B\subseteq X}\Big|\langle \mathbf{1}_B,|\phi|^2\rangle-\frac{3}{\pi}\mu(B)\Big|
+\end{equation}
+is $O(t_\phi^{-1/2+o(1)})$.  Theorem~\ref{intro:thm} unconditionally bounds this discrepancy.
+\begin{corollary}\label{intro:allballs}
+If $\phi\in\mathcal{B}$, then the discrepancy in \eqref{eqn:LuoSarnakDiscrepancy} is $O((\log t_\phi)^{-1/10^{42}})$.
+\end{corollary}
+\begin{proof}
+Set $M=(\log t_\phi)^{1/(3\cdot10^{41})}$. Proceeding as in \cite[\S5]{LS}, we obtain functions $\Psi_{-},\Psi_{+}\in C_{c}^{\infty}(X,M)$ such that $0\le\Psi_-\le\mathbf 1_B\le\Psi_+\le1$ with $\|\Psi_+-\Psi_-\|_1\ll M^{-1}$. Applying Theorem~\ref{intro:thm} to both functions with a fixed multiple of $M$, we bound the discrepancy by $O(M^{-1}+M^2(\log t_\phi)^{-1/10^{41}})$.
+\end{proof}
+
+\subsection{Notation and conventions} For $n\ge1$, let $\lambda_\phi(n)$ denote the eigenvalue of the normalized Hecke operator $T_n$ on $\phi$. We write $e(x)=\exp(2\pi i x)$. Our results concern $t_\phi\ge3$. In the proofs, we may take $t_\phi$ sufficiently large, with an absolute, effectively computable threshold.  If $\nu$ is a collection of parameters, then the implied constants in the asymptotic conventions $O_{\nu}(\cdot)$, $\ll_{\nu}$, $\asymp_{\nu}$, and $o_{\nu}(\cdot)$ depend in an effectively computable manner on $\nu$.  If $\nu$ is absent, then the implied constants are also absolute.  Throughout, $\varepsilon>0$ denotes an arbitrarily small constant that might vary from line to line.
+
+\subsection{Proof outline}
+Throughout this outline, we fix $\Psi\in C_c^\infty(X)$ satisfying $\langle\Psi,1\rangle=0$.
+
+Lemma~\ref{geo:seed} expresses $\Psi$ as a Poincar\'e series whose defining function has average zero in $x$ at each height $y$. After unfolding, we insert the Fourier expansion of $\phi$ and integrate in $x$. Since the average in $x$ is zero, the terms with equal indices vanish, leaving pairs of indices of the form $n,n+h$ with $h\ne0$.  Taking absolute values and estimating the Bessel integrals, we reduce the problem to a shifted convolution sum in the Hecke eigenvalues $\lambda_{\phi}(n)$ of $\phi$:
+{\small\begin{equation}
+\label{eqn:Holowinsky_intro}
+\langle \Psi,|\phi|^2\rangle\ll_\Psi
+ \frac{1}{L(1,\ad\phi)}
+ \sup_{N,h} S_{\phi}(N,h)
+ +\frac{1}{\log t_\phi},\qquad S_{\phi}(N,h):=\frac{1}{N}\sum_{\substack{N<n\le 2N\\ n+h>0}}
+ |\lambda_\phi(n)\lambda_\phi(n+h)|,
+\end{equation}}%
+where the supremum is over powers of two $N$ with $t_\phi^{1/4}\le N\le t_\phi^2$ and integers $h$ with $0<|h|\le (\log t_\phi)^2$. The factor of $L(1,\ad \phi)^{-1}$ arises from the $L^2$-normalization of $\phi$.
+
+Given a sieve parameter $z$, Holowinsky writes $n=ab$ and $n+h=cd$, where $a$ and $c$ are the largest divisors of $n$ and $n+h$, respectively, supported on primes $p\le z$. For fixed $a$ and $c$, he applies linear sieve weights to impose the conditions that $b$ and $d$ have no prime divisor $p\le z$ \cite[\S2]{HolSieve}. Holowinsky \cite[Theorem~1]{HolSieve} proved that if $\phi$ and $h\neq 0$ are fixed, then $S_{\phi}(N,h)\ll_{\phi,h}(\log N)^{-1/7}$. The dependence of the implied constant on $\phi$ prevents us from applying this estimate uniformly as $t_\phi\to\infty$. If $f$ is a holomorphic cuspidal Hecke eigenform of weight $k$, then the Ramanujan--Petersson bound implies the divisor bound $|\lambda_f(n)|\le d(n)$.  This enables Holowinsky to control the contribution of large prime factors uniformly in $k$ \cite{HolHolo}.  The corresponding divisor bound $|\lambda_{\phi}(n)|\leq d(n)$ would follow from the generalized Ramanujan conjecture, which remains open for Hecke--Maa{\ss} cusp forms $\phi$.
+
+For $N$ past a certain absolute constant, we take $\log z=o(\log N)$ in this factorization. We obtain uniformity in $\phi$ unconditionally by estimating the sixth moments of $|\lambda_\phi(b)|$ and $|\lambda_\phi(d)|$ as $n$ ranges over $(N,2N]$. Each prime divisor of $bd$ exceeds $z$, so these estimates follow from the sixth moment estimate in Lemma~\ref{ar:sixth} and the Kim--Sarnak bound $|\lambda_{\phi}(p^{\ell})|\leq (\ell+1)p^{7\ell/64}$ at prime powers from \eqref{pre:prime-power} and \eqref{pre:kim-sarnak}. Applying H\"older's inequality with exponents $(6,6,3/2)$, we obtain the weight $|\lambda_\phi(a)\lambda_\phi(c)|^{3/2}$. If $a$ and $c$ are fixed, then the additive large sieve bounds the number of $n$ in the resulting arithmetic progression that avoid the residue classes $0$ and $-h$ modulo every prime $p\le z$ satisfying $p\nmid 2ach$. Now, the sieve-theoretic bound in Proposition~\ref{ar:shift} relates \eqref{eqn:Holowinsky_intro} to a sum over primes $p\le z$ of $G(|\lambda_\phi(p)|^2)/p$, where $G(x)=x-\tfrac43 x^{3/4}+\tfrac13$. Bounding $G$ from below by a tangent line of slope $-\kappa$ and applying Lemma~\ref{ar:adjoint}, we obtain
+\begin{equation}
+\label{eqn:intro-holowinsky-final}
+\langle \Psi,|\phi|^2\rangle
+ \ll_\Psi L(1,\ad\phi)^\kappa
+ (\log t_\phi)^{2\kappa^2+o(1)},\qquad 0<\kappa\le 1/3.
+\end{equation}
+Therefore, if there exists a fixed $\eta>0$ such that $L(1,\ad\phi)\le (\log t_\phi)^{-\eta}$, then upon choosing $0<\kappa<\eta/2$, we obtain a logarithmic rate of convergence in AQUE.
+
+We note here that Holowinsky \cite[\S4.1]{HolSieve} uses sixth powers of Hecke eigenvalues at primes $p\le z$ to obtain a saving for a fixed form. Here, the primes $p>z$ enter through \eqref{ar:rough-moment}, which bounds the sixth moments of $|\lambda_\phi(b)|$ and $|\lambda_\phi(d)|$ by $(\log N)^{o(1)}$ uniformly in $\phi$. Using fourth moments in H\"older's inequality, we would obtain the exponent $2$ on $|\lambda_\phi(a)\lambda_\phi(c)|$. The resulting prime sum would cancel the contribution of $\log L(1,\ad\phi)$, giving no saving. Sixth moments leave the exponent $3/2$. If $x\ge0$ and $x\ne1$, then $G(x)>0$.
+
+%To obtain uniform results independent of the support of $\Psi$, we employ a smooth partition of unity in the cusp coordinate $y=\mathrm{Im}(z)$. On each region $y\asymp 2^j$ with $2^j\le\log t_\phi$, we apply the shifted sum estimate after unfolding.  By Soundararajan \cite[Proposition~2]{SoundQUE}, the $L^2$ mass of $\phi$ above $y=\log t_\phi$ is $O((\log t_\phi)^{-1/2+o(1)})$.
+
+For a complementary bound when $L(1,\ad\phi)$ is larger, we expand $\Psi$ in Hecke--Maa{\ss} cusp forms and unitary Eisenstein series.   In contrast with Holowinsky's sieve-theoretic ideas, this approach relates the rate of convergence in AQUE to bounds for $L$-functions of automorphic representations on the line $\mathrm{Re}(s)=1/2$.  In the most difficult case, we must consider, for a fixed $u\in\mathcal{B}$ distinct from $\phi$, the inner product $\langle u,|\phi|^2\rangle$.  Applying Watson's beautiful formula \cite{Watson} (see also Ichino \cite{Ichino}) and then Stirling's formula, we obtain
+\[
+\langle u,|\phi|^2\rangle
+ \ll_{u}
+ \frac{|L(\frac{1}{2},\ad\phi\times u)|^{1/2}}
+      {t_\phi^{1/2}L(1,\ad\phi)}.
+\]
+For the $\phi$ and $u$ under consideration, the numerator on the right-hand side is the central value of the standard $L$-function of a cuspidal automorphic representation of $\mathrm{GL}_6(\mathbb{A}_{\mathbb{Q}})$.
+
+The convexity bound $|L(\frac{1}{2},\ad\phi\times u)|\ll_{u}t_\phi$ barely fails to be of use.  Any {\it subconvexity bound} (i.e., the existence of a fixed $\delta>0$ such that $|L(\frac{1}{2},\ad\phi\times u)|\ll_{u}t_\phi^{1-\delta}$) would imply a polynomial rate of convergence in AQUE instead of a logarithmic rate.  The generalized Lindel{\"o}f hypothesis (a consequence of the generalized Riemann hypothesis) implies that if $\varepsilon>0$, then $|L(\frac{1}{2},\ad\phi\times u)|\ll_{u,\varepsilon}t_\phi^{\varepsilon}$.  For the $\phi$ and $u$ arising here, no subconvexity bound of the desired shape is known unconditionally.
+
+Soundararajan \cite{SoundWeak} proved that if $\phi$ satisfies the generalized Ramanujan conjecture, then
+\[
+|L(\tfrac{1}{2},\ad\phi\times u)|\ll_{u}t_\phi(\log t_{\phi})^{-1+o(1)},\qquad \langle \Psi,|\phi|^2\rangle
+\ll_{\Psi}
+L(1,\ad\phi)^{-1}(\log t_{\phi})^{-1/2+o(1)}.
+\]
+This {\it weak subconvexity bound} (saving only a power of $\log t_{\phi}$ instead of $t_{\phi}$) suffices to produce a logarithmic rate of convergence in AQUE when $L(1,\ad \phi)$ is large.  However, the generalized Ramanujan conjecture is not yet known in this setting (though it is for holomorphic AQUE).
+
+Later work of Soundararajan and Thorner \cite{ST} establishes weak subconvexity bounds for automorphic $L$-functions without any unproven hypotheses, though they save a much smaller power of the logarithm.  One can use their work to prove that
+\begin{equation}
+\label{eqn:intro_spectral}
+|L(\tfrac{1}{2},\ad\phi\times u)|\ll_{u} t_{\phi}(\log t_{\phi})^{-4/10^{20}},\qquad \langle \Psi,|\phi|^2\rangle \ll_{\Psi} L(1,\ad\phi)^{-1}(\log t_{\phi})^{-2/10^{20}}.
+\end{equation}
+
+Each of \eqref{eqn:intro-holowinsky-final} and \eqref{eqn:intro_spectral} implies a bound for $\langle\Psi,|\phi|^2\rangle$ that holds for all $\phi\in\mathcal{B}$, depending on the size of $L(1,\ad\phi)$.  As of now, the best known unconditional bounds are
+\[
+(\log t_{\phi})^{-1}\ll L(1,\ad\phi)\ll \exp((\log t_{\phi})^{1/4+o(1)}),
+\]
+which are too weak for us to conclude that either \eqref{eqn:intro-holowinsky-final} or \eqref{eqn:intro_spectral} alone suffices to establish effective AQUE for all $\phi$.  However, at least one of the two bounds always suffices.  Indeed, let $\eta=10^{-20}$. If $L(1,\ad\phi)\ge (\log t_\phi)^{-\eta}$, then $\langle \Psi,|\phi|^2\rangle\ll_\Psi (\log t_\phi)^{-\eta}$ by \eqref{eqn:intro_spectral}. If not, then we take $\kappa=\eta/4$ in \eqref{eqn:intro-holowinsky-final} and conclude that $\langle \Psi,|\phi|^2\rangle\ll_\Psi (\log t_\phi)^{-\eta^2/8+o(1)}$.
+
+\section{Automorphic forms and their $L$-functions}\label{sec:prelim}
+
+\subsection{Hecke eigenforms and their Fourier expansions}
+If $n$ is a positive integer, then the $n$-th normalized Hecke operator on $X$ is
+\[
+ (T_n f)(z)=\frac{1}{\sqrt n}\sum_{\substack{a,d\ge1\\ad=n}}\sum_{b=0}^{d-1}
+ f\Big(\frac{az+b}{d}\Big).
+\]
+If $\phi\in\mathcal B$, then $T_n\phi=\lambda_\phi(n)\phi$ and $\lambda_\phi(1)=1$. The Hecke operators are self-adjoint and hence have real eigenvalues. The identity
+\begin{equation}\label{pre:hecke}
+ \lambda_\phi(m)\lambda_\phi(n)=\sum_{d\mid(m,n)}\lambda_\phi(mn/d^2)
+\end{equation}
+implies that $\lambda_{\phi}(n)$ is a multiplicative function, and it determines the eigenvalues at prime powers. For the Hecke action and Fourier expansion, see \cite[\S8.5]{Iwaniec}.
+
+Define $\varpi_\phi\in\{0,1\}$ by the identity $\phi(-\bar z)=(-1)^{\varpi_\phi}\phi(z)$. If $2\rho$ denotes the coefficient of $\sqrt y\,K_{it_\phi}(2\pi y)e(x)$, then the Fourier expansion of $\phi$ is
+\begin{equation}\label{geo:expansion}
+ \phi(x+iy)=\sum_{n\in\Z\setminus\{0\}}\frac{\lambda_\phi(|n|)}{\sqrt{|n|}}U_0(ny)e(nx),
+ \qquad
+ U_0(v)=2\rho\,\operatorname{sgn}(v)^{\varpi_\phi}\sqrt{|v|}\,K_{it_{\phi}}(2\pi|v|).
+\end{equation}
+
+\subsection{Poincar\'e series and Eisenstein series}\label{pre:series}
+The stabilizer $\Gamma_\infty$ of $\infty$ in $\Gamma$ consists of the integer translations. Write $S=\Gamma_\infty\backslash\HH$, with fundamental domain $0\le x<1$, $y>0$. If $\beta\in C_c^\infty(S)$, then its Poincar\'e series is
+\[
+ (P\beta)(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}\beta(\gamma z).
+\]
+The sum is locally finite and defines a function in $C_c^\infty(X)$. For $F\in C_c^\infty(\HH)$, put $(P_\infty F)(z)=\sum_{n\in\Z}F(z+n)$, so that $(PP_\infty F)(z)=\sum_{\gamma\in\Gamma}F(\gamma z)$. If $f$ is a smooth function on $X$, then
+\begin{equation}\label{pre:unfold}
+ \langle P\beta,f\rangle
+ =\int_0^\infty\int_0^1 \beta(x+iy)\overline{f(x+iy)}\,dx\,\frac{dy}{y^2}.
+\end{equation}
+Write $\beta_{h}(y)=\int_0^1 \beta(x+iy)e(-hx)\,dx$ for $h\in\Z$. In particular, $\langle P\beta,1\rangle=\int_0^\infty \beta_{0}(y)\,dy/y^2$.  If $\beta$ depends only on $y$, then $P\beta$ is an incomplete Eisenstein series.  The number of translates contributing above height $Y$ satisfies
+\begin{equation}\label{pre:strip-cover}
+ \#\{\gamma\in\Gamma_\infty\backslash\Gamma:\mathrm{Im}(\gamma z)\ge Y\}
+ \ll 1+Y^{-1}\qquad (Y>0,\ z\in\HH).
+\end{equation}
+Indeed, take $z=x+iv$ in the standard fundamental domain, so $v\ge\sqrt{3}/2$. A primitive bottom row $(a,b)$ counted up to sign satisfies $|az+b|^2\le v/Y$. Besides the translation row, there are at most $(vY)^{-1/2}$ choices for $a>0$ and $1+2(v/Y)^{1/2}$ choices for $b$ for each $a$. See also \cite[remark after Lemma~3.1b]{HolHolo}.
+
+If $\mathrm{Re}(s)>1$, then the Poincar\'e series associated to $y^s$ converges absolutely and defines the Eisenstein series
+\[
+ E(z,s)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}\mathrm{Im}(\gamma z)^s.
+\]
+Its constant Fourier coefficient is
+\[
+ \int_0^1 E(x+iy,s)\,dx
+ = y^s+\frac{\sqrt{\pi}\,\Gamma(s-\tfrac12)\zeta(2s-1)}
+                   {\Gamma(s)\zeta(2s)}\,y^{1-s}.
+\]
+The series continues meromorphically to $\mathbb C$ and has a simple pole at $s=1$ with residue $3/\pi$. If $\mathrm{Re}(s)>1$, then the rapid decay of $\phi$ in the cusp justifies unfolding the Rankin--Selberg integral
+\begin{equation}\label{pre:eisenstein-unfold}
+ \langle E(\cdot,s),|\phi|^2\rangle
+ =\int_0^\infty y^{s-2}\int_0^1|\phi(x+iy)|^2\,dx\,dy .
+\end{equation}
+If $f\in C_c^\infty(X)$, then its spectral expansion in $L^2(X,d\mu)$ is
+\begin{equation}\label{pre:spectral}
+%\begin{aligned}
+ f(z)=\frac{3}{\pi}\langle f,1\rangle
+ +\sum_{u\in\mathcal B}\langle f,u\rangle u(z)+\frac{1}{4\pi}\int_{\R}
+ \langle f,E(\cdot,\tfrac12+it)\rangle E(z,\tfrac12+it)\,dt .
+%\end{aligned}
+\end{equation}
+For the constant term and the spectral expansion, see \cite[(3.24), (4.15), and (7.15)]{Iwaniec}.
+
+\subsection{Local parameters and Euler products for $\mathrm{GL}_2$}
+Let $\mathbb A_{\mathbb Q}$ be the adeles of $\mathbb Q$. The adelic lift of $\phi$ generates a unitary cuspidal automorphic representation $\pi_\phi=\bigotimes_v'\pi_{\phi,v}$ of $\mathrm{GL}_2(\mathbb A_{\mathbb Q})$ with trivial central character. %At each prime $p$, level one means that $\pi_{\phi,p}$ has a nonzero $\mathrm{GL}_2(\Z_p)$-fixed vector.
+We write $\pi_{\phi,p}$ when $v$ is a non-archimedean place corresponding to a prime $p$.  If $p$ is prime, then the Satake parameters of $\pi_{\phi,p}$ are the two roots, counted with multiplicity, of
+\begin{equation}\label{pre:satake-polynomial}
+Z^2-\lambda_\phi(p)Z+1=0.
+\end{equation}
+Denote them by $\alpha_{1,\phi}(p)$ and $\alpha_{2,\phi}(p)$. Their product is one.  If $\mathrm{Re}(s)>1$, then the standard $L$-function $L(s,\phi)$ is given by an absolutely convergent Dirichlet series and Euler product:
+\[
+ L(s,\phi)=\sum_{n\ge1}\frac{\lambda_\phi(n)}{n^s}
+ =\prod_p\frac{1}{(1-\alpha_{1,\phi}(p) p^{-s})(1-\alpha_{2,\phi}(p)p^{-s})}.
+\]
+Comparing coefficients at prime powers $p^j$, we obtain
+\begin{equation}\label{pre:prime-power}
+ \lambda_\phi(p^j)=\sum_{k=0}^j\alpha_{1,\phi}(p)^{j-k}\alpha_{2,\phi}(p)^k.
+\end{equation}
+Kim and Sarnak \cite[Appendix~2]{Kim} proved that if $\phi\in\mathcal B$ and $p$ is prime, then
+\begin{equation}\label{pre:kim-sarnak}
+ \max\{|\alpha_{1,\phi}(p)|,|\alpha_{2,\phi}(p)|\}\le p^{7/64}.
+\end{equation} We use $\phi$ and $\pi_\phi$ interchangeably in subscripts and arguments of $L$-functions.
+
+\subsection{Automorphic representations of $\mathrm{GL}_m$}
+For $m\ge1$, let $\mathfrak{F}_m$ denote the set of cuspidal automorphic representations of $\mathrm{GL}_m(\mathbb A_{\mathbb Q})$ with unitary central character. Let $\pi=\bigotimes_v'\pi_v\in\mathfrak{F}_m$ be of level $1$. Thus, $\pi_p$ is unramified at each prime $p$ and has a $\mathrm{GL}_m(\Z_p)$-fixed line. The action of the local Hecke algebra on this line determines a semisimple conjugacy class in $\mathrm{GL}_m(\mathbb C)$. Its eigenvalues $\alpha_{1,\pi}(p),\ldots,\alpha_{m,\pi}(p)$, counted with multiplicity, are the Satake parameters of $\pi_p$. The contragredient $\widetilde\pi$ has parameters $\alpha_{j,\pi}(p)^{-1}$, which by unitarity form the same multiset as the complex conjugates $\overline{\alpha_{j,\pi}(p)}$. For the associated local $L$-factors, we follow Soundararajan and Thorner \cite[\S2]{ST}.
+
+\subsection{Standard $L$-functions of $\mathrm{GL}_m$}
+If $\mathrm{Re}(s)>1$, then the standard $L$-function of $\pi$ is given by an absolutely convergent Dirichlet series and Euler product:
+\[
+ L(s,\pi)=\sum_{n\ge1}\frac{\lambda_\pi(n)}{n^s}
+ =\prod_p\prod_{j=1}^m \frac{1}{1-\alpha_{j,\pi}(p)p^{-s}}.
+\]
+In particular, $\lambda_\pi(p)=\sum_{j=1}^m\alpha_{j,\pi}(p)$. Since $\pi$ is unramified at every finite prime, its arithmetic conductor is one. Writing $\mu_{\pi}(1),\dots,\mu_{\pi}(m)$ for its archimedean parameters, we have
+\[
+ \Lambda(s,\pi)=L(s,\pi)\prod_{j=1}^m\Gamma_{\mathbb R}(s+\mu_{\pi}(j)),
+ \qquad \Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2).
+\]
+The functional equation relates $\Lambda(s,\pi)$ to $\Lambda(1-s,\widetilde\pi)$. If $\pi=\pi_\phi$, then its two shifts are $\varpi_\phi\pm it_\phi$. We define the analytic conductor at $s=\tfrac12+it$ by
+\[
+ \mathfrak C_{\pi}(t)=\prod_{j=1}^m(3+|it+\mu_{\pi}(j)|),
+ \qquad \mathfrak C_{\pi}=\mathfrak C_{\pi}(0).
+\]
+
+\subsection{Rankin--Selberg $L$-functions}
+Let $\pi'\in\mathfrak{F}_{m'}$ be of level $1$, with parameters $\alpha_{j',\pi'}(p)$ at $p$. If $\mathrm{Re}(s)>1$, then $L(s,\pi\times\pi')$ has the Euler product \cite[(2.3)]{ST}
+\[
+ L(s,\pi\times\pi')=\prod_p\prod_{j=1}^m\prod_{j'=1}^{m'}
+ \frac{1}{1-\alpha_{j,\pi}(p)\alpha_{j',\pi'}(p)p^{-s}}.
+\]
+The function $L(s,\pi\times\widetilde\pi)$ has a simple pole at $s=1$. Taking the logarithmic derivative of its Euler product, we obtain
+\begin{equation}\label{pre:rs-log}
+ -\frac{L'}{L}(s,\pi\times\widetilde\pi) =\sum_{p}\sum_{r\ge1}\Big|\sum_{j=1}^m\alpha_{j,\pi}(p)^r\Big|^2 \frac{\log p}{p^{rs}}.
+\end{equation}
+Thus, each coefficient is nonnegative.
+
+\subsection{Symmetric powers}\label{pre:sym}
+A finite-order self-twist of a level-one representation over $\mathbb Q$ must be unramified at every finite prime and hence trivial. In particular, $\pi_\phi$ is non-dihedral. Since $\phi$ has trivial central character, its adjoint is $\Sym^2\phi$, which is cuspidal by Gelbart and Jacquet \cite[Theorem~9.3]{GJ}. The symmetric cube $\Sym^3\phi$ is cuspidal by Kim and Shahidi \cite[Theorem~B]{KSCube}, since the tetrahedral exception requires a nontrivial cubic self-twist of $\ad\phi$ \cite[Theorem~A and the discussion preceding it]{RW}.
+
+If $j\in\{2,3\}$ and $p$ is prime, then the diagonal matrix with entries $\alpha_{1,\phi}(p),\alpha_{2,\phi}(p)$ acts on the monomials $X^{j-k}Y^k$ of degree $j$ with eigenvalues $\alpha_{1,\phi}(p)^{j-2k}$ for $0\le k\le j$. These are the Satake parameters of the lift. If $\mathrm{Re}(s)>1$, then its standard $L$-function is
+\[
+ L(s,\Sym^j\phi)=\prod_p\prod_{k=0}^j\frac{1}{1-\alpha_{1,\phi}(p)^{j-2k}p^{-s}}.
+\]
+The coefficient at $p$ is the sum of these parameters, namely $\lambda_\phi(p^j)$.
+
+The local parameters of $\pi_\phi\times\widetilde\pi_\phi$ at $p$ are $\alpha_{1,\phi}(p)^2,1,1,\alpha_{2,\phi}(p)^2$. If $\mathrm{Re}(s)>1$, then comparison of Euler factors using \eqref{pre:prime-power} gives
+\begin{equation}\label{pre:hecke-squares}
+ \sum_{n\ge1}\frac{|\lambda_\phi(n)|^2}{n^s}
+ =\frac{L(s,\phi\times\widetilde\phi)}{\zeta(2s)}
+ =\frac{\zeta(s)L(s,\ad\phi)}{\zeta(2s)}.
+\end{equation}
+The archimedean parameters of $\ad\phi$ are $0,\pm2it_\phi$.
+
+If $\Pi=\Sym^3\phi$, then the term with $r=1$ in \eqref{pre:rs-log} has coefficient $|\lambda_\phi(p^3)|^2\log p$. By the Hecke relation \eqref{pre:hecke}, we have $\lambda_\phi(p^3)=\lambda_\phi(p)^3-2\lambda_\phi(p)$. Thus, if $|\lambda_\phi(p)|\ge2$, then $2|\lambda_\phi(p^3)|\ge |\lambda_\phi(p)|^3$. The bound $|\lambda_\phi(p)|^6<64$ holds for the remaining primes.  Therefore, in all cases, we conclude that
+\begin{equation}\label{pre:sixth-comparison}
+ |\lambda_\phi(p)|^6\ll 1+|\lambda_\phi(p^3)|^2.
+\end{equation}
+We use this inequality in Lemma~\ref{ar:sixth}.
+
+\subsection{Bounds for $L$-functions}\label{pre:bounds}
+
+For $\Pi\in\mathfrak{F}_m$ and $t\in\mathbb{R}$, let $\mathfrak C_\Pi(t)$ denote the analytic conductor at $\tfrac12+it$, including the arithmetic conductor at arbitrary level. Applying the weak subconvexity bound of Soundararajan and Thorner \cite[Corollary~2.7]{ST} to the unitary twist by $|\cdot|^{it}$, we obtain
+\begin{equation}\label{intro:st}
+ |L(\tfrac12+it,\Pi)|\ll_m
+ \frac{\mathfrak C_{\Pi}(t)^{1/4}}{(\log\mathfrak C_{\Pi}(t))^{\delta_m}},\qquad
+ \delta_m=\frac{1}{10^{17}m^3}.
+\end{equation}
+
+\begin{lemma}\label{sp:conductors}
+If $t\in\R$, then the analytic conductor of $\ad\pi_\phi$ at $\tfrac12+it$ is
+\[
+ \mathfrak C_3=\mathfrak C_{\ad\pi_\phi}(t)=(3+|t|)(3+|t+2t_\phi|)(3+|t-2t_\phi|).
+\]
+If $u\in\mathcal B$ has spectral parameter $t_u=t$, then $\mathfrak C_6=\mathfrak C_{\ad\pi_\phi\times\pi_u}\asymp\mathfrak C_3^2$. In particular,
+\begin{equation}\label{sp:conductor-bounds}
+ t_\phi^2 \ll \mathfrak C_3\ll t_\phi^2(3+|t|)^3,\qquad t_\phi^4 \ll \mathfrak C_6\ll t_\phi^4(3+|t|)^6.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both real inducing characters for $\phi$ have the same sign parity, so that
+the adjoint has shifts $0,\pm2it_{\phi}$, all with even parity. Twisting adds
+$it$. A Maa{\ss} cusp form $u$ adds $\varpi_u\pm it$ to each adjoint shift,
+where $\varpi_u\in\{0,1\}$ is the parity of $u$.
+These are the gamma factors immediately preceding
+\cite[(36)]{BHMWW}; the relevant transition is at $|t|=2t_{\phi}$. For the upper bound on $\mathfrak C_6$, we apply \cite[Lemma~A.1]{WattMetric} in the form $\mathfrak C_6\ll\mathfrak C_{\ad\pi_\phi}^{2}\mathfrak C_{\pi_u}^{3}$. The upper bound for $\mathfrak C_3$ follows from $3+|t\pm2t_\phi|\le(3+2t_\phi)(3+|t|)$. For the lower bound on $\mathfrak C_3$, we may take $t\ge0$ by symmetry and use $(3+t)(3+|t-2t_\phi|)\ge3+2t_\phi$.
+\end{proof}
+
+\begin{lemma}\label{pre:weak-subconvexity}
+Let $\phi\in\mathcal{B}$, and use the conductors of Lemma~\ref{sp:conductors}. If $t\in\R$, then
+\begin{equation}\label{pre:weak-three}
+ |L(\tfrac12+it,\ad\phi)|\ll
+ \frac{t_\phi^{1/2}(1+|t|)^{3/4}}{(\log t_\phi)^{\delta_3}}.
+\end{equation}
+If $u\in\mathcal{B}$, then
+\begin{equation}\label{pre:weak-cuspidal}
+ \begin{aligned}
+ |L(\tfrac12,u)| \ll \frac{(1+t_u)^{1/2}}{(\log(1+t_u))^{\delta_2}},\qquad |L(\tfrac12,\ad\phi\times u)|\ll \frac{t_\phi (1+t_u)^{3/2}}{(\log t_\phi)^{\delta_6}}.
+ \end{aligned}
+\end{equation}
+The exponents are given by \eqref{intro:st}.
+\end{lemma}
+\begin{proof}
+Apply \eqref{intro:st} to $\ad\phi$ at $\tfrac12+it$ and to $u$ at $\tfrac12$, using $\mathfrak C_{\pi_u}\asymp(1+t_u)^2$. By \eqref{pre:kim-sarnak}, each of the six Satake parameters of $\ad\phi\times u$ at $p$ has absolute value at most $p^{21/64}$. Thus, $|L(\tfrac32,\ad\phi\times u)|\le\zeta(75/64)^6$. The Rankin--Selberg bound of Soundararajan and Thorner \cite[Corollary~2.7, with Example~3]{ST} now applies with degrees $3$ and $2$, giving the exponent $\delta_6$. The bounds in terms of $t_\phi$, $t$, and $t_u$ follow from \eqref{sp:conductor-bounds}.
+\end{proof}
+%For fixed $\phi_0\in\mathcal B$, \eqref{pre:weak-cuspidal} gives $|L(\tfrac12,\ad\phi\times\phi_0)|\ll_{\phi_0}t_\phi/(\log t_\phi)^{\delta_6}$.
+
+Let $u\in\mathcal B$ and $t\in\R$. The adjoint lower bounds of Goldfeld--Hoffstein--Lieman \cite{GHL}, in the forms stated in \cite[(32)--(33)]{BHMWW}, and the degree-two bound in \eqref{pre:weak-cuspidal} of Lemma~\ref{pre:weak-subconvexity} imply the first line of
+\begin{equation}\label{sp:aux}
+ \begin{aligned}
+ L(1,\ad u)^{-1}&\ll\log(3+t_u), & |L(\tfrac12,u)|&\ll (1+t_u)^{1/2},\\
+ |\zeta(\tfrac12+it)|&\ll (|t|+1)^{1/4}, & |\zeta(1+2it)^{-1}|&\ll\log(|t|+1).
+ \end{aligned}
+\end{equation}
+
+\subsubsection{Bounds near $s=1$.}
+If $\pi\in\mathfrak{F}_m$ and $0<\eta\le1$, then it follows from \cite[Lemma~2.3]{ST} that
+\begin{equation}\label{pre:log-derivative}
+ 0\le -\frac{L'}{L}(1+\eta,\pi\times\widetilde\pi)
+ \le \frac{1}{\eta}+\frac12\log\mathfrak C_{\pi\times\widetilde\pi}+O_m(1).
+\end{equation}
+We apply this with $\pi=\phi$ and $\pi=\Sym^3\phi$.
+
+\begin{lemma}\label{ar:adjoint}
+If $Y\ge3$ and $\log Y\ge (\log t_\phi)/6$, then
+\begin{equation}\label{ar:lower}
+ L(1,\ad\phi)\asymp \exp\Big(\sum_{p\le Y}\frac{|\lambda_\phi(p)|^2-1}{p}\Big).
+\end{equation}
+In particular, $L(1,\ad\phi)\gg 1/\log t_\phi$.
+\end{lemma}
+\begin{proof}
+Put $\eta=1/\log Y$, so that $\log t_\phi\le6/\eta$. If $1\le\sigma\le1+\eta$, then the Hadamard formula \cite[(3.9)]{WattMetric} and Stirling's formula imply
+\[
+ \frac{L'}{L}(\sigma,\ad\phi)
+ =\sum_\rho \mathrm{Re}\Big(\frac{1}{\sigma-\rho}\Big)+O(\log t_\phi),
+\]
+where $\rho=\beta+i\gamma$ runs over the nontrivial zeros of $L(s,\ad\phi)$. At $\sigma=1+\eta$, the sum is $O(1/\eta)$, since \eqref{pre:hecke-squares} and \eqref{pre:rs-log} imply $(L'/L)(1+\eta,\ad\phi)\le-(\zeta'/\zeta)(1+\eta)\ll1/\eta$. By \cite[Theorem~1.1]{WattMetric} and \cite{GHL}, $|\sigma-\rho|\ge|1-\rho|\gg1/\log t_\phi\gg\eta$. Thus, $|1+\eta-\rho|\ll|\sigma-\rho|$, so
+\[
+ 0\le\frac{\sigma-\beta}{|\sigma-\rho|^2}
+ \ll\frac{1+\eta-\beta}{|1+\eta-\rho|^2}.
+\]
+The sum over $\rho$ is therefore $O(1/\eta)$ throughout $[1,1+\eta]$. Integrating the logarithmic derivative over this interval, we obtain $\log L(1,\ad\phi)=\log L(1+\eta,\ad\phi)+O(1)$.
+
+In the logarithm of the Euler product at $1+\eta$, the prime powers $p^r$ with $r\ge2$ contribute $\ll\sum_p p^{-2(1-14/64)}\ll1$ by \eqref{pre:kim-sarnak}. The prime coefficient is $\lambda_\phi(p^2)=|\lambda_\phi(p)|^2-1$. Since $|\mathbf 1_{p\le Y}-p^{-\eta}|\ll\eta p^{-\eta}\log p$, the error in replacing the prime sum by the one in \eqref{ar:lower} is
+\[
+ \ll \eta\sum_p (1+|\lambda_\phi(p)|^2)\frac{\log p}{p^{1+\eta}}\ll1
+\]
+by \eqref{pre:rs-log} and \eqref{pre:log-derivative}, since $\mathfrak C_{\phi\times\widetilde\phi}\asymp t_\phi^2$ and $-(\zeta'/\zeta)(1+\eta)\ll1/\eta$. This proves \eqref{ar:lower}. Taking $Y=t_\phi$ and using $|\lambda_\phi(p)|^2-1\ge-1$, we obtain the lower bound by Mertens' theorem.
+\end{proof}
+
+\section{A new bound for shifted convolution sums}\label{ar:section}
+
+We shall use dyadic intervals and nonzero shifts in the range
+\begin{equation}\label{ar:range}
+ t_{\phi}^{1/5}\le N\le t_{\phi}^3,\qquad 1\le |h|\le(\log N)^3,\quad h\in\Z .
+\end{equation}
+Thus, $\log N\asymp \log t_{\phi}$ throughout.
+
+\subsection{Estimates at primes}
+
+\begin{lemma}\label{ar:sixth}
+If $N$ lies in the range \eqref{ar:range}, then
+\begin{equation}\label{ar:moment}
+ \sum_{p\leq3N}(1+|\lambda_\phi(p)|^6)\frac{\log p}{p}\ll\log N.
+\end{equation}
+If $M_p=\max\{|\alpha_{1,\phi}(p)|,|\alpha_{2,\phi}(p)|\}$ and $j\geq1$, then
+\begin{equation}\label{ar:local}
+ |\lambda_\phi(p^j)|\leq(j+1)M_p^j,\qquad
+ M_p\leq\min\{p^{7/64},\max(1,|\lambda_\phi(p)|)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bound $|\lambda_\phi(p^j)|\leq (j+1)M_p^j$ follows from \eqref{pre:prime-power}.
+If $M_p>1$, then the roots of \eqref{pre:satake-polynomial} are real and of the same sign, so
+$M_p\leq |\lambda_\phi(p)|$.  The bound $M_p\leq p^{7/64}$ is simply \eqref{pre:kim-sarnak}.
+
+Recall that $\Pi=\Sym^3\phi$ is cuspidal. Its archimedean parameters are $\varpi_\phi\pm it_\phi$ and $\varpi_\phi\pm3it_\phi$, with $\varpi_\phi$ as in \eqref{geo:expansion}.  Since $\Pi$ is self-dual of degree four, we deduce from \cite[Lemma~A.1]{WattMetric} that $\mathfrak C_{\Pi\times\widetilde\Pi}\ll \mathfrak C_\Pi^{8}$, whence $\log \mathfrak C_{\Pi\times\widetilde\Pi}\ll\log t_\phi$.
+Applying \eqref{pre:log-derivative} with $\eta=1/\log N$ and retaining the terms with $r=1$ and $p\le3N$ in \eqref{pre:rs-log}, we obtain
+\[
+ \sum_{p\le3N}|\lambda_\phi(p^3)|^2\frac{\log p}{p}\ll \log N+\log t_{\phi},
+\]
+since $p^{1/\log N}\ll1$ in this range. Combining \eqref{pre:sixth-comparison} with Mertens' bound
+$\sum_{p\leq y}(\log p)/p\ll\log y$, we obtain \eqref{ar:moment}, since $\log t_{\phi}\ll\log N$. At a smaller cutoff $z$, the same argument bounds the sum by $O(\log z+\log t_{\phi})$.
+\end{proof}
+
+Since $|\lambda_\phi(p)|^2-1\ge-1$, we can apply \eqref{ar:lower} at $N$.  If $2\le z\le N$ and $\log N\ge (\log t_{\phi})/6$, then
+\begin{equation}\label{ar:shorten}
+ \sum_{p\leq z}\frac{|\lambda_\phi(p)|^2-1}{p}
+ \leq \log L(1,\ad \phi)+\sum_{z<p\leq N}\frac1p+O(1).
+\end{equation}
+
+\subsection{The shifted sum}
+
+Put
+\begin{equation}\label{ar:parameters}
+ J=\log\log N,\quad R=\frac{128J}{\log J},\quad z=N^{1/R}.
+\end{equation}
+In particular, $J>e$, $2<z<N^{1/8}$, and $(\log N)^3<N/2$ throughout \eqref{ar:range}. Following Holowinsky \cite[\S2.1]{HolSieve}, write $m=a(m)b(m)$, where $a(m)$ is the largest divisor of $m$ whose prime factors are at most $z$. If $N<n\leq2N$, then $n$ and $n+h$ both lie in $[1,3N]$.  Call such an $n$ good if both smooth parts are at most $N^{1/8}$, and bad otherwise.
+
+\begin{lemma}
+\label{ar:rough}
+If $N$ and $h$ satisfy \eqref{ar:range} and $J,R,z$ are as in \eqref{ar:parameters}, then
+\begin{align}
+ \frac1{NL(1,\ad \phi)}\sum_{\substack{N<n\le 2N\\ n\ {\rm bad}}} |\lambda_\phi(n)\lambda_\phi(n+h)|&\leq e^{-2J},\label{ar:bad}\\
+ \frac1N\sum_{1\le m\le 3N} |\lambda_\phi(b(m))|^6&\leq \exp(O(R)).\label{ar:rough-moment}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+\tau=\frac{\log R}{2\log z},\qquad M_N(t)=\frac{1}{3N}\sum_{1\le m\le 3N} |\lambda_\phi(m)|^2 a(m)^t.
+\]
+For $t=0,\tau$, use
+$1\leq3N/m$ on this sum, and extend the resulting positive series to all
+integers supported on primes $p\leq3N$.  The multiplicativity of Hecke eigenvalues ensured by \eqref{pre:hecke} implies that
+\[
+ M_N(t)\leq\prod_{p\leq3N}\Big(1+\sum_{j\geq1}
+       \frac{|\lambda_\phi(p^j)|^2}{p^{j(1-t\mathbf{1}_{p\leq z})}}\Big).
+\]
+In the logarithm of this product, the terms with $j\ge2$ contribute $O(1)$. Indeed, if  $t_{\phi}$ is large enough, then $t\le1/8$.  Therefore, we obtain the bound
+\[
+\sum_{p\ {\rm prime}}\sum_{j\geq2}\frac{(j+1)^2}{p^{21j/32}}\ll 1
+\]
+via \eqref{ar:local} and \eqref{pre:kim-sarnak}.
+By \eqref{ar:lower} and Mertens' theorem, we find that
+\[
+\sum_{p\leq N}\frac{|\lambda_\phi(p)|^2}{p}\leq\log L(1,\ad \phi)+J+O(1).
+\]
+In light of \eqref{ar:moment} and the bound 
+$|\lambda_\phi(p)|^2\leq1+|\lambda_\phi(p)|^6$, the contribution from the $p\in(N,3N]$ is $O(1)$.  If $p\leq z$, then the bound 
+$p^\tau-1\le(\sqrt{R}-1)(\log p)/\log z$ follows by convexity.  Applying H\"older's inequality and then using \eqref{ar:moment} and Mertens' theorem, we obtain
+\[
+ \sum_{p\leq z} |\lambda_\phi(p)|^2\frac{\log p}{p}
+ \ll(\log N)^{1/3}(\log z)^{2/3}=R^{1/3}\log z.
+\]
+It follows that $M_N(0)\ll L(1,\ad \phi) e^J$ and $M_N(\tau)\ll L(1,\ad \phi)\exp(J+O(R^{5/6}))$.
+By the definition of $M_N$, the bounds
+\[
+ \sum_{\substack{N<n\le 2N\\a(n)>N^{1/8}}}|\lambda_\phi(n)|^2\le 3N^{1-\tau/8}M_N(\tau),
+ \qquad
+ \sum_{N<n\le 2N}|\lambda_\phi(n+h)|^2\le 3NM_N(0)
+\]
+hold.  By the Cauchy--Schwarz inequality, the contribution from these $n$ is bounded by $3N^{1-\tau/16}(M_N(\tau)M_N(0))^{1/2}$. If $a(n+h)>N^{1/8}$, then we obtain the same bound by interchanging $n$ and $n+h$. After division by $NL(1,\ad \phi)$, the two contributions sum to at most
+\[
+ \exp(J-(R\log R)/32+O(1+R^{5/6}))\leq e^{-2J},
+\]
+since $(R\log R)/J\to 128$ and $R^{5/6}=o(J)$.
+
+Since $b\mid m$ whenever $b(m)=b$, at most $\lfloor3N/b\rfloor$ integers $1\le m\le3N$ have rough part $b$. Grouping the sum on the left of \eqref{ar:rough-moment} by $b(m)$ therefore bounds that normalized sixth moment by
+\[
+ 3\sum_{\substack{1\le b\le 3N\\p\mid b\,\Rightarrow\,p>z}}\frac{|\lambda_\phi(b)|^6}{b}
+ \leq3\prod_{z<p\leq3N}\Big(1+\sum_{j\geq1}\frac{|\lambda_\phi(p^j)|^6}{p^j}\Big).
+\]
+By \eqref{pre:kim-sarnak} and \eqref{ar:local}, we have that $M_p^6\leq1+|\lambda_\phi(p)|^6$ and
+$M_p^6/p\leq p^{-11/32}\leq2^{-11/32}$.  It follows that
+\[
+ \sum_{j\geq1}\frac{|\lambda_\phi(p^j)|^6}{p^j}
+ \leq\frac{1+|\lambda_\phi(p)|^6}{p}\sum_{j\geq1}(j+1)^6 2^{-11(j-1)/32}\ll \frac{1+|\lambda_\phi(p)|^6}{p}.
+\]
+The logarithm of the product is $O(\log N/\log z)=O(R)$ by
+\eqref{ar:moment}.  
+\end{proof}
+
+\begin{lemma}
+\label{ar:progression}
+Let $a,c\leq N^{1/8}$ be $z$-smooth positive integers, and write $[a,c]$ for their least common multiple.
+Let $C_z(a,c)$ count the integers $N<n\leq2N$ with $a(n)=a$ and $a(n+h)=c$.
+If $(a,c)\nmid h$, then $C_z(a,c)=0$. If $(a,c)\mid h$, then
+\begin{equation}\label{ar:count}
+ C_z(a,c)\ll \frac N{[a,c]}
+       \prod_{\substack{p\leq z\\p\nmid 2ach}}(1-2/p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The congruences $a\mid n$ and $c\mid n+h$ are compatible precisely when $(a,c)\mid h$.
+Their solutions then have the form $n=n_0+[a,c]m$, with $m$ in an interval of length $V=N/[a,c]\ge N^{3/4}$.
+If $p\in\mathcal P:=\{p\le z:p\nmid 2ach\}$, then the condition $p\nmid n(n+h)$ excludes two distinct residue classes of $m$.
+
+Let $w$ be the multiplicative function supported on squarefree products of primes in $\mathcal P$, with $w(p)=2/(p-2)$ for $p\in\mathcal P$.  Applying the large sieve in the form of \cite[Theorem~7.14]{IK}, as in Holowinsky \cite[\S4.3]{HolHolo}, we find that if $Q=\lfloor\sqrt V\rfloor$, then
+\[
+C_z(a,c)\ll \frac{V}{\sum_{1\le q\le Q}w(q)}.
+\]
+If $W=\prod_{p\in\mathcal P}(1+w(p))$, then
+\[
+ \sum_{q>Q}w(q)\le\frac{1}{\log Q}\sum_{q\ge1} w(q)\log q
+ =\frac{W}{\log Q}\sum_{p\in\mathcal P}\frac{2\log p}{p}
+ \ll W\frac{\log z}{\log Q}.
+\]
+Since $(\log z)/\log Q\ll 1/R$, the denominator is at least $W/2$ for sufficiently large $N$, in which case \eqref{ar:count} follows.
+\end{proof}
+
+\begin{proposition}
+\label{ar:shift}
+Define $G(x)=x-\tfrac43 x^{3/4}+\tfrac13$ for $x\geq 0$.  Let $J,z$ be as in \eqref{ar:parameters}. If $N,h$ are as in \eqref{ar:range}, then
+\begin{equation}\label{ar:shifted-bound}
+ \frac1{NL(1,\ad \phi)}\sum_{N<n\le2N}|\lambda_\phi(n)\lambda_\phi(n+h)|\leq
+ \exp\Big(-\sum_{p\leq z}\frac{G(|\lambda_\phi(p)|^2)}p
+              +O\Big(\frac J{\log J}\Big)\Big)+e^{-2J}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{pre:hecke}, H\"older's inequality with exponents $(3/2,6,6)$, and \eqref{ar:rough-moment}, the good indices contribute $\ll N\exp(O(R))D^{2/3}$, where
+\[
+ D=\frac1N\sum_{\substack{N<n\le 2N\\ n\ {\rm good}}} |\lambda_\phi(a(n))|^{3/2} |\lambda_\phi(a(n+h))|^{3/2}
+   =\frac1N\sum_{\substack{1\le a,c\le N^{1/8}\\a,c\ \text{$z$-smooth}}} |\lambda_\phi(a)|^{3/2} |\lambda_\phi(c)|^{3/2} C_z(a,c).
+\]
+(The second sum groups the indices by their smooth parts.) Apply \eqref{ar:count}, and extend the sum to all $z$-smooth pairs with $(a,c)\mid h$. If $p$ is a prime with $p\le z$ and $p\nmid2h$, then at most one of $a$ and $c$ is divisible by $p$.  Therefore, the Euler factor is
+\[
+ 1-\frac2p+2\sum_{j\geq1}\frac{|\lambda_\phi(p^j)|^{3/2}}{p^j}
+ =1+\frac{2(|\lambda_\phi(p)|^{3/2}-1)}p+O(p^{-107/64}).
+\]
+Indeed, \eqref{pre:prime-power} and \eqref{pre:kim-sarnak} imply that
+\[
+\sum_{j\ge2}\frac{|\lambda_\phi(p^j)|^{3/2}}{p^j}\le \sum_{j\ge2}(j+1)^{3/2}p^{-107j/128}\ll p^{-107/64}.
+\]
+For $p\le z$ dividing $2h$, let $v_p$ denote the $p$-adic valuation, and write $j=v_p(a)$ and $k=v_p(c)$. The condition $(a,c)\mid h$ requires $\min(j,k)\le v_p(h)$. Since the summands are nonnegative, we obtain an upper bound by summing over all $j,k\ge0$. If $m$ is a positive integer, then there are $2m+1$ ordered pairs with $\max(j,k)=m$, and each satisfies $v_p([a,c])=m$. By \eqref{pre:prime-power} and \eqref{pre:kim-sarnak}, their total contribution to the local factor is at most $(2m+1)(m+1)^{3}p^{-43m/64}$.  Thus, this factor is $1+O(p^{-43/64})$.
+
+Inserting the missing linear term $2(|\lambda_\phi(p)|^{3/2}-1)/p$ in a logarithmic upper bound introduces an error of at most $2/p$ more at such a prime.  There are $k\leq\log(2|h|)/\log 2\ll1+J$ distinct prime divisors of $2h$, and the $j$th is at least $j+1$.  Their total error is $O(1+k^{21/64})$. Applying $\log y\leq y-1$ to the positive factors, we obtain
+\[
+ D\ll\exp\Big(2\sum_{p\leq z}\frac{|\lambda_\phi(p)|^{3/2}-1}{p}+O(1+J^{21/64})\Big).
+\]
+With our choices of $R$, $N$, and $z$, we have $\sum_{z<p\le N}1/p=\log R+O(1)$.  Therefore, if $D>0$, then \eqref{ar:shorten} yields
+\[
+ \log(D^{2/3}/L(1,\ad \phi))\le -\sum_{p\le z}\frac{G(|\lambda_\phi(p)|^2)}p+O(1+\log R+J^{21/64}).
+\]
+Now, observe that $R+\log R+J^{21/64}\ll J/\log J$. By adding the contribution in \eqref{ar:bad}, we prove \eqref{ar:shifted-bound}.
+\end{proof}
+
+\section{From nonzero shifts to the diagonal mass}\label{geo:section}
+
+Following Holowinsky \cite{HolSieve,HolHolo}, we prove the following proposition by expanding $\Psi$ in Poincar{\'e} series.
+
+\begin{proposition}
+\label{geo:transfer}
+Let $\phi\in\mathcal B$, $M\ge1$, and $\Psi\in C_c^\infty(X,M)$. If $0\le\kappa\le1/3$ and $\varepsilon>0$, then
+\begin{equation}\label{geo:output}
+ \Big|\langle\Psi,|\phi|^2\rangle-\frac{3}{\pi}\langle\Psi,1\rangle\Big|
+ \ll_\varepsilon M^2 L(1,\ad\phi)^\kappa
+ (\log t_\phi)^{\kappa-\frac{1-(1+\kappa)^{-3}}{3}+\varepsilon}.
+\end{equation}
+\end{proposition}
+
+\subsection{Poincar\'e series for functions of mean zero}\label{geo:centered}
+We use the operators $P$ and $P_\infty$ of Section~\ref{pre:series}.
+\begin{lemma}
+\label{geo:seed}
+If $K\subseteq X$ is compact, then there exist constants $0<c_0<C_0$, depending only on $K$, with the following property. If $\Psi\in C_c^\infty(X)$ is supported in $K$ and $\langle\Psi,1\rangle=0$, then one can choose $\beta\in C_c^\infty(S)$ linearly in $\Psi$ so that $P\beta=\Psi$, $\beta$ is supported in $c_0\le y\le C_0$, and $\int_0^1\beta(x+iy)\,dx=0$ for every $y>0$. If also $M\ge1$ and $\Psi\in C_c^\infty(X,M)$, then $|\partial_x^j\partial_y^k\beta|\ll_K M^{j+k}$ for all nonnegative integers $j,k$ with $j+k\le2$. Conversely, if $\beta\in C_c^\infty(S)$ has zero horizontal integral at every height, then $\langle P\beta,1\rangle=0$.
+\end{lemma}
+\begin{proof}
+Fix a partition of unity over $K$ in finitely many uniformizing charts. Lift the products of $\Psi$ with the partition functions to $\HH$, divide each lift by the order of its chart stabilizer, and sum them to obtain $F\in C_c^\infty(\HH)$ with $PP_\infty F=\Psi$.  If $\Psi\in C_c^\infty(X,M)$, then $|\partial_x^j\partial_y^k F|\ll_K M^{j+k}$ for $j+k\le2$ by the product rule, since the cutoffs are fixed and $y$ is bounded away from zero on their supports.  Unfolding, we obtain $\int_{\HH}F(z)\,d\mu(z)=0$.
+
+Define
+\[
+ m(y)=\int_{\R}F(x,y)\,dx,\qquad M_1(y)=-\frac y2\int_0^y m(v)\,\frac{dv}{v^2}.
+\]
+The integral of $F$ vanishes, so $M_1$ is compactly supported and satisfies
+\begin{equation}\label{geo:height-identity}
+ yM_1'(y)=M_1(y)-m(y)/2.
+\end{equation}
+Choose an even smooth compactly supported function $\eta$ of integral one, and put $W(x,y)=-\eta'(x)M_1(y)$. For the vector field $V=(y^2-x^2)\partial_x-2xy\partial_y$, integration by parts yields
+\[
+ \int_{\R}xW(x,y)\,dx=M_1(y),\qquad
+ \int_{\R}(VW)(x,y)\,dx=2(M_1(y)-yM_1'(y))=m(y).
+\]
+Thus, $P_+=F-VW$ has zero horizontal integral. Put $w(z)=-1/z$ and $P_-=(VW)\circ w$. By the chain rule, we have $P_-=-\partial_x(W\circ w)$, so $P_-$ also has zero horizontal integral. Both supports lie in a fixed compact set, so $\beta=P_\infty(P_++P_-)$ has the stated height bounds and zero horizontal integral. Since $w\in\Gamma$, we have $P\beta=PP_\infty F=\Psi$ after full periodization. The converse follows by unfolding.
+
+Suppose now that $\Psi\in C_c^\infty(X,M)$. If $k\in\{0,1,2\}$, then we differentiate the integral defining $m$ to obtain $|m^{(k)}|\ll_K M^k$. The same bound holds for $M_1^{(k)}$ by its integral formula and \eqref{geo:height-identity}. That identity expresses $VW$ as a sum of fixed smooth multiples of $M_1$ and $m$, so its derivatives of order $k\le2$ are $O_K(M^k)$. The chain rule for $w$ on the fixed support and the bounded number of overlapping translates imply the claimed bounds for $\beta$.
+\end{proof}
+
+Let $X_{\le8}$ be the image in $X$ of the subset of points $x+iy$ in the standard fundamental domain with $y\le8$. If $\Psi\in C_c^\infty(X,M)$ has mean zero and is supported in $X_{\le8}$, then Lemma~\ref{geo:seed} with $K=X_{\le8}$ implies that $|\partial_x^2\beta|\ll M^2$. If $h\ne0$, then two rounds of integration by parts in $x$ yield
+\[
+ |\beta_h(y)|\le\frac{1}{4\pi^2h^2}\int_0^1|\partial_x^2\beta(x+iy)|\,dx\ll\frac{M^2}{h^2}.
+\]
+Since $\beta_0=0$, we sum over $h$ to obtain
+\begin{equation}\label{geo:coefficients}
+ \sum_{h\in\Z}\|\beta_h\|_\infty\ll M^2,\qquad
+ \sum_{|h|>(\log t_\phi)^2}\|\beta_h\|_\infty\ll M^2(\log t_\phi)^{-2}.
+\end{equation}
+
+\subsection{Whittaker integral estimates and unfolding}\label{geo:whittaker}
+We use the Fourier expansion \eqref{geo:expansion}.
+
+\begin{lemma}\label{geo:local}
+Let $Y>0$ and $W_0(t)=\min(t^{1/4},t^{-4})$.  If $m$ and $n$ are nonzero integers, then
+\begin{align}
+ \int_{\mathbb R^\times}|U_0(v)|^2\frac{dv}{|v|}&=\frac{\pi}{2L(1,\ad \phi)},\label{geo:signed-norm}\\
+ \int_Y^{2Y}|U_0(ny)U_0(my)|\frac{dy}{y}
+   &\ll L(1,\ad \phi)^{-1} W_0(|n|Y/t_{\phi}).\label{geo:band}
+\end{align}
+\end{lemma}
+\begin{proof}
+If $\mathrm{Re}(s)>0$, then the Mellin transform of the squared Bessel function \cite[Appendix~B, (105)]{HolSieve} is
+\begin{equation}\label{geo:mellin}
+ I(s)=\int_0^\infty K_{it_{\phi}}(x)^2x^{s-1}\,dx
+ =\frac{2^{s-3}\Gamma(s/2)^2}{\Gamma(s)}\Gamma(s/2+it_{\phi})\Gamma(s/2-it_{\phi}).
+\end{equation}
+With the normalization in \eqref{geo:expansion}, we deduce from \cite[(20)]{BHMWW} that $|\rho|^2=\cosh(\pi t_\phi)/(2L(1,\ad\phi))$. Taking $s=1$ in \eqref{geo:mellin}, we find that the integral in \eqref{geo:signed-norm} is $8|\rho|^2 I(1)/(2\pi)=\pi/(2L(1,\ad\phi))$.
+
+If $s>0$ is fixed and real, then an application of Stirling's formula to \eqref{geo:mellin} yields $\cosh(\pi t_{\phi}) I(s)\ll_s t_{\phi}^{s-1}$. On $Y\le y\le2Y$, we substitute $x=2\pi|n|y$ and use positivity to obtain
+\[
+ \int_Y^{2Y}|U_0(ny)|^2\frac{dy}{y}
+       \ll_s L(1,\ad \phi)^{-1}(|n|Y/t_{\phi})^{1-s}.
+\]
+Taking $s=1/2$ and $s=9$, we bound this integral by $O(L(1,\ad \phi)^{-1}W_0(|n|Y/t_{\phi})^2)$. The corresponding integral for $U_0(my)$ is at most $\pi/(2L(1,\ad \phi))$ by \eqref{geo:signed-norm}. Applying the Cauchy--Schwarz inequality to $U_0(ny)$ and $U_0(my)$ with measure $dy/y$ on $[Y,2Y]$, we deduce \eqref{geo:band} from these two bounds.
+\end{proof}
+
+\begin{lemma}
+\label{geo:strip}
+Fix $\phi\in\mathcal B$, and define
+\begin{equation}\label{geo:input}
+ Z=\max_{\substack{t_\phi^{1/4}\le N\le t_\phi^2\\0<|h|\le(\log t_\phi)^2}}
+ \frac{1}{NL(1,\ad\phi)}
+ \sum_{\substack{N<n\le2N\\ n+h>0}}
+ |\lambda_\phi(n)\lambda_\phi(n+h)|,
+\end{equation}
+where $N$ runs over powers of two and $h$ runs over integers.
+Let $(\log t_\phi)^{-1}\le Y\le\log t_\phi$. Fix $0<a<b$.  If $\beta\in C_c^\infty(S)$ satisfies $\beta_{0}(y)=0$ for every $y>0$ and is supported where
+$aY\le y\le bY$, then
+\begin{equation}
+\label{geo:strip-bound}
+|\langle P\beta,|\phi|^2\rangle|\ll_{a,b} \frac{Z+(\log t_\phi)^{-3}}{Y}\sum_{\,0<|h|\le (\log t_{\phi})^2} \|\beta_{h}\|_\infty+(1+Y^{-1})\sum_{\,|h|>(\log t_{\phi})^2}\|\beta_{h}\|_\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{pre:unfold} with $f=|\phi|^2$, and insert the Fourier expansion \eqref{geo:expansion}, as in \cite[(4.25)]{LMR} and \cite[\S5.6 and (8.16)]{Watt}. Integration in $x$ pairs the $h$-th coefficient of $\beta$ with Whittaker factors of indices $n,n+h\ne0$ of either sign \cite[Appendix~A, (99)--(100)]{HolSieve}. Since $\beta_{0}(y)=0$ for every $y$, only $h\ne0$ contributes. If $x+iy$ lies in the support of $\beta$, then $dy/y^2\ll_{a}Y^{-1}dy/y$. Covering this interval by $O_{a,b}(1)$ dyadic intervals and applying \eqref{geo:band}, we bound the $h$-th contribution by $O_{a,b}(\|\beta_{h}\|_\infty/Y)$ times
+\begin{equation}\label{geo:sequence}
+ \frac{1}{L(1,\ad \phi)}\sum_{n\in\Z\setminus\{0,-h\}}
+ \frac{|\lambda_\phi(|n|)\lambda_\phi(|n+h|)|}{\sqrt{|n(n+h)|}}W_0(|n|Y/t_{\phi}).
+\end{equation}
+Assume for the moment $0<|h|\le (\log t_{\phi})^2$. Subdivide $|n|$ into dyadic
+blocks $(N,2N]$ (including $|n|=1$ in the low range). If
+$t_{\phi}^{1/4}\le N\le t_{\phi}^2$, then $|h|<N/2$.
+The indices have the same sign and comparable absolute values. For $n>0$, use \eqref{geo:input} with $h$. For $n<0$, replace $n$ by $-n$, and use $-h$. This interval contributes $O(Z W_0(NY/t_{\phi}))$. The sum of these weights is bounded independently of $Y,t_{\phi}$. On either side of $N=t_{\phi}/Y$, the weights form a geometric progression.
+
+If $j$ is a positive integer, then \eqref{pre:hecke}, \eqref{pre:prime-power}, and \eqref{pre:kim-sarnak} imply
+\begin{equation}\label{geo:hecke-bound}
+ |\lambda_\phi(j)|\le d(j)j^{7/64}\ll j^{1/8},
+\end{equation}
+where $d(j)$ is the number of divisors of $j$ and $d(j)\ll j^{1/64}$.
+All low blocks have $0<|n|\le N_0=2t_{\phi}^{1/4}$. Even when the indices have opposite signs or $n+h=\pm1$, the Cauchy--Schwarz inequality implies the uniform bound
+\[
+ \sum_{\substack{0<|n|\le N_0\\n+h\ne0}} |n|^{-1/8}|n+h|^{-3/8}
+     \ll (N_0^{3/4})^{1/2}(N_0^{1/4})^{1/2}=N_0^{1/2}.
+\]
+Indeed, we have that $\sum_{0<|n|\le N_0}|n|^{-1/4}\ll N_0^{3/4}$, while the sum of $|n+h|^{-3/4}$ over the stated indices is $O(N_0^{1/4})$: each positive absolute value occurs at most twice in the translated interval.  Using $W_0(t)\le t^{1/4}$, we bound the contribution from the low blocks by $O(L(1,\ad\phi)^{-1}t_\phi^{-1/8}Y^{1/4})$.
+
+If $N>t_{\phi}^2$, then $|h|\le(\log t_\phi)^2<N/2$, so $|n+h|\asymp |n|\asymp N$ on the block. By \eqref{geo:hecke-bound}, the quotient $|\lambda_\phi(|n|)\lambda_\phi(|n+h|)|/\sqrt{|n(n+h)|}$ in \eqref{geo:sequence} is $O(N^{-3/4})$. The block has $O(N)$ terms, and $W_0(u)\le u^{-4}$ for $u>0$ by Lemma~\ref{geo:local}. The total contribution from these blocks is therefore
+\[
+ \ll \frac{1}{L(1,\ad\phi)}
+ \sum_{\substack{N>t_\phi^2\\N\ \mathrm{dyadic}}} N^{1/4}(NY/t_\phi)^{-4}
+ \ll \frac{t_\phi^{-7/2}Y^{-4}}{L(1,\ad\phi)}.
+\]
+Both errors are $O((\log t_\phi)^{-3})$ in our range of $Y$, since $L(1,\ad\phi)^{-1}\ll\log t_\phi$ by Lemma~\ref{ar:adjoint}.
+
+If $|h|>(\log t_\phi)^2$, then we return to the unfolded integral in \eqref{pre:unfold}. The absolute value of the $h$-th contribution is at most $\|\beta_h\|_\infty$ times the integral of $|\phi|^2$ over the strip $0\le x<1$, $aY\le y\le bY$. By \eqref{pre:strip-cover} and $\|\phi\|_2=1$, this integral is $O_a(1+Y^{-1})$. Summing over these shifts, we obtain \eqref{geo:strip-bound}.
+\end{proof}
+
+Suppose that $\Psi\in C_c^\infty(X,M)$ satisfies $\langle \Psi,1\rangle=0$ and $\operatorname{supp} \Psi\subseteq X_{\le8}$.  Applying Lemma~\ref{geo:strip} with $Y=1$ and using \eqref{geo:coefficients}, we obtain
+\begin{equation}\label{geo:core}
+ |\langle \Psi,|\phi|^2\rangle|\ll M^2(Z+(\log t_\phi)^{-1}).
+\end{equation}
+
+\subsection{Removing the support restriction}\label{geo:shells}
+Take a smooth decreasing cutoff $\chi$ with $\chi(y)=1$ for $y\le2$
+and $\chi(y)=0$ for $y\ge4$. For $D\ge1$, let $C_D$ equal
+$\chi(y/D)$ in the embedded cusp $y>1$ and one elsewhere. Define
+\begin{equation}\label{geo:dyadic-cutoffs}
+ \chi_1(y)=\chi(y/2)-\chi(y),\qquad v_j=C_{2^{j+1}}-C_{2^j}\quad(j\ge0).
+\end{equation}
+In the cusp, $v_j=\chi_1(y/2^j)$, and it vanishes off the cusp.  After the change of variable $y=2^jv$, the equality $\langle v_j,1\rangle=2^{-j}\langle v_0,1\rangle$ holds. Thus, $v_j-v_{j-1}/2$ has mean zero for $j\ge1$.
+
+
+Fix $\alpha\in C_c^\infty(\R)$ with $\sum_{n\in\Z}\alpha(x+n)=1$.
+For positive integers $q$, let $T_q F$ be the full periodization of $q^{-1}F(x/q,y/q)$.
+
+\begin{lemma}\label{geo:adjacent}
+Let $F\in C_c^\infty(\HH)$ have support in a fixed compact set and satisfy $\int_{\HH}F(z)\,d\mu(z)=0$. If $A\ge0$ and $|\partial_x^j\partial_y^k F|\le A$ for all nonnegative integers $j,k$ with $j+k\le2$, and $q\in[1,\log t_\phi]$ is an integer, then $|\langle T_q F,|\phi|^2\rangle|\ll A(Z+(\log t_\phi)^{-1})$, with an implied constant depending only on the compact set.
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma~\ref{geo:seed}, write $F=P_++P_-\circ w$. Both $P_+$ and $P_-$ have zero horizontal integral and satisfy $|P_\pm|+|\partial_x^2P_\pm|\ll A$. Put $\widehat P_\pm(\xi,y)=\int_{\R}P_\pm(x,y)e(-\xi x)\,dx$. In $T_qF$, we reindex the second sum by $w$. Since $w(z/q)=q\,w(z)$, the two resulting functions on $S$ have $h$-th Fourier coefficients
+\begin{equation}\label{geo:dilated-coefficients}
+ \widehat P_+(qh,y/q),\qquad q^{-2}\widehat P_-(h/q,qy).
+\end{equation}
+They are supported at heights $y\asymp q$ and $y\asymp 1/q$, respectively. Both vanish at $h=0$. We estimate the Fourier integral directly for $|\xi|\le1$ and integrate twice by parts for $|\xi|>1$, thus obtaining $|\widehat P_\pm(\xi,y)|\ll A(1+|\xi|)^{-2}$. Summing the two coefficient bounds in \eqref{geo:dilated-coefficients}, we obtain $O(A)$ and $O(A/q)$, respectively. If $L=(\log t_\phi)^2$, then the tails over $|h|>L$, including the covering factors in \eqref{geo:strip-bound}, are $O(A/L)$ and $O(A/(1+L/q))$. The result follows from \eqref{geo:strip-bound} applied at $Y=q$ and $Y=1/q$, since $q\le\log t_\phi$.
+\end{proof}
+
+For $j\ge1$, take $q=2^{j-1}$ and $F(x,y)=\alpha(x)(\chi_1(y/2)-\chi_1(y)/2)$. This fixed function has integral zero. Since $q^{-1}\sum_{n\in\Z}\alpha((x+n)/q)=1$ by summing over residue classes modulo $q$, we obtain $T_qF=v_j-v_{j-1}/2$ by periodizing in the embedded cusp. Since this $F$ and its derivatives are fixed, Lemma~\ref{geo:adjacent} implies $|\langle v_j-v_{j-1}/2,|\phi|^2\rangle|\ll Z+(\log t_\phi)^{-1}$ for $q\le\log t_\phi$.
+
+\begin{proof}[Proof of Proposition~\ref{geo:transfer}]
+With the cutoffs $v_j$ defined in \eqref{geo:dyadic-cutoffs}, let $c_\phi=\langle v_0,|\phi|^2\rangle/\langle v_0,1\rangle$ be the average of $|\phi|^2$ with weight $v_0$. Since $v_0$ is fixed and nonnegative with positive integral, $0\le c_\phi\ll1$, and $\langle v_0,|\phi|^2-c_\phi\rangle=0$.  Since $v_j-\tfrac12v_{j-1}$ has mean zero for $j\ge1$, the preceding estimate implies
+\[
+ |\langle v_j-\tfrac12v_{j-1},|\phi|^2-c_\phi\rangle|
+ \ll Z+(\log t_\phi)^{-1}\qquad(2^{j-1}\le\log t_\phi).
+\]
+Iterating from $j=0$ and summing the resulting geometric series, we obtain
+\[
+ |\langle v_j,|\phi|^2-c_\phi\rangle|\ll Z+(\log t_\phi)^{-1}
+ \qquad(2^{j-1}\le\log t_\phi).
+\]
+
+Choose $m\ge0$ so that $D=2^m\le\log t_\phi<2D$. To estimate $\langle\Psi C_D,|\phi|^2-c_\phi\rangle$, use $C_D=C_1+\sum_{0\le j<m}v_j$. On the compact part, the function
+\[
+ \Psi C_1-\frac{\langle\Psi C_1,1\rangle}{\langle v_0,1\rangle}v_0
+\]
+has mean zero and is supported in $X_{\le8}$. By the product rule, it belongs to $C_c^\infty(X,M)$ after division by a fixed constant. Its inner product with $|\phi|^2$ is $\langle\Psi C_1,|\phi|^2-c_\phi\rangle$, which is therefore $O(M^2(Z+(\log t_\phi)^{-1}))$ by \eqref{geo:core}.
+
+For $0\le j<m$, put $q=2^j$, and let $\Psi_j=\langle\Psi v_j,1\rangle/\langle v_j,1\rangle$, the average of $\Psi$ on the band with weight $v_j$. By construction, $|\Psi_j|\le1$, and
+\[
+ F(x,y)=\alpha(x)\chi_1(y)(\Psi(qx+iqy)-\Psi_j)
+\]
+satisfies $T_qF=(\Psi-\Psi_j)v_j$. By unfolding, we obtain $\int_{\HH}F\,d\mu=0$. If $x+iy$ lies in the fixed support of $F$, then $y\asymp1$, so each derivative of order $k=1,2$ of $\Psi(qx+iqy)$ is bounded by $q^kM^k/(qy)^k\ll M^k$. By the product rule and Lemma~\ref{geo:adjacent}, we obtain
+\[
+ |\langle(\Psi-\Psi_j)v_j,|\phi|^2\rangle|\ll M^2(Z+(\log t_\phi)^{-1}).
+\]
+Since $(\Psi-\Psi_j)v_j$ has mean zero, the same estimate holds with $|\phi|^2-c_\phi$ in the inner product. Adding the bound for $\Psi_j\langle v_j,|\phi|^2-c_\phi\rangle$ and summing over the bands, we obtain
+\begin{equation}\label{geo:truncation}
+ |\langle\Psi C_D,|\phi|^2-c_\phi\rangle|
+ \ll M^2(1+\log D)(Z+(\log t_\phi)^{-1}).
+\end{equation}
+
+Above height $2D$, we use Soundararajan's bound \cite[Proposition~2]{SoundQUE} and $|\Psi|\le1$ to obtain
+\[
+ |\langle\Psi(1-C_D),|\phi|^2-c_\phi\rangle|
+ \le \int_{\substack{|x|\le1/2\\y\ge2D}}|\phi(x+iy)|^2\,\frac{dx\,dy}{y^2}
+       +\frac{c_\phi}{2D}
+ \ll \frac{\log(2D)}{\sqrt D}.
+\]
+These estimates for $\Psi C_D$ and $\Psi(1-C_D)$ also apply to $\Psi=1$ with $M=1$, since every use of compact support comes after multiplication by a cutoff. Using $\|\phi\|_2=1$ and $\mu(X)=\pi/3$, we obtain
+$|1-(\pi/3)c_\phi|\ll(1+\log\log t_\phi)(Z+(\log t_\phi)^{-1/2})$.
+For general $\Psi$, we combine these estimates with $|\langle\Psi,1\rangle|\le\pi/3$ to obtain
+\[
+ \Big|\langle\Psi,|\phi|^2\rangle-\frac3\pi\langle\Psi,1\rangle\Big|
+ \ll M^2(1+\log\log t_\phi)(Z+(\log t_\phi)^{-1/2}).
+\]
+
+It remains to bound $Z$. If $t_\phi$ is sufficiently large, then the pairs $N,h$ in \eqref{geo:input} lie in the range \eqref{ar:range} of Proposition~\ref{ar:shift}. For each such $N$, take $J,R,z$ as in \eqref{ar:parameters}, so $J=\log\log N=\log\log t_\phi+O(1)$. Bounding $G$ below by its tangent at $x=(1+\kappa)^{-4}$, we obtain
+\[
+3G(x)\ge 1-(1+\kappa)^{-3}-3\kappa x\qquad(x\ge0).
+\]
+By \eqref{ar:lower} at $Y=N$ and Mertens' theorem,
+\[
+ \sum_{p\le z}\frac{|\lambda_\phi(p)|^2}{p}
+ \le\sum_{p\le N}\frac{|\lambda_\phi(p)|^2}{p}
+ \le \log L(1,\ad\phi)+J+O(1),\qquad
+ \sum_{p\le z}\frac1p=J-\log R+O(1).
+\]
+Inserting these estimates in \eqref{ar:shifted-bound} and using $\log R\ll J/\log J$ and $\exp(O(J/\log J))\ll_\varepsilon(\log t_\phi)^{\varepsilon/2}$, we obtain
+\[
+ Z\ll_\varepsilon L(1,\ad\phi)^\kappa
+ (\log t_\phi)^{\kappa-\frac{1-(1+\kappa)^{-3}}{3}+\varepsilon/2}
+ +(\log t_\phi)^{-2},\qquad 0\leq \kappa\leq 1/3.
+\]
+By Lemma~\ref{ar:adjoint}, $L(1,\ad\phi)\gg(\log t_\phi)^{-1}$, so the first term is $\gg(\log t_\phi)^{-1/3}$. It absorbs both $(\log t_\phi)^{-2}$ and the cusp error $(\log t_\phi)^{-1/2}$. Finally, \eqref{geo:output} follows from $1+\log\log t_\phi\ll_\varepsilon(\log t_\phi)^{\varepsilon/2}$. If $t_\phi\ll 1$, then the same lower bound and $|\Psi|\le1$ suffice.
+\end{proof}
+
+\section{A spectral estimate for the mass of a cusp form}\label{sp:section}
+
+Recall from \eqref{intro:st} that $\delta_m=1/(10^{17}m^3)$, so $\delta_6/2<\delta_3$.
+
+\begin{proposition}\label{sp:main}
+If $\phi\in\mathcal{B}$, $M\ge1$, and $\Psi\in C_c^\infty(X,M)$, then
+\begin{equation}\label{sp:bound}
+ \Big|\langle \Psi,|\phi|^2\rangle-\frac{3}{\pi}\langle \Psi,1\rangle\Big|\ll \frac{M^2}{L(1,\ad \phi)}
+ (\log t_{\phi})^{-\delta_6/2}.
+\end{equation}
+%More precisely, the factors in the cuspidal and continuous contributions are $(\log t_{\phi})^{-\delta_6/2}$ and $(\log t_{\phi})^{-\delta_3}$, respectively.
+\end{proposition}
+
+\subsection{Inner products with cusp forms and Eisenstein series}\label{sp:periods}
+
+\begin{lemma}\label{sp:gamma}
+If $\phi,u\in\mathcal B$ and $t\in\R$, then
+\[
+ |\langle u,|\phi|^2\rangle|\ll \frac{(1+t_u)^{1/2}}
+ {L(1,\ad\phi)(\log t_\phi)^{\delta_6/2}},\qquad |\langle E(\cdot,\tfrac12+it),|\phi|^2\rangle|\ll \frac{(1+|t|)^{1/2}}
+ {L(1,\ad\phi)(\log t_\phi)^{\delta_3}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Define the meromorphic function
+\[
+ A_\phi(s)=\cosh(\pi t_\phi)
+ \frac{\Gamma_{\R}(s)^2\Gamma_{\R}(s+2it_\phi)\Gamma_{\R}(s-2it_\phi)}
+      {\Gamma_{\R}(2s)}.
+\]
+If $u$ is odd, then symmetry about the imaginary axis implies $\langle u,|\phi|^2\rangle=0$. If $u$ is even, then Watson's formula \cite[\S4.1]{Watson} states that
+\begin{equation}\label{sp:watson}
+ |\langle u,|\phi|^2\rangle|^2
+ =\frac{|A_\phi(\tfrac12+it_u)|^2}{8L(1,\ad\phi)^2}
+  \frac{L(\tfrac12,u)L(\tfrac12,\ad\phi\times u)}{L(1,\ad u)}.
+\end{equation}
+
+For $t\in\R$, let $\mathfrak C_3=\mathfrak C_{\ad\pi_\phi}(t)$ as in Lemma~\ref{sp:conductors}.
+Stirling's formula implies that
+\begin{equation}\label{sp:gamma-size}
+ |A_\phi(\tfrac12+it)|\asymp
+ (1+|t|)^{-1/4}\mathfrak C_3^{-1/4}
+ \exp(-\tfrac{\pi}{2}\max\{0,|t|-2t_\phi\}).
+\end{equation}
+Indeed, the power contributed by the four numerator factors is $(1+|t|)^{-1/4}\mathfrak C_3^{-1/4}$. The exponential follows from $|t+2t_\phi|+|t-2t_\phi|=2\max\{|t|,2t_\phi\}$.
+
+Take $t=t_u$. Since $\mathfrak C_6\gg t_\phi^4$ by \eqref{sp:conductor-bounds}, it follows from \eqref{pre:weak-cuspidal} that
+\[
+ |L(\tfrac12,\ad\phi\times u)|^{1/2}
+ \ll \mathfrak C_6^{1/8}(\log t_\phi)^{-\delta_6/2}.
+\]
+By Lemma~\ref{sp:conductors}, $\mathfrak C_6^{1/8}\asymp\mathfrak C_3^{1/4}$.
+This cancels the power of $\mathfrak C_3$ in \eqref{sp:gamma-size}.  After taking the square root in \eqref{sp:watson}, we bound the remaining dependence on $t_u$ by
+\[
+ (1+t_u)^{-1/4}\Big(\frac{|L(\tfrac12,u)|}{L(1,\ad u)}\Big)^{1/2}
+ \ll \sqrt{\log(3+t_u)}\ll (1+t_u)^{1/2}
+\]
+by \eqref{sp:aux}. This proves the first bound.
+
+We now consider the Eisenstein series.  The integral defining $\langle E(\cdot,\tfrac12+it),|\phi|^2\rangle$ converges absolutely by the rapid decay of $\phi$ in the cusp.  If $\mathrm{Re}(s)>1$, then inserting the Fourier expansion \eqref{geo:expansion} into \eqref{pre:eisenstein-unfold} leaves only the terms with equal indices after integration in $x$. Evaluating the $y$-integral by \eqref{geo:mellin} and the resulting Dirichlet series by \eqref{pre:hecke-squares}, we obtain
+\begin{equation}\label{sp:rankin}
+ \langle E(\cdot,s),|\phi|^2\rangle
+ =\frac{A_\phi(s)}{2L(1,\ad\phi)}
+   \frac{\zeta(s)L(s,\ad\phi)}{\zeta(2s)}.
+\end{equation}
+By meromorphic continuation, we may take $s=\tfrac12+it$, with $1/\zeta(1+2it)$ interpreted by continuity at $t=0$.
+By \eqref{pre:weak-three}, $|L(s,\ad\phi)|\ll\mathfrak C_3^{1/4}(\log t_\phi)^{-\delta_3}$, using $\mathfrak C_3\gg t_\phi^2$. Again, the conductor factor cancels by \eqref{sp:gamma-size}. By \eqref{sp:aux},
+\[
+ (1+|t|)^{-1/4}\Big|\frac{\zeta(\tfrac12+it)}{\zeta(1+2it)}\Big|
+ \ll \log(3+|t|)\ll (1+|t|)^{1/2}.
+\]
+Substitution in \eqref{sp:rankin} proves the second bound.
+\end{proof}
+
+\subsection{Summation over the global spectrum}\label{sp:sum}
+
+\begin{proof}[Proof of Proposition~\ref{sp:main}]
+Pair the spectral expansion \eqref{pre:spectral} of $\Psi$ with $|\phi|^2$. The constant contributes $(3/\pi)\langle \Psi,1\rangle$.  Let $N(U)$ count $u\in\mathcal B$ with $t_u\le U$. By monotonicity and the integrated Weyl bound \cite[Theorem~1.1, (1.2)]{BP}, $U N(U)\le\int_0^{2U}N(v)\,dv\ll U^3$ for $U\ge2$.  Summing over dyadic intervals for $t_u$ and integrating the continuous weight, we obtain
+\begin{equation}
+\label{eqn:spectral_weights_average}
+ \sum_{u\in\mathcal B}\frac{1+t_u}{(\tfrac54+t_u^2)^2}
+ +\frac1{4\pi}\int_{\R}\frac{1+|t|}{(\tfrac54+t^2)^2}\,dt
+ \ll 1+\sum_{j\ge1}2^{-j}\ll1.
+\end{equation}
+By Lemma~\ref{sp:gamma}, it suffices to prove
+\begin{equation}
+\label{eqn:spectral_weights_average_2}
+ \sum_{u\in\mathcal B}(1+t_u)^{1/2}|\langle\Psi,u\rangle|
+ +\frac1{4\pi}\int_{\R}(1+|t|)^{1/2}
+   |\langle\Psi,E(\cdot,\tfrac12+it)\rangle|\,dt \ll M^2.
+\end{equation}
+By the Cauchy--Schwarz inequality and \eqref{eqn:spectral_weights_average}, the square of the left-hand side of \eqref{eqn:spectral_weights_average_2} is
+\[
+\ll \sum_{u\in\mathcal B}(\tfrac54+t_u^2)^2|\langle\Psi,u\rangle|^2
+  +\frac1{4\pi}\int_{\R}(\tfrac54+t^2)^2|\langle\Psi,E(\cdot,\tfrac12+it)\rangle|^2\,dt=\int_X |(1+\Delta)\Psi|^2\,d\mu-\frac3\pi|\langle\Psi,1\rangle|^2.
+\]
+The equality is Parseval's identity for $(1+\Delta)\Psi$. By \eqref{intro:derivative-bound}, $|\Psi|\le1$ and $y^2|\partial_x^2\Psi|,\,y^2|\partial_y^2\Psi|\le M^2$. Hence, $|\Delta\Psi|\le2M^2$. Thus, the integral over $X$ is $\ll M^4$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{intro:thm}}\label{end:sec}
+\begin{proof}
+Set $\eta=10^{-20}$. If $L(1,\ad\phi)\ge(\log t_\phi)^{-\eta}$, then Proposition~\ref{sp:main} bounds the error in \eqref{intro:result} by $O(M^2(\log t_\phi)^{-\eta})$, since $\delta_6/2=1/(432\cdot10^{17})>2\eta$.
+
+If $L(1,\ad\phi)<(\log t_\phi)^{-\eta}$, then apply Proposition~\ref{geo:transfer} with $\kappa=\eta/4$ and $\varepsilon=\eta^2/40$. By Taylor's theorem, $(1+\kappa)^{-3}\le 1-3\kappa+6\kappa^2$ for $\kappa\ge0$, so the exponent of $\log t_\phi$ in the error term is at most $-\eta\kappa+2\kappa^2+\varepsilon=-10^{-41}$.  This proves \eqref{intro:result}.
+\end{proof}
+
+\section{AxiomProver}
+
+This paper was written using human-AI collaboration with AxiomProver. The investigator set the direction and made the mathematical judgments and takes full responsibility for the correctness of the results. AxiomProver is an AI system for mathematical research through formal proof, currently under development at Axiom Math.  A Lean formalization of Theorem 1.1 is underway.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

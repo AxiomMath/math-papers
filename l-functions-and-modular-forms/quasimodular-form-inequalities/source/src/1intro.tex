@@ -1,0 +1,47 @@
+\section{Introduction}
+
+In 2016, Viazovska gave a surprisingly short and elegant proof of the optimality of $\rE_8$-sphere packing in dimension $8$ \cite{viazovska2017sphere}, based on the Cohn--Elkies' linear programming bound \cite{cohn2003new}.
+Due to its simplicity, it took only one extra week to solve the problem for dimension 24, with Cohn, Kumar, Miller, and Radchenko \cite{cohn2017sphere}.
+The main idea is to construct \emph{magic functions} that satisfy the desired properties for the Cohn--Elkies bound, and they could achieve this using \emph{quasimodular forms}.
+In particular, the required positivity of the magic functions reduces to certain quasimodular form inequalities.
+Later, the same group of people proved the stronger claim; the $\rE_8$ and Leech lattice are \emph{universally optimal}, i.e. they are minimizers of a large class of potential functions among all possible configurations in 8 and 24 dimensions \cite{cohn2022universal}.
+The proof is based on the Fourier interpolation formula, where the authors need to prove inequalities involving quasimodular forms and polynomials that are considerably harder than the inequalities in the sphere packing paper.
+
+The original proofs of the inequalities by Viazovska and Cohn et al. are based on rigorous numerical analysis, and it is natural to ask if there are more conceptual proofs of them.
+Romik \cite{romik2023viazovska} gave such a proof for the inequalities for the 8-dimensional sphere packing, and the author gave alternative proofs for both 8 and 24-dimensional packings \cite{lee2024algebraic} which are algebraic in nature.
+We may also ask if the inequalities for the universal optimality can be proved in a similar way, which is one of the main motivations of the paper.
+The simplest but nontrivial inequality in \cite[p. 1067]{cohn2022universal} is (3b): if
+\begin{align}
+    \what{\cE}_{1, 0} &= 12 \pi i (-E_2 E_4 E_6 + E_6^2 + 720 \Delta) \\
+    \what{\cE}_{1, 1} &= 2 \pi^2 (E_2^2 E_4 E_6 - 2 E_2 E_6^2 - 1728 E_2 \Delta + E_4^2 E_6) \\
+    \what{\cE}_{1}(\tau) &= \tau \what{\cE}_{1, 1}(\tau) + \what{\cE}_{1, 0}(\tau),
+\end{align}
+then the inequality reads as
+\begin{equation}
+    \label{eqn:inequality3b}
+    i \what{\cE_{1}}(it) > 0
+\end{equation}
+for all $t > 0$.
+Here $E_2, E_4, E_6$ are Eisenstein series and $\Delta$ is the discriminant form (see \ref{subsec:prelim_qmf}).
+
+In this paper, instead of only focusing on giving a new proof of \eqref{eqn:inequality3b}, we develop a more general framework to prove similar inequalities.
+More precisely, we study the monotonicity of the functions of the form
+\begin{equation}
+    t \mapsto t^m F(it) \label{eqn:tmf}
+\end{equation}
+for a quasimodular form $F$ and $m > 0$, or equivalently, the positivity of the function
+\begin{equation}
+    t \mapsto - F(it) + \frac{2 \pi t}{m} F'(it). \label{eqn:tmf_deriv}
+\end{equation}
+
+We give several applications of the monotonicity of such functions.
+First of all, it can be used to construct positive quasimodular forms of level $> 1$ (which are not completely positive in general, see Corollary \ref{cor:polymod_posdif}), and we use them to give another proof of one of the quasimodular form inequalities for the optimality of Leech lattice packing \cite{cohn2017sphere} (see Section \ref{subsec:application_packingineq}).
+Also, we show that the inequality (3b) used in the proof of the universal optimality of the Leech lattice \cite{cohn2022universal} is equivalent to the monotonicity of \eqref{eqn:tmf} for $m = 11$ and $F = X_{12, 1}$, the extremal quasimodular form of weight $12$ and depth $1$ (see Section \ref{subsec:prelim_extqmf} for the definition), where the monotonicity of the corresponding function \eqref{eqn:tmf} can be proven by a general theorem (Proposition \ref{prop:polymod_tangent}).
+Inspired from the above examples, we also propose several conjectures on the monotonicity when $F$ is another extremal quasimodular form (Conjecture \ref{conj:Xw1mono}) and the density of the positive coefficients of positive quasimodular forms (Conjecture \ref{conj:density}).
+Accompanying Sage and Lean codes that checks certain identites and inequalities are available at the GitHub repository \url{https://github.com/seewoo5/posqmf}.
+
+
+\subsection*{Acknowledgements}
+
+We would like to thank Ken Ono, Sug Woo Shin and Maryna Viazovska for helpful comments.
+Note that the proof of Lemma \ref{lem:X101weak} (in particular, the inequality \eqref{eqn:fpos}) was found by automated tools (OpenAI's ChatGPT5.2-Pro and AxiomMath's AxiomProver), with the latter providing formal verification in Lean along with the two inequalities \eqref{eqn:appendix_ineq1} and \eqref{eqn:appendix_ineq2}.

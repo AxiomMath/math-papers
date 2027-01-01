@@ -1,0 +1,570 @@
+\section{Monotonicity of $t^m F(it)$}
+\label{sec:mono}
+
+In this section, we provide several methods to prove the monotonicity of the function \eqref{eqn:tmf}, via Lambert series expansion (Section \ref{subsec:mono_lambert}) or reducing it to a quasimodular form inequality (Section \ref{subsec:mono_qmfineq}).
+
+\subsection{Lambert series approach}
+\label{subsec:mono_lambert}
+
+For certain low-weight quasimodular forms $F(z)$, it is possible to prove monotonicity of $t^m F(it)$ via \emph{Lambert series}, i.e. expansions of the form
+\[
+F(z) = \sum_{n \ge 1} b_n \frac{q^n}{(1 - q^n)^k}.
+\]
+Once we know that $b_n \ge 0$ for all $n$, monotonicity of $t^m F(it)$ reduces to that of
+\[
+t \mapsto t^m \frac{e^{-t}}{(1 - e^{-t})^k},
+\]
+which are often easy to check.
+For example, we can prove monotonicity of the following functions.
+
+\begin{lemma}
+    \label{lem:polymod_E2}
+    The function $t \mapsto t^2 (1 - E_2(it))$ is monotone decreasing for $t > 0$.
+\end{lemma}
+\begin{proof}
+    From \eqref{eqn:e2fourier}, we have
+    \[
+    1 - E_2(z) = 24 \sum_{n \ge 1} \sigma_1(n) q^n = 24 \sum_{m, d \ge 1} d q^{dm} = 24 \sum_{m \ge 1} \frac{q^m}{(1 - q^m)^2},
+    \]
+    so it is enough to check that the following function is monotone in $t$:
+    \[
+        g_2(t) := t^2 \frac{e^{-t}}{(1 - e^{-t})^2}.
+    \]
+    This follows from
+    \[
+    \frac{\dd}{\dd t} g_2(t) = -\frac{e^t t (e^t (t - 2) + (t + 2))}{(e^t - 1)^3}
+    \]
+    and
+    \[
+    e^t(t - 2) + (t + 2) > 0 \Leftrightarrow \tanh\left(\frac{t}{2}\right) < \frac{t}{2},
+    \]
+    where the last inequality can be checked by considering $h(t) = t - \tanh(t)$, so that $h'(t) = \tanh^2(t) > 0$ and $h(0) = 0$.
+\end{proof}
+
+\begin{lemma}
+    \label{lem:polymod_X42}
+    The function $t \mapsto t^3 X_{4, 2}(it)$ is monotone decreasing for $t > 0$.
+\end{lemma}
+\begin{proof}
+    We can write $X_{4, 2}$ as
+    \begin{equation*}
+        X_{4, 2}(z) = \sum_{n \ge 1} n \sigma_1(n) q^n = \sum_{m \ge 1} \sum_{d \ge 1} d^{2} m q^{dm} = \sum_{m \ge 1} \frac{m q^m (1 + q^m)}{(1 - q^m)^3},
+    \end{equation*}
+    where the last equality follows from $\sum_{k \ge 1} k^2 x^k = \frac{x(1+x)}{(1 - x)^3} $.
+    Hence the monotonicity of $t^3 X_{4, 2}(it)$ reduces to that of
+    \begin{equation*}
+        g_3(t) := t^3 \frac{e^{-t}(1 + e^{-t})}{(1 - e^{-t})^3}.
+    \end{equation*}
+    The derivative of $g_3(t)$ is
+    \begin{equation*}
+        \frac{\dd}{\dd t} g_3(t) = -\frac{e^t t^2 (t(e^{2t} + 4 e^t + 1) - 3(e^{2t} - 1))}{(e^t - 1)^4} = - \frac{3t^2 e^t (e^{2t} + 4e^t + 1)}{(e^t - 1)^4} \left(\frac{t}{3} - \frac{e^{2t} - 1}{e^{2t} + 4e^t + 1}\right).
+    \end{equation*}
+    If we put
+    \[
+    h_3(t) := \frac{t}{3} - \frac{e^{2t} - 1}{e^{2t} + 4e^t + 1},
+    \]
+    then $\dd g_3 / \dd t < 0$ if and only if $h_3(t) > 0$, which follows from $h_3(0) = 0$ and
+    \begin{equation*}
+        \frac{\dd}{\dd t} h_3(t) = \frac{(e^t - 1)^4}{3(e^{2t} + 4e^t + 1)^2} > 0.
+    \end{equation*}
+\end{proof}
+
+\begin{lemma}
+    \label{lem:polymod_D2}
+    The function $t \mapsto t^2 (E_2(2it) - E_2(it))$ is monotone decreasing for $t > 0$.
+\end{lemma}
+\begin{proof}
+    We can write $E_2(2z) - E_2(z)$ as
+    \begin{equation*}
+        E_2(2z) - E_2(z) = 24 \sum_{n \ge 1} \sigma_1(n) q^n - 24 \sum_{n \ge 1} \sigma_1(n) q^{2n} = 24\sum_{n \ge 1} \left(\frac{q^n}{(1 - q^n)^2} - \frac{q^{2n}}{(1 - q^{2n})^2}\right),
+    \end{equation*}
+    so it is enough to check that the following function is monotone in $t$:
+    \[
+        g_{2,2}(t) := t^2 \left(\frac{e^{-t}}{(1 - e^{-t})^2} - \frac{e^{-2t}}{(1 - e^{-2t})^2}\right) = t^2 \frac{e^{-t}(1 + e^{-t} + e^{-2t})}{(1 - e^{-2t})^2}.
+    \]
+    The derivative of $g_{2,2}(t)$ is
+    \[
+    \frac{\dd}{\dd t} g_{2, 2}(t) = - \frac{2t e^t (e^{4t} + 2e^{3t} + 6e^{2t} + 2e^t + 1)}{(e^{2t} - 1)^3} \left[\frac{t}{2} - \frac{(e^t + 1)(e^{3t} - 1)}{(e^{4t} + 2e^{3t} + 6e^{2t} + 2e^{t} + 1)}\right].
+    \]
+    If we put
+    \[
+    h_{2,2}(t) := \frac{t}{2} - \frac{(e^t + 1)(e^{3t} - 1)}{(e^{4t} + 2e^{3t} + 6e^{2t} + 2e^{t} + 1)},
+    \]
+    then $\dd g_{2,2} / \dd t < 0$ if and only if $h_{2,2}(t) > 0$, which follows from $h_{2,2}(0) = 0$ and
+    \[
+    \frac{\dd}{\dd t} h_{2,2}(t) = \frac{(e^t - 1)^4 (e^t + 1)^4 (e^{2t} + 4e^{t} + 1)}{2(e^{4t} + 2e^{3t} + 6e^{2t} + 2e^{t} + 1)^2} > 0.
+    \]
+\end{proof}
+
+\begin{lemma}
+    \label{lem:X81weak}
+    The function $t \mapsto t^{6} X_{8, 1}(it)$ is monotone decreasing for $t > 0$.
+\end{lemma}
+\begin{proof}
+    We can write $X_{8, 1}$ as
+    \[
+        X_{8, 1}(z) = \sum_{n \ge 1} n \sigma_5(n) q^n = \sum_{m \ge 1} \sum_{d \ge 1} d^6 m q^{dm} = \sum_{m \ge 1} \frac{m q^m (q^{5m} + 57 q^{4m} + 302 q^{3m} + 302 q^{2m} + 57 q^m + 1)}{(1 - q^m)^7}
+    \]
+    so it is enough to check that the following function is monotone in $t$:
+    \[
+    g_6(t) := t^6 \frac{e^{-t} (e^{-5t} + 57 e^{-4t} + 302 e^{-3t} + 302 e^{-2t} + 57 e^{-t} + 1)}{(1 - e^{-t})^7}.
+    \]
+    This follows from
+    \[
+    \frac{\dd}{\dd t} g_6(t) = -\frac{e^t t^5 (t P(e^t) - Q(e^t))}{(e^t - 1)^8}
+    \]
+    where $P(x)$ and $Q(x)$ are polynomials
+    \[
+    P(x) = x^6 + 120 x^5 + 1191 x^4 + 2416 x^3 + 1191 x^2 + 120 x + 1,\,\, Q(x) = 6 (x^6 + 56 x^5 + 245 x^4 - 245 x^2 - 56 x - 1)
+    \]
+    and $t P(e^t) - Q(e^t) > 0$ for $t > 0$ follows from
+    \[
+    \frac{\dd}{\dd t} \left[t - \frac{Q(e^t)}{P(e^t)}\right] = \frac{R(e^t)}{P(e^t)^2} > 0,
+    \]
+    where
+    \begin{align*}
+    R(x) &= (x^6 - 72 x^5)^2 + (1 - 72 x)^2 + 246 (x^{10} + x^2) + 23408 (x^9 + x^3) \\
+    &\quad + 342687 (x^8 + x^4) + 754464 (x^7 + x^5) + 1377108 x^6
+    \end{align*}
+    which is positive for all $x > 1$, and $Q(1) = 0$.
+\end{proof}
+
+\begin{lemma}
+    \label{lem:X101weak}
+    The function $t \mapsto t^{8} X_{10, 1}(it)$ is monotone decreasing for $t > 0$.
+\end{lemma}
+\begin{proof}
+    We can write $X_{10, 1}$ as
+    \begin{align*}
+        X_{10, 1}(z) &= \sum_{n \ge 1} n \sigma_7(n) q^n = \sum_{m \ge 1} \sum_{d \ge 1} d^8 m q^{dm} \\
+        &= \sum_{m \ge 1} \frac{m q^m ((q^{7m} + 1) + 247 (q^{6m} + q^{m}) + 4293 (q^{5m} + q^{2m}) + 15619 (q^{4m} + q^{3m}))}{(1 - q^m)^9}
+    \end{align*}
+    so it is enough to check that the following function is monotone in $t$:
+    \[
+    g_8(t) := t^8 \frac{e^{-t} ((e^{-7t} + 1) + 247 (e^{-6t} + e^{-t}) + 4293 (e^{-5t} + e^{-2t}) + 15619 (e^{-4t} + e^{-3t}))}{(1 - e^{-t})^9}.
+    \]
+    Its derivative is of the form
+    \[
+    -\frac{e^{-9t} t^7 (t P(e^t) - Q(e^t))}{(1 - e^{-t})^{10}}
+    \]
+    where $P(x)$ and $Q(x)$ are polynomials
+    \begin{align*}
+        P(x) &= (x^8 + 1) + 502 (x^7 + x) + 14608 (x^6 + x^2) + 88234 (x^5 + x^3) + 156190 x^4, \\
+        Q(x) &= 8 (x^8 - 1 + 246 (x^7 - x) + 4046 (x^6 - x^2) + 11326 (x^5 - x^3)),
+    \end{align*}
+    and it is enough to show that
+    \begin{equation}
+        \label{eqn:fpos}
+        f(t) := t P(e^t) - Q(e^t) > 0 \text{ for } t > 0.
+    \end{equation}
+    To prove this, we consider its Taylor expansion at $t = 0$:
+    \[
+    f(t) = \sum_{k=0}^{8} (a_k t + b_k) e^{kt} = \sum_{k = 0}^{8} \left(\sum_{n \ge 1} \frac{(na_k + kb_k)k^{n-1}}{n!} t^n + b_k\right)  = \sum_{n \ge 0} \frac{c_n}{n!} t^n
+    \]
+    where $P(x) = \sum_{0 \le k \le 8} a_k x^k$, $Q(x) = \sum_{0 \le k \le 8} b_k x^k$, $c_0 = f(0) = 8 > 0$ and
+    \begin{align*}
+    c_n &= \sum_{k=1}^{8} (na_k + kb_k) k^{n-1} \\
+    &= (n - 64) 8^{n-1} + (502n - 13376) 7^{n-1} + (14608 n - 194208) 6^{n-1} \\
+    &\quad + (88234 n - 453040) 5^{n-1} + 156190 n 4^{n-1} + (88234n + 271824) 3^{n-1}  \\
+    &\quad + (14608 n + 64736) 2^{n-1} + (502 n + 1968).
+    \end{align*}
+    So it is enough to show that $c_n > 0$ for all $n \ge 1$.
+    For $n \ge 65$, all the linear coefficients are positive, so $c_n > 0$.
+    We can check $c_n > 0$ for $1 \le n \le 64$ directly.
+\end{proof}
+
+\begin{remark}
+Figure \ref{fig:g8g9} shows the graphs of $g_8(t)$ and $g_9(t)$ on $2.5 \le t \le 20$, where $g_9(t)$ is defined as the function we obtain by replacing $t^8$ in $g_8(t)$ with $t^9$.
+The function $g_9(t)$ is not monotone decreasing, which can be checked rigorously by comparing the limit of $g_9(t)$ as $t \to 0^+$ and the value $g_9(10)$.
+In fact, the function $t \mapsto t^9 X_{10, 1}(it)$ is not monotone decreasing; see Remark \ref{remark:X81X101}.
+\end{remark}
+
+\begin{figure}[h]%
+    \centering
+    \subfloat[\centering $g_8(t)$]{{\includesvg[width=0.45\textwidth]{images/t8.svg}}}%
+    \qquad
+    \subfloat[\centering $g_9(t)$]{{\includesvg[width=0.45\textwidth]{images/t9.svg}}}%
+    \caption{Graphs of $g_8(t)$ and $g_9(t)$ on $2.5 \le t \le 20$.}%
+    \label{fig:g8g9}%
+\end{figure}
+% \begin{proposition}
+% The function $t \mapsto t^{2}H_2(it)$ is monotone decreasing in $t > 0$.
+% \end{proposition}
+% \begin{proof}
+% Transformation law of $H_2$ gives $t^2 H_2(it) = H_4(i/t)$ and it is enough to show that $H_4' \leq 0$.
+% From \eqref{eqn:dH4}, it is enough to show that $2 H_2 + H_4 - E_2 > 0$, which follows from
+% \[
+% 2H_2 + H_4 - E_2 = H_2 + (H_3 - 1) + (1 - E_2) > 0.
+% \]
+% \end{proof}
+
+Unfortunately, such an approach does not always work.
+For example, the function
+\[
+t \mapsto t^4 (E_4(it) - 1)
+\]
+is monotone decreasing for $t > 0$ (see Corollary \ref{cor:polymod_E4}).
+However, the following Lambert series expansion
+\[
+E_4(z) - 1 = 240 \sum_{n \ge 1} \sigma_3(n)q^n = 240 \sum_{m, d \ge 1} d^2 q^{dm} = 240 \sum_{m \ge 1} \frac{q^m(1 + 4q^m + q^{2m})}{(1 - q^m)^4}
+\]
+is not enough to prove monotonicity, since the function
+\[
+t \mapsto t^4 \frac{e^{-t}(1 + 4e^{-t} + e^{-2t})}{(1 - e^{-t})^4}
+\]
+is not monotone decreasing; it is $6 + \frac{t^4}{120} + O(t^5)$ near $t = 0$.
+Similarly, the function
+\[
+t \mapsto t^5 X_{6, 1}(it)
+\]
+is monotone decreasing for $t > 0$ (Corollary \ref{cor:polymod_X61}).
+However, the Lambert series expansion of $X_{6, 1}$ is 
+\begin{align*}
+    X_{6, 1}(z) = \sum_{m \ge 1} \sum_{d \ge 1} d^4 m q^{dm} = \sum_{m \ge 1} \frac{mq^m (1 + 11q^m + 11 q^{2m} + q^{3m})}{(1 - q^m)^5}
+\end{align*}
+but the function
+\[
+t \mapsto t^5 \frac{e^{-t} (1 + 11 e^{-t} + 11 e^{-2t} + e^{-3t})}{(1 - e^{-t})^5}
+\]
+is not monotone decreasing; it is $24 + \frac{t^6}{252} + O(t^7)$ near $t = 0$.
+
+Another non-example is the weight $12$ and depth $1$ extremal quasimodular form
+\[
+X_{12, 1} = - \frac{E_{10}'}{277200} - \frac{\Delta}{1050} = \frac{1}{1050} \sum_{n \ge 1} (n \sigma_9(n) - \tau(n)) q^n
+\]
+which does not admit a nice Lambert series expansion, because of the presence of the term $\tau(n)$.
+Monotonicity of relevant functions will be proved in the following section with different approach (Corollary \ref{cor:polymod_E4} and Corollary \ref{cor:polymod_X121}).
+
+
+\subsection{Two sufficient conditions and more examples}
+\label{subsec:mono_qmfineq}
+
+We introduce two simple sufficient conditions (Proposition \ref{prop:polymod_tangent} and \ref{prop:polymod_der}) which are useful to prove monotonicity of $t^m F(it)$.
+
+\begin{proposition}
+    \label{prop:polymod_tangent}
+    Let $F$ be a quasimodular form and let $m \in \bR_{> 0}$.
+    Assume that
+    \begin{enumerate}
+        \item $F$ and $F'$ are positive quasimodular forms,
+        \item
+        \[
+        \lim_{t \to 0^+} \frac{F(it)}{t F'(it)} = \frac{2\pi}{m},
+        \]
+        \item $(m+1) (F')^2 - m F'' F$ is positive.
+    \end{enumerate}
+    Then the function $t \mapsto t^m F(it)$ is monotone decreasing on $(0, \infty)$.
+    Also, $m$ is the largest possible constant such that $t^m F(it)$ is monotone decreasing.
+\end{proposition}
+\begin{proof}
+    Consider the function
+    \[
+    h(t) := \frac{F(it)}{F'(it)}.
+    \]
+    The limit condition implies that $h(0) := \lim_{t \to 0^+} h(t) = 0$ and $h'(0) = \frac{2\pi}{m}$.
+    In other words, the tangent line of $h(t)$ at $t = 0$ is $l(t) = \frac{2\pi}{m} t$.
+    Direct computation shows that
+    \[
+    \frac{\dd}{\dd t}(t^m F(it)) = m t^{m-1} F(it) + t^m (-2\pi) F'(it) = m t^{m-1} F'(it) \left(h(t) - l(t)\right),
+    \]
+    so it is enough to show that $h(t) < l(t)$ for all $t > 0$.
+    Consider their difference $g(t) = l(t) - h(t)$.
+    The limit condition implies that $g(0) = 0$ and it is enough to show that $g(t)$ is monotone increasing, and this is equivalent to
+    \[
+    \frac{\dd}{\dd t} g(t) = \frac{2\pi}{m} + 2\pi \cdot \frac{(F'(it))^2 - F''(it) F(it)}{(F'(it))^2} > 0 \Leftrightarrow (m+1) (F')^2 - m F'' F > 0.
+    \]
+    The last claim follows from considering the behavior of $h(t)$ near $t = 0$.
+\end{proof}
+
+\begin{remark}
+    The modular form $(m+1) (F')^2 - m F'' F$ is a constant multiple of the Rankin--Cohen bracket \cite{rankin1956construction,cohen1975sums} of $F$ with itself.
+    More precisely, Martin and Royer \cite{martin2009rankin} generalized the notion of Rankin--Cohen brackets for quasimodular forms as
+    \[
+    \Phi_{n;k,s;\ell,t}(F, G) = \sum_{r=0}^{n} (-1)^r \binom{k-s+n-1}{n-r} \binom{\ell-t+n-1}{r} (D^r F) (D^{n-r} G)
+    \]
+    for $0 \le s \le k/2$ and $0 \le t \le \ell/2$.
+    This matches with the usual Rankin--Cohen bracket $[F, G]_n^{(k, \ell)}$ when $s = t = 0$.
+    One can directly check that
+    \[
+    \Phi_{2;m,0;m,0}(F, F) = [F, F]_{2}^{(m,m)} = \sum_{r=0}^{2} (-1)^r \binom{m+1}{2-r} \binom{m+1}{r} (D^r F)(D^{2-r}F) = (m+1)m F''F - (m+1)^2 (F')^2
+    \]
+    and the 3rd condition of Proposition \ref{prop:polymod_tangent} is equivalent to the negativity of $\Phi_{2;m,0;m,0}(F, F)$.
+    In particular, when $F$ has weight $w$ and depth $s$, then for $m = w - s$
+    \[
+    (m+1) (F')^2 - m F'' F = - \frac{1}{m + 1} \Phi_{2;w,s;w,s}(F, F).
+    \]
+    is a quasimodular form of weight $2w + 4$ and depth at most $2s$.
+\end{remark}
+
+\begin{remark}
+    For any completely positive quasimodular form $F$, we have $F'' F - (F')^2 > 0$.
+    In fact, this holds for any completely monotone functions (e.g. see \cite{fink1982kolmogorov}).
+\end{remark}
+
+As corollaries, we can prove monotonicity of several functions including extremal quasimodular forms, such as the following example (which cannot be proved by the Lambert series approach in Section \ref{subsec:mono_lambert}).
+
+
+\begin{proposition}
+    \label{prop:Xw1limit}
+    Let $X_{w, 1}$ be the normalized extremal quasimodular form of weight $w$ and depth $1$.
+    Then
+    \begin{align}
+        \lim_{t \to 0^+} \frac{X_{w, 1}(it)}{t X_{w, 1}'(it)} &= \frac{2\pi}{w-1} \label{eqn:extremallimit} \\
+        \lim_{t \to 0^+} t^{w-1} X_{w, 1}(it) &= -\frac{6(-1)^{\frac{w}{2}}\beta_{w-2}}{\pi} \label{eqn:extremallimit2}
+    \end{align}
+    for all $w \ge 6$.
+\end{proposition}
+\begin{proof}
+    The transformation law gives
+    \[
+        X_{w, 1}\left(-\frac{1}{z}\right) = z^w A_w(z) + \left(z^2 E_2(z) - \frac{6iz}{\pi}\right) z^{w-2}B_{w-2}(z) = z^w X_{w, 1}(z) - \frac{6iz^{w-1}}{\pi} B_{w-2}(z)
+    \]
+    and $z = it$ gives
+    \begin{equation}
+        X_{w,1} \left(\frac{i}{t}\right) = (-1)^{\frac{w}{2}}\left[t^w X_{w, 1}(it) - \frac{6 t^{w-1}}{\pi} B_{w-2}(it)\right]. \label{eqn:Xw1trans}
+    \end{equation}
+    By differentiating $X_{w, 1}$ and rewriting in terms of Serre derivatives, we have
+    \begin{align*}
+        X_{w, 1}' &= A_{w}' + E_2' B_{w-2} + E_2 B_{w-2}' \\
+        &= \partial_w A_w + \frac{w}{12} E_2 A_{w} + \frac{E_2^2 - E_4}{12} B_{w-2} + E_2 \left(\partial_{w-2} B_{w-2} + \frac{w-2}{12} E_2 B_{w-2}\right) \\
+        &= \left(\partial_{w} A_{w} - \frac{1}{12} E_4 B_{w-2}\right) + E_2 \left(\frac{w}{12} A_w + \partial_{w-2} B_{w-2}\right) + E_2^2 \cdot \frac{w-1}{12} B_{w-2} \\
+        &=: \widetilde{A}_{w+2} + E_2 \widetilde{B}_{w} + E_2^2 \widetilde{C}_{w-2},
+    \end{align*}
+    where
+    \begin{align*}
+        \widetilde{A}_{w+2} &:= \partial_{w} A_{w} - \frac{1}{12} E_4 B_{w-2} \in \cM_{w+2}(\SL_2(\bZ)), \\
+        \widetilde{B}_{w} &:= \frac{w}{12} A_w + \partial_{w-2} B_{w-2} \in \cM_{w}(\SL_2(\bZ)), \\
+        \widetilde{C}_{w-2} &:= \frac{w-1}{12} B_{w-2} \in \cM_{w-2}(\SL_2(\bZ)).
+    \end{align*}
+    Then applying the transformation law with $z = it$ gives
+    \begin{align}
+        X_{w, 1}'\left(\frac{i}{t}\right) &= (-1)^{\frac{w}{2} + 1} \left[t^{w+2} X_{w, 1}'(it) + \frac{t^{w+1}}{\pi} (-6 \widetilde{B}_{w}(it) - (w-1) B_{w-2}(it) E_{2}(it)) + \frac{t^w}{\pi^2} \cdot 3(w-1) B_{w-2}(it)\right] \nonumber\\
+        &= (-1)^{\frac{w}{2} + 1} \left[t^{w+2} X_{w, 1}'(it) + \frac{t^{w+1}}{\pi} \left(-\frac{w}{2} X_{w, 1}(it) - 6 B_{w}'(it)\right) + \frac{t^w}{\pi^2} \cdot 3(w-1) B_{w-2}(it)\right]  \label{eqn:dXw1trans}
+    \end{align}
+    By combining \eqref{eqn:Xw1trans} and \eqref{eqn:dXw1trans}, we have
+    \begin{align*}
+        \lim_{t \to 0^+} \frac{X_{w, 1}(it)}{t X_{w, 1}'(it)} &= \lim_{t \to \infty} \frac{X_{w, 1}(i/t)}{\frac{1}{t} X_{w, 1}'(i/t)} \\
+        &= \lim_{t \to \infty} -\frac{t^w X_{w, 1}(it) - \frac{6 t^{w-1}}{\pi} B_{w-2}(it)}{t^{w+1} X_{w, 1}'(it) + \frac{t^w}{\pi} \left(-\frac{w}{2} X_{w, 1}(it) - 6 B_{w-2}'(it)\right) + \frac{t^{w-1}}{\pi^2} \cdot 3(w-1) B_{w-2}(it)} \\
+        &= -\lim_{t \to \infty} \frac{t X_{w, 1}(it) - \frac{6}{\pi} B_{w-2}(it)}{t^2 X_{w, 1}'(it) + \frac{t}{\pi} \left(-\frac{w}{2} X_{w, 1}(it) - 6 B_{w-2}'(it)\right) + \frac{1}{\pi^2} \cdot 3(w-1) B_{w-2}(it)}.
+    \end{align*}
+    Since $X_{w, 1}, X_{w, 1}'$ and $-\frac{w}{2} X_{w, 1} - 6 B_{w-2}'$ are cusp forms, the limits of the terms involving them vanish as $t \to \infty$.
+    By Lemma \ref{lem:n0coeff}, $B_{w-2}$ is not a cusp form and the final limit equals to
+    \[
+    -\frac{-\frac{6}{\pi} \cdot \beta_{w-2}}{\frac{1}{\pi^2} \cdot 3(w-1) \cdot \beta_{w-2}} = \frac{2\pi}{w-1}
+    \]
+    which proves \eqref{eqn:extremallimit}.
+    The limit \eqref{eqn:extremallimit2} follows from \eqref{eqn:Xw1trans} and the cuspidality of $X_{w, 1}$.
+\end{proof}
+
+
+
+
+\begin{corollary}
+    \label{cor:polymod_X61}
+    $t \mapsto t^5 X_{6, 1}(it)$ is monotone decreasing for $t > 0$.
+\end{corollary}
+\begin{proof}
+    We know that $X_{6, 1}$ is completely positive.
+    The limit condition follows from Proposition \ref{prop:Xw1limit} with $w = 6$.
+    Direct computation shows that
+    \[
+    6 (X_{6, 1}')^2 - 5 X_{6, 1}'' X_{6, 1} = \Delta X_{4, 2} > 0.
+    \]
+\end{proof}
+
+\begin{corollary}
+    \label{cor:polymod_E4}    
+    $t \mapsto t^4 (E_4(it) - 1)$ is monotone decreasing for $t > 0$.
+\end{corollary}
+\begin{proof}
+    The monotonicity is equivalent to
+    \[
+    \frac{\dd}{\dd t} \left[t^4 (E_4(it) - 1)\right] = 4 t^3 (E_4(it) - 1) - 2\pi t^4 E_4'(it) < 0 \Leftrightarrow E_4(it) - 1 - \frac{\pi t}{6}(E_2(it) E_4(it) - E_6(it)) < 0.
+    \]
+    Substituting $t$ with $1/t$ and using the transformation laws, this is equivalent to
+    \begin{align*}
+        E_4\left(\frac{i}{t}\right) - 1 - \frac{\pi}{6t}\left[E_2\left(\frac{i}{t}\right) E_4\left(\frac{i}{t}\right) - E_6\left(\frac{i}{t}\right)\right] &= t^4 E_4(it) - 1 - \frac{\pi}{6t}\left[\left(-t^2 E_2(it) + \frac{6t}{\pi}\right) \cdot t^4 E_4(it) + t^6 E_6(it)\right] \\
+        &= -1 + \frac{\pi t^5}{6}(E_2(it) E_4(it) - E_6(it)) \\
+        &= -1 + 120 \pi t^5 X_{6, 1}(it) < 0.
+    \end{align*}
+    The last inequality follows from Corollary \ref{cor:polymod_X61} and $\lim_{t \to 0^+} t^5 X_{6, 1}(it) = \frac{1}{120 \pi}$ by Proposition \ref{prop:Xw1limit}.
+\end{proof}
+
+\begin{corollary}
+    \label{cor:polymod_X121}
+    $t \mapsto t^{11}X_{12, 1}(it)$ is monotone decreasing for $t > 0$.
+\end{corollary}
+\begin{proof}
+    We know that $X_{12, 1}$ is completely positive.
+    The limit condition follows from Proposition \ref{prop:Xw1limit} with $w = 12$.
+    Direct computation shows that
+    \[
+        12 (X_{12, 1}')^2 - 11 X_{12, 1}'' X_{12, 1} = \frac{1}{2^{10} \cdot 3^{6} \cdot 5^{2} \cdot 7^{2}}\cdot \Delta F,
+    \]
+    where
+    \[
+    F = 49 E_2^2 E_4^3 - 25 E_2^2 E_6^2 - 48 E_2 E_4^2 E_6 - 25 E_4^4 + 49 E_4 E_6^2
+    \]
+    is the quasimodular form of weight $16$ and depth $2$ that appears in the Leech lattice packing \eqref{eqn:F}, which is positive \cite[Corollary 6.2]{lee2024algebraic}.
+\end{proof}
+
+\begin{corollary}
+    \label{cor:polymod_X141}
+    $t \mapsto t^{13}X_{14, 1}(it)$ is monotone decreasing for $t > 0$.
+\end{corollary}
+\begin{proof}
+    Direct computation shows that
+    \[
+    14 (X_{14, 1}')^2 - 13 X_{14, 1}'' X_{14, 1} = 4 \Delta^2 X_{8, 2},
+    \]
+    where $X_{8, 2}$ is the normalized extremal quasimodular form of weight $8$ and depth $2$, which is completely positive by \cite[Proposition 4.6]{lee2024algebraic}.
+\end{proof}
+
+\begin{remark}
+\label{remark:X81X101}
+Note that $t \mapsto t^{7} X_{8, 1}(it)$ and $t \mapsto t^{9} X_{10, 1}(it)$ are not monotone decreasing (See Figure \ref{fig:X81} and \ref{fig:X101}).
+The former function has a local maximum at $t = 1$; we have
+\[
+\frac{\dd}{\dd t} (t^{7} X_{8, 1}(it)) = t^6 (7 X_{8, 1}(it) - 2\pi t X_{8, 1}'(it))
+\]
+and from $E_2(i) = \frac{3}{\pi}$ and $E_6(i) = 0$,
+\begin{align*}
+    7 X_{8, 1}(i) - 2\pi X_{8, 1}'(i) &= 7 \cdot \frac{E_4(i)^2 - E_2(i) E_6(i)}{1008} - 2\pi \left(\frac{-E_2(i)^2 E_6(i) + 2 E_2(i) E_4(i)^2 - E_4(i) E_6(i)}{1728}\right) \\
+    &= E_4(i)^2 \left(\frac{7}{1008} - \frac{2\pi \cdot 2 \cdot \frac{3}{\pi}}{1728}\right) = 0.
+\end{align*}
+For the latter function, note that
+\[
+X_{10, 1} = \frac{E_4(E_2 E_4 - E_6)}{720}, \quad X_{10, 1}' = \frac{9 E_2^2 E_4^2 - 18 E_2 E_4 E_6 + 5 E_4^3 + 4 E_6^2}{8640}.
+\]
+By Corollary \ref{prop:Xw1limit}, the limit as $t \to 0^+$ is $-\frac{6(-1)^{\frac{10}{2}} \beta_8}{\pi} = \frac{1}{120\pi}$, while the value at $t = 1$ is
+\[
+X_{10, 1}(i) = \frac{E_2(i) E_4(i)^2}{720} = \frac{1}{720} \cdot \frac{3}{\pi} \cdot \frac{9 \Gamma(1/4)^{16}}{4096 \pi^{12}} > \frac{1}{120\pi}.
+\]
+\end{remark}
+
+\begin{figure}[t]%
+    \centering
+    \subfloat[\centering $t^{7}X_{8, 1}(it)$]{{\includesvg[width=0.45\textwidth]{images/X81_1.svg}}}%
+    \qquad
+    \subfloat[\centering $X_{8, 1}(it) / X_{8, 1}'(it)$]{{\includesvg[width=0.45\textwidth]{images/X81_2.svg}}}%
+    \caption{Graphs of $t \mapsto t^{7} X_{8, 1}(it)$ and $t \mapsto X_{8, 1}(it) / X_{8, 1}'(it)$ with asymptotes as $t \to 0^+$.}%
+    \label{fig:X81}%
+\end{figure}
+
+\begin{figure}[t]%
+    \centering
+    \subfloat[\centering $t^8 X_{10, 1}(it)$]{{\includesvg[width=0.45\textwidth]{images/t8X101.svg}}}%
+    \qquad
+    \subfloat[\centering $t^9 X_{10, 1}(it)$]{{\includesvg[width=0.45\textwidth]{images/t9X101.svg}}}%
+    \caption{Graphs of $t^8 X_{10, 1}(it)$ and $t^9 X_{10, 1}(it)$ on $0.1 \le t \le 5$.}%
+    \label{fig:X101}%
+\end{figure}
+
+
+The second proposition shows that monotonicity of $t^{m+1} F'(it)$ implies that of $t^m F(it)$.
+
+\begin{proposition}
+    \label{prop:polymod_der}
+    Let $F$ be a quasimodular cuspform.
+    If $t \mapsto t^{m+1} F'(it)$ is monotone decreasing, then $t \mapsto t^m F(it)$ is also monotone decreasing.
+\end{proposition}
+\begin{proof}
+    For $a > 1$ and $t > 0$, define
+    \[
+    g_a(t) := F(it) - a^{m} F(iat).
+    \]
+    Then
+    \[
+    \frac{\dd}{\dd t} g_a(t) = (-2 \pi) (F'(it) - a^{m+1} F'(iat)),
+    \]
+    hence $g_a(t)$ is monotone decreasing for all $a > 1$.
+    By cuspidality, we have $\lim_{t \to \infty} g_a(t) = 0$ and $g_a(t) \ge 0$, hence $t \mapsto t^m F(it)$ is monotone decreasing.
+\end{proof}
+
+\begin{corollary}
+    \label{cor:polymod_extd2}
+    The following functions are monotone decreasing:
+    \begin{align*}
+        t \mapsto t^{7} X_{8, 2}(it), \\
+        t \mapsto t^{9} X_{10, 2}(it), \\
+        t \mapsto t^{11} X_{12, 2}(it), \\
+        t \mapsto t^{13} X_{14, 2}(it).
+    \end{align*}
+\end{corollary}
+\begin{proof}
+    The identity $X_{8, 2}' = 2 X_{4, 2} X_{6, 1}$ \cite[eq. (46)]{lee2024algebraic} and Lemma \ref{lem:polymod_X42}, Corollary \ref{cor:polymod_X61} implies that $t^{8} X_{8, 2}'(it) = 2 \cdot t^3 X_{4, 2}(it) \cdot t^5 X_{6, 1}(it)$ is monotone decreasing, and Proposition \ref{prop:polymod_der} implies that $t^{7} X_{8, 2}(it)$ is also monotone decreasing.
+    The other cases follow from the same argument with the identities $X_{10, 2}' = \frac{8}{9} X_{4, 2} X_{8, 1} + \frac{10}{9} X_{6, 1}^2, X_{12, 2}' = 3 X_{6, 1} X_{8, 2}$, $X_{14, 2}' = 3X_{4, 2} X_{12, 1}$ \cite[eq. (47) (48), (49)]{lee2024algebraic}, Lemma \ref{lem:polymod_X42}, Lemma \ref{lem:X81weak}, Corollary \ref{cor:polymod_X61}, Corollary \ref{cor:polymod_X121}, and Proposition \ref{prop:polymod_der}.
+\end{proof}
+
+\subsection{Monotonicity of $t^{w-1}X_{w, 1}(it)$}
+
+Based on Corollary \ref{cor:polymod_X61}, \ref{cor:polymod_X121}, \ref{cor:polymod_X141} and numerical experiments, we conjecture the following monotonicity property of extremal quasimodular forms of depth $1$.
+
+\begin{conjecture}
+    \label{conj:Xw1mono}
+    For all even $w \ge 6$ but $w = 8, 10$, the function 
+    \[
+    t \mapsto t^{w-1} X_{w, 1}(it)
+    \]
+    is monotone decreasing for $t > 0$.
+\end{conjecture}
+Although we cannot prove this conjecture, we can prove the following weaker claims.
+First, the function is monotone decreasing near $t = 0$.
+
+\begin{proposition}
+    \label{prop:Xw1monot0}
+    For $w \ge 12$, the function $t \mapsto t^{w-1} X_{w, 1}(it)$ is monotone decreasing near $t = 0$.
+\end{proposition}
+\begin{proof}
+    By Corollary \ref{cor:polymod_X121} and \ref{cor:polymod_X141}, we may assume that $w \ge 16$.
+    It is enough to show that the derivative is negative near $t = 0$, which is equivalent to
+    \[
+    2 \pi t X_{w, 1}'(it) - (w-1) X_{w, 1}(it) > 0
+    \]
+    near $t = 0$.
+    By substituting $t$ with $1/t$ and using \eqref{eqn:Xw1trans} and \eqref{eqn:dXw1trans}, this is equivalent to
+    \begin{align*}
+        &\frac{2\pi}{t} X_{w, 1}'\left(\frac{i}{t}\right) - (w-1) X_{w, 1}\left(\frac{i}{t}\right) \\
+        &= (-1)^{\frac{w}{2}} \left[-2 \pi t^{w+1} X_{w,1}'(it) + t^w \left(w X_{w, 1}(it) + 12 B_{w-2}'(it)\right) - \frac{2t^{w-1}}{\pi}\cdot 3(w-1) B_{w-2}(it) \right. \\
+        &\quad\left.- (w-1)t^w X_{w, 1}(it) + \frac{6(w-1)t^{w-1}}{\pi}B_{w-2}(it)\right] \\
+        &= (-1)^{\frac{w}{2}} t^w \left( -2 \pi t X_{w, 1}'(it) + X_w(it) + 12 B_{w-2}'(it)\right) > 0
+    \end{align*}
+    for sufficiently large $t$.
+    Since $X_{w, 1}(it)$ and $X_{w, 1}'(it)$ are both $O(e^{-4 \pi t})$, the positivity for large enough $t$ is equivalent to $\lim_{t \to \infty} (-1)^{\frac{w}{2}} B_{w-2}'(it) = (-1)^{\frac{w}{2}} \beta_{w-2,1} > 0$, which follows from Lemma \ref{lem:n0coeff} and \ref{lem:n1coeff}.
+\end{proof}
+Also, we can prove monotonicity of $t^{a_w} X_{w, 1}(it)$ for the smaller exponent $a_w = w - \lceil w/6 \rceil \le w - 1$, using the recurrence relations in Theorem \ref{thm:Xw1rec} (Theorem \ref{thm:weakconj}).
+
+
+
+\begin{theorem}
+    \label{thm:weakconj}
+    For all even $w \ge 6$, the function 
+    \[
+    t \mapsto t^{w-\lceil w/6 \rceil} X_{w, 1}(it)
+    \]
+    is monotone decreasing for $t > 0$.
+\end{theorem}
+\begin{proof}
+    Let $a_w := w - \lceil w/6 \rceil$.
+    By induction, one can easily check that $a_w$ satisfy the following recurrence relations for all $w \ge 12$ with $w \equiv 0 \pmod{6}$:
+    \begin{align}
+        a_w &= \min \{a_{w-4} + 4, a_{w-6} + 5\} \label{eqn:awrec1} \\
+        a_{w+2} &= \min \{a_{w-2} + 4, a_{w-4} + 5\} \label{eqn:awrec2} \\
+        a_{w+4} &= \min \{a_w + 4, a_{w-2} + 5, a_{w-4} + 7\} \label{eqn:awrec3}
+    \end{align}
+    For example, when $w = 6k$, we have $a_w = 5k$, $a_{w-4} + 4 = 6k - 4 - k + 4 = 5k$, and $a_{w-6} + 5 = 5(k-1) + 5 = 5k$, hence \eqref{eqn:awrec1} holds.
+    The other cases can be checked similarly.
+    Then the theorem follows for $w = 6, 8, 10$ by Corollary \ref{cor:polymod_X61}, Lemma \ref{lem:X81weak}, and Lemma \ref{lem:X101weak}.
+    Assume that it holds for $w -6, w-4, w-2$ for some $w \ge 12$ with $w \equiv 0 \pmod{6}$.
+    By induction hypothesis and Lemma \ref{lem:X81weak}, both of the functions
+    \[
+    t^5 X_{6, 1}(it) \cdot t^{a_{w-4}} X_{w-4, 1}(it), \quad t^6 X_{8, 1}(it) \cdot t^{a_{w-6}} X_{w-6, 1}(it)
+    \]
+    are monotone decreasing, and by \eqref{eqn:extqmf_rec1} and \eqref{eqn:awrec1}, the function
+    \[
+    t^{a_w + 1} X_{w, 1}'(it) := \frac{5w}{72} \cdot t^5 X_{6, 1}(it) \cdot t^{a_w - 4} X_{w-4, 1}(it) + \frac{7w}{72} \cdot t^6 X_{8, 1}(it) \cdot t^{a_w - 5} X_{w-6, 1}(it)
+    \]
+    is also monotone decreasing.
+    Therefore, by Proposition \ref{prop:polymod_der}, the function $t^{a_w} X_{w, 1}(it)$ is also monotone decreasing.
+    We can prove similarly for $t^{a_{w+2}} X_{w+2, 1}(it)$ and $t^{a_{w+4}} X_{w+4, 1}(it)$ using \eqref{eqn:extqmf_rec2}, \eqref{eqn:extqmf_rec3}, \eqref{eqn:awrec2}, and \eqref{eqn:awrec3}.
+\end{proof}

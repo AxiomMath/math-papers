@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We prove that in the family of $L$-functions of level-one Hecke–Maaß cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ (resp. $\mathrm{SL}_3(\mathbb{Z})$), the proportion of simple zeros on the critical line has lower limit greater than $86.688\%$ (resp. $81.530\%$).  We also prove a similar result for the family of holomorphic cusp forms on $\mathrm{SL}_2(\mathbb{Z})$.  Finally, we produce large proportions of distinct nontrivial zeros in these families.  The proof is the product of a human–AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.
+We prove that in the family of $L$-functions of level-one Hecke–Maaß cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ (resp. $`\mathrm{SL}_3(\mathbb{Z})`$), the proportion of simple zeros on the critical line has lower limit greater than $86.688\%$ (resp. $81.530\%$).  We also prove a similar result for the family of holomorphic cusp forms on $\mathrm{SL}_2(\mathbb{Z})$.  Finally, we produce large proportions of distinct nontrivial zeros in these families.  The proof is the product of a human–AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.
 
 ## Files
 

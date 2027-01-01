@@ -1,0 +1,1888 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\Ds}{\mathcal D}
+\newcommand{\Df}{\mathcal D^{-}}
+\newcommand{\Mmark}{\mathcal M}
+\newcommand{\coll}{\mathcal C}
+\newcommand{\HX}{\mathcal H}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\xx}{\mathfrak a}
+\newcommand{\sol}{N_n^{\infty}}
+\newcommand{\ssum}{S_{n'}}
+\newcommand{\primepart}{A_d^{(n')}}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\length}{length}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title{Rationally soluble conics, power values and integral points on stacky curves}
+\author{Ashvin A. Swaminathan}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the number of integral forms $ax^2+bxy+cy^2$ with $|a|,|b|,|c|\le B$ for which the conic $z^2=ax^2+bxy+cy^2$ has a rational point is asymptotic to an explicit constant times $B^3/\sqrt{\log B}$. For $n$ a product of powers of $3$ and $5$, and for even $n$ a product of powers of $2$ and $3$, we determine the order of magnitude of the number of such forms that take a primitive $n$th power value, and of the number that take a primitive $n^j$th power value for every $j\ge1$. The second count is governed by the classes of order prime to $n$, and as a consequence the mean size of the prime-to-$6$ part of the class group of imaginary quadratic fields of absolute discriminant at most $X$ has order $\sqrt{X/\log X}$. We also count failures of the integral Hasse principle for the associated stacky curves. The proof is the product of a human--AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.
+\end{abstract}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11D09; Secondary 11E16, 11R29, 11R11, 11N36, 14G05, 14D23.
+
+\noindent\textit{Keywords.} Conics, power values, class groups, stacky curves, integral Hasse principle.
+
+\section{Introduction}\label{intro}
+
+How often does a conic in a family over $\Q$ have a rational point? Serre \cite{Serre} showed by the large sieve that the soluble members are sparse. For the diagonal conics $ax^2+by^2+cz^2=0$ with coefficients of absolute value at most $B$ his bound is $O(B^3/(\log B)^{3/2})$ \cite[p.~399]{Serre}, and he asked whether it gives the true order of magnitude. Hooley \cite{Hooley} proved a lower bound of the same order, Guo \cite{Guo} an asymptotic formula for odd, squarefree, pairwise coprime coefficients, and Loughran, Rome and Sofos \cite[Theorem~1.1]{LRS} an asymptotic formula in general. Friedlander and Iwaniec \cite[Theorem~1]{FI} obtained one for the conics $ax^2+cy^2=z^2$ with $a,c$ positive, odd, squarefree and coprime. Loughran and Smeets \cite[Theorem~1.5]{LS} extended Serre's upper bound to general families, with the exponent of $\log B$ determined by the fibres over divisors of the base.
+
+We study the conics $z^2=ax^2+bxy+cy^2$, in which all three coefficients of the binary quadratic form vary, together with the equations
+\[
+ ax^2+bxy+cy^2=z^n,\qquad \gcd(x,y)=1,
+\]
+for every exponent $n\ge2$. The second equation asks for a primitive $n$th power value of the form, and it is related to the root stack of $f$, a stacky curve. Bhargava and Poonen \cite{BP} constructed such a root stack of genus $1/2$, a quotient of a conic, with points everywhere locally but no integral point, even after the bad primes are inverted. We count both models, whose integral tests differ by multiplication by a unit.
+
+\subsection{Soluble conics}\label{sec:intro-conics}
+
+We write
+\[
+ f=[a,b,c],\qquad f(x,y)=ax^2+bxy+cy^2,\qquad
+ D(f)=b^2-4ac,\qquad H(f)=\max(|a|,|b|,|c|).
+\]
+For an integer $n\ge2$, let $N_n(B)$ be the number of $f\in\Z^3$ with $H(f)\le B$ for which
+\begin{equation}\label{problem}
+ f(x,y)=z^n,\qquad x,y,z\in\Z,\qquad \gcd(x,y)=1
+\end{equation}
+is soluble. We count every triple once, with all contents and both signs and without identifying equivalent forms, and impose no bound on the solution. Since a common prime factor of $x$ and $y$ divides $z$, the condition $\gcd(x,y)=1$ is equivalent to $\gcd(x,y,z)=1$. We allow $z=0$, which matters only at square discriminants. A superscript $\pm$ restricts a count to $\pm D(f)>0$.
+
+For $n=2$, clearing denominators and removing the common content of the three coordinates identifies the solubility of \eqref{problem} with the existence of a rational point on the conic $z^2=f(x,y)$, which is smooth exactly when $D(f)\ne0$, since the matrix of $z^2-f(x,y)$ has determinant $-D(f)/4$. Let $N_{2,\mathrm{sm}}(B)$ count the soluble $f$ with $D(f)\ne0$, and put
+\[
+ \sigma_n=\tfrac12\one_{2\mid n},\qquad U_n(B)=B^3(\log B)^{-\sigma_n}.
+\]
+
+\begin{theorem}\label{conic}
+As $B\to\infty$,
+\begin{align}
+ N_2(B)&\sim N_{2,\mathrm{sm}}(B)\sim C_2\,U_2(B),\label{eqconic}\\
+ C_2&=\left(\frac{113}{18}+\frac{\log2}{3}\right)
+ \sqrt{\frac2\pi}\prod_p\frac{1-1/(2(p+1))}{(1-1/p)^{1/2}},\notag\\
+ N_2(B)-N_{2,\mathrm{sm}}(B)&=\frac{2+2\log2}{\zeta(2)}B\log B+O(B).\label{eqsing}
+\end{align}
+The product is over all primes, including $2$, and converges absolutely.
+\end{theorem}
+
+The factor $113/18+(\log2)/3$ is the volume of the set of $f\in[-1,1]^3$ for which the conic has a real point, namely the indefinite and the positive definite forms. Bhargava \cite[\S6.1]{Bha} showed that the soluble forms have density zero. The upper bound $N_2(B)=O(U_2(B))$ follows from the theorem of Loughran and Smeets \cite[Theorem~1.5]{LS}: the incidence variety in $\mathbb A^3\times\PP^2$ is smooth, as its partial derivatives in $a$ and $c$ cannot both vanish, its projection to $\mathbb A^3$ is proper with smooth geometrically integral generic fibre, and over the only degenerate divisor $D=0$ the two components of the fibre are exchanged by adjoining $\sqrt a$, which gives the defect $1/2$. Browning and Chan \cite[\S4]{BC} sieve this family by conditions modulo $p^2$.
+
+\subsection{Power values}\label{sec:intro-power}
+
+For $n\ge3$ we determine the order of magnitude of $N_n(B)$ for two families of exponents, and up to $B^\varepsilon$ for all $n$.
+
+
+\begin{theorem}\label{st4}
+On either discriminant sign, as $B\to\infty$,
+\begin{align*}
+ N^\pm_{2^i3^j}(B)&\asymp_{i,j} B^3/\sqrt{\log B}&&(i\ge1,\ j\ge0),\\
+ N^\pm_{3^i5^j}(B)&\asymp_{i,j} B^3&&(i,j\ge0,\ i+j\ge1).
+\end{align*}
+All lower bounds hold for forms of fundamental discriminant, and on the negative sign for positive definite such forms.
+\end{theorem}
+
+
+\begin{theorem}\label{alln}
+For every fixed $n\ge2$ and $\varepsilon>0$,
+\[
+ B^{3-\varepsilon}\ll_{n,\varepsilon} N_n^{\mathrm{fund},\pm}(B)
+ \le N_n^\pm(B)\ll U_n(B),
+\]
+where $N_n^{\mathrm{fund},\pm}(B)$ counts the forms whose discriminant is that of a quadratic field.
+\end{theorem}
+
+For even $n$ the upper bound in Theorem~\ref{alln} follows from Theorem~\ref{conic} by raising $z$ to the power $n/2$, and for odd $n$ it is trivial. The lower bound comes from counting primitive ideals with norm in an interval in a coset of the $n$th powers in the class group, using \cite{ATG} and \cite{ERH}. Theorem~\ref{st2} expresses $N_n(B)$, up to an error $o(U_n(B))$, as a sum over contents, conductors and fundamental discriminants of the proportion of soluble ideal classes, and Theorem~\ref{st3} deduces that $N_n(B)\asymp U_n(B)$ exactly when a normalized $n$-torsion of the class group stays bounded on a positive weighted proportion of quadratic fields. Under a hypothesis on averages of the proportions, Theorem~\ref{st2} also gives the leading constant \eqref{s18}.
+
+\subsection{All powers and the prime-to-\texorpdfstring{$n$}{n} subgroup}\label{sec:intro-all}
+
+Let $N_n^\infty(B)$ count the $f$ with $H(f)\le B$ for which \eqref{problem} is soluble with exponent $n^j$ for \emph{each} $j\ge1$, the solution depending on $j$. Equivalently, \eqref{problem} is soluble for every exponent $m>1$ whose prime factors divide $n$.
+
+\begin{theorem}\label{sharp}
+On either discriminant sign, as $B\to\infty$,
+\[
+ N^{\infty,\pm}_{2^i3^j}(B)\asymp_{i,j} B^3/\sqrt{\log B}\quad(i\ge1,\ j\ge0),\qquad
+ N^{\infty,\pm}_{3^i5^j}(B)\asymp_{i,j} B^3\quad(i,j\ge0,\ i+j\ge1).
+\]
+All lower bounds hold for forms of fundamental discriminant, and on the negative sign for positive definite such forms.
+\end{theorem}
+
+Let $\Ds^\pm(X)$ be the set of discriminants $d$ of quadratic fields with $0<\pm d\le X$. Write $K_d=\Q(\sqrt d)$ and let $A_d=\Cl^+(K_d)$ be its narrow class group, written additively; for $d<0$ this is the class group. Put
+\[
+ h_d=|A_d|,\quad H_n(d)=|A_d[n]|,\quad
+ \primepart=\{C\in A_d:\gcd(\ord C,n)=1\},\quad
+ P_n^\infty(d)=\prod_{p\mid n}|A_d[p^\infty]|.
+\]
+Under the correspondence between proper classes of forms of discriminant $d$ and $A_d$, with positive definite representatives when $d<0$ (changing the sign of a negative definite form first if the exponent is odd), a class passes the test \eqref{problem} for one exponent exactly when it lies in $nA_d$ (Corollary~\ref{cass}). It passes the test for every $n^j$ exactly when it lies in
+\begin{equation}\label{intersection}
+ \bigcap_{j\ge1} n^jA_d=\primepart,\qquad
+ |nA_d|=\frac{h_d}{H_n(d)},\qquad |\primepart|=\frac{h_d}{P_n^\infty(d)},
+\end{equation}
+by the primary decomposition of $A_d$. For $n=3$ and a cyclic group of order $3^e$ with $e\ge1$, the two proportions are $1/3$ and $3^{-e}$. Estimates for every fixed torsion moment therefore leave open the size of the whole primary subgroup. For $d>0$, let $R_d^+$ be the logarithm of the least totally positive unit greater than $1$ in the first real embedding, and $R_d$ the usual regulator. Define
+\[
+ \ssum(X)=\sum_{d\in\Ds^-(X)}|\primepart|,\qquad
+ S^+_{n'}(X)=\sum_{d\in\Ds^+(X)} R_d^+|\primepart|.
+\]
+
+\begin{theorem}\label{prime}
+Let $n=3^i5^j$ with $i+j\ge1$, or $n=2^i3^j$ with $i\ge1$. Then
+\[
+ \ssum(X)\asymp S^+_{n'}(X)\asymp X^{3/2}(\log X)^{-\sigma_n}.
+\]
+The order of $\ssum(X)$ is unchanged if the sizes of the prime-to-$n$ parts of the ordinary class groups of the real fields $K_d$ with $d\in\Ds^+(X)$ are added to it. In particular, the mean of $|A_d^{(6')}|$ over $d\in\Ds^-(X)$ has order $\sqrt{X/\log X}$.
+\end{theorem}
+
+For $n=6$ one needs, with a common weighting of the fields, many discriminants whose $2$-primary class group is a bounded multiple of its $2$-torsion and whose class number is prime to $3$. When the set of prime divisors of $n$ is $\{2,5\}$ or $\{2,3,5\}$ we obtain the order of magnitude up to a power of $\log$.
+
+\begin{theorem}\label{tc}
+Let the set of prime divisors of $n$ be $\{2,5\}$ or $\{2,3,5\}$. For every $\varepsilon>0$,
+\[
+ \frac{X^{3/2}}{(\log X)^{\log 2+\varepsilon}}\ll_\varepsilon\ssum(X)
+ \ll\frac{X^{3/2}}{\sqrt{\log X}},\qquad
+ \frac{B^3}{(\log B)^{\log 2+\varepsilon}}\ll_\varepsilon\sol(B)
+ \le N_n(B)\ll\frac{B^3}{\sqrt{\log B}} .
+\]
+\end{theorem}
+
+These lower bounds are sharpened in \eqref{t9}.
+
+\subsection{The square subgroup and the odd part of the class number}\label{sec:intro-square}
+
+For $n=2$ the soluble proper classes of fundamental discriminant $d$ form the single genus $2A_d$, whose mean size is the class-group counterpart of Theorem~\ref{conic}. Put
+\[
+ M=\frac1{2\sqrt\pi}\prod_p(1-p^{-1})^{1/2}
+       \left(\frac1{2p}+\frac1{1-p^{-2}}\right),\qquad
+ \HX(X)=\frac{X^{3/2}}{\sqrt{\log X}},
+\]
+where the product includes $p=2$.
+
+\begin{theorem}\label{st1}
+As $X\to\infty$,
+\begin{align}
+ \sum_{d\in\Ds^-(X)} |2\Cl(K_d)| &\sim \frac{4M}{3\pi}\HX(X),\label{eq:im}\\
+ \sum_{d\in\Ds^+(X)} |2A_d|R_d^+ &\sim
+ \sum_{d\in\Ds^+(X)} |2\Cl(K_d)|R_d
+ \sim \frac{4M}{3}\HX(X). \label{eq:re}
+\end{align}
+Since $\#\Ds^\pm(X)\sim 3X/\pi^2$, the mean of $|2\Cl(K_d)|$ over $\Ds^-(X)$ is asymptotic to $(4\pi M/9)\sqrt{X/\log X}$, where $4\pi M/9\approx0.48904$.
+\end{theorem}
+
+Let $h_\odd(d)$ be the number of elements of odd order in $\Cl(K_d)$, which is the odd part of $h_d$. Put $S^-(X)=\sum_{-X\le d<0}h_\odd(d)$, the sum over fundamental discriminants. Browning and Chan \cite[Corollary~1.4 and the following discussion]{BC} proved an upper bound of order $\HX(X)$ and expected it to be sharp.
+
+\begin{theorem}\label{st5}
+Put $M_0=(2\sqrt\pi)^{-1}\prod_p(1-1/p)^{1/2}(1+1/(2p))$, $\mathfrak c_0=4M_0/(3\pi)$, $\mathfrak c=4M/(3\pi)$ and $\eta=\prod_{j\ge1}(1-2^{-j})$. Then
+\begin{equation}\label{s10}
+ 0<\mathfrak c_0\eta^2\ \le\ \liminf_{X\to\infty}\frac{S^-(X)}{\HX(X)}
+ \ \le\ \limsup_{X\to\infty}\frac{S^-(X)}{\HX(X)}
+ \ \le\ \mathfrak c-\tfrac12 \mathfrak c_0(1-\eta)^2<\mathfrak c .
+\end{equation}
+In particular the bound of Browning and Chan \cite{BC} for all quadratic fields is sharp up to constants. For real fields, $\sum_{0<d\le X}h_\odd(d)R_d^+\asymp \HX(X)$.
+\end{theorem}
+
+\subsection{Local-to-global failures and stacky curves}\label{sec:intro-stacky}
+
+Let $\mathcal E_n(B)$ count the $f$ with $H(f)\le B$ for which \eqref{problem} has a nontrivial real solution and a solution over every $\Z_\ell$ with $x$ or $y$ a unit, but no primitive integral solution.
+
+\begin{theorem}\label{st6}
+For every fixed $n\ge3$,
+\begin{equation}\label{s12}
+ \mathcal E_n(B)\asymp_n U_n(B).
+\end{equation}
+The lower bound holds already for primitive positive definite forms.
+\end{theorem}
+
+For $n=2$ there are no such failures, by the Hasse--Minkowski theorem.
+
+The equation \eqref{problem} is one of two integral models attached to $f$ and $n$. The other is the root stack $\XX_{f,n}=\sqrt[n]{(\PP^1_{\Z},\OO(2),f)}$, whose integral points are the solutions of $f(x,y)=\pm z^n$ with $\gcd(x,y)=1$. For odd $n$ the sign can be absorbed. For $n=2$ the root stack is the quotient by $\mu_2$ of the conic $z^2=f(x,y)$, the curve of Bhargava and Poonen \cite[Theorem~1]{BP}. Theorems~\ref{stA} and \ref{stB} and Proposition~\ref{stC} give the local density, the global count and a class group criterion after inverting primes.
+
+\begin{theorem}\label{stD}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The number of $f\in\Z^3$ with $H(f)\le B$ and $D(f)\ne0$ for which $\XX_{f,2}$ has points over $\R$ and over every $\Z_p$ but no point over $\Z$ is
+\[
+ 8\delta_2 B^3-2C_2 U_2(B)+o(U_2(B)),\qquad
+ \delta_2=\prod_p\left(1-\frac1{2(p+1)(p^2+p+1)}\right).
+\]
+\item Restrict to positive definite forms $f$ of negative fundamental discriminant $d$ with $H(f)\le B$. For each fixed even $n$ there is $c_n>0$ such that, for all sufficiently large $B$, at least $c_nB^3$ of the models $\XX_{f,n}$ have points everywhere locally but no point over $\Z[1/(nd)]$. If the prime divisors of $n$ lie in $\{2,3,5\}$, there is $c'_n>0$ such that at least $c'_nB^3$ of them have a point over $\Z[1/(nd)]$.
+\end{enumerate}
+\end{theorem}
+
+Over $\Z[1/(nd)]$ the models are smooth and tame, and for $n=2$ part (b) gives both outcomes over the base used in \cite{BP}. By a theorem of Santens \cite[Theorem~1.1 and Corollary~1.3]{Sa}, the failures in part (a) are accounted for by the integral Brauer--Manin obstruction (Section~\ref{sec:brauer}). The assertions of part (b) involving the prime $5$ use \cite{BJ}.
+
+\subsection{Resultants and generalized Fermat equations}\label{sec:intro-res}
+
+Following Browning and Chan \cite{BC}, let $\mathcal R^\pm(B)$ count the integral polynomials $ax^2+bx+c$ with $a\ne0$, $\max(|a|,|b|,|c|)\le B$ and discriminant of sign $\pm$ that have resultant $\pm1$ with some integral polynomial of odd degree, the degree being allowed to depend on the polynomial. Let $\mathcal R_3^-(B)$ count those of negative discriminant that have resultant $\pm1$ with an integral polynomial of degree three, as in \cite[Theorem~1.5]{BC}; both signs of the definite quadratic are included.
+
+\begin{theorem}\label{resvar}\label{st7}
+As $B\to\infty$, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item We have
+\begin{equation}\label{s11}
+ \mathcal R^-(B)\asymp\mathcal R^+(B)\asymp B^3/\sqrt{\log B}.
+\end{equation}
+\item We have
+\begin{equation}\label{s14}
+ \mathcal R_3^-(B)\sim\frac{18\sqrt3}{\pi}B^2.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The upper bound in \eqref{s11} is \cite[Theorem~1.1]{BC}, and \eqref{s13} converts a first-moment bound $X(\log X)^\gamma$ for $|A_d[r]|$ into a bound $B^2(\log B)^\gamma$ for the count with prescribed degree $r$. Duque-Rosero, Keyes, Kobin, Roy, Sankar and Wang \cite{DK} studied the integral Hasse principle for $x^2+B_0y^2=C_0z^n$ with $n$ odd. Proposition~\ref{st13} extends our class group test to a coefficient on the power, including leading coefficients that are not squarefree \cite[\S6.6]{DK} and forms with a mixed term, and yields the following family.
+
+\begin{theorem}\label{st14}
+There are $\gg T^2/\sqrt{\log T}$ pairs of integers $0<|B_0|,|C_0|\le T$ such that $x^2+B_0 y^2=C_0z^n$ has a primitive integral solution for \emph{every} $n=3^i5^j>1$. The solution may depend on $n$.
+\end{theorem}
+
+By \cite[Theorem~7.1]{DK} this is a positive lower proportion of the locally soluble pairs for each such exponent.
+
+\subsection{Method of proof}\label{sec:intro-method}
+
+A primitive solution of $f(x,y)=z^n$ gives an ideal of norm $|z|^n$ that is an $n$th power away from the content and conductor of $f$. Extending Cassels' criterion \cite[Chapter~14, \S2, Lemma~2.5]{C}, Proposition~\ref{criterion-prop} shows that $f$ is counted exactly when the inverse of its class lies in $E+nG$, where $G$ is the narrow class group of the order and $E$ is a finite set determined by the primes dividing the content and the conductor.
+
+To pass from classes to the coefficient box we study limits of normalized counting measures on the real cones of forms, whose densities are bounded by a sieve. At a prime $p$ where $D(f)$ is the square of a $p$-adic unit, elements of $\SL_2(\Z[1/p])$ in the double coset of $\diag(p^n,p^{-n})$ change the class of $f$ by an element of $nG$ and so preserve the counted forms. Lifting a limit density to the quotient of $\SL_2(\R)\times\SL_2(\Q_p)$ by $\SL_2(\Z[1/p])$, we show by a contraction argument that it depends only on the discriminant. Since we sum over discriminants, the theorem of Duke, \.Imamo\u glu and T\'oth \cite{DIT} on the equidistribution of a single genus serves in this step only to rule out escape of mass into the cusp, and no equidistribution of cosets of $nA_d$ is needed. This gives Theorem~\ref{st2}. For the conic the soluble classes of fundamental discriminant form one genus, and the count reduces to a mean of $2^{-\omega(|d|)}L(1,\chi_d)$, where $\omega$ counts prime factors and $\chi_d$ is the Kronecker character, of order $X/\sqrt{\log X}$. Overlattices of index $p$ give the Euler factors of $C_2$ by induction on the conductor.
+
+For higher powers Theorem~\ref{st3} reduces the order of magnitude to class groups, where we use the $4$-rank distribution of Fouvry and Kl\"uners \cite{FK}, a sieve bound for $3$-torsion weighted by $2^{-\omega(|d|)}$, and the mean sizes of $3$- and $5$-torsion \cite{DH,BV,BJ}. For the prime-to-$6$ part we fix the prime factors of the discriminant in short intervals, compute three moments of the R\'edei matrix, and control the $8$-rank by a governing field of Smith \cite{S8} as the largest prime varies, using the effective Chebotarev density theorem \cite{LO} under \cite{ERH}.
+
+The proof is the product of a human--AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.
+
+\subsection{Recent inputs}\label{sec:intro-prior}
+
+Theorems~\ref{conic}, \ref{st1} and \ref{st5}, the formula \eqref{s14}, and Theorem~\ref{st4} for exponents prime to $5$ use none of the recent results \cite{ATG,ERH,BJ,B}, whose uses we indicate in the text. In particular, \cite{ERH} enters the lower bounds of Theorems~\ref{alln}, \ref{sharp} and \ref{tc} through the ideal count \eqref{t3}, and the proofs of Theorems~\ref{sharp} and \ref{prime} for $n=2^i3^j$ also through the effective Chebotarev density theorem.
+
+\subsection{Organization}\label{sec:intro-org}
+
+Sections~\ref{ideals}--\ref{Lmean} contain the class group test, the sieve and the weighted means over fundamental discriminants. Section~\ref{box} proves Theorem~\ref{st2} and Section~\ref{conicproof} deduces Theorem~\ref{conic}. Sections~\ref{sec:single} and \ref{mixed} prove Theorems~\ref{st4}--\ref{tc}, and Section~\ref{classes} Theorems~\ref{st1} and \ref{st5}. Sections~\ref{loc}--\ref{fermat} treat local-to-global failures, stacky curves, resultants and the generalized Fermat equations, and Section~\ref{reverse} the passage from solubility back to torsion. The appendices give bounds by pairs of representations, as in \cite{HP,KT,CK}, without the recent inputs.
+
+\subsection{Notation and conventions}\label{sec:intro-notation}
+
+We write $u\ll v$ or $u=O(v)$ if $|u|$ is at most a constant multiple of $v$, with subscripts indicating the parameters on which the constant may depend, and $u\asymp v$ if $u\ll v\ll u$. Further notation is introduced at the start of Section~\ref{ideals}.
+
+\section{Proper classes and solubility}\label{ideals}
+
+This section translates the solubility of $f(x,y)=z^n$ with $\gcd(x,y)=1$ into a condition on ideal classes.
+
+We fix the sign of $\sqrt d$ by the upper half-plane for $d<0$ and the positive first real embedding for $d>0$. We write $\Nm I$ and $\Nm_{K/\Q}$ for the absolute ideal norm and the signed field norm, $\chi_d=(d/\cdot)$ for the Kronecker character, $L_d=L(1,\chi_d)$, and $\omega(m)$, $\tau$, $\mu$ for the number of distinct prime factors, divisor function and M\"obius function. Unless stated otherwise $n$ is fixed and implied constants may depend on it.
+
+Every nonsquare integral discriminant is uniquely $D=l^2d$ with $l\ge1$ and $d$ fundamental. Indeed, write $D=r^2d'$ with $d'$ signed squarefree. Then $d=d'$ if $d'\equiv1\bmod4$, and otherwise $r$ is even and $d=4d'$. In particular fundamental forms are primitive. Write $l=tk$ with $t$ the content of the form and $k$ the conductor of the primitive order.
+
+\subsection{Norm forms and conventions}\label{norm}
+Proper classes are $\SL_2(\Z)$-orbits, taken positive definite for negative discriminant, and correspond to narrow ideal classes with the conventions of \cite{Neu,DIT}. Completing a primitive integral vector in the open positive cone to an oriented basis gives a representative $F=[a,b,c]$ with $a>0$. Write $D(F)=k^2d$ and $O=\Z+k\OO_{K_d}$. The ideal
+\[
+ I=(a,\theta),\qquad \theta=(-b+\sqrt{D(F)})/2,\qquad
+ F(x,y)=\frac{\Nm_{K_d/\Q}(ax-\theta y)}{\Nm I}
+\]
+has norm $a$, is stable under $O=\Z[\theta]$ since $\theta^2=-b\theta-ac$, and is invertible since $I\bar I=aO$ by $\gcd(a,b,c)=1$.
+
+Conversely, the normalized signed norm on a proper invertible fractional ideal is integral and primitive. Locally the ideal is a scalar times $O_p$, so the normalized norm of a local generator is a unit, and the discriminant is $k^2d$ by the change of lattice index. Bases are oriented like $(a,-\theta)$, with positive determinant in the two real embeddings, and dividing one by its first vector, of positive norm, recovers the ratio $-\theta/a$. Hence proper substitutions are changes of oriented basis, and homotheties between normalized bases have positive norm. As both signs may change in the real case, these are the narrow equivalences. This gives the correspondence with $G=\Pic^+(O)$, up to inversion under the other ideal convention.
+
+\subsection{The primitive class test}\label{criterion}
+Cassels' criterion \cite[Chapter~14, \S2, Lemma~2.5]{C}, in the form quoted in \cite[Theorem~1]{S}, uses a power base prime to twice the discriminant. We correct it locally for arbitrary contents and conductors.
+
+Write $f=tF$ with content $t>0$, $D(F)=k^2d$ and $d$ fundamental, replacing a negative definite $f$ by $-f$ if $n$ is odd and rejecting it if $n$ is even. Choose an invertible ideal $I$ in an oriented basis giving $F(\mathbf x)=\Nm_{K_d/\Q}(\alpha)/\Nm I$ for $\alpha\in I$, and write $C=[I]$ in $G$.
+
+\begin{proposition}\label{criterion-prop}
+For $p\mid tk$ let $E_p\subset G/nG$ be the classes modulo $nG$ of invertible integral ideals $J_p$ supported at $p$ with
+\[
+ J_p\not\subset pO,\qquad v_p(\Nm J_p)+v_p(t)\equiv0\pmod n .
+\]
+With addition of subsets and the empty sum equal to $\{0\}$, set
+\begin{equation}\label{s3}
+ E=\sum_{p\mid tk}E_p,\qquad
+ \eqref{problem}\text{ is soluble}\ \Longleftrightarrow\ -C\bmod nG\in E,\qquad
+ \rho_n(t,k;d)=\frac{|E|}{|G[n]|}.
+\end{equation}
+Thus $\rho_n(t,k;d)$ is the fraction of proper classes passing. In particular
+$\rho_n(1,1;d)=1/|A_d[n]|$.
+\end{proposition}
+
+\begin{proof}
+We prove both implications, then the finiteness of each $E_p$.
+
+A primitive pair gives the integral invertible ideal $J=(\alpha)I^{-1}$, with $t\Nm J=|z|^n$ and $J\not\subset pO$ for all $p$, since $\alpha\in pI\iff J\subseteq pO$. Its narrow class is $-C$ modulo $nG$, since a negative norm occurs only for odd $n$, when the sign class, killed by $2$, lies in $nG$. Outside $tk$, primitivity excludes inert factors and both primes above a split prime together. At a ramified prime the exponent is at most one, hence zero as $n$ divides it. The remaining factors are $n$th powers, so $-C\bmod nG\in E$. Here primary parts are defined by localizing and intersecting local lattices, and are invertible, being locally principal.
+
+Conversely, complete the product of the indicated $J_p$ to the class $-C$ by multiplying by $\mathfrak{b}^n$, with $\mathfrak{b}$ an integral primitive ideal prime to $2dtk$ in a prescribed narrow class. It exists by weak approximation with signs, clearing denominators away from those primes and removing rational content. Its support is split and one-sided, so $\mathfrak{b}^n$ remains primitive. For $J=\mathfrak{b}^n\prod J_p$, a positive-norm generator of $IJ$ gives the required pair. At $t=k=1$ the same construction gives $(z,2d)=1$.
+
+Finally, write $e=v_p(k)$ and locally $J_p=\beta O_p$ with $\beta\in O_p\setminus pO_p$ a non-zero-divisor. In the nonsplit algebra $v_p(\Nm\beta)\le 2e+1$, since $p^{e+1}\OO_{K_d,p}\subset pO_p$. In the split algebra $O_p=\{(u,v):u\equiv v\bmod p^e\}$, and if one valuation exceeds $e$ the other is $e$. Multiplying one component by an $n$th power of $p$ or its inverse reduces the larger to $e+1,\ldots,e+n$ and changes the global class by an $n$-multiple, through the fractional ideal with this generator at $p$ and unit localizations elsewhere. So it suffices to enumerate ideals supported at $p$ of index at most $p^{2e+n}$, also at $p=2$.
+\end{proof}
+
+For example, $9x^2+2y^2=z^2$ has the primitive pair $(1,0)$, yet $3\mid z$ for every solution, so Cassels' coprime-base test misses this form of discriminant $-72$. At a square discriminant, including $D=0$, a rational linear factor gives a primitive zero.
+
+\begin{corollary}\label{cass}
+With the sign conventions above, a proper class of fundamental discriminant passes \eqref{problem} if and only if it belongs to $nA_d$. The fraction passing all tests $n^j$ is $1/P_n^\infty(d)$.
+\end{corollary}
+\begin{proof}
+The exceptional sum in \eqref{s3} is empty. Apply \eqref{intersection}.
+\end{proof}
+
+\subsection{Quadratic twists and genera}\label{genus}
+We call $f$ admissible for $m\ge1$ if $z^2=mf(x,y)$ has a rational projective point. For nonsquare discriminant $z\ne0$, so this means representing $m$ over $\Q$, by replacing $(x,y)$ with $(mx/z,my/z)$. Set
+\[
+ I_m(s)=\prod_{p:\,v_p(m)\ {\rm odd}}\one_{s_p\ne-1},\qquad s_p=\chi_d(p).
+\]
+\begin{lemma}\label{twist}
+At fundamental discriminant $d$ the admissible proper classes for $m$ form one genus when $I_m=1$, and there are none otherwise. For $m=1$ this genus is $2A_d$.
+\end{lemma}
+\begin{proof}
+A rational representation amounts to a fractional ideal $J$ of norm $m$ in the narrow inverse class of $I$, namely $J=(\alpha)I^{-1}$, and conversely $IJ$ has a generator of positive norm $m\Nm I$. They exist exactly when $v_p(m)$ is even at each inert prime $p$, including $2$. Their ratios have norm one, hence the form $\mathfrak{b}/\bar{\mathfrak{b}}$ with class $2[\mathfrak{b}]$, since exponents at nonsplit primes vanish and those at a split pair are opposite. Gauss genus theory identifies the cosets of $2A_d$ with the genera.
+\end{proof}
+
+\subsection{Sizes, periods and change of order}\label{classnum}
+The normalizations are
+\begin{equation}\label{cn}
+ |A_d[2]|=2^{\omega(|d|)-1},\quad
+ h_d=\frac{\sqrt{|d|}}{\pi}L_d\ (d<-4),\qquad h_dR_d^+=\sqrt d\,L_d\ (d>0).
+\end{equation}
+The first is genus theory \cite[(4.2)]{DIT}. For the others, fix an integral ideal $I$ in the narrow inverse of a class. Integral ideals of the class with norm at most $Y$ correspond to $\alpha\in I$ with $0<\Nm_{K/\Q}\alpha\le Y\Nm I$ modulo norm-one units. In the imaginary case the disc has area $\pi Y\Nm I$, the covolume is $\sqrt{|d|}\Nm I/2$, and the units halve the count if $d<-4$. In the real case take embeddings $u,v>0$ with $0\le\tfrac12\log(u/v)<R_d^+$. The coordinates $uv,\tfrac12\log(u/v)$ have absolute Jacobian one, giving area $Y\Nm I R_d^+$ and covolume $\sqrt d\,\Nm I$. For fixed $I$ the boundary errors are $O_I(1+\sqrt Y)$. The total is $YL_d+o_d(Y)$ by summing the coefficients of $\zeta(s)L(s,\chi_d)$ with the hyperbola method and periodicity.
+
+Extending ideals to $\OO_{K_d}$ gives a surjection $G\to A_d$ with kernel
+\[
+ \frac{(\OO_{K_d}/k\OO_{K_d})^\times}{(\Z/k\Z)^\times\operatorname{im}(\OO_{K_d}^{\times,+})},
+\]
+with positive meaning totally positive, no condition for imaginary fields. On representatives prime to $k$, which exist by weak approximation, extension and contraction are inverse. A principal extension with positive generator comes from a principal class exactly when such a unit makes the generator rational and invertible modulo $k$, and all residue classes have positive lifts. Counting local units, the quotient before division by the unit image has size $kP_k(d)$, where $P_k(d)=\prod_{p\mid k}(1-\chi_d(p)/p)$. The order-unit index is bounded in terms of $k$. By local principality $I\subset I\OO_{K_d}$ has index $k$, with equal absolute ideal norms in the respective orders.
+
+\section{A sieve in coefficient space}\label{bounds}
+
+This section bounds admissible forms in dilated boxes, for domination and tails in Section~\ref{box} and in Sections~\ref{conicproof}, \ref{mixed},~\ref{stack}.
+
+The union $\Omega$ of the indefinite and positive definite real cones is, on nonsingular forms, the real-soluble locus of the conic. Write $\dd V=\dd a\,\dd b\,\dd c$ and $W_B=\sqrt{\log B}/B^3$.
+
+\begin{lemma}\label{taub}
+Suppose $u_j\ge0$ and $\sum_j u_j j^{-s}\sim\kappa s^{-1/2}$ as $s\downarrow0$, with $\kappa>0$. Then $\sum_{j\le x}u_j\sim(2\kappa/\sqrt\pi)\sqrt{\log x}$.
+\end{lemma}
+\begin{proof}
+Put $T=\log x$ and give $j^{-1/T}$ mass $T^{-1/2}u_jj^{-1/T}$ in $[0,1]$. By the hypothesis at $s=(r+1)/T$, its moment of degree $r\ge0$ tends to $\kappa/\sqrt{r+1}$, the moment of the pushforward of $\kappa e^{-t}\dd t/\sqrt{\pi t}$ by $t\mapsto e^{-t}$. Polynomial approximation gives weak convergence. Integrating $\lambda^{-1}\one_{[e^{-1},1]}(\lambda)$, zero at zero, gives $T^{-1/2}\sum_{j\le x}u_j$. The limit has no atom at the discontinuity, so this tends to $\kappa\int_0^1\dd t/\sqrt{\pi t}=2\kappa/\sqrt\pi$.
+\end{proof}
+
+\begin{lemma}\label{sieve}
+For fixed $m\ge1$ and any bounded axis-parallel box $\mathcal{Q}\subset\R^3$,
+\[
+ \limsup_{B\to\infty}W_B\#\{f\in B\mathcal{Q}\cap\Z^3:f\text{ admissible for }m\}
+ \le c_m\,\vol(\mathcal{Q}).
+\]
+If we also require $D(f)=l^2d$ nonsquare with $l>Y$, the limsup tends to zero as $Y\to\infty$. Without the admissibility condition the same tail estimate holds with normalization $B^{-3}$.
+\end{lemma}
+\begin{proof}
+For odd $p\nmid m$ exclude the event that $mf\bmod p$ is a nonsquare unit times the square of a nonzero linear form and $v_p(D)=1$. Completing the square locally gives $ux_1^2+pvy_1^2$ with units $u,v$ and $u$ nonsquare, and a primitive solution forces $p\mid x_1,z$ modulo $p$, then $p\mid y_1$ modulo $p^2$. There are $p+1$ lines and $(p-1)/2$ bad scalars per line, and the gradient $(-4c,2b,-4a)$ is nonzero modulo $p$ on these reductions, so the excluded density is
+\begin{equation}\label{gp}
+ g(p)=\frac{p^2-1}{2p^3}(1-p^{-1}).
+\end{equation}
+
+Let $\varrho(h)$ be the proportion of triples modulo $h^2$ with $h^2\mid D$. Then $\varrho(h)\le c_0^{\omega(h)}/h^2$ with $c_0$ absolute. Indeed, if $a$ or $c$ is a unit, solving the linear congruence in the opposite coefficient bounds the proportion with $p^j\mid D$ by $2p^{-j}$ for odd $p$ and $8\cdot 2^{-j}$ at $2$. Otherwise $p$ divides all entries and the bound recurs with factor $p^{-3}$ and exponent $j-2$. This gives $O(p^{-j})$, and the claim by multiplication.
+
+Take $Z=B^{1/30}$, $h\le Z^2$, and let $\mathcal J$ be the squarefree $j\le Z$ prime to $2mh$, including $1$. Extend $g$ multiplicatively, and let $\one_j$ indicate the simultaneous excluded events at primes of $j$. For $i,j\in\mathcal J$ the Chinese remainder theorem gives
+\begin{equation}\label{crt}
+ \sum_{\substack{f\in B\mathcal{Q}\cap\Z^3\\h^2\mid D(f)}}\one_{[i,j]}(f)
+ = B^3\vol(\mathcal{Q})\varrho(h)g([i,j])+O_{\mathcal{Q}}(B^2Z^8),
+\end{equation}
+where $[i,j]$ is the least common multiple, since the modulus $q=h^2[i,j]^2\le Z^8<B$ gives error $O_{\mathcal{Q}}((B/q)^2)$ per residue triple.
+
+Majorize the indicator of admissible forms by $(\sum_{j\in\mathcal J}\lambda_j\one_j)^2$ with $\lambda_1=1$. With the multiplicative weight $g^\ast(p)=g(p)/(1-g(p))$ and $\mathcal{G}=\sum_{j\in\mathcal J}g^\ast(j)$, the main quadratic form diagonalizes as
+\[
+ \sum_{i,j\in\mathcal J}\lambda_i\lambda_jg([i,j])
+ =\sum_{r\in\mathcal J}g^\ast(r)^{-1}
+  \left(\sum_{\substack{j\in\mathcal J\\r\mid j}}\lambda_jg(j)\right)^2,
+\]
+by $g([i,j])=g(i)g(j)/g(\gcd(i,j))$ and $1/g(\gcd(i,j))=\sum_{r\mid\gcd(i,j)}g^\ast(r)^{-1}$, which holds as $1/g(p)=1+1/g^\ast(p)$. Set the inner sum equal to $\mu(r)g^\ast(r)/\mathcal{G}$. M\"obius inversion gives $\lambda_1=1$ and $|\lambda_j|\le g^\ast(j)/g(j)\le 2^{\omega(j)}\le Z$, so the main form is $1/\mathcal{G}$ and the total error from \eqref{crt} is $O_{\mathcal{Q}}(B^2Z^{12})$.
+
+Before removing primes dividing $h$, $\mathcal{G}\gg_m\sqrt{\log Z}$ by Lemma~\ref{taub}, since $g^\ast(p)=1/(2p)+O(p^{-2})$ and the Dirichlet series divided by $\zeta(1+s)^{1/2}$ has a positive limit at zero. Removing primes of $h$ costs at most $\prod_{p\mid h,\ p\nmid 2m}(1+g^\ast(p))\le 2^{\omega(h)}$, by separating the common part, which gives
+\begin{equation}\label{sieveh}
+ \ll_m B^3\vol(\mathcal{Q})\frac{(2c_0)^{\omega(h)}}{h^2\sqrt{\log B}}+O_{\mathcal{Q}}(B^2Z^{12}).
+\end{equation}
+Taking $h=1$ proves the first assertion. If $l>Y$ has all its primes at most $Z$, multiplying its prime factors successively, with repetition, gives a divisor $Y<h\le YZ\le Z^2$ for fixed $Y$ and large $B$. Summing \eqref{sieveh} over this range, the main series converges absolutely and the total error $O_{\mathcal{Q}}(B^2Z^{14})$ is negligible.
+
+If some $p>Z$ divides $l$, there are $O_{\mathcal{Q}}(B^2/Z)$ possible nonzero discriminants, by summing $O_{\mathcal{Q}}(B^2/p^2)$. Each nonsquare one occurs $O_{\mathcal{Q},\varepsilon}(B^{1+\varepsilon})$ times, on fixing $b$ and factoring $4ac=b^2-D\ne0$, and we take $\varepsilon<1/30$. For the unsieved assertion, argue alike with $\varrho(h)$ and error $O_{\mathcal{Q}}(B^2h^2)$ in place of \eqref{sieveh}.
+\end{proof}
+
+\section{Weighted means over fundamental discriminants}\label{Lmean}
+
+This section proves Lemma~\ref{weighted} and Corollary~\ref{event}, the analytic input for all class group averages.
+
+The genus weight is $w_d=2^{-\omega(|d|)}$. A function $\mathfrak h$ of the states $s_p=\chi_d(p)$ is finite-state if it depends on finitely many primes. Set
+\[
+ w_p(0)=1/(2p),\quad w_p(1)=w_p(-1)=1/2,\qquad
+ b_p(s)=w_p(s)/(1-s/p).
+\]
+For $a_p=b_p$ or $w_p$, define
+\[
+ M_a(\mathfrak h)=\frac{1}{2\sqrt\pi}
+ \prod_p\left((1-1/p)^{1/2}\sum_{s=0,\pm1}a_p(s)\right)\Ee_a \mathfrak h,
+\]
+where the states are independent with probabilities proportional to $a_p(s)$. Write $M(\mathfrak h)=M_b(\mathfrak h)$, $M_0(\mathfrak h)=M_w(\mathfrak h)$, $M=M(1)$ and $M_0=M_0(1)$. Both products converge absolutely since $\sum_s b_p(s)=1/(2p)+(1-p^{-2})^{-1}$.
+
+\begin{lemma}\label{weighted}
+For either sign and every fixed finite-state $\mathfrak h$,
+\begin{align}
+ \sum_{d\in\Ds^\pm(X)}w_d \mathfrak h((s_p)_p)&=(M_0(\mathfrak h)+o(1))X/\sqrt{\log X},\label{noL}\\
+ \sum_{d\in\Ds^\pm(X)}w_d \mathfrak h((s_p)_p)L_d&=(M(\mathfrak h)+o(1))X/\sqrt{\log X}.\label{withL}
+\end{align}
+For $v_d=1$ or $w_d$, $\Ee_v$ denotes expectation proportional to $v_d$ on these fields. Then, with $L_{d,y}=\prod_{p\le y}(1-\chi_d(p)/p)^{-1}$,
+\begin{equation}\label{Lapprox}
+ \lim_{y\to\infty}\limsup_{X\to\infty}\Ee_v|L_d-L_{d,y}|^2=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $M_1$ fixed set $u(j)=\mu^2(j)2^{-\omega(j)}\one_{(j,M_1)=1}$. Lemma~\ref{taub} applied to $u(j)/j$ gives
+\[
+ \sum_{j\le x}\frac{u(j)}j\sim\frac{2\kappa_{M_1}}{\sqrt\pi}\sqrt{\log x},
+ \quad \kappa_{M_1}=\prod_p(1-p^{-1})^{1/2}
+              (1+\one_{p\nmid M_1}/(2p)).
+\]
+For any character $\xi$ the identity $\log i=\sum_{p\mid i}\log p$ on squarefree integers gives
+\[
+ \log x\sum_{i\le x}u(i)\xi(i)
+ =\frac12\sum_{j\le x}u(j)\xi(j)\sum_{\substack{p\le x/j\\p\nmid M_1}}\xi(p)\log p+O(x),
+\]
+since removing $p\nmid j$ costs $O(x\sum_p(\log p)/p^2)$ and replacing $\log i$ by $\log x$ costs $O(x)$. For $\xi=1$ of modulus one the prime number theorem yields
+\begin{equation}\label{uw}
+ \sum_{j\le x}u(j)\sim \kappa_{M_1}x/\sqrt{\pi\log x},
+\end{equation}
+as the relative prime-sum error on $x/j\ge X_0$ tends uniformly to zero with $X_0$ and the complementary harmonic sum costs $O_{X_0}(x)$. For nonprincipal $\xi$ of modulus at most $(\log x)^A$, split at $x/j=\exp((\log x)^{1/4})$. Below it the trivial prime bound gives $O(x(\log x)^{1/4})$, and above it the Siegel--Walfisz theorem \cite[Chapter~22]{Dav} with exponent $8$ saves $(\log x)^2$ in the prime sum. Consequently
+\begin{equation}\label{char}
+ \sum_{j\le x}u(j)\xi(j)\ll_{A,M_1} x(\log x)^{-3/4}.
+\end{equation}
+
+For sign $\varsigma=\pm1$ the fundamental discriminants are parametrized by odd squarefree $j$ in three families,
+\[
+ d=\varsigma j\ (\varsigma j\equiv1\bmod4),\qquad
+ d=4\varsigma j\ (\varsigma j\equiv3\bmod4),\qquad
+ d=8\varsigma j ,
+\]
+omitting $1$. Prescribe finitely many states, including at $2$. Extract the fixed odd primes required to divide $j$, each supplying $1/(2p)$ from the weight and the range, and make the remaining parameter coprime to all fixed odd primes. A nonzero prescribed state has sign projector $(1\pm\chi_d(p))/2$. After expanding the classes modulo $8$ by characters, products with a nonprincipal component are negligible by \eqref{char} and the Chinese remainder theorem. By \eqref{uw} the remaining local factor $1+1/(2p)$ becomes $w_p(s_p)$ at each odd specified prime. At $2$ the first family contributes $1/4$ to each state $\pm1$, and the other two contribute $(1/4)(1/2)(1/2)+(1/8)(1/2)=1/8$ to state zero. These are $w_2(s)/2$, giving \eqref{noL}. Unit weights similarly give $\#\Ds^\pm(X)\sim3X/\pi^2$, local probability $1/(p+1)$ of ramification and equal probabilities for the other two states, independently at finitely many primes. There, expanding $\mu^2$ gives $O(q\sqrt X)$ for a nonprincipal character of modulus $q$ by complete periods.
+
+For \eqref{Lapprox}, put $T=X^{2/3}$ and $Y=(\log X)^6$. Pólya--Vinogradov and partial summation give error $O(\sqrt X\log(2X)/T)$ on truncating $L_d$ at $T$. For the remaining long tail,
+\begin{equation}\label{tailL}
+ \sum_{j\le X}\left|\sum_{Y<i\le T}\frac{(\varsigma j/i)}i\right|^2
+ \ll X\frac{\log(2Y)}Y+T\log(2T).
+\end{equation}
+For nonsquare $ii'$ the character in $j$ is nonprincipal modulo at most $8ii'$, so Pólya--Vinogradov \cite[Chapter~23]{Dav} bounds the contribution by $O(\log(2T)(\sum_{i\le T}i^{-1/2})^2)$. Square products have $i=re_1^2$, $i'=re_2^2$ with $r$ squarefree, and reciprocal sum $\ll\sum_r r^{-2}\min(1,r/Y)\ll\log(2Y)/Y$. This proves \eqref{tailL} even before restricting the numerators, and its normalized bound tends to zero for both weights.
+
+For fixed $y$ also truncate the absolutely convergent series of $L_{d,y}$ at $Y$. The squared difference then has coefficients supported on integers with a prime factor $>y$. For nonsquare products $ii'$ the normalized character mean is $O((\log X)^{-1/4})$ by \eqref{char}, with moduli at most $8ii'$ and the three families above. When only $2$ has odd exponent, cancellation uses the two odd discriminant classes modulo $8$, and unit weights give the same bound by complete periods. The harmonic loss is $O(\log^2(2Y))$. Square products are bounded by the tail, with a prime $>y$, of $\sum_{ii'=\square}1/(ii')<\infty$. This proves \eqref{Lapprox}. By \eqref{Lapprox} and Cauchy--Schwarz, apply \eqref{noL} to $\mathfrak h L_{d,y}$ and let $y\to\infty$. The finite factors replace $w_p$ by $b_p$, and their normalized products converge.
+\end{proof}
+
+\begin{corollary}\label{event}
+If $\mathfrak{E}_X$ has lower $v$-proportion at least $\delta$ then
+\begin{equation}\label{s8}
+ \limsup_{X\to\infty}\Ee_v L_d^2<\infty,\qquad
+ \liminf_{X\to\infty}\Ee_v(\one_{\mathfrak{E}_X}L_d)\ge\delta^2 .
+\end{equation}
+The assertion holds on either sign, a fixed dyadic interval, or after tilting the probabilities by $\sqrt{|d|}$.
+\end{corollary}
+\begin{proof}
+At fixed $y$, $\Ee_v L_{d,y}^{-1}\to1$ by local sign symmetry. Apply Cauchy--Schwarz to $\one_{\mathfrak{E}_X}L_{d,y}^{1/2}$ and $L_{d,y}^{-1/2}$, then use \eqref{Lapprox}. Differencing or partial summation transfers the fixed finite-state limits and the mean-square estimate to the indicated measures.
+\end{proof}
+
+\section{From classes to the coefficient box}\label{box}
+
+We prove an additive formula for $N_n(B)$ in terms of the proportions $\rho_n$ of soluble classes (Theorem~\ref{st2}), on which Sections~\ref{sec:single} and~\ref{mixed} build, and the limit measure of the conic at fundamental discriminants (Proposition~\ref{twistlimit}), used in Section~\ref{conicproof}. For $s>0$ define
+\begin{align*}
+ W_-(s)&=\int_{\R\times\R_{>0}}
+ \one_{\{s H(q_-(x,y))\le1\}}\frac{\dd x\dd y}{y^2},
+ &q_-(x,y)&=\frac{[1,-2x,x^2+y^2]}{2y},\\
+ W_+(s)&=\int_\R\int_0^{2\pi}
+ \one_{\{sH(q_+(\xi,\vartheta))\le1\}}\dd\vartheta\dd\xi .
+\end{align*}
+Here $q_+=[a,b,c]$ is given by $a+c=\xi$ and
+$(a-c,b)=\sqrt{1+\xi^2}(\cos\vartheta,\sin\vartheta)$, and subscripts give the discriminant sign. Both measures are $\SL_2(\R)$-invariant, with Lebesgue element $\frac12 s^2\dd s\dd\sigma_\pm$ for coefficient vectors $s q_\pm$. Write
+\[
+ P_k(d)=\prod_{p\mid k}(1-\chi_d(p)/p),\qquad
+ m_n(d)=1+\one_{\{d<0,\ n\ {\rm odd}\}} .
+\]
+
+\begin{theorem}\label{st2}
+With $\rho_n$ from \eqref{s3}, summing over positive $t,k$ and fundamental field discriminants $d$ other than $-3,-4$, we have
+\begin{equation}\label{s4}
+ N_n(B)=\frac{3}{\pi^2}
+ \sum_{t,k,d} m_n(d)\, k\sqrt{|d|}\, L_d P_k(d)\,
+ \rho_n(t,k;d)\,W_{\operatorname{sgn}d}\!\left(\frac{tk\sqrt{|d|}}{B}\right)
+ +o(U_n(B)).
+\end{equation}
+This also holds on either sign separately, or with fixed $t,k$. Both $W$ vanish above $\sqrt5$, are continuous on $(0,\infty)$, are $O(1/s)$, and are bounded below by a positive constant on any sufficiently small fixed interval away from zero.
+\end{theorem}
+
+Both slices consist of forms $q$ with $|D(q)|=1$. If $sH(q)\le1$ and $sq=[a,b,c]$, then $s^2=|b^2-4ac|\le b^2+4|ac|\le5$, so both $W$ vanish for $s>\sqrt5$. The bound $O(1/s)$ holds because $|\xi|\le2/s$ on the positive slice and $y\ge s/2$, $|x|\le\sqrt{2y/s}$ on the negative one. Both $W$ are nonincreasing in $s$, as the condition $sH(q)\le1$ becomes stronger when $s$ grows. Continuity follows by dominated convergence, since for $s\ge s_1>0$ the regions lie in the region for $s_1$, of finite measure, and the boundaries have slice measure zero. For the lower bound, the forms $q_-(0,1)=[\frac12,0,\frac12]$ and $q_+(0,0)=[\frac12,0,-\frac12]$ have height $\frac12$. For $0<s_0<2$ the strict inequality $s_0H(q)<1$ therefore holds on a neighbourhood of these points in the slice coordinates, a set of positive measure, so $W_\pm(s_0)>0$. Hence $W_\pm(s)\ge W_\pm(s_0)>0$ for all $0<s\le s_0$, and in particular on every interval $[s_1,s_0]$ with $0<s_1\le s_0<2$.
+
+At fundamental discriminants a single genus equidistributes by \cite{DIT}, but for $n>2$ the selected classes may be a small part of a genus. As we sum over discriminants, we need no equidistribution theorem for individual $n$th power cosets, and in proving \eqref{s4} we use \cite{DIT} only to control escape into the cusp. The proof occupies Sections~\ref{geometry}--\ref{tails}. First we compute the invariant measures on the two cones. Then we show that every limiting density is constant on real discriminant slices. In the definite case a split finite prime supplies the noncompact diagonal action that the real stabilizer lacks. Finally we find the radial density by unfolding against CM points and closed geodesics.
+
+The proof allows a bounded weight depending on finitely many $\chi_d(p)$, and the conic needs this variant.
+\begin{proposition}\label{twistlimit}
+Let $\delta_v$ denote a unit point mass at $v$. For every fixed $m\ge1$ and finite-state $\mathfrak h$, we have vague convergence on $\R^3$,
+\begin{equation}\label{genusmeasure}
+ W_B\sum_{\substack{D(f)=d\ {\rm fundamental}\\ f\ {\rm admissible\ for}\ m}}
+ \mathfrak h((\chi_d(p))_p)\,\delta_{f/B}
+ \ \longrightarrow\ \frac{24}{\pi^2\sqrt 2}M(\mathfrak h I_m)\one_{\Omega}\dd V.
+\end{equation}
+\end{proposition}
+
+\subsection{Invariant measures on the two cones}\label{geometry}
+We verify the volume formula. On the negative slice $x+iy$ is the upper half-plane root, and the change of variables $(s,x,y)\mapsto s q_-(x,y)$ has absolute Jacobian $s^2/(2y^2)$. On the positive slice, polar coordinates in $(a-c,b)$ at fixed $a+c$ give area element $s\,\dd s\,\dd\vartheta$, since $s^2=(a-c)^2+b^2-(a+c)^2$. The linear determinant contributes $1/2$, and $a+c=s\xi$. A real substitution acts on coefficients by the symmetric square, with determinant the cube of its own, so the slice measures are invariant. Each slice is one $\SL_2(\R)$-orbit, by the action on the upper half-plane or by factoring the indefinite form into linear factors of determinant one.
+
+The modular surface, with fundamental domain $|x|\le1/2$, $|x+iy|\ge1$, has area $\pi/3$ for $\dd\mu_{\HH}=\dd x\,\dd y/y^2$. By \cite[(4.4)--(4.5)]{DIT}, for any choice of one genus at each fundamental $d$ of either sign, as $|d|\to\infty$ the proportion of its CM points, or for $d>0$ of its closed-geodesic length, in a fixed continuity set tends to $3/\pi$ times its area. This follows for discs, for compact continuity sets by approximation and for their complements by total mass, and for all classes by averaging.
+
+For indefinite $q=[a,b,c]$ of discriminant one, let $J_{\mathcal V}(q)$ be the length in $\mathcal V\subset\HH$ of the axis
+\[
+ \mathfrak l_q:\quad a|z|^2+b\Re z+c=0 .
+\]
+For the disc of radius $R_0$ about $i$, $\sinh\operatorname{dist}(i,\mathfrak l_q)=|a+c|=|\xi|$. Indeed $\big|a|z|^2+b\Re z+c\big|/\Im z$ is invariant under simultaneous substitution in $q$ and $z$, and for $xy$ it is $|\Re z|/\Im z$. The right-triangle formula gives chord length $2\operatorname{arcosh}(\cosh R_0/\sqrt{1+\xi^2})$ when $|\xi|\le\sinh R_0$, and zero otherwise, a compactly supported continuous function. Differentiating in $R_0$ and integrating first in $\xi$ gives $2\pi\sinh R_0$, and then over $\vartheta$,
+\begin{equation}\label{chord}
+ \int J_{\mathcal V}(q)\,\dd\sigma_+(q)=2\pi\mu_{\HH}(\mathcal V).
+\end{equation}
+Invariance extends this to other centres and determines the integrated length measure on Borel sets. For a compact truncated domain the length test is bounded and compactly supported, by comparison with a disc, and continuous off a null set, by transversality to boundary arcs.
+
+\subsection{Sieve domination and the split-prime action}\label{split}
+
+We dominate the counting measures by Lebesgue measure and construct a count-preserving partial action of $\SL_2(\Z[1/p])$. For Theorem~\ref{st2} fix $t,k$ and one real cone, positive definite when $d<0$. Let $\nu_B$ place mass $1/U_n(B)$ at $f/B$ for each selected integral $f$ on this cone with these $t,k$, without height cutoff. Masses are locally bounded, and each vague limit is at most a constant times Lebesgue measure, by the full lattice for odd $n$ and, for even $n$, by Lemma~\ref{sieve}, since replacing $z$ by $z^{n/2}$ gives a rational point on the conic. On a compact exhaustion, diagonal selection on a countable dense family of compactly supported test functions gives each sequence $B\to\infty$ a vaguely convergent subsequence, and domination extends from boxes to Borel sets by regularity.
+
+With unscaled coordinates $f\in\Z_p^3$ added for $p$ in a fixed finite set $\Sigma$ of odd primes, every limit is at most
+\begin{equation}\label{s5}
+ c_0 \prod_{p\in \Sigma}(1-g(p))^{-1}\dd V\,\prod_{p\in \Sigma}\dd V_p,\qquad
+ g(p)=\frac{p^2-1}{2p^3}(1-p^{-1}),
+\end{equation}
+with $V_p$ probability Haar measure and $c_0$ absolute. To see this, fix one residue triple modulo $\mathfrak m$ supported on $\Sigma$, and in the proof of Lemma~\ref{sieve} omit the primes of $\Sigma$ and take $h=1$. The main term in \eqref{crt} gains $\mathfrak m^{-3}$ by the Chinese remainder theorem, and the error $O_{\mathfrak m,\mathcal Q}(B^2 Z^8)$, for a fixed box $\mathcal Q$ and $Z=B^{1/30}$, stays negligible after the sieve summation. Separating omitted prime factors costs the sieve denominator at most $\prod_{p\in \Sigma}(1-g(p))^{-1}$. For odd $n$ the lattice bound suffices. Boxes and congruence cylinders give \eqref{s5}.
+
+Call $p$ split if $D(f)\in\Z_p^{\times2}$. The proportion of split triples modulo $p$ is $(1-p^{-2})/2$, by choosing two distinct projective linear factors and a scalar. On a fixed box the limsup of the mass with no split prime among the first $j$ odd primes is at most a constant times
+\[
+ \prod_{p\in \Sigma_j}\frac{1+p^{-2}}{2(1-g(p))}\ \longrightarrow\ 0 .
+\]
+We therefore partition by the first split prime $p$. Earlier primes restrict only the discriminant, which the action below preserves.
+
+Use the left action $\gamma q=q\circ\gamma^{-1}$, and put $\mathcal K=\SL_2(\Z_p)$,
+$\Gamma=\SL_2(\Z[1/p])$ and $\varpi_p=\operatorname{diag}(p^n,p^{-n})$.
+If $\gamma\in\Gamma$ and $\gamma_p\in \mathcal K\varpi_p\mathcal K$, then on the clopen part of the split locus where $f$, $\gamma f$ are integral at $p$, the map $f\mapsto\gamma f$ is a bijection with the corresponding domain for $\gamma^{-1}$ and preserves membership in the count.
+
+Here $p\nmid tkd$, and the normalized norm lattice of $F$ is locally a split plane. Away from $p$ the basis change is integral unimodular, and all actions have determinant one on coefficients. At $p$, identify $I_p$ with $\Z_p^2$ by a local generator, so that the norm form is a unit times $uv$. The new basis spans a lattice on which the product is integral, with projections $p^i\Z_p,p^j\Z_p$. Some lattice element attains both minimum valuations, since two proper linear subspaces cannot cover a vector space modulo $p$. Integrality of the product gives $i+j\ge0$, the unchanged covolume $i+j\le0$, and equality forces the full product lattice, whose elementary divisors give $\{i,j\}=\{n,-n\}$. Globally the ideal changes by
+$\mathfrak p^n\overline{\mathfrak p}^{-n}$ or its inverse, preserving content, order and the class modulo $nG$, and \eqref{s3} gives the symmetry in both directions.
+
+For Proposition~\ref{twistlimit} take $\mathfrak h$ to be an indicator, then use linearity. Domination uses the sieve for $m$, and the split-prime search omits primes dividing $2m$. As admissibility for $m$ is unchanged by rational invertible substitutions, the partial symmetry holds with diagonal element $\operatorname{diag}(p,p^{-1})$, preserving all fixed states, and the contraction argument uses $1$ in place of $n$. In either case the limit gives zero mass to $D=0$ by absolute continuity.
+
+\subsection{Radiality of the limiting density}\label{radial}
+
+To show that the limit density depends only on the discriminants, restrict any subsequential limit, with its $p$-adic coordinate, to forms whose first split prime is $p$. The partial symmetries pass to the limit, via compactly supported continuous tests on their clopen domains, as does $\SL_2(\Z)$-invariance. After imposing the earlier discriminant conditions we keep only $p$ in the local coordinates. Disintegrate the bounded density from \eqref{s5} over the real and $p$-adic discriminants, writing it on almost every pair of slices as $\Psi(q_\infty,q_p)$.
+
+With the real coordinates of Section~\ref{geometry}, at $p$ the discriminant is a submersion on the split unit locus, since some partial derivative is a unit. The slice of discriminant $D_p$ is $\mathcal Kq_{D_p}$, with $q_{D_p}=\sqrt{D_p}\,xy$. Indeed the two linear factors lift, and their coefficient rows, ordered by the chosen square root, scale to determinant one. By $\mathcal K$-invariance the conditional Haar measure on this compact orbit is its invariant probability. As the actions preserve both discriminants and there are countably many $\gamma$, the identities hold almost everywhere on almost every pair of slices.
+
+Fix $q_0$ on the chosen real slice and lift $\Psi$ to
+\[
+ (\upsilon_\infty,\upsilon_p)\longmapsto \Psi(\upsilon_\infty q_0,\upsilon_p q_{D_p}),\qquad (\upsilon_\infty,\upsilon_p)\in \SL_2(\R)\times \mathcal K .
+\]
+This descends to a bounded function $\tilde\Psi$ on $\Gamma\backslash(\SL_2(\R)\times \SL_2(\Q_p))$. Indeed $\Gamma$ is dense in $\SL_2(\Q_p)$ by elementary unipotents, so every coset meets $\SL_2(\R)\times\mathcal K$, with ambiguity precisely $\SL_2(\Z)$. The quotient has finite volume, by the real fundamental domain and compactness of $\mathcal K$. Orbit maps pull null sets back to Haar null sets by local product coordinates.
+
+By contraction, $\tilde\Psi$ is constant. Right translation by $(1,\varpi_p)$ fixes $\tilde\Psi$, since if $\gamma$ returns $\upsilon_p\varpi_p$ to $\mathcal K$, then $\gamma_p\in \mathcal K\varpi_p\mathcal K$ and $\varpi_p q_{D_p}=q_{D_p}$, so the partial symmetry applies, and countably many such $\gamma$ suffice. In $L^2$ the upper and lower unipotents of $\SL_2(\Q_p)$ fix $\tilde\Psi$, by conjugating them to the identity with powers of $\varpi_p$ and strong continuity. They generate $\SL_2(\Q_p)$, so the lift is almost everywhere independent of the second coordinate, and its left invariance under the dense real projection of $\Gamma$ makes it constant, by continuity of translation in local $L^1$.
+
+This proves radiality after projection when the first split prime is $p$, and finite sums, the vanishing tail in \eqref{s5} and diagonal extraction extend it to the whole limit.
+
+\subsection{Unfolding and the cusp}\label{unfold}
+
+We find the radial density by unfolding, with fixed $t,k$ and one cone. Write the subsequential limit as
+$\frac12 \varphi(s)s^2\dd s\dd\sigma_\pm$ and test radially by $\psi\in C_c(0,\infty)$, evaluated at $s=tk\sqrt{|d|}/B$. Let $\alpha_d=\rho_n(t,k;d)|G|$. Put $\beta_d=\alpha_d$ on the negative cone and $\beta_d=\alpha_d\ell_{k,d}$ on the positive cone, where $\ell_{k,d}=2\log\varepsilon_{k,d}$ and $\varepsilon_{k,d}>1$ is the least totally positive unit of $O$.
+
+Let $\mathfrak F_Y$ be the fundamental domain truncated at height $Y>1$. On the negative cone the indicator of $\mathfrak F_Y$, in the coordinates of Section~\ref{box}, has null boundary and counts one CM point per class, up to boundary identifications, because for $d<-4$ the proper stabilizer of the CM point modulo sign is trivial. On the positive cone use the test
+\[
+ J_Y([a,b,c])=\operatorname{length}\{z\in\mathfrak F_Y:
+ a|z|^2+b\Re z+c=0\},\qquad b^2-4ac=1 .
+\]
+It is compactly supported on the slice, bounded and continuous off a null set, and
+$\int J_Y\dd\sigma_+=2\pi\mu_{\HH}(\mathfrak F_Y)$ by \eqref{chord}. Summed over a proper class, it unfolds to the length, with traversal multiplicity, of the projected geodesic in the truncation. Indeed the sum over translates of the axis modulo its proper stabilizer is the integral of the periodized domain indicator over one period, exactly so with a half-open boundary convention even along an edge. The stabilizer modulo sign consists of norm-one units of $O$, with eigenvalues $\varepsilon_{k,d}^{\pm1}$ and translation length $2\log\varepsilon_{k,d}$. Exchanging the two factors while preserving their product has determinant $-1$, so reversal gives no further quotient.
+
+No mass escapes into the cusp. For fixed $k$ the map $I\mapsto I\OO_{K_d}$ from narrow order classes onto $A_d$ has bounded fibers (Section~\ref{classnum}). For the twisted conic variant the selected classes form one genus or none. For the general count with odd $n$ we dominate their projection by all maximal classes. For even $n$ they lie in the single genus admissible for $t$ in Lemma~\ref{twist}, since the normalized norm on the extended lattice represents the same square after scaling by $t$. On the radial range these dominating classes have total mass, with lengths for positive $d$, $O_{t,k}(U_n(B))$, by the class number formula and Lemma~\ref{weighted} for even $n$, or $\sum_{|d|\le X}L_d\ll X$ (Corollary~\ref{event}) for odd $n$.
+
+A height $>Y$ in the lift forces height $>Y/k$ below, because an integral matrix of determinant $k$ or its adjugate relates the two points, and after reducing the source at the cusp a unimodular row operation makes it upper triangular with diagonal product $k$, so height drops by at most a factor $k$. The same holds isometrically along axes, and the unit index is bounded for fixed $k$. By \cite[(4.4)--(4.5)]{DIT} the dominating genus or full packet, hence also the selected classes, has vanishing cusp fraction as $B\to\infty$ and then $Y\to\infty$.
+
+\subsection{Normalization and summation}\label{tails}
+
+We compute the multipliers in \eqref{s4} and sum over $t,k$. Letting $Y\to\infty$ in the unfolded tests and using $\mu_{\HH}(\mathfrak F)=\pi/3$ gives, along the same subsequence,
+\begin{equation}\label{s6}
+ \frac{1}{U_n(B)}\sum_d \beta_d \psi(tk\sqrt{|d|}/B)
+ \ \longrightarrow\
+ \begin{cases}
+ \dfrac{\pi}{6}\int \psi(s)\varphi(s)s^2\dd s,&d<0,\\[3pt]
+ \dfrac{\pi^2}{3}\int \psi(s)\varphi(s)s^2\dd s,&d>0 .
+ \end{cases}
+\end{equation}
+The box test gives
+$\frac12\int\psi(s) W_\pm(s)\varphi(s)s^2\dd s$ on each sign,
+so the multipliers on $\beta_d W_\pm$ are $3/\pi$ and $3/(2\pi^2)$, respectively.
+
+The local unit quotient of Section~\ref{classnum} has size $kP_k(d)$ before division by global units, by counting local units. The unit index is one for $d<-4$ and $\log\varepsilon_{k,d}/R_d^+$ for real $d$, so the class number formula yields
+\[
+ \beta_d=\rho_n(t,k;d)\, k\sqrt{|d|}L_d P_k(d)
+ \begin{cases}1/\pi,& d<-4,\\ 2,&d>0.\end{cases}
+\]
+This proves \eqref{s4} with compact radial cutoffs and fixed $t,k$, as every subsequence has a further one on which the normalized difference tends to zero. For odd $n$ the negative definite cone gives a second, identical contribution.
+
+For uniform tails we use, for $X\ge1$,
+\begin{equation}\label{s7}
+ \sum_{0<|d|\le X}\rho_n(t,k;d)L_d\ll \frac{X}{(\log(2X))^{\sigma_n}} .
+\end{equation}
+For even $n$ the one-genus containment and surjectivity of Section~\ref{unfold} give $\rho_n\le2w_d$, and for odd $n$ use $\rho_n\le1$ and the mean $\sum L_d\ll X$ from Corollary~\ref{event}.
+
+For fixed $t,k$ the box mass at $s<s_0$ is negligible as $s_0\downarrow0$, by domination on real boxes, and arithmetically by $W_\pm(s)\ll1/s$, \eqref{s7} and $P_k(d)\le\tau(k)$. As $|d|\le5B^2/(tk)^2$, each pair with $tk\le B^{1/2}$ contributes, after normalization, $O(\tau(k)/(t^3k^2))$. Larger $tk$ lose at most a factor $\sqrt{\log B}$, harmless since inserting $(tk)^{1/2}$ bounds the tail of this majorant by $O(B^{-1/4})$.
+
+On the coefficient side the full form has conductor $tk$, and Lemma~\ref{sieve} controls the tail, unsieved for odd exponents. At fixed $t,k$ the fields $-3,-4$ lie in $s<s_0$ for large $B$. Square discriminants contribute $O_\varepsilon(B^{2+\varepsilon})$ by Lemma~\ref{singular}. This proves Theorem~\ref{st2}.
+
+\begin{proof}[Proof of Proposition~\ref{twistlimit}]
+For each sign put $s=\sqrt{|d|}/B$ and $\alpha_d=2w_d h_d I_m$, and argue as above with weight $\mathfrak h$ and $k=t=1$. For a compactly supported continuous test $\Upsilon$ away from $D=0$, the unfolded formula gives
+\[
+ \frac6{\pi^2}\sum_d \mathfrak h(s_p) I_m(s_p)\,w_d\sqrt{|d|}\,L_d
+        \int\Upsilon(s q)\dd\sigma_\pm(q),
+\]
+where $\mathfrak h(s_p)$ means evaluation on the full state vector. Arbitrary tests are allowed by \eqref{s6} for the compactly supported continuous radial function $\psi(s)=\int\Upsilon(sq)\dd\sigma_\pm(q)$. After multiplication by $W_B$, \eqref{withL} and partial summation show that it tends to
+\[
+ \frac{12M(\mathfrak h I_m)}{\pi^2\sqrt2}\int_0^\infty s^2\int\Upsilon(sq)\dd\sigma_\pm(q)\dd s,
+\]
+the factor $1/\sqrt2$ coming from $\log(B^2)\sim2\log B$. Converting to $\dd V$ proves the assertion off $D=0$, and domination removes that restriction.
+\end{proof}
+
+\section{Soluble conics}\label{conicproof}
+
+We complete the proof of Theorem~\ref{conic}. An overlattice identity removes the restriction to fundamental discriminants in \eqref{genusmeasure}, and we then sum over conductors.
+
+\subsection{The overlattice identity}
+Fix $d$. Let $\mathcal{A}_l(m)$ be the counting measure on coefficient vectors of forms of discriminant $l^2d$ admissible for $m$, and $\mathcal{S}_t$ pushforward by multiplication by $t$. For each overlattice $\Lambda'\supset\Lambda=\Z^2$ of index $p$ let $\gamma_{\Lambda'}$, of determinant $p$, be the matrix of the standard basis of $\Lambda$ in an oriented basis of $\Lambda'$. Let $\mathcal{T}_p$ be the sum of the $p+1$ pushforwards by $Q\mapsto Q\circ\gamma_{\Lambda'}$.
+
+\begin{lemma}\label{over}
+At every prime, including 2,
+\[
+ \mathcal{A}_{pl}(m)=\mathcal{T}_p\mathcal{A}_l(m)-
+ \begin{cases}
+ \chi_d(p)\mathcal{S}_p\mathcal{A}_l(mp),&p\nmid l,\\
+ p \mathcal{S}_{p^2}\mathcal{A}_{l/p}(m),&p\mid l.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Discriminants multiply by the squared determinant. Admissibility is unchanged by rational invertible substitution, so the multiplicity of $Q$ before correction is its number of integral extensions to $\Lambda'=\Lambda+\Z v/p$, where $v$ runs through lines modulo $p$. As an integer-valued quadratic form has integral coefficients (evaluate at the basis vectors and their sum), expansion and polarization give the exact conditions
+\[
+ p^2\mid Q(v),\qquad p\mid Q(v+x)-Q(v)-Q(x)\quad(x\in \Lambda).
+\]
+
+If $Q\not\equiv0\bmod p$ at odd $p$, we may take $a$ a unit. The radical line $2av_1+bv_2\equiv0\bmod p$ is forced and works by $4aQ(v)=(2av_1+bv_2)^2-D(Q)v_2^2$. At $p=2$ we have $b=2b'$ and may take $a$ odd. Polarization is automatic and
+\[
+ aQ(v)=(av_1+b'v_2)^2-l^2d\,v_2^2,
+\]
+so $v_2$ must be odd and one parity of $v_1$ works, since $l^2d\equiv0,1\bmod4$.
+
+For $Q=pR$ the test asks for the zero lines of $R$ modulo $p$. When $R\not\equiv0\bmod p$ there are $1+(l^2d/p)$, by factorization at odd $p$. At 2 an even mixed coefficient leaves a nonzero linear function on $\F_2^2$, with one zero line. For an odd one there are none or two, as both square coefficients are odd or not, that is, for discriminant $5$ or $1$ modulo 8. If $p\mid R$ coefficientwise all $p+1$ lines work, and $p\mid l$ by uniqueness of the conductor.
+
+For $p\nmid l$ the excess over one is $\chi_d(p)$ on $pR$, and $R$ is admissible for $mp$. For $p\mid l$ the only excess is $p$, on $p^2 R'$ with $R'$ admissible for $m$. This gives the identity.
+\end{proof}
+
+\subsection{Fixed conductor and the Euler factors}
+For $(l,m)=1$, the limit in Proposition~\ref{twistlimit} with $D(f)=l^2d$ instead of $d$ has density on $\Omega$
+\begin{equation}\label{cond}
+ \frac{24}{\pi^2\sqrt2}M\left(\mathfrak h I_m\prod_{p^e\parallel l}c_{p,e}(s_p)\right),
+ \qquad
+ \sum_{e\ge0}c_{p,e}(s)u^e=\frac{1-\one_{s=1}u/p^3}
+ {(1-u/p^2)(1-u/p^3)} .
+\end{equation}
+Induct on $l$ using Lemma~\ref{over}, whose pushforwards commute with rescaling and preserve vague convergence. The $p+1$ substitutions preserve $\Omega$ and divide a constant density by $p^3$, while $\mathcal{S}_p$ and $\mathcal{S}_{p^2}$ divide it by $p^3$ and $p^6$. For the first power of $p$ the changed twist contributes $s_p I_{mp}=I_m\one_{s_p=1}$, so $c_{p,0}=1$ and $c_{p,1}=(p+1-\one_{s=1})/p^3$. Higher powers satisfy
+\[
+ c_{p,e}=(p+1)p^{-3}c_{p,e-1}-p^{-5}c_{p,e-2}.
+\]
+
+Set $\mathfrak h=m=1$. By boundary nullity and Lemma~\ref{sieve} we may use a box test and sum over all $l$. The coefficients in \eqref{cond} are nonnegative with local sum $1+O(p^{-2})$, uniformly in the state. Independence and monotone convergence give the density
+\[
+ \frac{24}{\pi^2\sqrt2}\frac1{2\sqrt\pi}
+ \prod_p\frac{(1-1/p)^{1/2}}{(1-p^{-2})(1-p^{-3})}
+ \left(\frac1{2p}+\frac{1-p^{-3}}{2(1-1/p)}+\frac1{2(1+1/p)}\right).
+\]
+Extract $\zeta(2)=\pi^2/6$. With $x=1/p$, the parenthesis times $(1-x)/(1-x^3)$ is $(2+x)/(2(1+x))$, so the density on $\Omega$ is
+\[
+ \sqrt{2/\pi}\prod_p\frac{1-1/(2(p+1))}{\sqrt{1-1/p}},
+\]
+and each factor is $1+O(p^{-2})$.
+
+\subsection{Square discriminants and the real volume}
+We treat square discriminants and the volume of $\Omega$.
+
+\begin{lemma}\label{singular}
+Every square discriminant admits a primitive zero. The number of nonzero square discriminants counted with coefficient multiplicity is $O_\varepsilon(B^{2+\varepsilon})$. The number of singular triples is given by \eqref{eqsing}.
+\end{lemma}
+\begin{proof}
+Take a rational linear factor, or $(1,0)$ if $a=0$. For $D=j^2\ne0$ we have $1\le j\le\sqrt5B$. At fixed $j,b$ factor $4ac=b^2-j^2$ by the divisor bound. When $b=\pm j$ the $O(B)$ pairs each give $O(B)$ choices of $a,c$.
+
+Every nonzero singular form is uniquely $t(ux+vy)^2$ with $t\in\Z\setminus\{0\}$ and $(u,v)$ primitive up to simultaneous sign. The region $\max(u^2,2|uv|,v^2)\le1$ has area $4\int_0^1\min(1,1/(2u))\dd u=2+2\log2$. Its $\sqrt T$-dilation contains $(2+2\log2)T+O(\sqrt T)$ nonzero lattice points by the piecewise smooth boundary. Möbius inversion gives $(2+2\log2)T/\zeta(2)+O(\sqrt T\log(2T))$ signed primitive pairs. The signs of $t$ compensate for the sign quotient. Sum over $j=|t|$ at $T=B/j$, $1\le j\le B$, and include the zero form. The errors sum to $O(B)$ by integrability of $u^{-1/2}\log(2/u)$ on $(0,1]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{conic}]
+Up to null sets, $[-1,1]^3\setminus\Omega$ is the negative definite cone. With $u=-a,v=-c$, its volume is
+\[
+ V_-=\int_0^1\!\int_0^1\min(2,4\sqrt{uv})\,\dd v\,\dd u
+ =\int_0^{1/4}\tfrac83\sqrt u\,\dd u+\int_{1/4}^1(2-1/(6u))\dd u
+ =\frac{31}{18}-\frac{\log2}{3}.
+\]
+The soluble volume is $8-V_-=113/18+(\log2)/3$. Combine this with the density and Lemma~\ref{singular}.
+\end{proof}
+
+\section{A single exponent}\label{sec:single}
+
+This section treats a single exponent $n$. A torsion criterion for $N_n(B)$ to have order $U_n(B)$ yields Theorem~\ref{st4}. Counting ideals in a coset of $nA_d$ with norms in an interval proves Theorem~\ref{alln}. Finally, assuming certain discriminant averages converge, we give the leading constant.
+
+\subsection{A bounded-torsion criterion}\label{test}
+
+Fix either sign, or both together, for the count and the field average. Write
+\[
+ v_n(d)=\begin{cases}1& n\text{ odd},\\w_d& n\text{ even},\end{cases}
+ \qquad
+ T_n(d)=\begin{cases}|A_d[n]|&n\text{ odd},\\
+ |A_d[n]|/|A_d[2]|&n\text{ even}.\end{cases}
+\]
+Let $\mathbb E_X$ be expectation with weights $v_n(d)$ on $|d|\le X$, of total $\asymp X/(\log X)^{\sigma_n}$ by \eqref{noL} or the count of fundamental discriminants.
+
+\begin{theorem}\label{st3}
+The count $N_n$ on the chosen signs is $\asymp_n U_n(B)$ if and only if, for some fixed $T_0$, the event $T_n(d)\le T_0$ has positive lower $v_n(d)$-proportion.
+\end{theorem}
+
+\begin{proof}
+For sufficiency take $t=k=1$ in \eqref{s4} and restrict to $c_1B^2\le |d|\le c_2B^2$, where $X=c_2B^2$, $c_2<4$ and $0<c_1<\delta c_2$ are fixed and $\delta>0$ is the lower proportion of the event. Since the total weight on $|d|<c_1B^2$ is asymptotic to $c_1/c_2$ times that on $|d|\le X$, the event intersected with $|d|\ge c_1B^2$ has lower proportion at least $\delta-c_1/c_2>0$ on $|d|\le X$. There $\sqrt{|d|}/B\in[\sqrt{c_1},\sqrt{c_2}]\subset(0,2)$, so $W_\pm$ is bounded below, and \eqref{s8} applied to this intersection gives the lower bound. Alternatively, by the cusp argument in \S\ref{unfold}, on the event the selected classes occupy at least $1/T_0$ of the dominating packet, so a sufficiently large fixed truncation captures at least half their mass. Each form meeting it has $H(f)\ll_{T_0}\sqrt{|d|}$, and each axis contributes bounded length.
+
+Conversely \eqref{s3} and surjectivity give $\rho_n(t,k;d)\ll_{t,k,n}v_n(d)/T_n(d)$, the local index bounds being uniform in $d$. If the criterion fails, choose $X_j\to\infty$ with the weighted proportion of $T_n\le j$ tending to zero. Then \eqref{s8} gives $\mathbb E_{X_j}(L_d/T_n(d))\to0$. For $B_j=\sqrt{X_j/5}$, each fixed pair in \eqref{s4} contributes $o(U_n(B_j))$, by $W_\pm(s)\ll1/s$, and \S\ref{tails} controls the tail.
+\end{proof}
+
+\subsection{Sharp orders for single exponents}\label{fixed}
+
+We prove Theorem~\ref{st4} by verifying the criterion of Theorem~\ref{st3}. Only the assertions involving a positive power of 5 use \cite[Theorems~1 and~2]{BJ}.
+
+\begin{proof}[Proof of Theorem~\ref{st4}]
+The function $H_3(d)=|A_d[3]|$ is unchanged by passage to the ordinary class group. We first prove
+\begin{equation}\label{s9}
+ \sum_{0<|d|\le X} w_d H_3(d)\ll X/\sqrt{\log X}.
+\end{equation}
+An ordinary first moment alone does not imply this. By \cite[Lemma~3.1]{CKPS}, on either sign and for odd squarefree $q\le X^{1/40}$,
+\[
+ \sum_{q\mid d,\ |d|\le X}(H_3(d)-1)
+ =c_\pm X\prod_{p\mid q}(p+1)^{-1}
+ +O\left(\frac{X}{q(\log X)^{7/4}}+X^{15/16+1/100}\right),
+\]
+where $c_-=3/\pi^2$ and $c_+=1/\pi^2$ (we quote the error term in a weaker form, absorbing powers of $\log\log X$).
+
+Put $Z=X^{1/400}$ and split the odd primes $\le Z$ into blocks $Z^{2^{-j-1}}<p\le Z^{2^{-j}}$, $j\ge0$. Majorize $w_d$ by $\prod_{p\le Z,\ p>2}(1-\one_{p\mid d}/2)$, and in block $j$ truncate its expansion after degree $2(j+1)$, a nonnegative upper bound by the even Bonferroni inequality. It has coefficients bounded by 1 and is supported on $q\le Z^{\sum_j2(j+1)2^{-j}}=Z^8$, so summing the errors above costs $o(X/\sqrt{\log X})$.
+
+Each main-term variable has size $1/(2(p+1))$. By Mertens their sum in any block is at most an absolute $c_0$, so each untruncated block product is bounded away from zero. The excess of the truncated product in block $j$ is at most $c_0^{2j+3}/(2j+3)!$, so the accumulated ratio is bounded. The complete product is $\asymp1/\sqrt{\log Z}$, and adding $\sum w_d$ proves \eqref{s9}.
+
+Next we verify the criterion. Write $H_5(d)=|A_d[5]|$ and $r_4(d)=\dim_{\F_2}(2A_d/4A_d)$. By \cite[Theorem~1]{FK} with weight $2^{-\omega}$, the weighted proportion with $r_4=0$ tends to $\eta=\prod_{j\ge1}(1-2^{-j})$ on the negative side and to $2\eta$ on the positive side. On this event all $2$-primary torsion is killed by 2. By \eqref{s9} a positive weighted proportion of it also has $H_3$ bounded, so $T_{2^i3^j}\le H_3^j$ there. For odd $n=3^i5^j$ apply Markov's inequality to the ordinary first moments of $H_3$ \cite{BV} and $H_5$ \cite{BJ}, using $T_n\le H_3^iH_5^j$. Theorem~\ref{st3} completes the proof.
+\end{proof}
+
+\subsection{An interval of leading coefficients}\label{uniform}\label{window}
+
+For every fixed $n$ the class group torsion theorem \cite{ATG} gives $|\Cl(K_d)[n]|\ll_{n,\varepsilon}|d|^\varepsilon$, so for fixed $j>0$ the $j$th moment over $\Ds^\pm(X)$ is $O_{n,j,\varepsilon}(X^{1+\varepsilon})$. The Dedekind zeta theorem \cite{ERH} states that the nontrivial zeros of every Dedekind zeta function have real part $1/2$. Both results are verified formally in \cite[entries~9 and~20]{Lean}. The torsion theorem bounds the index of $nA_d$, and the zeta theorem gives \eqref{t3}.
+
+Fix a coset of a subgroup $A'\le A_d$, and let $\mathcal{I}(Y)$ count the primitive integral ideals in it of norm at most $Y$. Uniformly for $Y\ge1$,
+\begin{equation}\label{t3}
+ \mathcal{I}(Y)=\frac{Y L_d}{[A_d:A']\zeta(2)}
+      +O_\varepsilon\big(Y^{3/4}(|d|Y)^\varepsilon\big).
+\end{equation}
+The error is independent of the index.
+
+For a character $\xi$ of $A_d/A'$, extended to ideals, the primitive ideal series is
+\[
+ \sum_{\xx\ \mathrm{primitive}}\xi(\xx)(\Nm\xx)^{-s}
+ =L_{K_d}(s,\xi)/\zeta(2s)\qquad(\Re s>1),
+\]
+since every integral ideal has a unique positive integer content and $\xi((r))=1$ for $r>0$. Character orthogonality averages these series with unimodular phases, and only the trivial character supplies a pole at 1, of residue $L_d/\zeta(2)$ before division by $[A_d:A']$.
+
+By the zeta factorization of the narrow class field and \cite{ERH}, these $L$-functions have no zeros for $\Re s>1/2$. Only the trivial one has a pole, at 1, where the others are nonzero because the field zeta function has a simple pole. Uniformly on $\Re s\ge3/4$ away from the pole, $L_{K_d}(s,\xi)\ll_\varepsilon(|d|(2+|\Im s|))^\varepsilon$. To see this, remove any pole by multiplying by $(s-1)/(s+1)$. On the disc about $2+iT$ of radius $1.45$ the resulting function has a holomorphic logarithm. Its real part is $O(\log(|d|(2+|T|)))$ from above by the functional equation and convexity for degree two \cite[Chapter~5]{IK}, with bounded archimedean parameters. Choose the branch bounded on radius $0.75$ using the Euler product. Borel--Carathéodory on radius $1.4$ and the three-circles theorem on radius $1.25$ bound this logarithm by $O((\log(|d|(2+|T|)))^\beta)$ with fixed $\beta<1$.
+
+Apply truncated Perron at $\lfloor Y\rfloor+1/2$, with height $Y^2$ and initial line $1+1/\log(2Y)$, for $Y\ge2$. The coefficients are bounded by $\tau(r)$, so the truncation costs $O_\varepsilon(Y^\varepsilon)$, by splitting at distance $Y/2$ from the endpoint and summing harmonic distances inside. Shift to $3/4$, where $1/\zeta(2s)$ is bounded. The vertical integral is $\ll_\varepsilon Y^{3/4}(|d|Y)^\varepsilon$ and the horizontal ones are smaller, proving \eqref{t3}.
+
+A primitive ideal of norm $a>0$ has the unique description
+\[
+ I=\left(a,\frac{b+\sqrt d}{2}\right),\quad -a<b\le a,\qquad
+ c=\frac{b^2-d}{4a}\in\Z .
+\]
+Indeed, write a triangular basis as $a_0,u+v\mathfrak w$ with $\OO_{K_d}=\Z[\mathfrak w]$ and $a_0,v>0$. Since $a_0\mathfrak w\in I$, we have $v\mid a_0$ and $a_0\mid(a_0/v)u$, hence $v\mid u$. Primitivity forces $v=1$, so $a_0=a$. Conversely the congruence on $b$ gives this ideal. The displayed basis is conjugate to the oriented one of \S\ref{norm}, and its norm form $[a,b,c]$ recovers the ideal. This convention inverts the coset.
+
+For $|d|\le B^2$ and $B/2<a\le B$ these forms all have height at most $B$. By \eqref{t3} their number for this $d$ and coset is
+\begin{equation}\label{t4}
+ \frac{B L_d}{2[A_d:A']\zeta(2)}+O_\varepsilon(B^{3/4+\varepsilon}).
+\end{equation}
+Each triple occurs once. For an upper bound over the whole box with $a>0$, each ideal permits $O(1+\sqrt{B/a})$ choices of $b$, since $b^2\in[d-4aB,d+4aB]$. Summing \eqref{t3} on dyadic intervals of $a\le B$ gives $O_\varepsilon(BL_d/[A_d:A']+B^{3/4+\varepsilon})$ when $|d|\le5B^2$.
+
+\begin{proof}[Proof of Theorem~\ref{alln}]
+Take $A'=nA_d$, so that $[A_d:A']=H_n(d)$ and the forms counted by \eqref{t4} are soluble by Corollary~\ref{cass}. The torsion theorem \cite{ATG} gives $[A_d:A']\ll_{n,\varepsilon}|d|^\varepsilon$, also for narrow classes, since the extra kernel has size at most two. Siegel's bound $L_d\gg_\varepsilon |d|^{-\varepsilon}$ now makes \eqref{t4} $\gg_{n,\varepsilon} B^{1-\varepsilon}$ after adjusting $\varepsilon$. Summing over $B^2/2<|d|\le B^2$ gives the lower bound. For even $n$ every solution gives a square value, so Theorem~\ref{conic} supplies the upper bound.
+\end{proof}
+
+The same count bounds all powers at once. If $A'=\primepart$ and $d<0$, the main term in \eqref{t4} is $\pi B|\primepart|/(2\sqrt{|d|}\,\zeta(2))$ for $|d|>4$. Let $\mathcal N_n^\infty(B)$ be the number of positive definite triples of fundamental discriminant counted by $\sol(B)$. Summing with $X=B^2$ gives
+\begin{equation}\label{t5}
+ \mathcal N_n^\infty(B)\ \ge\ \frac{\pi}{2\zeta(2)}\,\ssum(B^2)-O_\varepsilon(B^{11/4+\varepsilon}).
+\end{equation}
+
+\subsection{Arithmetic averages for leading constants}\label{leading}
+
+Without a joint model of class groups, \eqref{s4} gives the limit of $N_n(B)/U_n(B)$ when discriminant averages converge. For each fixed $t,k\ge1$ and each sign, suppose that the finite limit
+\begin{equation}\label{s17}
+ \lambda_{t,k}^{\pm}
+ =\lim_{X\to\infty}\frac{(\log X)^{\sigma_n}}{X}
+ \sum_{d\in\Ds^\pm(X)} L_d P_k(d)\rho_n(t,k;d)
+\end{equation}
+exists. The fields $-3,-4$ may be omitted. Put $m_+=1$ and $m_-=1+\one_{\{n\ {\rm odd}\}}$. The indefinite and positive definite cones have respective volumes in the unit box
+\[
+ V_+=8-2V_-,\qquad V_-=\frac{31}{18}-\frac{\log 2}{3}.
+\]
+Then
+\begin{equation}\label{s18}
+ \lim_{B\to\infty}\frac{N_n(B)}{U_n(B)}
+  =\frac{12}{2^{\sigma_n}\pi^2}
+  \sum_{\varsigma\in\{+,-\}} m_\varsigma V_\varsigma
+  \sum_{t,k\ge1}\frac{\lambda_{t,k}^{\varsigma}}{t^3k^2},
+\end{equation}
+which is positive if one $\lambda$ is. To prove \eqref{s18}, put $s=tk\sqrt{|d|}/B$. For each fixed pair, \eqref{s17} replaces the normalized discriminant sum by an integral in $s$. The change of variables contributes $2B^2s/(tk)^2$, the extra factor $k\sqrt{|d|}$ gives $Bs/t$, and $\log(B^2)\sim2\log B$. Now $\int_0^\infty s^2W_\pm(s)\dd s=2V_\pm$. The uniform estimates in \S\ref{tails} justify both truncations and absolute convergence.
+
+For example, for $n=3$ the constant $\lambda^-_{1,1}$ is the limit of
+\[
+ \frac1X\sum_{d\in\Ds^-(X)}\frac{L(1,\chi_d)}{|\Cl(K_d)[3]|}.
+\]
+For general $t,k$ the finite sets in \eqref{s3} also enter.
+
+\section{All powers and the prime-to-\texorpdfstring{$n$}{n} subgroup}\label{mixed}
+
+We prove a criterion for the simultaneous count (Theorem~\ref{td}), extend it to arbitrary contents and conductors, and prove Theorems~\ref{sharp} and~\ref{prime} for odd exponents and then, through an intersection of positive weight, for $n$ supported on $\{2,3\}$. Finally we prove Theorem~\ref{tc} and sharpen it in \S\ref{quantile}. In this section $H_p=H_p(d)$.
+
+\subsection{A criterion for simultaneous solubility}\label{stable}
+
+The orders of $\ssum(X)$ and of the count $\mathcal N_n^\infty(B)$ of \eqref{t5} depend on the part of $P_n^\infty(d)$ beyond genus theory. For fixed $n$ put
+\[
+ v_n(d)=\begin{cases}1&2\nmid n,\\w_d&2\mid n,\end{cases}
+ \qquad
+ T_n^\infty(d)=\frac{\prod_{p\mid n}|A_d[p^\infty]|}
+ {|A_d[2]|^{\one_{2\mid n}}}.
+\]
+
+\begin{theorem}\label{td}
+The following are equivalent.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item $\displaystyle \ssum(X)\asymp X^{3/2}/(\log X)^{\sigma_n}.$
+\item $\displaystyle \mathcal N_n^\infty(B)\asymp B^3/(\log B)^{\sigma_n}.$
+\item For some fixed $T_0$, the event $T_n^\infty(d)\le T_0$ has positive lower $v_n$-proportion on $\Df(X)$ as $X\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \eqref{intersection} and genus theory,
+\[
+ |\primepart|=\frac{2^{\one_{2\mid n}}v_n(d) h_d}{T_n^\infty(d)}.
+\]
+Hence \eqref{s8} gives the upper bound in statement~1. Under statement~3, discarding $|d|\le\gamma X$ for a small fixed $\gamma>0$ leaves a positive lower proportion, and \eqref{s8} with the class number formula gives the lower bound. Statement~1 gives statement~2 by \eqref{t5} and the upper bounds of Theorem~\ref{alln}.
+
+If statement~3 fails, choose $X_j\to\infty$ along which the weighted proportion of $T_n^\infty(d)\le j$ tends to zero. By Cauchy--Schwarz and \eqref{s8}, $\Ee_{v_n}[L_d/T_n^\infty(d)]\to0$ along it. Put $B_j=\sqrt{X_j/4}$, as $|d|\le4B^2$ for definite triples. The upper estimate following \eqref{t4} yields
+\[
+ \mathcal N_n^\infty(B_j)\ll B_j\sum_{d\in\Df(X_j)}
+  \frac{v_n(d)L_d}{T_n^\infty(d)}+O_\varepsilon(B_j^{11/4+\varepsilon})
+ =o\left(\frac{B_j^3}{(\log B_j)^{\sigma_n}}\right),
+\]
+contradicting statement~2.
+\end{proof}
+
+With $H_n(d)$ in place of $P_n^\infty(d)$, the same argument gives the equivalence for $\sum|nA_d|$ and a single exponent. For every fixed $n$, \cite{ATG} gives $\sum_{d\in\Df(X)}|nA_d|\gg_{n,\varepsilon}X^{3/2-\varepsilon}$.
+
+\subsection{Allowing arbitrary contents and conductors}\label{anycontent}
+
+Statement~2 of Theorem~\ref{td} extends to all discriminants.
+
+\begin{proposition}\label{prop:anycontent}
+Theorem~\ref{td} remains true when statement~2 counts every positive definite triple in $\sol(B)$, whatever its discriminant. The same holds for the single-exponent version.
+\end{proposition}
+
+\begin{proof}
+Only the necessity of statement~3 needs proof. We reduce to fundamental discriminant, bound the translates of $\primepart$ that occur, and remove the cutoffs.
+
+Write $f=tF$ with content $t>0$ and $F$ primitive of discriminant $k^2d$, $d<0$ fundamental, and fix $t,k$. Let $I$ be the proper invertible ideal for $F$ in $O=\Z+k\OO_{K_d}$, and $I_0=I\OO_{K_d}$. By local principality $I\subseteq I_0$ has index $k$ and $\Nm_O I=\Nm_{\OO_{K_d}}I_0$, so $F$ is the restriction of a primitive norm form $F_0$ of discriminant $d$. After changing the oriented basis of $I_0$, the inclusion matrix $\mathfrak M$ lies in a finite list of determinant $k$ (Hermite normal form). Then $F=F_0\circ \mathfrak M$ and $H(F_0)\ll_k B/t$, and for fixed $t$ each pair $(\mathfrak M,F_0)$ gives at most one triple.
+
+Let $\alpha\in I$ give a primitive representation of $z^{n^j}$. The integral ideal $J=(\alpha)I_0^{-1}$ has norm $z^{n^j}/t$. Its positive rational content $u$ divides $k$: if $p^e\Vert k$ then locally $p^{e+1}I_0\subset p I$, while $\alpha\notin pI$. So the primitive ideal $J/u$ has class $-[I_0]$ and norm $z^{n^j}/(tu^2)$. Outside $tk$ its prime factors form an $n^j$-th power by the argument in \S\ref{criterion}. At a split $p\mid tk$ it lies on one side, with exponent congruent to $-v_p(tu^2)\bmod n^j$. A ramified prime has exponent 0 or 1, and an inert prime cannot occur. Hence there is a set $E_d\subset A_d$ of size $O_{t,k}(1)$, independent of $j$, such that
+\[
+ -[I_0]\in E_d+n^j A_d
+\]
+for every successful test. The sequence $n^j A_d$ stabilizes at $\primepart$, so success for all powers places $[I_0]$ in boundedly many translates of it, and success for one exponent in translates of $nA_d$.
+
+The coset upper bound of \S\ref{window} applies to each translate and each $\mathfrak M$, with constants depending on $t,k$, and $|d|\le4B^2/(tk)^2$. Along the sequence $B_j$ of \S\ref{stable} each fixed $t,k$ thus gives a negligible normalized count, and $tk>Y$ contributes arbitrarily little as $Y\to\infty$ by Lemma~\ref{sieve}, using its unsieved form for odd $n$.
+\end{proof}
+
+\subsection{Cubes, fifth powers and simultaneous odd powers}\label{oddcase}
+
+We prove the rows $n=3^i5^j$ of Theorem~\ref{sharp} on the negative sign, which contain those of Theorem~\ref{st4}, and this case of Theorem~\ref{prime} for imaginary fields. Over imaginary fields $H_3$ and $H_5$ have mean 2, by Davenport--Heilbronn \cite{BV} and Pagano \cite{BJ}. Since $\one_{p\mid h_d}\le(H_p-1)/(p-1)$, on $X/2<|d|\le X$ we have
+\[
+ \Pp(3\mid h_d)\le\tfrac12+o(1),\quad
+ \Pp(5\mid h_d)\le\tfrac14+o(1),\quad
+ \Pp((h_d,15)=1)\ge\tfrac14-o(1).
+\]
+On the last event every class passes all exponents supported on 3 and 5, so \eqref{t5}, \eqref{s8} and the trivial upper bounds suffice.
+
+Put $S(X)=\sum_{d\in\Df(X)} h_d$ and $J_m(X)=\sum_{d\in\Df(X)}|m A_d|$. Table~\ref{tab:mass} gives intervals containing all limit points of the ratios.
+
+\begin{table}[ht]
+\centering
+$\begin{array}{@{}ccc@{}}
+\toprule
+ m & S_{m'}(X)/S(X) & J_m(X)/S(X)\\
+\midrule
+ 3 &[1/2,\ 19/27]&[2/3,\ 19/27]\\
+ 5 &[3/4,\ 1]&[4/5,\ 1]\\
+ 15 &[1/4,\ 19/27]&[7/15,\ 19/27]\\
+\bottomrule
+\end{array}$
+\caption{Bounds for the passing class mass.}\label{tab:mass}
+\end{table}
+
+For $\xi\in\{1,p,p^2,\ldots\}$ we have $1/\xi\ge1-(\xi-1)/p$, and $1-1/(uv)\le(1-1/u)+(1-1/v)$ for $u,v\ge1$. With the divisibility bounds they give the lower endpoints, as the first moments persist under fixed local conditions \cite[Corollary~4]{BV} and \cite[Corollary~22]{BJ}. For upper endpoints involving 3, \cite[Corollary~29]{B} gives $\Ee H_3^2\to 6$ under these conditions. Now
+\[
+ \frac{\xi^2-13\xi+39}{27}-\frac1\xi
+ =\frac{(\xi-1)(\xi-3)(\xi-9)}{27\xi}\ge0\qquad(\xi=1,3,9,\ldots).
+\]
+So $\Ee(1/H_3)\le19/27+o(1)$ in each fixed local family, and $A_d^{(15')}\subseteq A_d^{(3')}\subseteq 3A_d$.
+
+For the weighted sums, apply these inequalities to the bounded class fractions on each fixed local family, multiply by $L_{d,y}$ (constant there) and sum. Partial summation inserts $\sqrt{|d|}$, and mean-square approximation as in \eqref{s8} removes $y$. By \eqref{s4} the last column also bounds the limiting fraction of soluble positive definite fundamental triples in the box. There the extra weight $\sqrt{|d|}\, W_-(\sqrt{|d|}/B)$ is $O(B)$ and Riemann integrable after scaling. One can also use \eqref{t4} on the subregion where it applies. The denominator over the full box follows with every class selected, keeping only the positive definite cone in both.
+
+\subsection{A truncated inverse genus weight}\label{sieve3}
+
+For $n$ supported on $\{2,3\}$ we truncate $w_d$, choosing the truncation for a sieve bound on 3-divisibility and then proving the 2-primary estimate for the same weight. In \S\S\ref{sieve3}--\ref{govern}, $\mathcal F_X$ is the set of odd negative fundamental $d$ with $X/2<|d|\le X$, so $|d|$ is odd, squarefree and $\equiv3\bmod4$. Put
+\[
+ w_d=2^{-\omega(|d|)},\qquad
+ \tilde w_d=\prod_{2<p\le Z}\left(1-\frac{\one_{p\mid d}}{2}\right),\qquad Z=X^\beta .
+\]
+For any fixed small $\beta>0$, $w_d\le \tilde w_d\le 2^{1/\beta}w_d$. Probabilities on $\mathcal F_X$ use $\tilde w_d$.
+
+\begin{lemma}\label{bonf}
+For any $\varepsilon>0$ we may fix $\beta>0$ so that
+\begin{equation}\label{t7}
+ \limsup_{X\to\infty}\Ee_{\tilde w}(H_3-1)\le1+\varepsilon,
+ \qquad \sum_{\mathcal F_X}\tilde w_d\asymp_\beta X/\sqrt{\log X}.
+\end{equation}
+\end{lemma}
+
+For odd squarefree $q\le X^{1/40}$, the sums over $d\in\mathcal F_X$ with $q\mid d$ of the weight $1$ and of the weight $H_3(d)-1$ both equal
+\[
+ \frac X{\pi^2}\prod_{p\mid q}\frac1{p+1}
+ +O\left(\frac{X}{q(\log X)^{7/4}}+X^{15/16+1/100}\right).
+\]
+For the weight $1$ this follows by squarefree counting. For $H_3-1$ take the difference of \cite[Lemma~3.1]{CKPS} for $q$ and $2q$, using that the local factor at $2$ there equals $1/3$, and then difference the endpoints.
+
+\begin{proof}[Proof of Lemma~\ref{bonf}]
+Group the primes into blocks $Z^{2^{-j-1}}<p\le Z^{2^{-j}}$, $j\ge0$. Fix an integer $r_0\ge0$. In block $j$ replace the product by the inclusion--exclusion polynomial $\Pi_j$ through even degree $2(r_0+j)$. It is nonnegative and majorizes the block, and by Bonferroni its excess is at most the next unsigned elementary symmetric term $\mathfrak e_j$. Hence
+\[
+ \prod_j \Pi_j-\sum_j \mathfrak e_j\prod_{i\ne j}\Pi_i\ \le\ \tilde w_d\ \le\ \prod_j \Pi_j .
+\]
+For $\beta(4r_0+6)<1/40$ the products expand on $q\le Z^{4r_0+6}$ with coefficients of absolute value at most 1, and summing the errors above, even over the $O(\log\log X)$ nonempty blocks, gives $o(X/\sqrt{\log X})$.
+
+In the main term each $\one_{p\mid d}/2$ becomes $1/(2(p+1))$. The block sum is at most an absolute constant $c_0$ by Mertens, so $\Pi_j\gg1$ and $\mathfrak e_j\le c_0^{2(r_0+j)+1}/(2(r_0+j)+1)!$. Thus $\sum \mathfrak e_j/\Pi_j\to0$ uniformly as $r_0\to\infty$. The full numerical product is $\asymp(\log Z)^{-1/2}$, and the upper polynomial for the numerator, the lower one for the denominator and large $\nu$ give \eqref{t7}.
+\end{proof}
+
+\subsection{Conditioning on intervals of prime factors}\label{primes}
+
+Under $\tilde w_d$ the quadratic symbols among the large prime factors of $d$ stay uniform. Write $|d|=p_1\cdots p_r$ with $p_1<\cdots<p_r$, $\mathcal L=\log\log X$ and $T=\exp(\mathcal L^4)$. The last prime $p_r$ also serves for the 8-rank.
+
+With $\tilde w$-probability $1-o(1)$ we have $\mathcal L/4\le r\le \mathcal L$, and the number $j_0$ of primes $\le T$ dividing $|d|$ is $o(\mathcal L)$. Indeed $\tilde w_d\asymp_\beta w_d$ and $\sum_{m\le X}\theta^{\omega(m)}\ll_\theta X(\log X)^{\theta-1}$ for fixed $\theta>0$ by the Selberg--Delange estimate \cite{Ten}. With $\theta=e^{\pm\varepsilon}/2$, $\varepsilon>0$ small, exponential Markov bounds $r$. For the small factors, as $T=X^{o(1)}$, squarefreeness and \eqref{uw} give
+\[
+ \sum_{d\in\mathcal F_X} \tilde w_d j_0
+ \ll_\beta \sum_{p\le T}\frac12
+       \sum_{m\le X/p}\mu^2(m)2^{-\omega(m)}
+ \ll_\beta \frac{X}{\sqrt{\log X}}\sum_{p\le T}\frac1p .
+\]
+By \eqref{t7} and Mertens the normalized first moment is $O_\beta(\log \mathcal L)$, so $j_0\le\sqrt{\mathcal L}$ outside a set of $\tilde w$-probability $o(1)$.
+
+Fix the $j_0$ small factors. Place the other primes in intervals of ratio $1+\delta$, with $\delta=(\log X)^{-4}$, starting at $T$. Discard the interval meeting $Z$, repeated intervals and boxes whose product crosses $X/2$ or $X$. Even without weights the loss is
+\[
+ \ll X\left(\delta+1/Z+
+ \sum_{T<p\le X}\frac1p\left(\delta+\frac1p\right)+\mathcal L\delta\right)
+ =o(X/\sqrt{\log X}).
+\]
+The pair bound counts integers between $p$ and $p(1+\delta)$, and the product varies by $1+O(\mathcal L\delta)$. The weight is constant on each remaining box.
+
+Within a box, expose the large primes in increasing order, prescribing each modulo 8 and its quadratic symbol against every earlier prime. These independent choices correspond to one Frobenius element in
+\[
+ \Q(\sqrt{-1},\sqrt 2,\sqrt{p_1},\ldots,\sqrt{p_{i-1}}).
+\]
+It has degree $2^{i+1}$, is ramified only at primes dividing $2p_1\cdots p_{i-1}$, and its absolute discriminant has logarithm $(\log X)^{O(1)}$ by the local different bound $\log |D_{K'}|\le [K':\Q](\sum_{p\ {\rm ram}}\log p+\log [K':\Q])$ for a field $K'$.
+
+By \cite{ERH} and \cite[Theorem~1.1]{LO}, on an interval $[Y,(1+\delta)Y]$ the error in the prime count is $O(\sqrt Y(\log X)^{O(1)})$, and the main term is $\gg Y/(\log X)^{O(1)}$. As $Y\ge T$, successive conditioning gives uniform relative error $o(1)$ for the whole pattern. Conditioning on $|d|\equiv3\bmod4$ fixes the last residue modulo 4. The earlier large primes modulo 4 remain independent fair bits, as do all free pair symbols subject to reciprocity. The symbols between pairs of small primes are fixed.
+
+\subsection{Three moments of a R\'edei matrix}\label{redei}
+
+We model the $4$-rank by a random binary matrix. For $j\ge1$ let $r_{2^j}=\dim_{\F_2}(2^{j-1}A_d/2^j A_d)$. The R\'edei matrix has entries $\mathfrak R_{ij}$ given by $(-1)^{\mathfrak R_{ij}}=(p_j^*/p_i)$ for $i\ne j$, where $p^*=(-1)^{(p-1)/2}p$, with diagonal making the row sums zero. Its column sums vanish by reciprocity, as an odd number of $p_i$ are $3\bmod4$. By R\'edei and Reichardt \cite{RR} (see \cite[Theorem~0.4]{R}), deleting the last row and column gives a matrix $\mathfrak R'$ of size $m=r-1$ with nullity $r_4$.
+
+Write $u_i=\one_{p_i\equiv3\bmod4}$ for $i\le m$, and $|u|$ for the number of ones. By \S\ref{primes}, outside a set of probability $o(1)$ we may fix signs with $m/3<|u|<2m/3$. In the uniform model,
+\[
+ \mathfrak R'+\mathfrak R'^{\mathsf t}=\mathfrak S=uu^{\mathsf t}+\operatorname{diag}(u).
+\]
+Each off-diagonal pair outside the leading $j_0\times j_0$ block carries one free bit. Diagonal bits are independently free through the symbols against $p_r$, and we fix the first $j_0$. The model is thus uniform on an affine space with alternating part $\mathfrak S$ and fixed leading block. The rank of $\mathfrak S$ is at least $|u|-1$.
+
+Set $\Xi=2^{r_4}$. In this model, for $j=1,2,3$ and uniformly in the fixed data,
+\begin{equation}\label{t8}
+ \Ee\prod_{i=0}^{j-1}(\Xi-2^i)=1+o(1).
+\end{equation}
+The product counts ordered independent kernel vectors, the columns of a matrix $V$. Suppose first that their projections to the last $m-j_0$ coordinates are independent, and complete them to a basis keeping the first $j_0$ coordinate vectors and placing $V$ last. Congruence in this basis preserves the leading block. The last $j$ columns can vanish exactly when $V^{\mathsf t}\mathfrak SV=0$, and then do so with probability $2^{-mj+\binom j2}$. There are $(1+o(1))2^{mj-\binom j2}$ such $V$. Indeed, choose the vectors successively $\mathfrak S$-orthogonal to the preceding ones. The constraints are independent when their images under $\mathfrak S$ are, and tuples losing this or independence after projection number $o(2^{mj})$, since $\rk\mathfrak S\to\infty$ and $m-j_0\to\infty$.
+
+Now let the projection have rank $i_0<j$. After a change of column basis the last $j-i_0$ vectors lie in the first $j_0$ coordinates, giving $O_j(2^{mi_0+j_0(j-i_0)})$ choices. Vanishing on the first $i_0$ vectors has probability at most $2^{-mi_0+\binom{i_0}2}$. The free rectangle between the first $j_0$ and the remaining $m-j_0-i_0$ directions imposes $(m-j_0-i_0)(j-i_0)$ further independent bits. The contribution is $o(1)$, proving \eqref{t8}.
+
+\subsection{The 8-rank and the largest prime}\label{govern}
+
+We find a positive proportion of $\mathcal F_X$ with $3\nmid h_d$ and small $2$-primary part. Put $\Xi_2=(\Xi-1)(\Xi-2)$. By \eqref{t8}, $\Ee\Xi_2=1+o(1)$ and $\Ee(\Xi-4)\Xi_2=1+o(1)$. As $\Xi-4\ge4$ for $\Xi\ge8$, these $\Xi$ contribute to $\Ee\Xi_2$ at most $1/4+o(1)$, so $\Pp(\Xi=4)\ge1/8-o(1)$. The pointwise inequality
+\[
+ \one_{\Xi=1}+\tfrac12\one_{\Xi=2}\ \ge\
+ 1-\tfrac12(\Xi-1)+\tfrac12\one_{\Xi=4}
+\]
+then gives $\Pp(r_4=0)+\tfrac12\Pp(r_4=1)\ge9/16-o(1)$. This bounded inequality transfers from every typical model to the $\tilde w$-weighted family.
+
+For the $8$-rank write $d=d_0p_r$. Genericity \cite[Definition~2.4]{S8} fails only if some nonsquare $d_1\mid d_0$ has Hilbert symbols $(d_1,d)_v=(d_1,-d)_v=1$ at every place $v$. As then $(d_1,-1)_v=1$, we may take $d_1$ positive, squarefree and supported on primes $1\bmod4$. Typical signs leave at most $2^{2m/3}$ choices. For each prime $q\mid d_1$, the condition at $q$ fixes one independent symbol of $p_r$ against $q$, given the earlier primes. For each large prime $q\mid d_0$ outside $d_1$, $(d_1/q)=1$ fixes one independent bit among its edges to $d_1$. These sets of bits are disjoint, so each $d_1$ has probability at most $2^{-(m-j_0)}$, and nongeneric data have probability $o(1)$.
+
+Fixing the first $m$ primes and the Frobenius of the last prime in the multiquadratic field of \S\ref{primes} fixes $r_4$ and genericity. For generic $r_4=1$, \cite[Propositions~2.3 and 2.5]{S8} supplies a quadratic extension of that field over which the two lifts give the two possible $1\times1$ pairing matrices. In Smith's notation the matrix size is $r_4=1$, while $m$ is the number of fixed primes. This governing field is Galois over $\Q$ of degree $2^{m+3}$, ramified only at $2d_0$, so the arguments of \S\ref{primes} apply to it. Pairing values are constant on conjugacy classes and differ for the two lifts, so each lift is a singleton conjugacy class. The two have equal frequency up to $o(1)$, uniformly, and exactly one gives $r_8=0$. Effective Chebotarev is needed since the governing field varies with the box.
+
+Thus $r_4\le1$ and $r_8=0$ with probability at least $9/16-o(1)$. By \eqref{t7} with $\varepsilon=1/16$, at most $17/32+o(1)$ of the mass has $3\mid h_d$. On the intersection, of mass at least $1/32-o(1)$, we have
+\[
+ 3\nmid h_d,\qquad |A_d[2^\infty]|\le2|A_d[2]|,\qquad
+ |A_d^{(6')}|\ge |2A_d|/2=w_d h_d.
+\]
+Since $\tilde w_d/w_d$ is bounded for fixed $\beta$, this event also has positive lower $w$-proportion.
+
+We next prove the imaginary assertions of Theorems~\ref{st4}, \ref{sharp} and \ref{prime} for $n=2^i3^j$ with $i\ge1$. As its $\tilde w$-mass has order $X/\sqrt{\log X}$ by \eqref{t7}, $\mathcal F_X$ has positive lower $w$-proportion in the imaginary dyadic interval. By \eqref{s8},
+\[
+ \sum_{d\in\Df(X)} |A_d^{(6')}|
+ \gg\sqrt X\sum_{\substack{d\in\mathcal F_X\\
+        3\nmid h_d,\ r_4\le1,\ r_8=0}} w_d L_d
+ \gg X^{3/2}/\sqrt{\log X}.
+\]
+For even $n$, $\primepart\subseteq 2A_d$ and $|2A_d|=2w_d h_d$ by genus theory, so the sum of $|2A_d|$ is $O(X^{3/2}/\sqrt{\log X})$ by \eqref{s8}. The inclusions $A_d^{(6')}\subseteq A_d^{(2')}\subseteq2A_d$ and \eqref{t5} prove these assertions. For real fields the ordinary class number is $O(\sqrt d L_d/\log d)$ by the regulator lower bound, so by the first moment of $L_d$ its sum is $O(X^{3/2}/\log X)$, of lower order than $\HX(X)$. This proves the assertion of Theorem~\ref{prime} on adjoining real class groups.
+
+Table~\ref{tab:six} lists unweighted sums over $\mathcal F_X$ for comparison, found by enumerating $[a,b,c]$ with $|b|\le a\le c$, $b\ge0$ if either inequality is an equality, and $4ac-b^2\in(X/2,X]$ odd and squarefree, a finite set since $3a^2\le X$. Counting forms per discriminant gives $h_d$, which we divide by $2^{\omega(|d|)-1}$ for the third column and strip of all factors $2$ and $3$ for the fourth. The proof bounds the last ratio away from zero for large $X$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$X$ & $\#\mathcal F_X$ & $\sum |2A_d|$ & $\sum |A_d^{(6')}|$ & Ratio of fourth to third\\
+\midrule
+$10^4$ & 1,012 & 25,312 & 15,438 & 0.60991\\
+$10^5$ & 10,132 & 728,242 & 411,894 & 0.56560\\
+$10^6$ & 101,322 & 21,185,569 & 11,546,040 & 0.54500\\
+\bottomrule
+\end{tabular}
+\caption{Unweighted sums over $\mathcal F_X$.}\label{tab:six}
+\end{table}
+
+\subsection{Real quadratic fields and the regulator}\label{reals}
+
+We prove the positive-sign assertions of Theorems~\ref{st4}, \ref{sharp} and \ref{prime}, which for the exponents of Theorem~\ref{sharp} read
+\[
+ \sum_{\substack{0<d\le X\\d\ \mathrm{fundamental}}} R_d^+|\primepart|
+ \asymp\frac{X^{3/2}}{(\log X)^{\sigma_n}},\qquad
+ N_n^{\infty,+}(B)\asymp N_n^+(B)\asymp \frac{B^3}{(\log B)^{\sigma_n}},
+\]
+where $+$ refers to all indefinite triples and the lower bounds hold for fundamental discriminants. The class sum has the same order for ordinary classes and regulator, since the groups differ by a kernel of size at most two and the regulators by a factor at most two.
+
+\begin{proof}
+For odd $n$, the real averages of $H_3$ and $H_5$ are $4/3$ and $6/5$ by \cite{BV,BJ}, also for narrow classes. So the proportion with $(h_d,15)=1$ is at least $1-1/6-1/20-o(1)$. The bounds follow from $R_d^+ h_d=\sqrt d\,L_d$, Corollary~\ref{event} on the positive sign, and \eqref{t4}.
+
+For even $n$, apply \S\S\ref{sieve3}--\ref{primes} to positive odd fundamental $d$, so $d\equiv1\bmod4$. In \eqref{t7} the bound for the first moment of $H_3-1$ becomes $(1+\varepsilon)/3$, by the positive-sign estimate in \cite{CKPS}. The prime interval argument is unchanged, but the number of primes $3\bmod4$ is now even.
+
+The full R\'edei matrix $\mathfrak R$ has vanishing row sums, and by reciprocity its column sums are now the full sign vector. Its right kernel contains the all-ones vector, so with representatives having last coordinate $0$ the narrow $4$-rank is
+\[
+ r_4=\dim\{x\in\F_2^m:\mathfrak R'x=0,\ u^{\mathsf t}x=0\}.
+\]
+Indeed, once the earlier rows vanish on a vector, the last row condition is the sum of column sums applied to it. For this formula see \cite[\S10, p.~115]{W}, whose matrix is our transpose. For typical signs $u\ne0$. Each of the at most $2^{m-1}$ vectors in this hyperplane with nonzero projection to the last $m-j_0$ coordinates is killed with probability $2^{-m}$ by \S\ref{redei}. Nonzero vectors supported on the first $j_0$ coordinates contribute at most $2^{2j_0-m}=o(1)$ in expectation. Thus $r_4=0$ with probability at least $1/2-o(1)$, which transfers to the fields.
+
+At most $(1+\varepsilon)/6+o(1)$ of the mass has $3\mid h_d$. On the remaining positive proportion with $r_4=0$, $A_d^{(6')}=2A_d$. Transfer to $w_d$, then use \eqref{s8}, the regulator formula and \eqref{t4}. Genus theory and the square upper bound complete the proof.
+\end{proof}
+
+\subsection{Bounds for 10 and 30}\label{thirty}
+This subsection proves Theorem~\ref{tc}.
+
+
+\begin{proof}[Proof of Theorem~\ref{tc}]
+Under ordinary field counting, $|A_d[2^\infty]|/|A_d[2]|$ is bounded in probability by \cite[Theorem~1.9]{Smith}. To see this, bound the initial $4$-rank by a fixed $R$, using \cite{FK} outside an arbitrarily small set. The successive limiting ranks are nullities of uniform square binary matrices of the previous size, each zero with probability at least $\prod_{i\ge1}(1-2^{-i})>0$. After enough fixed steps, $\sum_{j\ge2} r_{2^j}$ is bounded outside another arbitrarily small set. The count in \cite{Smith} over all positive radicands dominates the squarefree subset, of positive density, and passage to discriminants changes the cutoff by at most a factor four. The same applies to dyadic intervals.
+
+On an ordinary positive proportion we may impose this bound with $(h_d,15)=1$, by \S\ref{oddcase}, and $\omega(|d|)\le(1+\varepsilon)\log\log X$, by normal order. There $|A_d^{(30')}|\gg_\varepsilon h_d(\log X)^{-(1+\varepsilon)\log 2}$. Apply \eqref{s8} with weight $1$ and then \eqref{t5}. The upper bounds are the square bounds above.
+\end{proof}
+
+\subsection{A refinement using the number of ramified primes}\label{quantile}
+
+Discriminants with few prime factors refine the lower bounds of Theorem~\ref{tc}. Let $\Phi$ be the standard normal distribution function and $\mathcal L=\log\log X$. For $n$ with set of prime divisors $\{2,5\}$ or $\{2,3,5\}$,
+\begin{equation}\label{t9}
+ \ssum(X)\gg_\nu \frac{X^{3/2}}{(\log X)^{\log 2}}
+                \exp(-\nu\log 2\sqrt{\mathcal L})
+ \quad\begin{cases}
+ \nu>\Phi^{-1}(1/4)&\text{for }\{2,5\},\\
+ \nu>0&\text{for }\{2,3,5\}.
+ \end{cases}
+\end{equation}
+By \eqref{t5} the same bound holds for $\sol(B)$ with $X=B^2$. In particular $\nu=-1/2$ is allowed in the first case.
+
+The proof of \eqref{t9} has two steps. First, on negative discriminants with $X/2<|d|\le X$, the variable $(\omega(|d|)-\mathcal L)/\sqrt{\mathcal L}$ tends to a standard Gaussian under either weight $1$ or $H_3-1$, normalized to mass one. Count first only odd primes up to $Y=X^{1/\mathcal L^{1/4}}$, omitting at most $1+\mathcal L^{1/4}$ prime factors, and compare with a sum of independent Bernoulli variables of means $1/(p+1)$. For fixed $j$, expanding the $j$-th raw moment uses odd squarefree $q\le Y^j=X^{o(1)}$ formed by the distinct primes in each tuple. The divisibility estimates of \S\ref{sieve3} apply without subtracting even discriminants, with main constant $3/(2\pi^2)$ in place of $1/\pi^2$. The normalized moment error is
+\[
+ O_j\left(\frac{(1+\mathcal L)^j}{(\log X)^{7/4}}+
+            Y^j X^{-1/16+1/100}\right),
+\]
+since by grouping equal primes the sum of $1/q$ over the tuples is $O_j((1+\mathcal L)^j)$. This tends to zero even after multiplication by any fixed power of $\mathcal L$, so centered and scaled moments agree in the limit. The independent sum has mean and variance $\mathcal L+O(\log\mathcal L)$ by Mertens, and higher cumulants $O_j(\mathcal L)$ by independence and the Bernoulli cumulant formula. The normal law follows by moments, and restoring the omitted primes changes the normalized variable by $o(1)$.
+
+Second, we use the lower tail $\omega(|d|)\le\mathcal L+\nu\sqrt{\mathcal L}$. By \S\ref{oddcase}, the ordinary proportion of this event with $5\nmid h_d$ is at least $\Phi(\nu)-1/4-o(1)$. By the normal law for $H_3-1$, at most $\Phi(\nu)/2+o(1)$ of the family lies in the event with $3\mid h_d$. These give the two positive margins in \eqref{t9}. Intersect with a large fixed bound for the extra $2$-primary factor, as in \S\ref{thirty}. On the intersection $w_d\ge e^{-\log 2\,(\mathcal L+\nu\sqrt{\mathcal L})}$, and \eqref{s8} with weight $1$ completes the proof.
+
+\section{The square subgroup and the odd part of the class number}\label{classes}
+
+This section proves Theorems~\ref{st1} and \ref{st5} from Lemma~\ref{weighted}, Corollary~\ref{event} and \cite{FK}.
+
+\subsection{The square subgroup}\label{squaremean}
+
+In the notation of \S\ref{Lmean}, \eqref{cn} and Corollary~\ref{cass} show that exactly $2w_d h_d$ proper classes represent primitive squares.
+
+\begin{proof}[Proof of Theorem~\ref{st1}]
+For either sign, Lemma~\ref{weighted} with $\mathfrak h=1$ gives $\sum w_d L_d\sim MX/\sqrt{\log X}$, and partial summation inserts $\sqrt{|d|}$ with a factor of $2\sqrt X/3$. The formulas $h_d=\sqrt{|d|}L_d/\pi$ for $d<-4$ and $h_dR_d^+=\sqrt d L_d$ for $d>0$ then give \eqref{eq:im} and $\sum_{d\in\Ds^+(X)}|2A_d|R_d^+\sim\frac{4M}{3}\HX(X)$.
+
+For the second, let $d>0$ be divisible by a prime $p\equiv3\bmod4$. Then $-1$ is not a rational norm, by reduction of a local norm unit at the ramified prime. Thus $R_d=R_d^+$, and the kernel of $A_d\to\Cl(K_d)$ meets $2A_d$ trivially, since a negative-norm principal ideal which is a narrow square would give, after division by a totally positive generator, a negative norm equal to minus a rational square. For the other $d$ the ordinary summand is at most the narrow one, and their total weight is negligible by Lemma~\ref{weighted} applied to avoiding any finite set of these primes, then enlarging the set. Indeed, the ramification probabilities are independent and asymptotic to $1/(2p)$, with divergent sum. This proves \eqref{eq:re}.
+\end{proof}
+
+Over both signs, \eqref{eq:im} gives an unweighted equivalent, since $R_d^+\gg\log d$, and the mean over all fields has coefficient $2\pi M/9$. For real fields alone, the proof of \cite[\S8.3]{D} gives
+$\sum_{d\in\Ds^+(X)}|2\Cl(K_d)|\ll X^{3/2}\sqrt{\log\log X}/(\log X)^2$,
+because its first majorant for the odd part is exactly $|2A_d|$, which also bounds $|2\Cl(K_d)|$.
+
+\subsection{The odd part of the class number}\label{oddpart}
+
+We now prove Theorem~\ref{st5}. The number $h_{\odd}(d)$ of odd-order elements of $\Cl(K_d)$ is also the odd part of $h_d$, since the kernel of $A_d\to\Cl(K_d)$ has order at most two. Browning and Chan \cite[Corollary~1.4 and the following discussion]{BC} bound $S^-(X)$ by a multiple of $\HX(X)$ and mention the predicted sharpness.
+
+\begin{proof}[Proof of Theorem~\ref{st5}]
+If $r_4=0$, the whole square subgroup has odd order. If $r_4>0$, at most half of it has odd order. By \cite[Theorem~1]{FK} with weight $2^{-\omega}$, as in \S\ref{fixed}, the $w_d$-proportion of negative $d$ with $r_4=0$ tends to $\eta$. Apply \eqref{s8} with weight $w_d$, first to this event and then to its complement. Both bounds also hold for the probabilities tilted by $\sqrt{|d|}$, since all fixed finite-state limits and the rank proportions transfer by partial summation, and the normalized tilt is bounded. By \eqref{noL} the total tilted weight is asymptotic to $(2M_0/3)\HX(X)$, and multiplication by $2/\pi$ turns $w_d\sqrt{|d|}L_d$ into $2w_dh_d$. Hence the sum of $2w_dh_d$ over $r_4=0$ is at least $(\mathfrak c_0\eta^2+o(1))\HX(X)$, giving the lower bound in \eqref{s10}, and the sum over $r_4>0$ is at least $(\mathfrak c_0(1-\eta)^2+o(1))\HX(X)$, which with \eqref{eq:im} gives the upper bound. For positive $d$ use $2\eta$ and \eqref{eq:re}.
+\end{proof}
+
+\section{Local-to-global failures for the equation}\label{loc}
+
+This section proves Theorem~\ref{st6}, where $\mathcal E_n(B)$ counts forms of height at most $B$ with a nontrivial real solution and a solution over every $\Z_\ell$ with $x$ or $y$ a unit, but no primitive integral solution.
+
+\begin{proof}[Proof of Theorem~\ref{st6}]
+For even $n$ the upper bound follows by mapping to the conic, applying Hasse--Minkowski and Theorem~\ref{conic}, and for odd $n$ from the box volume. For $n=2$ the same conic argument gives no failures. For the lower bound, $n\ge3$ is divisible by $4$ or by an odd prime.
+
+If $4\mid n$, take negative fundamental $d$ with $r_4(d)>0$. At least half of $2A_d$ lies outside $4A_d$, hence outside $nA_d$. Every class of $2A_d$ represents $1$ over every $\Z_\ell$, by Cassels' coprime square divided by its base at primes dividing $2d$, and elsewhere by surjectivity of the norm on units of the unramified or split algebra in a local ideal basis. These forms thus have local solutions with $z=1$. By \eqref{s8} and \cite{FK}, in $X/2\le |d|\le X$ the sum of principal-genus sizes over these $d$ is $\gg \HX(X)$. By \cite{DIT} a fixed compact truncation of the fundamental domain contains over three quarters of every large principal genus. Hence $\gg \HX(X)$ distinct failures have height $O(\sqrt X)$, and we take $X=c_1B^2$ with $c_1>0$ small. For example, at $d=-39$ the form $[3,3,4]$ is a nonprincipal ambiguous class in a cyclic group of order $4$, representing a square but no primitive fourth power.
+
+If $n$ has an odd prime divisor $q$, fix an odd prime $p\equiv-1\bmod q$ and restrict to $d<-4$ with $p$ inert. With $O=\Z+p\OO_{K_d}$ and $G=\Pic^+(O)$, over each maximal class lie $p+1$ classes of discriminant $p^2d$, given by restricting its norm form to the index-$p$ sublattices, one per line modulo $p$. Indeed the kernel in \S\ref{classnum} is $\F_{p^2}^\times/\F_p^\times$, acting simply transitively on them. The restricted lattice extends to the original one with unchanged normalized norm. A primitive pair in the sublattice has original coordinates of common $p$-valuation at most $1$, so anisotropy modulo $p$ forces valuation $0$ or $2$ for the form value. As $n\ge3$, a solution would have $p\nmid z$, so its order class would lie in $nG$ by the ideal argument of \S\ref{criterion}.
+
+For odd $n$ take all base classes. Every primitive form takes a local unit value $u$ (test the two basis vectors and their sum), and scaling both inputs by $u^{(n-1)/2}$ gives $u^n$. For even $n$ take only $2A_d$. Away from $p$ local solubility persists. At $p$ exactly half the lines give square unit values, by the finite-field norm, and Hensel lifting gives a representation of $1$. In either case the allowed base classes have preimage $G'\subset G$ of $2$-power index. Since $G'\to G/qG$ is onto and $q\mid p+1$, at most $1/q$ of $G'$ lies in $qG$. So at least $1/2-1/q$ of the lifts are failures, before the height bound.
+
+For the height bound, use \cite{DIT} to choose a compact truncation missing less than $1/12$ of the relevant base classes for all large $|d|$. Each remaining base class has a representative of height $O(\sqrt{|d|})$, and restriction to any of the $p+1$ fixed sublattices multiplies this by $O_p(1)$. The loss is smaller than $1/2-1/q$. For $X/2\le|d|\le X$ the sum of selected base class numbers before lifting is $\gg_p X^{3/2}/(\log X)^{\sigma_n}$, by \eqref{s8} applied to the positive-proportion event $\chi_d(p)=-1$ and the class number formula. Taking $X=c_pB^2$ proves \eqref{s12}.
+\end{proof}
+
+Theorem~\ref{st6} strictly improves the elementary upper bound. For even $n>2$, both the globally soluble forms and the failures in \eqref{s12} are counted by $N_2$, so for a constant $c^\ast_n>0$ and all large $B$,
+\[
+ N_n(B)\le N_2(B)-c^\ast_n B^3/\sqrt{\log B}.
+\]
+For odd $n>1$ the analogous upper bound is $(2\lfloor B\rfloor+1)^3-c^\ast_nB^3$. Thus a criterion based only on the conic for even exponents, or on local solubility for odd ones, misses a set of full order.
+
+\section{Integral points on stacky curves}\label{stack}
+
+This section defines the root stack $\XX_{f,n}$ and the equation model $\YY_{f,n}$, computes their local densities and global counts (Theorems~\ref{stA} and~\ref{stB}) and a class group criterion after inverting primes (Proposition~\ref{stC}), and proves Theorem~\ref{stD}.
+
+\subsection{The root stack and the equation model}\label{models}
+
+Fix $n\ge2$ and $f$ with $D\ne0$. Write
+\[
+ \XX_{f,n}=\sqrt[n]{(\PP^1_{\Z},\OO(2),f)},\qquad
+ \YY_{f,n}=\left[\{f(x,y)=z^n,\ (x,y)\ne(0,0)\}/\Gm\right],
+\]
+where $\Gm$ acts on $\YY_{f,n}$ with weights $(n,n,2)$ for odd $n$ and $(n/2,n/2,1)$ for even $n$. The open condition is fiberwise. These are integral models of stacky curves, with the genus and signature of the generic fiber. Bad fibers need not be smooth or Deligne--Mumford. Heights refer to the displayed presentation, so $f$ and $-f$ both count although their root stacks are isomorphic.
+
+Over a principal ideal domain $\mathfrak o$ a point of $\PP^1(\mathfrak o)$ has coordinates generating the unit ideal. An object of the root stack over it is a line with a section and an isomorphism from its $n$th tensor power to the pulled-back line taking the section to $f$. Trivializing the two lines gives
+\begin{equation}\label{sA}
+ \XX_{f,n}(\mathfrak o)\ne\varnothing\quad\Longleftrightarrow\quad
+ f(x,y)=u z^n,\quad (x,y)=\mathfrak o,\quad u\in \mathfrak o^\times .
+\end{equation}
+For $\YY_{f,n}$ the $\Gm$-torsor is trivial over $\mathfrak o$, so $u=1$. Over $\Z$ the choices of $u$ are $\pm1$, and over $\Z_p$ all $p$-adic units.
+
+For a positive definite form the tests over $\Z$ for $\XX_{f,n}$ and $\YY_{f,n}$ agree, since odd powers absorb the sign and positivity excludes $u=-1$ for even powers. On this cone Theorem~\ref{sharp} therefore counts presentations with integral root-stack points at every level $n^j$, not necessarily compatible.
+
+The root stack is also the quotient of the same open hypersurface by
+$\Theta_n=\{(\lambda,\nu)\in\Gm^2:\lambda^2=\nu^n\}$, acting by $(\lambda x,\lambda y,\nu z)$, since compatible frames of the two lines form a $\Theta_n$-torsor in the flat topology. For odd $n$ the map $\xi\mapsto(\xi^n,\xi^2)$ is an isomorphism onto $\Theta_n$, by B\'ezout. For $n=2m$ the map $(\xi,\varsigma)\mapsto(\varsigma\xi^m,\xi)$ identifies $\Gm\times\mu_2$ with $\Theta_n$. Therefore
+\[
+ \XX_{f,n}\simeq\YY_{f,n}\quad(n\ {\rm odd}),\qquad
+ \XX_{f,2m}\simeq[\YY_{f,2m}/\mu_2].
+\]
+In the even case $\YY_{f,2m}$ is itself the $m$th root of $w=0$ on the conic $w^2=f(x,y)$, by $w=z^m$, taking the line of the weighted quotient to be the root line. In particular $\YY_{f,2}$ is a conic and $\XX_{f,2}$ is exactly the $\mu_2$ quotient of \cite[Theorem~1]{BP}.
+
+Geometrically $\XX_{f,n}$ has coarse space $\PP^1$ with two points of order $n$, so its Euler characteristic is $2/n$ and its genus $1-1/n$. The even equation model $\YY_{f,2m}$ has genus $1-1/m$, and no stacky points when $m=1$, so the fourth-power equation gives a curve of genus $1/2$ over a conic. The odd models allow the mixed term in the weighted construction of \cite[\S2.3]{DK}. For odd $n$ one eliminates $u$ in \eqref{sA} by multiplying the pair by $u^{(n-1)/2}$ and replacing $z$ by $uz$.
+
+\subsection{Local densities of the root stacks}\label{local}
+
+Let $L_n^{\rm loc}(B)$ count the models $\XX_{f,n}$ with points over $\R$ and every $\Z_p$. All have real points. At a prime $p$, \eqref{sA} asks for a primitive pair whose value has valuation in $n\Z_{\ge0}$ or is zero. A form primitive at $p$ takes a unit value at one of $(1,0),(0,1),(1,1)$, so every primitive form is everywhere locally soluble.
+
+\begin{theorem}\label{stA}
+There are explicit local probabilities $\delta_{n,p}$ with
+\[
+ L_n^{\rm loc}(B)=8\delta_n B^3+O_n(B^3/\log B),\qquad
+ \delta_n=\prod_p\delta_{n,p}\ge1/\zeta(3).
+\]
+In particular
+\[
+ \delta_{2,p}=1-\frac{1}{2(p+1)(p^2+p+1)}.
+\]
+For $n=2,3,4,5$ the products over primes below $200000$ give $\delta_n\approx0.962393$, $0.936417$, $0.923700$ and $0.919423$, with omitted part bounded by the tail of $\sum j^{-3}$.
+\end{theorem}
+
+\begin{proof}
+We compute $\delta_{n,p}$ by a recursion valid also at $p=2$, then sieve.
+
+Take indices modulo $n$ and set $\alpha_0=\beta_0=1$. For $r\ne0$ put
+\[
+ \gamma_r=(1-p^{-1})\one_{r=1}+p^{-1}\beta_{r-2},\qquad
+ \beta_r=\frac{p-1}{2p}+\frac{\gamma_r}{p},\qquad
+ \alpha_r=\frac{p^2-1}{p^3-1}\left(\frac p2+\gamma_r\right).
+\]
+This is a contraction in the $\beta_r$ with factor $p^{-2}$, and
+\begin{equation}\label{sB}
+ \delta_{n,p}=\frac{1-p^{-3}}{1-p^{-3n}}\sum_{e=0}^{n-1}p^{-3e}\alpha_{-e},
+\end{equation}
+where $\alpha_r$ is the probability that a Haar random primitive form attains valuation $r\bmod n$ or a zero. Of the $p^3-1$ nonzero reductions, $p(p^2-1)/2$ have two distinct roots, which lift, and $p^2-1$ have a double root. An irreducible reduction gives units only.
+
+Move a double root to $(0,1)$ and write the form as $a x^2+p b xy+p c y^2$ with $a$ a unit. Positive valuation requires $x/y=pu$. With probability $1-1/p$ only valuation 1 occurs there. Otherwise dividing by $p^2 a$ gives a uniform monic quadratic in $u$, whence $\gamma_r$. For the monic problem the probability of a split distinct reduction is $(p-1)/(2p)$ and of a double root $1/p$. Translation and the same recursion give $\beta_r$ for $r\not\equiv0\bmod n$. Moreover $\beta_0=1$. Indeed the reduction of a monic quadratic has at most two zeros in $\F_p$, so it takes a nonzero value on $\F_p$, and the quadratic a unit value on $\Z_p$, unless $p=2$ and the reduction is $u^2+u$. In that case both zeros of the reduction are simple and lift to zeros by Hensel's lemma. Finally the content has valuation $e\ge0$ with probability $(1-p^{-3})p^{-3e}$, and summing gives \eqref{sB}. For $n=2$ one finds $\beta_1=(p+2)/(2p+2)$, giving the stated $\delta_{2,p}$. At $p=2$, testing coefficients modulo $2^7$ on the charts $(1,\xi),(2\xi,1)$, with a model certainly soluble if a valuation below 7 is divisible by $n$ and possibly soluble also if a value vanishes modulo $2^7$, gives $\delta_{2,2}\in[0.97514,0.97672]$ after outward rounding, which contains $41/42$.
+
+Now put $Y=\sqrt{\log B}$ and, for $p\le Y$, $j_p=\lceil4\log\log B/\log p\rceil$. Discarding the triples with $p^{j_p}\mid D$ for some such $p$ costs a proportion $O(\sum p^{-j_p})$, by the proof of Lemma~\ref{sieve}. For the rest, the test at each $p\le Y$ is determined modulo $p^{j_p}$. On either affine chart the dehomogenized quadratic $Q$ satisfies $Q'^2-4\operatorname{lc}_2(Q)Q=D$, with $\operatorname{lc}_2(Q)$ its quadratic coefficient. At a value divisible by $p^{j_p}$ we have $2v_p(Q')=v_p(D)<j_p$, so Hensel's lemma gives a zero, while smaller valuations are visible modulo $p^{j_p}$.
+
+The combined modulus is $B^{o(1)}$, so counting residue triples in the box costs $O(B^{2+o(1)})$. For $p>Y$ failure implies $p\mid(a,b,c)$, and the nonzero such triples number $O(B^3/Y^2)$. The tail of the product has the same relative bound. Removing $D=0$ costs $O(B\log B)$ by Lemma~\ref{singular}.
+\end{proof}
+
+\subsection{Global counts and the obstruction}\label{global}
+
+Write $L_n^{\rm glob}(B)$ for the number of triples with $D(f)\ne0$ and $\XX_{f,n}(\Z)\ne\varnothing$.
+
+\begin{theorem}\label{stB}
+For even $n$,
+\[
+ L_n^{\rm glob}(B)=2N_n(B)+o(U_2(B)),\qquad
+ L_n^{\rm loc}(B)-L_n^{\rm glob}(B)=8\delta_n B^3-2N_n(B)+o(U_2(B)).
+\]
+For odd $n$, $L_n^{\rm glob}(B)=N_n(B)+O(B\log B)$ and the number of failures is $\asymp_n B^3$ by Theorem~\ref{st6}. For odd $n$ supported on 3 and 5 both outcomes have positive lower density.
+\end{theorem}
+
+\begin{proof}
+For even $n$ use the union of the two signs in \eqref{sA}, each contributing $N_n(B)$. Apart from square discriminants, a form counted twice represents both $1$ and $-1$ rationally, so $-1$ is a norm from $K_d=\Q(\sqrt d)$ with $D/d$ a square, by taking the quotient in the norm description. No odd $p\equiv3\bmod4$ may then ramify, since the norm of a local unit at a ramified prime reduces to a square. To bound them, take the sieve of \S\ref{split} for square solubility. At each prime of a fixed finite set of them, replace its excluded set by the larger event $v_p(D)=1$, of density $2g(p)$ in the notation of \eqref{gp}. Summing over residue cylinders bounds the count by a constant times $U_2(B)\prod (1-2g(p))/(1-g(p))$. The product tends to zero as the set grows, since $\sum1/p$ diverges over this progression. Square discriminants are negligible.
+
+Let $n$ be odd. Over a principal ideal domain $\mathfrak o$, the elimination of $u$ at the end of \S\ref{models} shows that $\XX_{f,n}(\mathfrak o)\ne\varnothing$ exactly when $f(x,y)=z^n$ has a solution in $\mathfrak o$ with $(x,y)=\mathfrak o$. Over $\Z$ this is the solubility of \eqref{problem}, so $L_n^{\rm glob}(B)$ counts the triples with $D(f)\ne0$ that are counted by $N_n(B)$. The other triples counted by $N_n(B)$ are all those with $D(f)=0$ and $H(f)\le B$, which are soluble by Lemma~\ref{singular} and number $O(B\log B)$ by \eqref{eqsing}. Over $\Z_\ell$ the same equivalence turns the local condition in $L_n^{\rm loc}(B)$ into a solution of $f(x,y)=z^n$ with $x$ or $y$ a unit, and a nontrivial real solution exists for every $f$ since $n$ is odd. Hence $L_n^{\rm loc}(B)-L_n^{\rm glob}(B)$ is the number of triples with $D(f)\ne0$ counted by $\mathcal E_n(B)$. This is $\mathcal E_n(B)$ itself, since every triple with $D(f)=0$ has a primitive integral solution, and Theorem~\ref{st6} with $U_n(B)=B^3$ gives $\mathcal E_n(B)\asymp_nB^3$. For $n=3^i5^j$, Theorem~\ref{st4} gives $N_n(B)\gg B^3$, hence $L_n^{\rm glob}(B)\gg B^3$. So both outcomes occur for a positive lower proportion of the $(2\lfloor B\rfloor+1)^3$ triples with $H(f)\le B$.
+\end{proof}
+
+For $n=2$, Theorems~\ref{stA} and~\ref{stB} together with Theorem~\ref{conic} prove Theorem~\ref{stD}(a).
+
+For every even $n>2$ we also have $L_2^{\rm glob}(B)-L_n^{\rm glob}(B)\gg_n U_2(B)$. Indeed the positive definite failures for $\YY_{f,n}$ in Theorem~\ref{st6} have a point on the conic by Hasse--Minkowski, and positivity excludes the other sign in \eqref{sA}, so none has a global point on $\XX_{f,n}$. The reverse inclusion needed for the subtraction follows by raising the base to the power $n/2$.
+
+\subsection{Interpretation by the Brauer--Manin obstruction}\label{sec:brauer}
+
+The failures above are integral Brauer--Manin obstructions. Both generic curves have cyclic geometric fundamental group. Over $\overline{\Q}$ the map $\xi\mapsto\xi^r$ uniformizes the two equal orders $r$, giving $[\PP^1/\mu_r]$ with simply connected cover $\PP^1$. Thus \cite[Theorem~1.1 and Corollary~1.3]{Sa} applies, with the generic Brauer group. On a chart the integral condition is a unit Kummer class in $\Q_p^\times/\Q_p^{\times r}$, open even at $p\mid r$. Indeed, trivialize the line over an integral coarse chart. The torsor of compatible root-line frames has class varying continuously in the finite Kummer group, and a unit representative forces the root coordinate to be integral by the chart equation, also at a zero of the section. Hence the integral adelic locus is open in the generic adelic space. A rational point in it gives an integral point by clearing to primitive coarse coordinates and the valuation test over $\Z$. At a rational branch point take the zero root. This uses strong approximation on the generic fiber even at primes where the integral model has non-\'etale inertia.
+
+\subsection{Inverting the ramified primes}\label{localize}
+
+Bhargava and Poonen's example remains insoluble over $\Z[1/(2D)]$. For $n=2$, Santens \cite[Theorem~7.3]{Sa} gives a criterion using local invariants over this base. Proposition~\ref{stC} treats arbitrary $n$ at fundamental discriminants by the class group, separating failures persisting over the smooth base from those disappearing on localization.
+
+Let $d<0$ be fundamental and $f$ positive definite of discriminant $d$, with proper class $C\in A_d$ as in \S\ref{criterion}. For a finite set $\Sigma$ of primes, let $A_{d,\Sigma}\subset A_d$ be generated by the primes over $\Sigma$.
+
+\begin{proposition}\label{stC}
+We have
+\begin{equation}\label{sC}
+ \XX_{f,n}(\Z[\Sigma^{-1}])\ne\varnothing\quad\Longleftrightarrow\quad C\in nA_d+A_{d,\Sigma}.
+\end{equation}
+In particular, for $\Sigma_d=\{p:p\mid d\}$ the soluble fraction of classes is exactly
+\begin{equation}\label{sD}
+ \frac{|nA_d+A_d[2]|}{|A_d|}
+ =\frac{1}{|(2A_d)[n]|}
+ =\frac{|A_d[2]|}{|A_d[2n]|}.
+\end{equation}
+For odd $n$, inverting just the ramified primes changes no answer. For $n=2$ this fraction equals $2^{-r_4(d)}$, where $r_4(d)=\dim_{\F_2}(2A_d/4A_d)$.
+\end{proposition}
+
+\begin{proof}
+Outside $\Sigma$, the ideal of a primitive representation has one-sided split support, with exponents divisible by $n$. A ramified exponent is at most one, hence zero. This proves necessity. Conversely, choose a fractional ideal supported on $\Sigma$ that corrects the class, multiply it by the $n$th power of a primitive integral ideal prime to $\Sigma$ and $d$, and take a generator after multiplying by the form ideal. Its coordinates are primitive away from $\Sigma$ and its normalized norm is a $\Sigma$-unit times an $n$th power, as \eqref{sA} requires.
+
+The classes of the ramified primes generate $A_d[2]$. Indeed, if $[\mathfrak b]$ is killed by 2, then $\bar{\mathfrak b}=(u)\mathfrak b$ with $u\bar u=1$, by ideal norms and positivity. By Hilbert's Theorem 90, $u=v/\bar v$, so $v\mathfrak b$ is fixed by conjugation. Its prime factors other than ramified primes occur in rational ideals. Conversely, squares of ramified primes are rational. Since $A_d/A_d[2]\simeq2A_d$, this proves \eqref{sD}.
+\end{proof}
+
+For example, $f=3x^2+2xy+5y^2$, of discriminant $-56$, has root-stack points everywhere locally, and $3f=(3x+y)^2+14y^2$. At 7 the two summands have opposite valuation parity when nonzero, and the unit part of the sum is a square modulo 7 since 2 is a square. If $f$ were a positive $\{2,7\}$-unit times a square, the unit part of $3f$ would be a nonsquare, since 3 is a nonsquare modulo 7. Thus $\XX_{f,2}(\Z[1/14])$ is empty, and the same argument excludes higher even powers.
+
+\subsection{Failures over the smooth base}\label{persistent}
+
+This subsection proves Theorem~\ref{stD}(b). Over $\Z[1/(nd)]$ the models are smooth and tame, since the two zeros are \'etale there and $n$ is invertible. For $n=2$ the theorem gives both outcomes over the base of \cite{BP}, and a positive proportion of forms acquire a point on localization, as $L_2^{\rm glob}(B)=o(B^3)$.
+
+\begin{proof}[Proof of Theorem~\ref{stD}(b)]
+Put $r=r_4(d)$. For even $n$ the quotient $A_d/(2A_d+A_d[2])$ has size $2^r$. Inverting the primes dividing $n$ kills at most $\omega(n)$ more generators of this elementary abelian quotient, because an inert prime is principal and the two classes above a split prime are inverses. If $r\ge\omega(n)+1$, then \eqref{sC} leaves at least half the classes insoluble. This event has positive density in each large dyadic interval by \cite[Theorem~1]{FK} (unweighted case).
+
+For the successes take $r=0$, an event of positive density on which $2A_d$ has odd order. By the first moments of $H_3(d)$ and $H_5(d)$ \cite{BV,BJ}, a positive proportion of these fields have $H_3(d)$ and $H_5(d)$ bounded by a sufficiently large constant. If $n=2^{e_1}3^{e_2}5^{e_3}$, then \eqref{sD} gives a soluble fraction at least $1/(H_3(d)^{e_2}H_5(d)^{e_3})$ in these fields.
+
+In each case let $\varepsilon>0$ bound this fraction below in the chosen fields. On $X/2<|d|\le X$, \eqref{s8} with unit weight and the class number formula give $\gg_n X^{3/2}$ such classes. By \cite{DIT} a fixed compact truncation contains all but an $\varepsilon/2$ fraction of each sufficiently large full packet of CM points. At least an $\varepsilon/2$ fraction of these classes therefore have the desired property and representatives of height $\ll_n\sqrt X$. Taking $X=c_1B^2$ with fixed small $c_1>0$ proves both claims.
+\end{proof}
+
+A different sampling rule gives an explicit probability. Choose uniformly an even negative fundamental $d$ with $|d|\le X$ and then a proper positive definite class, so that $2\in\Sigma_d$. By \cite[(12) and the congruence refinement following (14)]{FK} and \eqref{sD}, the probability of a point over $\Z[1/(2d)]$ tends to
+\[
+ \eta\sum_{r\ge0}\frac{2^{-r^2-r}}{\eta_r^2}
+ =0.610321518\ldots,\qquad
+ \eta_r=\prod_{j=1}^r(1-2^{-j}),\quad \eta=\lim_r\eta_r .
+\]
+The tail after $r=R$ is at most $2^{-R-1}$ in expectation. The coefficient box weights classes differently, so Theorem~\ref{stD} states order bounds there.
+
+\section{Resultants with quadratic polynomials}\label{res}
+
+This section proves Theorem~\ref{resvar} on the resultant problem of \cite{BC}. Throughout, $a\ne0$.
+
+\subsection{Variable odd degree}\label{varodd}
+This subsection proves Theorem~\ref{resvar}(i).
+
+
+\begin{proof}[Proof of Theorem~\ref{resvar}(i)]
+The upper bound is \cite[Theorem~1.1]{BC}. For the lower bound take fundamental $d$ with $X/2<|d|\le X$ and $r_4(d)=0$. By \cite[Theorem~1]{FK} with weight $2^{-\omega}$, as in \S\ref{fixed}, the $w_d$-proportion of this event tends to $\eta$ for $d<0$ and to $2\eta$ for $d>0$, also on the dyadic interval by differencing. Corollary~\ref{event} with $v_d=w_d$ and \eqref{noL} then give $\sum w_dL_d\gg X/\sqrt{\log X}$ over these $d$, on either sign. By \eqref{cn} the principal genus $2A_d$ has $h_d/|A_d[2]|=2w_dh_d$ classes. For $d<0$ the class number formula and $\sqrt{|d|}\ge\sqrt{X/2}$ give $\gg\HX(X)$ principal-genus classes. For $d>0$ each class of $2A_d$ is a closed geodesic of length $2R_d^+$, as in \S\ref{unfold} with $k=1$, so the principal genera have total length $4\sum w_d\sqrt d\,L_d\gg\HX(X)$. Every such class has odd order and so gives a witness by Landesman \cite[Theorem~1.1]{L}, and we may take its degree to be an odd multiple of the order that is at least 3. Adding a multiple of the quadratic makes the leading coefficient nonzero and keeps the resultant.
+
+By \cite{DIT} a fixed disc in the fundamental domain captures a positive fraction of these CM points or lengths. Representatives meeting the disc have height $\ll\sqrt X$, by the slice coordinates or distance calculation of \S\ref{geometry}, and each lifted axis contributes at most the disc diameter to the unfolded length. Taking $X=\varepsilon B^2$ with small fixed $\varepsilon>0$ proves \eqref{s11}.
+\end{proof}
+
+\subsection{A prescribed witness degree}\label{row}
+
+For $r\ge2$ let $\mathcal R_r^-(B)$ be the negative-discriminant count with prescribed witness degree $r$, as in \cite[Theorem~1.5]{BC}. Improving the comparison in \cite[Lemma~5.2]{BC}, we show that if
+$\sum_{-X\le d<0}|A_d[r]|\ll_r X(\log(2X))^\gamma$ for some $\gamma\ge0$, then
+\begin{equation}\label{s13}
+ \mathcal R_r^-(B)\ll_r B^2(\log(2B))^\gamma.
+\end{equation}
+
+\begin{proof}
+The resultant condition forces primitivity. After a sign change use the ideal $I=(a,\theta)$, $\theta=(-b+\sqrt D)/2$, of a positive definite form. Let $\mathcal W$ be the homogenization of a witness of degree $r$. Evaluating at the two roots of $Q(x,1)=ax^2+bx+c$ gives
+\[
+ \Nm_{K_d/\Q}\mathcal W(\theta,a)
+ =a^{2r}\mathcal W(\theta/a,1)\mathcal W(\bar\theta/a,1)
+ =a^r\Res(Q(x,1),\mathcal W(x,1)).
+\]
+So $\mathcal W(\theta,a)\in I^r$ has norm $a^r$ and generates $I^r$, even for nonmaximal orders. For $D=k^2d$, the kernel description in \S\ref{classnum} gives
+$|G[r]|\le c_r^{\omega(k)} |A_d[r]|$. Indeed, the local unit group modulo $p^e$ has boundedly many generators, uniformly in $e$. Modulo $p^2$ this follows from the residue fields and the bounded-dimensional nilpotent layers. Above $p^2$ use the $p$-adic logarithm on $1+p^2\OO_{K_d,p}$, a group of rank two. A finite abelian group on $s$ generators has at most $r^s$ elements killed by $r$.
+
+We bound the number of positive definite forms in the box in a fixed proper class of discriminant $D<0$. The reduced representative $[u_0,u_1,u_2]$, $|u_1|\le u_0\le u_2$, satisfies $u_0x^2+u_1xy+u_2y^2\ge(u_0x^2+u_2y^2)/2$, since $|u_1xy|\le u_0(x^2+y^2)/2$. Every form of the class is $[u_0,u_1,u_2]\circ g$ with $g=\left(\begin{smallmatrix}g_{11}&g_{12}\\ g_{21}&g_{22}\end{smallmatrix}\right)\in\SL_2(\Z)$, and its first and last coefficients are the values of the reduced form at the columns $(g_{11},g_{21})$ and $(g_{12},g_{22})$. If they are at most $B$, then the first row $(g_{11},g_{12})$ has sup norm at most $Y_1=\sqrt{2B/u_0}$ and the second row $(g_{21},g_{22})$ has sup norm at most $Y_2=\sqrt{2B/u_2}$. The second row is a primitive vector, so such $g$ exist only if $Y_2\ge1$, and there are at most $8m$ choices for it of sup norm $m$. Also $Y_2\le Y_1$, since $u_0\le u_2$. For a fixed second row of sup norm $m$, the first rows completing it to determinant one form a coset of $\Z(g_{21},g_{22})$, so at most $1+2Y_1/m$ of them have sup norm at most $Y_1$. Summing over $1\le m\le Y_2$ bounds the number of forms of the class in the box by
+\[
+ \sum_{1\le m\le Y_2}8m\left(1+\frac{2Y_1}m\right)\le 8Y_2^2+16Y_1Y_2\le24Y_1Y_2=\frac{48B}{\sqrt{u_0u_2}}\le\frac{96B}{\sqrt{|D|}},
+\]
+since $4u_0u_2=|D|+u_1^2\ge|D|$. The forms counted by $\mathcal R_r^-(B)$ of discriminant $D=k^2d$ lie, after the sign change, in at most $|G[r]|\le c_r^{\omega(k)}|A_d[r]|$ classes, and $|D|\le4B^2$. Partial summation gives
+\[
+ \mathcal R_r^-(B)\ll B\sum_{k\le 2B}\frac{c_r^{\omega(k)}}k
+ \sum_{|d|\le 4B^2/k^2,\ d<0}\frac{|A_d[r]|}{\sqrt{|d|}}
+ \ll_r B^2(\log(2B))^\gamma\sum_{k\ge1}\frac{c_r^{\omega(k)}}{k^2},
+\]
+and the series converges. Replacing $4B^2$ by $X$ gives $O(B\sqrt X)$ for $r=3$ and $|D|\le X$.
+\end{proof}
+
+Thus $\mathcal R_3^-(B)\ll B^2$ by \cite{BV} and $\mathcal R_5^-(B)\ll B^2$ by \cite{BJ}. The polynomials with $c=1$ contribute only $\asymp B^{3/2}$, since $b^2<4a$. The torsion bound \cite{ATG} and the same summation give $\mathcal R_r^-(B)\ll_{r,\varepsilon}B^{2+\varepsilon}$. Landesman's conjecture \cite[Conjecture~1.2]{BC} asks for a bound $B^2(\log B)^{O_r(1)}$ across all discriminants.
+
+\subsection{An asymptotic formula for cubic witnesses}\label{cubres}
+
+We prove \eqref{s14} by parametrizing witnesses by binary cubics with prescribed Hessian.
+
+\begin{proof}[Proof of Theorem~\ref{st7}(ii)]
+With $Q=[a,b,c]$, $\theta$ and $I$ as in \S\ref{row}, if $I^3$ is principal, its generator is $\mathcal W(\theta,a)$ for an integral binary cubic $\mathcal W$, since the four triple products span $I^3$ over $\Z$. Its norm $a^3$ gives resultant $1$. Adding $Q$ times a linear form if needed forces degree three. So a cubic witness exists exactly when $[I]\in\Pic(O)[3]$.
+
+For $v=(v_0,v_1,v_2,v_3)$ let $\mathcal P_v=v_0x^3+3v_1x^2y+3v_2xy^2+v_3y^3$, and put
+\[
+ Q_v=[v_1^2-v_0v_2,\,v_1v_2-v_0v_3,\,v_2^2-v_1v_3].
+\]
+This is $-1/36$ times the Hessian determinant of $\mathcal P_v$, hence equivariant under $\SL_2$. For fixed primitive positive definite $Q$, the tuples with $Q_v=Q$ correspond bijectively to generators of $I^3$, an instance of \cite{BV} that we prove directly. Write a generator as $\alpha=av_1+v_0\theta\in I$. Then
+\[
+ \Nm\alpha=a^3,\qquad av_2=bv_1-cv_0,\qquad av_3=bv_2-cv_1,
+\]
+where the last two equalities define $v_2$ and $v_3$. They are integers because
+$\alpha\bar\theta/a=-(av_2+v_1\theta)\in I^2$ and
+$\alpha\bar\theta^2/a^2=av_3+v_2\theta\in I$, using $I\bar I=aO$ and $I\cap\Z=a\Z$. The norm equation gives $v_1^2-v_0v_2=a$, and substitution $v_1v_2-v_0v_3=b$ and $v_2^2-v_1v_3=c$. Conversely, these identities imply the recurrences and the norm equation, so both quotients are integral, as is $\alpha\bar\theta^3/a^3=cv_2+v_3\bar\theta$. Hence $\alpha\bar I^3\subset a^3O$, that is $\alpha\in I^3$, and equality of norms makes $\alpha$ a generator. For $D<-4$ the units are $\pm1$, and the two cubics per soluble $Q$ account exactly for the two signs of the quadratic. The discriminants $-3$ and $-4$ cost $O(B)$ by the row bound in the proof of \eqref{s13} and bounded unit factors.
+
+Fix $\delta>0$. In real $v$-space let $\mathcal Z_\delta$ be defined by $Q_v$ positive definite, $H(Q_v)\le1$ and $-D(Q_v)\ge\delta$. It is bounded, since a bounded real substitution of determinant one takes $Q_v$ to $\lambda(x^2+y^2)$ with $\lambda$ bounded above and away from zero. Writing $Q_v=[a,b,c]$, the identities $av_2-bv_1+cv_0=av_3-bv_2+cv_1=0$ then force $v_2=-v_0$ and $v_3=-v_1$ in the new coordinates, with $v_0^2+v_1^2=\lambda$. The boundary of $\mathcal Z_\delta$ has measure zero.
+
+In $\sqrt B\,\mathcal Z_\delta$ the primitive-Hessian density is $1/\zeta(2)$, since modulo $p$ all three minors vanish at exactly $p^2$ tuples, namely $(v_0,v_0x,v_0x^2,v_0x^3)$ with $v_0\ne0$ and $(0,0,0,v_3)$. To count, put $T=\sqrt B$ and fix $c_\delta\ge1$ with $\mathcal Z_\delta\subset[-c_\delta,c_\delta]^4$, so that every coordinate of a tuple in $T\mathcal Z_\delta$ has absolute value at most $c_\delta T$. Fix also $P\ge2$. The tuples for which no prime $p\le P$ divides $Q_v$ form $\prod_{p\le P}(p^4-p^2)$ residue classes modulo $\prod_{p\le P}p$, so the lattice estimate for fixed residue classes, with the null boundary of $\mathcal Z_\delta$, counts those in $T\mathcal Z_\delta$ as $T^4\vol(\mathcal Z_\delta)\prod_{p\le P}(1-p^{-2})+o_{\delta,P}(T^4)$. It remains to remove the tuples for which a prime $p>P$ divides $Q_v$. For $P<p\le c_\delta T$ they lie in $p^2$ residue classes modulo $p$, hence number at most $p^2(2c_\delta T/p+1)^4\ll_\delta T^4/p^2$, and these primes cost $O_\delta(T^4/P)$ in total. For $p>c_\delta T$ first discard the $O_\delta(T^3)$ tuples with $v_0(v_1^2-v_0v_2)=0$. For each remaining $(v_0,v_1,v_2)$ such a prime divides the nonzero integer $v_1^2-v_0v_2$, of absolute value at most $2c_\delta^2T^2$, so there are at most two of them once $c_\delta T\ge2$. Each satisfies $p\nmid v_0$, because $0<|v_0|\le c_\delta T<p$, so the congruence $v_0v_3\equiv v_1v_2\bmod p$ fixes $v_3$ modulo $p$ and leaves at most $1+2c_\delta T/p\le3$ values of $v_3$. These primes therefore cost $O_\delta(T^3)$. As $T^4=B^2$, letting $B\to\infty$ and then $P\to\infty$ gives the count $B^2\vol(\mathcal Z_\delta)/\zeta(2)+o_\delta(B^2)$. By the bound in \S\ref{row} the omitted small discriminants cost $O(\sqrt\delta B^2)$.
+
+Lebesgue measure $\dd v$ on cubics pushes forward under $v\mapsto Q_v$, on the positive definite cone, to
+\begin{equation}\label{s15}
+ 2\pi\,\frac{\dd a\dd b\dd c}{\sqrt{4ac-b^2}}.
+\end{equation}
+Both spaces have volume-preserving $\SL_2(\R)$ actions, and the map is equivariant. The stabilizer of $[1,0,1]$ acts transitively on its fiber
+$(v_0,v_1,v_2,v_3)=(\cos\vartheta,\sin\vartheta,-\cos\vartheta,-\sin\vartheta)$, since a rotation acts on the harmonic cubic by three times its angle. So the conditional measure is uniform in $\vartheta$. At $(1,0,-1,0)$ the absolute Jacobian of $(a,b,c,v_1)$ with respect to $(v_0,v_1,v_2,v_3)$ is 2, and $\dd v_1/\dd\vartheta=1$. Hence the density at $[1,0,1]$ equals $\pi$. By the same calculation, equivariance and scaling, the map is a submersion on this cone. Scaling the quadratic by $s$ scales cubic volume by $s^2$ and quadratic volume by $s^3$, which gives \eqref{s15}.
+
+Dividing by $\zeta(2)$ and letting $\delta\to0$, it remains to evaluate
+\begin{align*}
+ \int_0^1\!\int_0^1\!
+ \int_{|b|<\min(1,2\sqrt{ac})}
+ \frac{\dd b\dd a\dd c}{\sqrt{4ac-b^2}}
+ &=\int_0^1(-\log u)\,2\arcsin\!\left(\min(1,1/(2\sqrt u))\right)\dd u\\
+ &=\frac{\pi}{3}+\int_{1/4}^1\frac{1-\log u}{\sqrt{4u-1}}\dd u
+ =\frac{3\sqrt3}{2}.
+\end{align*}
+Here $u=ac$ has density $-\log u$ on the unit square. Integrate by parts and put $y=\sqrt{4u-1}$ in the last integral. The product with $2\pi/\zeta(2)$ gives \eqref{s14}.
+\end{proof}
+
+On the subregion $-D\ge B^2/2$ all cubic coordinates are bounded by $\sqrt{8B}$, by $a^2=av_1^2-bv_0v_1+cv_0^2$ and its reversed counterpart. Table~\ref{tab:cubic} gives two exact counts there. The first tests principality of $I^3$, for both signs of the quadratic. The second enumerates primitive Hessians with their cubic multiplicities. Integrating \eqref{s15} over this region predicts a ratio tending to $3.34738319$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$B$ & Ideal count & Cubic count & Count divided by $B^2$\\\midrule
+20&1,392&1,392&3.4800\\
+50&8,736&8,736&3.4944\\
+100&33,624&33,624&3.3624\\
+200&135,520&135,520&3.3880\\
+400&537,568&537,568&3.3598\\\bottomrule
+\end{tabular}
+\caption{Cubic witnesses with $-D\ge B^2/2$.}
+\label{tab:cubic}
+\end{table}
+For the first count at $Q=[a,b,c]$, enumerate $x+y\theta$ of norm $a^3$ via $(2x-by)^2+|D|y^2=4a^3$. Since $I\bar I=aO$, membership in $I^3$ is equivalent to $(x+y\theta)\bar\theta^i\in a^iO$ for $1\le i\le3$, and one such element suffices.
+
+\section{A coefficient on the power}\label{fermat}
+
+This section extends the class test of \S\ref{criterion} to a coefficient on the power.
+
+\subsection{The role of triple primitivity}\label{coeff}
+
+For odd $n$, Duque-Rosero, Keyes, Kobin, Roy, Sankar and Wang \cite{DK} study the integral Hasse principle for $x^2+B_0 y^2=C_0z^n$. Their \S6.6 discusses the difficulty of allowing a nonsquarefree leading coefficient. Formula \eqref{s3} gives a short existence test covering this case and mixed terms.
+
+\begin{proposition}\label{st13}
+Let $f=tF$ be a form of nonsquare discriminant as in \S\ref{criterion}, let $C_0\ne0$, and consider
+\[
+ f(x,y)=C_0z^n,\qquad \gcd(x,y,z)=1.
+\]
+Negate the equation if needed so that $C_0>0$. Use the sign conventions, the class $C$ and the group $G$ of \S\ref{criterion}. In \eqref{s3} take all $p\mid tkC_0$. For a primitive local ideal $J_p$ put $j=v_p(\Nm J_p)$ and $u=v_p(t)-v_p(C_0)$, and replace the congruence in the definition of $E_p$ by
+\begin{equation}\label{s31}
+ j+u\in n\Z_{\ge0}\ \cup\ (-2\Z_{\ge0}).
+\end{equation}
+Then a primitive solution exists exactly when $-C\bmod nG\in\sum E_p$, and it suffices to enumerate
+$j\le2v_p(k)+\max(0,-u)+n$. If $D$ is a square, a primitive zero works as before.
+\end{proposition}
+
+\begin{proof}
+For a primitive solution, put $m=\gcd(x,y)>0$ and use the ideal attached to $(x/m,y/m)$. At $p$ let $e=v_p(m)$ and $s=v_p(z)$. The norm identity and triple primitivity require
+\[
+ j+u+2e=ns,\qquad e,s\ge0,\qquad \min(e,s)=0 .
+\]
+Eliminating $e$ and $s$ gives precisely \eqref{s31}. Away from $tkC_0$ we have $e=0$ and the usual $n$th ideal powers. Conversely, choose the $J_p$ and multiply by $\mathfrak b^n$ as in \S\ref{criterion}. Take $m=\prod p^{\max(0,-j-u)/2}$ over the chosen primes. The normalized norm multiplied by $tm^2/C_0$ then has nonnegative valuations divisible by $n$. The generator supplies the primitive pair before multiplication by $m$, with power base prime to $m$.
+
+In the nonsplit case the bound on $j$ is immediate from \S\ref{criterion}. In the split case, if $j$ exceeds the bound, lower the larger component valuation by $n$. This preserves primitivity, the class modulo $nG$ and the nonnegative branch of \eqref{s31}, so iteration proves the bound.
+\end{proof}
+
+For example, for $9x^2+y^2=4z^3$ reduction modulo 4 forces $x$ and $y$ to be even. The triple $(0,2,1)$ is primitive, with $j=0$ and $u=-2$ at 2. Imposing primitivity on $(x,y)$ alone would discard every solution. For odd $n$ the natural weighted quotient therefore uses the punctured cone in all \emph{three} coordinates, as in \cite{DK}.
+
+\subsection{A common family of generalized Fermat equations}\label{twopar}
+
+By \cite[Theorem~7.1]{DK}, the pairs of Theorem~\ref{st14} form a positive lower proportion of the locally soluble family for each exponent. The input for 5 is \cite{BJ}, whose Corollary 22 also supplies \cite[Assumption 7.11]{DK} for 5, by splitting squarefree radicands by discriminant multiplier 1 or 4.
+
+\begin{proof}[Proof of Theorem~\ref{st14}]
+Take positive fundamental $d=4D_0\le T$, so $D_0$ is squarefree, $D_0\equiv2,3\bmod4$ and $\OO_{K_d}=\Z[\sqrt{D_0}]$. These make up one third of the positive discriminants. Among \emph{all} positive discriminants the upper proportions with nontrivial 3- and 5-torsion are at most $1/6$ and $1/20$, by the means $4/3$ and $6/5$. Since $1/6+1/20<1/3$, a set $\mathfrak A$ of $\gg T$ such even discriminants has both torsion groups trivial. The same holds for narrow class groups, as the kernel to the ordinary one has order at most two. Set $B_0=-D_0$. Every odd squarefree $C_0\le T$ supported on split primes of $K_d$ works, since each required local ideal of norm $p\mid C_0$ satisfies \eqref{s31}, and $nG=G$. The form $x^2-D_0y^2$ is the norm form on the principal class.
+
+We count the pairs $(d,C_0)$ uniformly over any $\mathfrak A$ with $|\mathfrak A|\ge\delta T$. For large fixed $P$ and squarefree $q\le T$ without prime factors $p\le P$, give the pair $(d,q)$ the weight
+\[
+ w(q)\prod_{p\mid q}(1+\chi_d(p)),\qquad w(q)=2^{-\omega(q)} .
+\]
+For $(q,d)=1$ this indicates that every prime factor of $q$ splits. Summing over $q$ and expanding yields $\sum_{r\le T}\beta_r\chi_d(r)$, with $\beta_r=\sum_{q:\,r\mid q}w(q)$ over this support. By \eqref{uw} and Mertens' theorem,
+$\beta_1\gg T/\sqrt{\log T\log P}$ for large $T$ with $P$ fixed. Also $\beta_r\ll (T/r)/\sqrt{\log(2T/r)}$, and $\beta_r=0$ for $1<r\le P$.
+
+The second moment in $d$ of the terms with $P<r\le T^{1/4}$ is
+$\ll T^3/(P\log T)+o(T^3/\log T)$, even over all integers $d\le T$. The diagonal gives the stated bound, and the off-diagonal character sums are $O(rs)$ by complete periods, costing $O(T^{5/2})$. For $r>T^{1/4}$, \eqref{s26} applied on squarefree indices gives $\ll_\varepsilon T^{1+\varepsilon}\sum \beta_r^2\ll_\varepsilon T^{11/4+\varepsilon}$, summing over this range. By Cauchy--Schwarz both errors are smaller than half the main term for large $P$ and then large $T$.
+
+For $p\mid(q,d)$, sum the nonnegative weight over all $d\le T$ divisible by $p$. Complete periods modulo $q/p$ bound this by $2Tw(q)/p$, since $q\le T$. Splitting at $\sqrt T$, the total loss is $\ll T\sum_{p>P}\beta_p/p\ll T^2/(P\sqrt{\log T})+O(T^{3/2})$. For large fixed $P$ this is below the remaining main term $\gg \delta T^2/\sqrt{\log T\log P}$. The set of pairs does not depend on the exponent.
+\end{proof}
+
+\section{Recovering torsion from solubility}\label{reverse}
+
+We recover the torsion of $A_d$ from solubility within one field. For a fixed fundamental $d$, let $s_n(d)$ count proper classes containing a form with a primitive $n$th power value, following the positive definite convention when $d<0$. It uses the equation model $\YY$, and for $d<0$ it also counts the classes whose positive definite root stacks have an integral point. The exact identities are
+\begin{equation}\label{s19}
+ p_n(d):=\frac{s_n(d)}{h_d}=\frac1{H_n(d)},\qquad
+ \frac1{\#\Ds^\pm(X)}\sum_{d\in\Ds^\pm(X)}H_n(d)
+ =\frac1{\#\Ds^\pm(X)}\sum_{d\in\Ds^\pm(X)}\frac{h_d}{s_n(d)}.
+\end{equation}
+Counting \emph{before} averaging over discriminants can thus bound positive torsion moments, whereas averaging the coefficient count first gives a weighted reciprocal moment by \eqref{s4}. If $H_n(d)=3$ for every field, or $H_n(d)$ takes the values $1$ and $9$ with probabilities $1/4$ and $3/4$, then $\mathbb E(1/H_n(d))=1/3$ in both cases, while the means are $3$ and $7$.
+
+Existence alone determines these moments. Choose a field uniformly, then $j$ proper classes independently and uniformly in it, each trial asking only whether a primitive solution exists. All fail with probability $F_{n,j}(X)=\mathbb E_d(1-p_n(d))^j$, and $F_{n,0}=1$. Then
+\begin{equation}\label{s20}
+ \mathbb E_d H_n(d)=\sum_{j\ge0}F_{n,j}(X),\qquad
+ \mathbb E_d\min(H_n(d),J)\asymp\sum_{0\le j<J}F_{n,j}(X),
+\end{equation}
+since the finite geometric sum is $H_n(d)[1-(1-1/H_n(d))^J]$, between $(1-e^{-1})\min(H_n(d),J)$ and $\min(H_n(d),J)$. A uniform bound $F_{n,j}\ll (j+1)^{-1-\varepsilon}$ would give a bounded first moment. Summing limits for fixed $j$ requires tail control. By polynomial approximation, the fixed simultaneous success moments determine the limiting law of $p_n$ on $[0,1]$, allowing mass at zero.
+
+For each integer $b\ge1$ the binomial series gives
+\[
+ \mathbb E_d H_n(d)^b
+   =\sum_{j\ge0}\binom{j+b-1}{b-1} F_{n,j}(X),
+\]
+because $p_n(d)>0$ and the summands are nonnegative. The same holds with $P_n^\infty(d)$ in place of $H_n(d)$ when each trial asks for success at every level, the success probability in one field then being $|\primepart|/h_d$ by \eqref{intersection}.
+
+For a prime $\ell$, the ratios $p_{\ell^{i-1}}(d)/p_{\ell^i}(d)$ are $\ell^{r_i}$, where $p_1=1$ and $r_i$ counts cyclic $\ell$-primary factors of order at least $\ell^i$. Their joint law recovers the elementary divisors. For odd $\ell$, the one-trial failure probability lies between $(1-1/\ell)\Pr(\ell\mid h_d)$ and $\Pr(\ell\mid h_d)$.
+
+The same test works in the coefficient box. For an odd prime $\ell$, let $\mathfrak N_\ell(B)$ count failures among positive definite forms of \emph{fundamental} discriminant, and $\mathfrak D_\ell(X)$ count $d\in\Ds^-(X)$ with $\ell\mid h_d$. Then
+\[
+ \mathfrak N_\ell(B)\gg B^3\quad\Longleftrightarrow\quad \mathfrak D_\ell(X)\gg X.
+\]
+Each such field has at least $1-1/\ell$ of its classes failing, so we use \eqref{s8} and the compact truncation argument of \S\ref{persistent}, discarding a short initial range. Conversely, the row bound in \S\ref{row} and \eqref{s8} give
+$\mathfrak N_\ell(B)\ll B\sum_{\ell\mid h_d,\ |d|\le4B^2,\ d<0} L_d\ll B^2\sqrt{\mathfrak D_\ell(4B^2)}$.
+The failures for odd $n$ in the proof of Theorem~\ref{st6} have nonmaximal orders, unlike those counted by $\mathfrak N_\ell(B)$.
+
+For $\ell=3$ the second moment \cite[Corollary~29]{B} supplies this positive density. In the imaginary family $\Ee(H_3-1)\to1$ and $\Ee(H_3-1)^2\to3$, so by Cauchy--Schwarz $3\mid h_d$ on a set of lower density at least $1/3$. Hence $\gg B^3$ positive definite fundamental presentations fail the cube test, all of them locally soluble. The sharper class-mass bounds in \S\ref{oddcase} also incorporate congruence conditions.
+
+For fixed $n$, boundedness of the normalized kernel on a positive weighted proportion would determine the order in Theorem~\ref{st3}, and for all powers one needs the full primary factors of Theorem~\ref{td}. Even then, an equivalent in the full box requires the arithmetic limits \eqref{s17}, with the local corrections for nonmaximal orders.
+
+\appendix
+\section{An elementary count by pairs}\label{element}
+
+The appendices argue by pairs of representations, following \cite{HP,KT,CK}, without the inputs \cite{ATG,ERH} of \S\ref{uniform} or \cite{BJ,B}. Propositions~\ref{st8} and~\ref{st12} are lower bounds for $N_n^\pm(B)$ weaker than Theorem~\ref{alln}, and Proposition~\ref{st11} is a torsion moment bound weaker than what \cite{ATG} gives. We first prove Proposition~\ref{st8}.
+
+\begin{proposition}\label{st8}
+For every fixed $n\ge3$, on either discriminant sign,
+\begin{equation}\label{s16}
+ N_n^\pm(B)\gg_n
+ \frac{B^{\,2+3/(n+1)}}{(\log B)^{2/(n+1)}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $T=(B^{2n-1}/(\log B)^{2n})^{1/(2n+2)}$ and $Z=(BT^2)^{1/n}$, so $T^2 Z=B^2/(\log B)^2$, $B\ll T^2$, and $T=o(B)$. Take primitive $(x,y)$ in a box about $(T,T)$ with sides $\varepsilon T$, for fixed small $\varepsilon>0$. In the definite case take $a,c$ near $B/2$ and $z$ near $Z$, in intervals of widths $\varepsilon B,\varepsilon Z$. In the indefinite case take $a,c$ near $3B/4,-B/4$ and $z$ near $2^{-1/n}Z$. By continuity $b=(z^n-ax^2-cy^2)/(xy)$ satisfies $|b|\le B$ and the discriminant has the required sign. Integrality fixes $a$ modulo $y$ and $c$ modulo $x$. If $\mathfrak n_f$ counts these marked pairs on $f$, then
+$\sum_f \mathfrak n_f\asymp_n T^2Z(B/T)^2=B^2 Z$ by the density of coprime pairs.
+
+Two different pairs $(x,y),(u,v)$ give $\Delta=|xv-yu|>0$ and a unit $\lambda\bmod\Delta$ with $(u,v)\equiv\lambda(x,y)\pmod\Delta$, by completing $(x,y)$ to a unimodular basis and using the primitivity of $(u,v)$. For fixed $\Delta,\lambda$ the columns $(x,u),(y,v)$ form a basis of
+$\{(r,s)\in\Z^2:s\equiv\lambda r\bmod\Delta\}$, of covolume $\Delta$, and there are $O(T^2/\Delta)$ such bases. Indeed, in a Gauss-reduced basis $\mathbf e_1,\mathbf e_2$ the angle is bounded below, so the $i$th coordinate row is $O(T/|\mathbf e_i|)$, and the row count of \S\ref{row} applies with $|\mathbf e_1||\mathbf e_2|\asymp\Delta$.
+
+For fixed rows and positive bases $z,z'$ of the powers, $O(1+B/T^2)$ forms occur, as by Gauss' lemma their differences are integral multiples of the primitive $(yX-xY)(vX-uY)$. Moreover $z'^n\equiv\lambda^2z^n\bmod\Delta$. Set $\Delta_0=(z^n,\Delta)=(z'^n,\Delta)$, $\Delta_1=\Delta/\Delta_0$ and $\Delta_0^\sharp=\prod_{p^a\parallel \Delta_0}p^{\lceil a/n\rceil}$. Both bases are divisible by $\Delta_0^\sharp$. Dividing by $\Delta_0$ leaves a unit square-root condition modulo $\Delta_1$, so there are at most $2\Delta_0\,2^{\omega(\Delta_1)}$ possibilities for $\lambda\bmod\Delta$, lifts included.
+
+Summing, the off-diagonal count is $O(1)$ times
+\[
+ (B+T^2)Z^2 \sum_{\Delta_0\ge1}\frac1{(\Delta_0^\sharp)^2}
+ \sum_{\Delta_1\ll T^2}\frac{2^{\omega(\Delta_1)}}{\Delta_1}
+ \ll_n (B+T^2)Z^2\log^2 B\ll_n B^2 Z .
+\]
+The first series is $\prod_p(1+n/(p^2-1))$, and the second uses $2^{\omega(m)}\le\tau(m)$. Cauchy--Schwarz gives $\#\{f:\mathfrak n_f>0\}\gg_n B^2Z$, which is \eqref{s16}.
+\end{proof}
+
+\section{Pair bounds and torsion}\label{pairs}
+
+We bound the first moment of $|A_d[n]|$ by counting pairs of small primitive ideals, a count reused in Appendix~\ref{marked}.
+
+\subsection{Primitive ideal marks}\label{marks}
+
+We reduce the torsion bound to a pair count. Fix a sign and fundamental $d$ with $X<|d|\le2X$. For $Z\ge1$, let $\Mmark_d(Z)$ be the set of integral ideals $J$ of norm $z\le Z$ prime to $d$ that are primitive, meaning $J\not\subset p\OO_{K_d}$ for every rational prime $p$. These marks have split prime factors, on one side at each prime.
+
+Each mark $J$ supplies a primitive value $z^n$ on the class $-[J^n]$, one of the $s_n(d)$ soluble classes. Indeed, fix an ideal $I_C$ for each class $C$ and a basis as in \S\ref{criterion}. For $C=-[J^n]$ the coordinates of a generator $\alpha$ of $I_C J^n$ of positive norm give the pair.
+
+For $d<0$ we use one group of marks per soluble class. For $d>0$ we also record
+\[
+ \frac12\log\left|\frac{\alpha^{(1)}}{\alpha^{(2)}}\right|\pmod {R_d^+},
+\]
+with the generator chosen so that it lies in $[0,R_d^+)$, split into subintervals of length at most 1. As $R_d^+$ is bounded below, there are $\ll s_n(d)$ groups for $d<0$ and $\ll s_n(d)R_d^+$ for $d>0$. Within a group these logarithms differ by at most 1.
+
+For distinct marks $J_1,J_2$ in a group, write $J_i=\mathfrak g\mathfrak b_i$, $\mathfrak g$ their gcd, and $z_i=\Nm\mathfrak b_i$. The algebraic integer
+\begin{equation}\label{s21}
+ \beta=\frac{\alpha_1\overline{\alpha_2}}{\Nm I_C\,(\Nm\mathfrak g)^n},
+ \qquad
+ (\beta)=(\mathfrak b_1\overline{\mathfrak b_2})^n,\qquad
+ \Nm_{K_d/\Q}\beta=(z_1z_2)^n
+\end{equation}
+has both absolute values at most $e(z_1z_2)^{n/2}$, by the grouping when $d>0$. The ideal $\mathfrak b_1\overline{\mathfrak b_2}$ is primitive, as the $\mathfrak b_i$ are coprime and a prime dividing both lies on opposite sides.
+
+For fixed $c_*\ge1$, let $\coll_d(Z;c_*)$ count ordered pairs of distinct marks, in any groups, with a generator $\beta$ of the ideal in \eqref{s21} of the indicated norm and absolute values at most $c_*(z_1z_2)^{n/2}$. The squared group sizes sum to at most $|\Mmark_d(Z)|+\coll_d(Z;e)$, so by Cauchy--Schwarz, \eqref{s19} and the class number formula, whenever $|\Mmark_d(Z)|>0$,
+\begin{equation}\label{s22}
+ H_n(d)\ll \sqrt X L_d
+ \left(\frac1{|\Mmark_d(Z)|}+\frac{\coll_d(Z;e)}{|\Mmark_d(Z)|^2}\right).
+\end{equation}
+
+\subsection{The discriminant identity}\label{pairlem}
+
+The next lemma bounds the pair counts on average over $d$.
+
+\begin{lemma}\label{st9}
+Uniformly for $Z\ge1$ and $X\ge2$,
+\begin{equation}\label{s23}
+ \sum_{X<|d|\le 2X}^{\rm fund}\coll_d(Z;c_*)
+ \ll_{n,c_*} Z^2\left(\sqrt X+\frac{Z^n}{\sqrt X}\right)(\log(2Z))^{\one_{2\mid n}}.
+\end{equation}
+Here and below, sums over both signs may be restricted to one sign.
+\end{lemma}
+
+For prime norms, related estimates with a factor $X^\varepsilon$ are \cite[Proposition~2.3]{HP} and \cite[Proposition~5.1]{CK} in their respective ranges.
+
+\begin{proof}
+Fix $\Nm\mathfrak g$, with at most $\tau(\Nm\mathfrak g)$ choices of $\mathfrak g$ per field, and put $Y=Z/\Nm\mathfrak g$. For fixed $z_1,z_2\le Y$ set $m=z_1z_2$ and write $\beta=(u+v\sqrt d)/2$. Then
+\begin{equation}\label{s24}
+ u^2-4m^n=dv^2,\qquad 0<|v|\ll m^{n/2}/\sqrt X,\qquad (v,m)=1.
+\end{equation}
+Indeed $v=0$ would give a rational ideal, which primitivity excludes as $J_1\ne J_2$. If a prime $p\mid m$ divided $v$, the two residues of $\beta$ above $p$ would coincide, as $\beta-\bar\beta=v\sqrt d$, contradicting one-sided support, also at $2$. Conversely $u,v,m$ determine $d$, and $(\beta)$ determines its $n$th root $\mathfrak b_1\overline{\mathfrak b_2}$, whose one-sided support and the norms $z_i$ recover $\mathfrak b_1,\mathfrak b_2$.
+
+For fixed $v$, $u$ lies in two intervals of total length $O(Xv^2/m^{n/2})$, since $\big||u|-2m^{n/2}\big|\le Xv^2/m^{n/2}$. Each root of $u^2\equiv 4m^n\bmod v^2$ thus contributes $O(1+X/m^{n/2})$ values. The $2$-part of $v$ costs $O(1)$, as $4m^n$ has valuation $2$ when $2\mid v$, and the odd part contributes at most
+\[
+ \mathcal B(v,m)=
+ \begin{cases}
+ \prod_{p\mid v,\ p>2}(1+(\frac{m}{p})), & n\ {\rm odd},\\
+ 2^{\omega(|v|)},& n\ {\rm even}.
+ \end{cases}
+\]
+For odd $n$ this is nonnegative also when $(v,m)>1$. We show in \S\ref{large} that for $1\le V\ll Y^n$,
+\begin{equation}\label{s25}
+ \sum_{z_1,z_2\le Y}\sum_{1\le v\le V}\mathcal B(v,z_1z_2)
+ \ll_n VY^2(\log(2Y))^{\one_{2\mid n}}.
+\end{equation}
+For the term $1$ take $V\asymp Y^n/\sqrt X$. For the term $X/m^{n/2}$ group the $z_i$ in dyadic ranges $z_i\asymp Y_i$ and take $V\asymp (Y_1Y_2)^{n/2}/\sqrt X$, so $X/m^{n/2}$ times the cutoff for $v$ is $O(\sqrt X)$. If both $Y_i\ge\sqrt Y$ use the rectangular estimate of \S\ref{large}. Otherwise the divisor bound loses a logarithm on a total area $O(Y^{3/2})$, and empty ranges contribute zero. The dyadic sum is $\ll \sqrt X\,Y^2(\log(2Y))^{\one_{2\mid n}}$. Summing over $\Nm\mathfrak g$ with $\sum_j \tau(j)/j^2<\infty$ proves \eqref{s23}.
+\end{proof}
+
+\subsection{The quadratic large sieve}\label{large}
+
+We prove \eqref{s25} and bound short character sums, using Heath-Brown's quadratic large sieve \cite[Corollary~2]{HB} as in \cite[(2)]{Li}. For primitive quadratic characters,
+\begin{equation}\label{s26}
+ \sum_{\operatorname{cond}(\chi)\le Q}
+ \left|\sum_{a\le Q'}\xi_a\chi(a)\right|^2
+ \ll_\varepsilon (QQ')^\varepsilon(Q+Q')
+ \sum_{\substack{a,b\le Q'\\ab=\square}}|\xi_a \xi_b|.
+\end{equation}
+The last sum has $O(Q'\log(2Q'))$ pairs, by writing $a=ru^2,b=rv^2$ with $r$ squarefree.
+
+For even $n$, summing $\tau(v)$ gives \eqref{s25} on any rectangle. For odd $n$, expand $\mathcal B$. With $\mathfrak X_r(Y_i)=\sum_{z\le Y_i}(\frac zr)$ for odd squarefree $r$, including $\mathfrak X_1(Y_i)=\lfloor Y_i\rfloor$, the sum over $z_i\le Y_i$ equals
+\[
+ \sum_{\substack{r\le V\\r\ {\rm odd,\ squarefree}}}
+ \lfloor V/r\rfloor \mathfrak X_r(Y_1)\mathfrak X_r(Y_2).
+\]
+For $\sqrt Y\le Y_i\le 2Y$ and $V\ll Y^n$ we have $\sum_{r\le V}^{*}|\mathfrak X_r(Y_i)|^2/r\ll_n Y_i^2$, the star denoting odd squarefree $r$. The term $r=1$ contributes $O(Y_i^2)$. For $1<r\le Y_i$ P\'olya--Vinogradov gives $O(Y_i\log^2(2Y_i))$. For $r\asymp Q>Y_i$ the Jacobi symbol is primitive modulo $r$, and by \eqref{s26} the contribution is
+$\ll_\varepsilon (QY_i)^\varepsilon Y_i\log(2Y_i)$.
+As $Q\ll Y_i^{2n}$, take $\varepsilon<1/(8n+8)$ and sum dyadically. Cauchy--Schwarz gives the rectangular bound $\ll_n VY_1Y_2$, and nonnegativity allows passing to containing initial intervals, completing \eqref{s25}.
+
+Next fix $\lambda_0\in(0,1/20)$ and $\varepsilon>0$. For fixed coefficients $\xi_a\ll_{\varepsilon'} a^{\varepsilon'}$ for every $\varepsilon'>0$, and $X^{\lambda_0}/2\le Y\le X$, outside $O_{\lambda_0,\varepsilon}(X^{1/2+\varepsilon})$ discriminants in our range,
+\begin{equation}\label{s27}
+ \max_{Y<Y'\le2Y}\left|\sum_{Y<a\le Y'}\xi_a\chi_d(a)\right|
+ \ll Y X^{-\nu}
+\end{equation}
+with $\nu>0$ depending only on $\lambda_0,\varepsilon$, simultaneously for $O(\log X)$ specified intervals and finitely many coefficient sequences with uniform bounds.
+
+\begin{proof}[Proof of \eqref{s27}]
+Take $j$ minimal with $Y^j\ge\sqrt X$, so $j\ll_{\lambda_0}1$ and $Y^j\le X$. The $j$th power of a partial sum has length $\le(2Y)^j$ and coefficients $\ll_{\lambda_0,\varepsilon'} X^{\varepsilon'}$ by the divisor bound. By \eqref{s26} its second moment is $\ll_{\lambda_0,\varepsilon'} X^{1+O(\varepsilon')}Y^j$. For the maximum take a grid of $O(X^{2\nu})$ endpoints at spacing $O(YX^{-2\nu})$. Markov's inequality gives $\ll X^{1+O(\varepsilon')+2j\nu}Y^{-j}$ exceptions per grid point. Sum over grid and intervals, choosing $\nu$ small and then $\varepsilon'$ smaller. Interpolation costs $O(Y X^{-\nu})$ by the coefficient bound.
+\end{proof}
+
+\subsection{Small ideals on almost all fields}\label{supply}
+
+We count marks on almost all fields.
+
+\begin{lemma}\label{st10}
+Fix $0<\psi<1/2$ and set $\mathfrak P_d=\prod_{p\mid d}(1+1/p)$. For any fixed $\varepsilon>0$, outside $O_{\psi,\varepsilon}(X^{1/2+\varepsilon})$ discriminants with $X<|d|\le2X$,
+\begin{equation}\label{s28}
+ |\Mmark_d(Z)|=\frac{ZL_d}{\zeta(2)\mathfrak P_d}+O_{\psi,\varepsilon}(ZX^{-\nu_1})
+ \qquad (X^\psi\le Z\le X^{1/2})
+\end{equation}
+for some $\nu_1>0$. On the same good set $L_d^{-1}\ll\log X$ and
+$\sum_{\rm good} L_d^{-2}\ll X$. Also $\sum \mathfrak P_d^i\ll_i X$ for every fixed positive integer $i$.
+\end{lemma}
+
+\begin{proof}
+Choose $\lambda_0<\min(\psi/10,1/40)$ and $Y_0=\lfloor X^{\lambda_0}\rfloor$. By \eqref{s27} with coefficients 1 on dyadic intervals from $Y_0$ to $X$, P\'olya--Vinogradov beyond, and summation by parts, we have, uniformly for $Y_0\le Y\le X$ on the good set,
+\[
+ L_d=\sum_{a\le Y}\frac{\chi_d(a)}a+O(X^{-\nu_2}),
+\]
+where $\nu_2>0$ decreases as needed. Multiplying at $Y=Y_0$ by $\mathfrak s_d=\sum_{b\le Y_0}\mu(b)\chi_d(b)/b$ cancels the indices $2,\ldots,Y_0$. The other indices are at most $Y_0^2$, with coefficients bounded by $\tau$ before division by the index, so \eqref{s27} again gives $L_d \mathfrak s_d=1+O(X^{-\nu_2})$. Hence $L_d^{-1}\ll |\mathfrak s_d|\ll\log X$. For the mean square of $\mathfrak s_d$, enlarge to all signed integer numerators of the Kronecker symbol of size $\le2X$. Square products cost $O(X)$ by $\sum_{ab=\square}1/(ab)<\infty$, and nonsquares $O(Y_0^2)$ by complete periods of length $\le8ab$.
+
+For $X^{\psi/2}\le W\le X^{1/2}$ the integral ideals of norm at most $W$ number
+\[
+ \sum_{ab\le W}\chi_d(a)=WL_d+O(WX^{-\nu_2}).
+\]
+Use $\lfloor W/a\rfloor=W/a+O(1)$ for $a\le Y_0$, and for larger $a$ sum first over $a$ for each $b\le W/Y_0$ by \eqref{s27}, giving $O(WX^{-\nu}\log X)$.
+
+To keep exactly the marks, multiply the ideal Dirichlet series by
+$\zeta(2s)^{-1}\prod_{p\mid d}(1+p^{-s})^{-1}$, removing rational content and ramified factors. Its coefficients $e_d(j)$ satisfy
+\[
+ \sum_j |e_d(j)|j^{-3/4}\le \zeta(3/2)\prod_{p\mid d}(1-p^{-3/4})^{-1}
+ \ll_{\varepsilon'} X^{\varepsilon'} .
+\]
+Use the ideal count for $j\le X^{\psi/2}$ at $W=Z/j$. The rest, including the main-term tail, costs $\ll Z\log(2X) X^{-\psi/8+\varepsilon'}$ by the elementary divisor bound, proving \eqref{s28}. Expanding the product and summing the probabilities $\ll1/a$ that squarefree $a$ divides $d$ gives $\sum\mathfrak P_d^i\ll_iX$.
+\end{proof}
+
+\subsection{A first moment from the pair estimate}\label{moment}
+
+We now bound the first moment, also for the ordinary class group.
+
+\begin{proposition}\label{st11}
+For either sign and every fixed integer $n\ge3$,
+\begin{equation}\label{s29}
+ \sum_{d\in\Ds^\pm(X)}|A_d[n]|\ll_n X^{3/2-3/(2n+2)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $n$ be odd first, and $X<|d|\le2X$. Set $Z_0=X^{3/(2n+2)}$ and use Lemma~\ref{st10} with $\psi=3/(4n+4)$. The exceptional set contributes $O(X^{1+\varepsilon}\log X)$ by the class number formula, negligible for small $\varepsilon$. On the good set, $\mathfrak P_d\ll\log(2X)$ and $L_d^{-1}\ll\log X$ make the error in \eqref{s28} negligible.
+
+Put $\mathcal U_d=\max(1,\mathfrak P_d^2/L_d)$. For good $d$ choose $j\ge0$ with $2^j\le \mathcal U_d<2^{j+1}$ and use $Z_j=2^{-j}Z_0$ in \eqref{s22}. For large $X$ these cutoffs exceed $X^\psi$, and
+\[
+ H_n(d)\ll \sqrt X\left(\frac{\mathfrak P_d}{Z_j}+
+                 \frac{2^j\coll_d(Z_j;e)}{Z_j^2}\right).
+\]
+The first term sums to $\ll X^{3/2}/Z_0$, since
+$\sum_{\rm good}\mathfrak P_d\mathcal U_d\ll X$ by Cauchy--Schwarz and Lemma~\ref{st10}. For the second, enlarging each set of $d$ with given $j$ to all $d$ and applying \eqref{s23} gives at most
+\[
+ \ll_n \sum_{2^j\ll\log^3 X}2^j(X+Z_j^n)
+ \ll_n X\log^3 X+Z_0^n\ll_n X^{3/2}/Z_0,
+\]
+because $Z_0^{n+1}=X^{3/2}$. Dyadic summation proves \eqref{s29}. The smaller cutoff for large $\mathcal U_d$ avoids any uniform lower bound for $L_d$.
+
+For $n=2^a m$, $m$ odd, genus theory bounds the $2$-primary part of $H_n$ by $|A_d[2]|^a\ll_{n,\varepsilon'} X^{\varepsilon'}$. If $m>1$ use \eqref{s29} for $m$, absorbing this loss in the strict exponent gap, and for $m=1$ this estimate suffices. The ordinary class group is a quotient of $A_d$, so its bound follows by surjectivity modulo $n$.
+\end{proof}
+
+For prime exponents in the range of \cite{HP,CK} the power of $X$ in \eqref{s29} agrees with theirs, without an $X^\varepsilon$ loss, because we use all small primitive ideals and the averaged root count \eqref{s25}. Stronger first moments are known for $3$ and $5$ \cite{DH,BV,BJ}. For $n=7$, \eqref{s29} gives average $O(X^{5/16})$ for $|A_d[7]|$.
+
+\section{Fundamental forms with small witnesses}\label{marked}
+
+Combining Appendix~\ref{element} with Lemma~\ref{st9}, we improve Proposition~\ref{st8} to fundamental discriminants and a smaller power of $\log B$.
+
+\begin{proposition}\label{st12}
+For every fixed $n\ge3$ and either discriminant sign,
+\begin{equation}\label{s30}
+ N_n^\pm(B)\gg_n B^{2+3/(n+1)}(\log B)^{-\one_{2\mid n}/(n+1)}.
+\end{equation}
+This lower bound already holds with odd fundamental discriminant $D$, $|D|\asymp B^2$, and a power base coprime to $2D$.
+\end{proposition}
+
+\begin{proof}
+We repeat the construction, impose congruences making $D$ fundamental, and apply the pair estimate. Take
+\[
+ Z=(B^3/(\log B)^{\one_{2\mid n}})^{1/(n+1)},\qquad T=(Z^n/B)^{1/2}.
+\]
+Both grow polynomially and are $o(B)$, and the intervals are small enough that $|D|\asymp B^2$. The marked triples $(f,\mathbf v,z)$, with $\mathbf v=(x,y)^\top$ in the small box and $f(\mathbf v)=z^n$, number $\asymp_n B^2 Z$.
+
+First, fix a large $Q_0$. Require $z$ and $D$ odd, and for each odd $p\le Q_0$ require $p^2\nmid D$ and $p\nmid(z,D)$. For fixed $\mathbf v,z$ the two free parameters vary independently in intervals of length $\asymp_n B/T$, and the form changes by exactly
+$(yX-xY)(rX-sY)$, $r,s\in\Z$. In a unimodular basis completing $\mathbf v$ the form is $[z^n,b',c']$, and as this change of parameters is unimodular, $b',c'$ are uniform modulo any fixed modulus up to $o(1)$ in relative frequencies.
+
+Odd $z$ and $b'$ have joint proportion $1/4$. At odd $p$ the excluded proportion is $1/p^2$ if $p\nmid z$ and $1/p$ if $p\mid z$. Averaging over $z$ and using the Chinese remainder theorem, a fraction bounded below independently of $Q_0$ survives for large $B$, since the product of $1-2/p^2+1/p^3$ converges to a positive number.
+
+For $p>Q_0$ dividing $z$ the linear condition $p\mid b'$ costs a fraction $O_n(1/p+T/B)$, since one coefficient is a unit. As $O_n(Z/p)$ positive $z$ are divisible by $p$, the discarded proportion over $z\asymp_n Z$ is
+\[
+ O_n\left(\sum_{p>Q_0}p^{-2}+\frac{T\log(2Z)}{B}\right).
+\]
+This leaves $\gg_n B^2 Z$ marked triples with $(2D,z)=1$.
+
+Next we make $D$ squarefree. For any orbit of a pair $(f,\mathbf v)$ under $\gamma(f,\mathbf v)=(f\circ\gamma^{-1},\gamma\mathbf v)$ with $\gamma\in\SL_2(\Z)$, only $O_n(1)$ members lie in our region. Indeed, for $\hat f=f/B$ and $\hat{\mathbf v}=\mathbf v/T$ the matrix
+\[
+ \left[\,\hat{\mathbf v},\ \begin{pmatrix}0&-1\\1&0\end{pmatrix}\nabla \hat f(\hat{\mathbf v})\,\right]
+\]
+transforms by left multiplication by $\gamma$, has bounded entries and determinant $2\hat f(\hat{\mathbf v})\asymp_n1$. Its inverse is bounded, so the integral $\gamma$ are bounded.
+
+For fixed $D,z$ each orbit is determined by $b'\bmod 2z^n$, because replacing the completing vector by itself plus a multiple of $\mathbf v$ is a shear, and $c'$ is then forced. As $D,z$ are odd and coprime, unique lifting at odd primes bounds the number of residues by $\#\{r\bmod z:r^2\equiv D\bmod z\}$. Summing over $r$ and counting $D$ modulo $zp^2$, the cost of $p^2\mid D$ at this $z$, for $p>Q_0$ prime to $z$, is $O_n(B^2/p^2+z)$. Over $p\ll B$ and $z\ll_n Z$ this is $O_n(B^2 Z/Q_0+BZ^2)$, admissible for large $Q_0$ as $Z=o(B)$. The remaining odd squarefree discriminants are $1\bmod4$, hence fundamental.
+
+Finally, let $\mathfrak n_f$ be the surviving multiplicity of $f$. Each vector supplies a mark $J_i$ as in \S\ref{criterion} with norm its power base, since the primitive ideal attached to the vector is uniquely $J_i^n$. Fix one ideal basis per proper class, carrying the vectors into it by an integral unimodular substitution. For a pair, \eqref{s21} gives a generator meeting the size condition for a fixed $c_*$, also in the real case. Before division by $(\Nm\mathfrak g)^n$ its trace is $f(\mathbf v_1+\mathbf v_2)-f(\mathbf v_1)-f(\mathbf v_2)=O_n(BT^2)=O_n(Z^n)$ and its norm is comparable to $Z^{2n}$.
+
+For distinct marks, the two ideals and $\beta$ determine one simultaneous orbit. The first generator is unique up to a norm-one unit, the ratio is fixed since $\alpha_1/\alpha_2=\beta (\Nm\mathfrak g)^n/(\Nm J_2)^n$, and norm-one units act by proper substitutions. If $J_1=J_2$, the ratio is a norm-one unit bounded in both embeddings by the trace argument, with $O_n(1)$ choices by its integral trace. So equal-ideal pairs contribute $O_n(\sum_f \mathfrak n_f)$, and other pairs have bounded multiplicity by the matrix argument.
+
+Applying \eqref{s23} on finitely many dyadic intervals $X\asymp B^2$ gives
+\[
+ \sum \mathfrak n_f^2\ll_n B^2 Z+ Z^2(B+Z^n/B)(\log B)^{\one_{2\mid n}}\ll_n B^2 Z ,
+\]
+because $Z^{n+1}(\log B)^{\one_{2\mid n}}=B^3$ and $Z(\log B)^{\one_{2\mid n}}\ll B$. By Cauchy--Schwarz,
+$\#\{f:\mathfrak n_f>0\}\gg_n B^2 Z$, which proves \eqref{s30}.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ATG} L.~Alp\"oge, an anonymous collaborator and Claude, \emph{Class groups and fields}, assertion~(e), statement release of 7~December 2026, described by M.~O.~Rubinstein et al. at \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{math.uwaterloo.ca/\textasciitilde mrubinst/alpoge\_41\_statements}, 19~December 2026. See also \cite{Lean}.
+
+\bibitem{Bha} M.~Bhargava, \emph{Most hyperelliptic curves over $\Q$ have no rational points}, \href{https://arxiv.org/abs/1308.0395}{arXiv:1308.0395} (2013).
+
+\bibitem{B} M.~Bhargava, \emph{Ternary cubic forms and the second moment of $3$-torsion in class groups of quadratic fields}, \href{https://hexagonmath.org/pdf/2612.02815v1}{Hexagon 2612.02815v1} (2026).
+
+\bibitem{BJ} M.~Bhargava and F.~Janbazi, \emph{Binary quintic forms and the mean number of $5$-torsion elements in class groups of quadratic fields}, \href{https://hexagonmath.org/pdf/2612.02827v1}{Hexagon 2612.02827v1} (2026). Theorem~2 there is due to C.~Pagano.
+
+\bibitem{BP} M.~Bhargava and B.~Poonen, \emph{The local-global principle for integral points on stacky curves}, J. Algebraic Geom. \textbf{31} (2022), no.~4, 773--782.
+
+\bibitem{BV} M.~Bhargava and I.~Varma, \emph{The mean number of $3$-torsion elements in the class groups and ideal groups of quadratic orders}, Proc. London Math. Soc. (3) \textbf{112} (2016), no.~2, 235--266.
+
+\bibitem{BC} T.~Browning and S.~Chan, \emph{Solubility of a resultant equation and applications}, J. \'Ec. polytech. Math. \textbf{12} (2025), 1677--1691.
+
+\bibitem{C} J.~W.~S.~Cassels, \emph{Rational Quadratic Forms}, London Mathematical Society Monographs~13, Academic Press, London, 1978.
+
+\bibitem{CK} S.~Chan and P.~Koymans, \emph{A new pointwise bound for $3$-torsion of class groups}, \href{https://arxiv.org/abs/2505.00611}{arXiv:2505.00611}.
+
+\bibitem{CKPS} S.~Chan, P.~Koymans, C.~Pagano and E.~Sofos, \emph{$6$-torsion and integral points on quartic threefolds}, \href{https://arxiv.org/abs/2403.13359}{arXiv:2403.13359v2}; Ann. Sc. Norm. Super. Pisa Cl. Sci., to appear.
+
+\bibitem{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics~74, Springer, New York, 2000.
+
+\bibitem{DH} H.~Davenport and H.~Heilbronn, \emph{On the density of discriminants of cubic fields.~II}, Proc. Roy. Soc. London Ser.~A \textbf{322} (1971), no.~1551, 405--420.
+
+\bibitem{D} Y.~Diao, \emph{On the average of class numbers of indefinite binary quadratic forms}, \href{https://arxiv.org/abs/2610.28001}{arXiv:2610.28001v1} (2026).
+
+\bibitem{DIT} W.~Duke, \"O.~\.{I}mamo\u{g}lu and \'A.~T\'oth, \emph{Geometric invariants for real quadratic fields}, Ann. of Math. (2) \textbf{184} (2016), no.~3, 949--990.
+
+\bibitem{DK} J.~Duque-Rosero, C.~Keyes, A.~Kobin, M.~Roy, S.~Sankar and Y.~Wang, \emph{The integral Hasse principle for stacky curves associated to a family of generalized Fermat equations}, \href{https://arxiv.org/abs/2509.13248}{arXiv:2509.13248v2}.
+
+\bibitem{FK} \'E.~Fouvry and J.~Kl\"uners, \emph{Weighted distribution of the $4$-rank of class groups and applications}, Int. Math. Res. Not. IMRN \textbf{2011}, no.~16, 3618--3656.
+
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Ternary quadratic forms with rational zeros}, J. Th\'eor. Nombres Bordeaux \textbf{22} (2010), no.~1, 97--113.
+
+\bibitem{Guo} C.~R.~Guo, \emph{On solvability of ternary quadratic forms}, Proc. London Math. Soc. (3) \textbf{70} (1995), no.~2, 241--263.
+
+\bibitem{HB} D.~R.~Heath-Brown, \emph{A mean value estimate for real character sums}, Acta Arith. \textbf{72} (1995), no.~3, 235--275.
+
+\bibitem{HP} D.~R.~Heath-Brown and L.~B.~Pierce, \emph{Averages and moments associated to class numbers of imaginary quadratic fields}, Compos. Math. \textbf{153} (2017), no.~11, 2287--2309.
+
+\bibitem{Hooley} C.~Hooley, \emph{On ternary quadratic forms that represent zero}, Glasgow Math. J. \textbf{35} (1993), no.~1, 13--23.
+
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American Mathematical Society Colloquium Publications~53, American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{KT} P.~Koymans and J.~Thorner, \emph{Bounds for moments of $\ell$-torsion in class groups}, Math. Ann. \textbf{390} (2024), no.~2, 3221--3237.
+
+\bibitem{LO} J.~C.~Lagarias and A.~M.~Odlyzko, \emph{Effective versions of the Chebotarev density theorem}, in \emph{Algebraic Number Fields: $L$-functions and Galois Properties} (Proc. Sympos., Univ. Durham, 1975), A.~Fr\"ohlich (ed.), Academic Press, London, 1977, 409--464.
+
+\bibitem{L} A.~Landesman, \emph{A geometric approach to the Cohen--Lenstra heuristics}, J. Th\'eor. Nombres Bordeaux \textbf{35} (2023), no.~3, 947--997.
+
+\bibitem{R} Y.~Li and L.~Ma, \emph{A note on the paper by K.~Feng ``Non-congruent numbers, odd graphs and the Birch--Swinnerton-Dyer conjecture''}, Acta Arith. \textbf{134} (2008), no.~3, 279--281.
+
+\bibitem{Li} Z.~Liu, \emph{Explicit quadratic large sieve inequality}, Acta Arith. \textbf{223} (2026), no.~3, 227--252.
+
+\bibitem{LRS} D.~Loughran, N.~Rome and E.~Sofos, \emph{The leading constant for rational points in families}, \href{https://arxiv.org/abs/2210.13559}{arXiv:2210.13559v5} (2024).
+
+\bibitem{LS} D.~Loughran and A.~Smeets, \emph{Fibrations with few rational points}, Geom. Funct. Anal. \textbf{26} (2016), no.~5, 1449--1482.
+
+\bibitem{Neu} J.~Neukirch, \emph{Algebraic Number Theory}, translated from the German by N.~Schappacher, Grundlehren der mathematischen Wissenschaften~322, Springer, Berlin, 1999.
+
+\bibitem{ERH} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, \href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{preprint}, 11~December 2026.
+
+\bibitem{RR} L.~R\'edei and H.~Reichardt, \emph{Die Anzahl der durch vier teilbaren Invarianten der Klassengruppe eines beliebigen quadratischen Zahlk\"orpers}, J. Reine Angew. Math. \textbf{170} (1934), 69--74.
+
+\bibitem{Sa} T.~Santens, \emph{The Brauer--Manin obstruction for stacky curves}, \href{https://arxiv.org/abs/2210.17184}{arXiv:2210.17184v4}.
+
+\bibitem{Serre} J.-P.~Serre, \emph{Sp\'ecialisation des \'el\'ements de $\mathrm{Br}_2(\Q(T_1,\ldots,T_n))$}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{311} (1990), no.~7, 397--402.
+
+\bibitem{S} D.~Simon, \emph{A ``class group'' obstruction for the equation $Cy^d=F(x,z)$}, J. Th\'eor. Nombres Bordeaux \textbf{20} (2008), no.~3, 811--828.
+
+\bibitem{S8} A.~Smith, \emph{Governing fields and statistics for $4$-Selmer groups and $8$-class groups}, \href{https://arxiv.org/abs/1607.07860}{arXiv:1607.07860}.
+
+\bibitem{Smith} A.~Smith, \emph{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families~I}, \href{https://arxiv.org/abs/2207.05674}{arXiv:2207.05674}.
+
+\bibitem{Lean} A.~V.~Sutherland, \href{https://math.mit.edu/~drew/alpoge-anon-claude/index.html}{\emph{Verification of the Alp\"oge--Anonymous--Claude Lean proofs}}, 16~December 2026.
+
+\bibitem{Ten} G.~Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd ed., translated by P.~D.~F.~Ion, Graduate Studies in Mathematics~163, American Mathematical Society, Providence, RI, 2015.
+
+\bibitem{W} M.~Watkins, \emph{Distribution of the $2$-Selmer rank under twisting}, Publ. Math. Besan\c{c}on Alg\`ebre Th\'eorie Nr. (2022), 59--133.
+
+\end{thebibliography}
+\end{document}

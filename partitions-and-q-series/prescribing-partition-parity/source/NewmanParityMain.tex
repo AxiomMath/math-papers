@@ -1,0 +1,1074 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{float}
+%Posted to the arxiv 12/14/2026
+%Submitted to 
+%\usepackage[pagebackref=true]{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.9in}
+\setlength{\textheight}{8.85in}
+\calclayout
+\hypersetup{pdftitle={Prescribing the parity of partition numbers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+\theoremstyle{plain}
+\newtheorem*{newmanproblem}{Newman's Problem}
+
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathfrak a}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\mo}{m_{\mathrm{o}}}
+\newcommand{\me}{m_{\mathrm{e}}}
+\newcommand{\noo}{n_{\mathrm{o}}}
+\newcommand{\nee}{n_{\mathrm{e}}}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\artlink}[2]{\href{https://doi.org/#1}{\textit{#2}}}
+\hypersetup{pdfauthor={Ken Ono}}
+\title{Prescribing the parity of partition numbers}
+\author{Ken Ono}
+\address{Axiom Math, 124 University Avenue, Palo Alto, CA 94301, USA}
+\email{ken@axiommath.ai}
+\date{}
+\subjclass[2020]{Primary 11P83. Secondary 11F03, 11G15}
+\keywords{Partition function, Hilbert class polynomials, complex multiplication, isogenies}
+\raggedbottom
+
+\begin{document}
+\begin{abstract}
+Even and odd values of the partition function \(p(n)\) are conjectured
+to occur equally often, like heads and tails in independent tosses of
+a fair coin. Choose any infinite set of tosses in advance. The
+probability that every one comes up heads is zero. Yet for partition
+numbers it is possible to choose the positions in advance and prescribe the
+parity. Without computing any partition numbers, we construct two
+strictly increasing sequences \((a_i)\) and \((b_i)\) such that every
+\(p(a_i)\) is odd and every \(p(b_i)\) is even. This answers a
+well-known question dating to Newman in 1960. More precisely, for each positive
+square-free \(D \equiv 23 \pmod{24}\), we determine the least positive
+\(m\) coprime to \(6\) for which \(p\!\left(\frac{Dm^2+1}{24}\right)\)
+is odd and the least for which it is even. When \(D\) is prime, two
+polynomial degrees give these multipliers. As \(D\) varies over these
+primes, arranging the corresponding indices in increasing order for
+each parity gives the two sequences. Using cyclic \(3\)-isogenies between
+elliptic curves with complex multiplication, we recover the reduction
+modulo \(2\) of the level-six class polynomial in the Lee--Zamorzaev
+trace formula from the classical Hilbert class polynomial.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The partition function \(p(n)\) counts the partitions of \(n\), that is,
+the nonincreasing sequences of positive integers with sum \(n\). We
+include the empty partition and set \(p(0):=1\). Ramanujan~\cite{Ramanujan1919,Ramanujan1921}
+discovered that the partition numbers satisfy, for every \(n\geq 0\), the congruences
+\[
+\begin{aligned}
+p(5n+4)&\equiv0\pmod{5},\\
+ p(7n+5)&\equiv0\pmod{7},\\
+ p(11n+6)&\equiv0\pmod{11}.
+\end{aligned}
+\]
+For the prime \(2\), every arithmetic
+progression contains infinitely many indices at which \(p(n)\) is even
+and infinitely many at which it is odd~\cite{OnoAP,Radu}.
+
+How random is the parity of \(p(n)\)? In 1967 Parkin and
+Shanks~\cite[p.~468, (8), and Tables~4 and~7]{ParkinShanks} found
+exactly \(200{,}000\) odd values and \(200{,}000\) even values among
+\(p(0),\ldots,p(399{,}999)\). They also counted all \(256\) patterns
+of eight consecutive parities at two million starting positions.
+Their computations suggest that successive parities behave like
+independent tosses of a fair coin. For every fixed \(k\ge1\), each
+prescribed pattern of \(k\) consecutive parities should occur with
+limiting frequency \(2^{-k}\). The familiar conjecture that half
+the partition numbers are odd is the case \(k=1\).
+
+
+Despite the simplicity of these conjectures, little is known. Wang~\cite[Theorem~1.1]{Wang} recently proved that,
+for some \(c>0\) and all sufficiently large \(X\), the two counts satisfy
+\[
+ \#\{0\le n\le X : p(n)\equiv r\pmod{2}\}
+ \ge \frac{cX^{3/4}}{\log X\,\log\log X}
+ \qquad (r=0,1).
+\]
+Whether both parities occur with positive lower density remains open.
+
+Kolberg~\cite{Kolberg} proved in 1959 that both parities occur infinitely
+often. As Parkin and Shanks~\cite[p.~466]{ParkinShanks} observed, his
+proof leaves the indices unidentified. In 1960 Newman~\cite[Theorem~2]{Newman60}
+gave another proof of infinitude and later posed the infinitude question
+in the \emph{American Mathematical Monthly}~\cite[Problem~4944]{Newman61}.
+Citing Newman's 1960 paper, Eriksson~\cite[p.~55]{Eriksson} stated the
+constructive problem explicitly.
+
+\begin{newmanproblem}
+Exhibit an infinite sequence of integers \(n_1<n_2<\cdots\) for which
+every \(p(n_i)\) is odd, and another for which every \(p(n_i)\) is even.
+\end{newmanproblem}
+
+Earlier work on Newman's Problem approached it through finite sets of
+indices. Eriksson~\cite{Eriksson} and the author~\cite{OnoOdd}
+constructed explicit finite sets \(S\) for which the sum
+\(\sum_{n\in S}p(n)\) is odd. Each such set therefore contains an
+index at which \(p(n)\) is odd. When \(S\) has even cardinality,
+it also contains an index at which \(p(n)\) is even. More recently,
+Cossaboom and Zhou~\cite{CZ} used Hecke operators to construct
+further families of finite sets in which an odd partition value must
+occur. These results leave the individual index of prescribed parity
+undetermined.
+
+We solve Newman's Problem by constructing the two sequences directly
+from Hilbert class polynomials. For
+positive square-free integers \(D\equiv23\pmod{24}\), we consider the
+quadratic progressions 
+\begin{equation}
+ N_D(m):=\frac{Dm^2+1}{24},\qquad m\ge1,\quad \gcd(m,6)=1.
+\end{equation}
+We call such a multiplier \(m\) \emph{admissible}, and we note that \(N_D(m)\) is always an integer.
+The author and Swaminathan~\cite[Theorem~1]{OS} proved that both
+parities occur infinitely often on each of these progressions. Let
+\(\mo(D)\) and \(\me(D)\) denote the least admissible multipliers
+for which \(p(N_D(m))\) is odd and even, respectively. For prime \(D\),
+we determine both multipliers.
+
+The input is the classical Hilbert class polynomial
+\(\mathcal H_{-D}(X)\in\Z[X]\) of discriminant \(-D\) (see \eqref{eq:hilbert}), whose roots are the
+\(j\)-invariants of the complex elliptic curves whose endomorphism
+rings have discriminant \(-D\). Its degree \(h:=h(-D)\) is the class number
+of \(\Q(\sqrt{-D})\). 
+These polynomials can be computed using Sutherland's Chinese remainder
+algorithm~\cite[Algorithm~2]{Sutherland}. For \(D=23\) and \(47\), we have
+\[
+\begin{aligned}
+\mathcal H_{-23}(X)
+ &=X^3+3491750\,X^2-5151296875\,X+12771880859375,\\
+\mathcal H_{-47}(X)
+ &=X^5+2257834125\,X^4-9987963828125\,X^3
+ +5115161850595703125\,X^2\\ &\qquad  \qquad\qquad-14982472850828613281250\,X
+ +16042929600623870849609375.
+\end{aligned}
+\]
+Write \(\F_2:=\Z/2\Z\) and put \(C_D(X):=\mathcal H_{-D}(X)\bmod 2\).
+For example, we have
+\[
+\begin{aligned}
+C_{23}(X)&=X^3+X+1,\\
+C_{47}(X)&=X^5+X^4+X^3+X^2+1.
+\end{aligned}
+\]
+From \(C_D(X)\), we define four polynomials in \(\F_2[X]\) by setting
+\begin{equation}\label{eq:algorithm}
+\begin{aligned}
+ V(X)&:=X^h C_D\!\left(\frac{(X+1)^4}{X}\right),
+ &V^\vee(X)&:=X^{4h}V(X^{-1}),\\
+ G(X)&:=\gcd\bigl(V(X),V^\vee(X)\bigr),
+ &L(X)&:=XG'(X).
+\end{aligned}
+\end{equation}
+Here \(V^\vee(X)\) is the reciprocal of \(V(X)\), the greatest common
+divisor is monic, and the prime denotes formal differentiation. Clearly, \(L(X)\) is the sum of the odd-degree terms of \(G(X)\).
+
+Our main theorem expresses the two least multipliers in terms of
+polynomial degrees and thereby gives, as \(D\) varies, the two
+sequences required by Newman's Problem.
+
+\begin{theorem}\label{thm:main}
+For every prime \(D\equiv23\pmod{24}\), the least admissible multipliers
+producing odd and even partition numbers are
+\begin{equation}\label{eq:first}
+   \mo(D)=2h-\deg L,\qquad
+   \me(D)=2h+1-\deg\bigl((X+1)L(X)+G(X)\bigr).
+\end{equation}
+\end{theorem}
+
+
+\begin{example} We illustrate Theorem~\ref{thm:main} for $D=23$ and $D=47.$ Table~1 below gives the first three values of their quadratic progressions.
+
+\leavevmode\par\nobreak
+\begin{table}[H]
+\centering
+\caption{Partition values at \(m=1,5,7\) for \(D=23\) and \(D=47\).}
+\label{tab:opening}
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+\(m\)&\(N_{23}(m)\)&\(p(N_{23}(m))\)&\(N_{47}(m)\)&\(p(N_{47}(m))\)\\
+\hline
+1&1&1&2&2\\
+5&24&\(1\,575\)&49&\(173\,525\)\\
+7&47&\(124\,754\)&96&\(118\,114\,304\)\\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\emph{The case \(D=23\).} The reduction \(C_{23}(X)=X^3+X+1\) has degree
+\(h=3\). Write \(A=(X+1)^4=X^4+1\) in \(\F_2[X]\). Substitution in~\eqref{eq:algorithm} gives
+\[
+\begin{aligned}
+ &V(X)=A^3+X^2A+X^3=X^{12}+X^8+X^6+X^4+X^3+X^2+1,\\
+ &V^\vee(X)=X^{12}+X^{10}+X^9+X^8+X^6+X^4+1,\\
+ &G(X)=\gcd(V,V^\vee)=X^6+X^5+X^4+X^3+X^2+X+1,\\
+ &L(X)=XG'(X)=X^5+X^3+X.
+\end{aligned}
+\]
+Since \((X+1)L(X)+G(X)=1\), formula~\eqref{eq:first} gives
+\(\mo(23)=6-5=1\) and \(\me(23)=7-0=7\). The first odd value occurs at
+\(N_{23}(1)=1\) and the first even value at \(N_{23}(7)=47\).
+
+\smallskip
+\noindent\emph{The case \(D=47\).} Here \(C_{47}(X)=X^5+X^4+X^3+X^2+1\) has degree
+\(h=5\). The same substitution gives
+\[
+\begin{aligned}
+ &V(X)=A^5+XA^4+X^2A^3+X^3A^2+X^5\\
+     &\ \ \ \ \ \ \ =X^{20}+X^{17}+X^{16}+X^{14}+X^{11}+X^{10}+X^6+X^5+X^4+X^3+X^2+X+1,\\
+ &V^\vee(X)=X^{20}+X^{19}+X^{18}+X^{17}+X^{16}+X^{15}+X^{14}+X^{10}+X^9+X^6+X^4+X^3+1,\\
+&G(X)=X^{10}+X^6+X^5+X^4+1,\\
+ &L(X)=X^5.
+\end{aligned}
+\]
+Now \((X+1)L(X)+G(X)=X^{10}+X^4+1\), so \(\mo(47)=10-5=5\) and
+\(\me(47)=11-10=1\). The first odd value occurs at \(N_{47}(5)=49\) and
+the first even value at \(N_{47}(1)=2\).
+\end{example}
+
+\begin{remark}
+The proof gives \(\mo(D)\le h\) and
+\(\me(D)\le2h+1<D\). The upper bound for \(\mo(D)\) is attained at
+\(D=47\), and that for \(\me(D)\) at \(D=23\). Define the corresponding
+partition indices by
+\[
+ \noo(D):=N_D(\mo(D))\qquad  {\text {\rm and}} \qquad\nee(D):=N_D(\me(D)).
+\]
+As \(D\equiv 23\pmod{24}\) ranges over primes, arranging
+the \(\noo(D)\) (resp. \(\nee(D)\)) in increasing order gives \((a_i)\) (resp. \((b_i)\)). Their first terms are given by
+\[
+\begin{aligned}
+ (a_i)_{i\ge1}&=(1,\ 3,\ 7,\ 13,\ 16,\ 18,\ 20,\ 35,\ldots)
+     &&\bigl(p(a_i)\ \text{odd}\bigr),\\
+ (b_i)_{i\ge1}&=(2,\ 8,\ 10,\ 11,\ 15,\ 21,\ 25,\ 27,\ldots)
+     &&\bigl(p(b_i)\ \text{even}\bigr).
+\end{aligned}
+\]
+\end{remark}
+
+To prove these results, we use a connection between partition parity
+and traces of singular moduli. As students in the author's 2010 REU, Lee and Zamorzaev~\cite[Theorems~1.2 and~3.3]{LZ}
+proved two trace identities that express partition parity in terms of
+a class polynomial of level six. They used these identities to compute
+the parity at a given index~\cite[Theorem~4.1]{LZ}. In Section~\ref{sec:geometry}, we use
+cyclic \(3\)-isogenies to recover the reduction of this polynomial
+modulo \(2\) from the classical Hilbert class polynomial.
+In Section~\ref{sec:series}, we express two Lambert series in a common
+modular coordinate. The first encodes the odd partition values.
+To isolate the even values, we add to the first series a sum of
+dilations of the second, indexed by the divisors of \(D\).
+In Section~\ref{sec:proof}, we determine the least multiplier for
+each parity from the first nonzero term of the corresponding series
+and illustrate the construction with examples.
+
+\section*{Acknowledgements} \noindent The author thanks George Andrews, Dean Cureton, Jesse Thorner, and Ashvin Swaminathan for comments on earlier drafts of this paper.
+
+\section{Class polynomials and cyclic 3-isogenies}\label{sec:geometry}
+
+Fix a positive square-free integer \(D\equiv23\pmod{24}\). Our goal in
+this section is to recover the reduction modulo \(2\) of the level-six
+class polynomial that appears in the partition identities of
+Section~\ref{sec:series}. We will show that the roots of \(G(X)\)
+in~\eqref{eq:algorithm} parametrize, up to isomorphism, the cyclic
+\(3\)-isogenies over \(\overline{\F}_2\) whose source and target
+\(j\)-invariants are roots of \(C_D(X)\). We will then recover the
+desired polynomial by pairing each isogeny with its dual
+(Proposition~\ref{prop:comparison}).
+
+For \(z\) in the upper half-plane, put \(q:=e^{2\pi iz}\)
+and \(E_z:=\C/(\Z+\Z z)\). Write \(\sigma_3(n):=\sum_{d\mid n}d^3\).
+The normalized Eisenstein series of weight four and the modular
+discriminant are given by
+\begin{equation}\label{eq:level-one-forms}
+ E_4(z):=1+240\sum_{n\ge1}\sigma_3(n)q^n,\qquad
+ \Delta(z):=q\prod_{n\ge1}(1-q^n)^{24}.
+\end{equation}
+We normalize \(j\) by the formula
+\begin{equation}\label{eq:j-expansion}
+ j(z):=\frac{E_4(z)^3}{\Delta(z)}
+       =q^{-1}+744+196884q+O(q^2).
+\end{equation}
+Thus \(j(z)\) is the \(j\)-invariant of the elliptic curve \(E_z\). Over an algebraically closed field, the
+\(j\)-invariant determines an elliptic curve up to isomorphism.
+
+Let \(K:=\Q(\sqrt{-D})\) and write \(\OO:=\OO_K\) for its ring of
+integers. Since \(-D\equiv 1 \pmod 4\),
+it is the fundamental discriminant of \(K\). Its class number \(h=h(-D)\) is the order of
+\(\Cl(\OO)\), the group of nonzero fractional ideals modulo principal
+fractional ideals. Fix a complex embedding of \(K\). For a fractional
+ideal \(\A\), the lattice \(\A\subset\C\) gives an elliptic curve
+\(E_{\A}:=\C/\A\) with endomorphism ring \(\OO\). Such an elliptic
+curve has \emph{complex multiplication} (CM) by \(\OO\). Distinct
+ideal classes give nonisomorphic curves. Their \(j\)-invariants, the
+{\it singular moduli} of discriminant \(-D\), define the Hilbert class polynomial
+\begin{equation}\label{eq:hilbert}
+ \mathcal H_{-D}(X):=\prod_{[\A]\in\Cl(\OO)}
+       \bigl(X-j(E_{\A})\bigr).
+\end{equation}
+The main theorem of complex multiplication implies that
+\(\mathcal H_{-D}(X)\) has integer coefficients and is irreducible
+over \(\Q\) \cite[Ch.~3]{Cox}. 
+
+% 2.1
+\subsection{\texorpdfstring{Two \(j\)-maps on \(X_0(3)\)}
+                           {Two j-maps on X0(3)}}
+
+Over an algebraically closed field of characteristic different from \(3\),
+a noncuspidal point \(P\) of \(X_0(3)\) represents, up to isomorphism,
+a cyclic \(3\)-isogeny \(E\to E/C\), where \(C\) is a subgroup of the
+elliptic curve \(E\) of order \(3\). The source and target \(j\)-maps
+send \(P\) to \(j(E)\) and \(j(E/C)\), respectively. In the coordinate
+\(t\) introduced below, we shall prove in characteristic \(2\) that
+\[
+  V(t(P))=0 \iff C_D(j(E/C))=0,
+  \qquad
+  V^\vee(t(P))=0 \iff C_D(j(E))=0.
+\]
+Therefore, the roots of \(G(X)\) in Theorem~\ref{thm:main} are precisely
+the \(t\)-coordinates of the points for which both \(j\)-invariants
+are roots of \(C_D(X)\).
+
+Write \(\eta(z):=q^{1/24}\prod_{n\ge1}(1-q^n)\) for Dedekind's
+eta function. On \(X_0(3)\) we use the Hauptmodul
+\[
+  t(z):=\left(\frac{\eta(z)}{\eta(3z)}\right)^{12}
+       =q^{-1}-12+54q+O(q^2).
+\]
+It generates the function field \(\Q(X_0(3))\) and has a simple zero
+at the cusp \(0\) and a simple pole at \(\infty\). In this coordinate,
+the Fricke involution, which sends a cyclic \(3\)-isogeny to its dual,
+acts by \(t\mapsto729/t\). For the subgroup \(C\subset E_z\) generated
+by \(1/3\), multiplication by \(3\) identifies \(E_z/C\) with \(E_{3z}\).
+Elkies \cite[\S3, (26)--(27)]{Elkies}
+proved that
+\begin{equation}\label{eq:charzero}
+ j(z)=\frac{(t+27)(t+243)^3}{t^3}\qquad {\text {\rm and}}\qquad
+ j(3z)=\frac{(t+27)(t+3)^3}{t}.
+\end{equation}
+Reducing modulo \(2\) gives the
+rational functions
+\begin{equation}\label{eq:char2}
+ j_1(t):=\frac{(t+1)^4}{t^3}\qquad {\text {\rm and}} \qquad
+ j_2(t):=\frac{(t+1)^4}{t}.
+\end{equation}
+The Fricke involution sends \(t\) to \(t^{-1}\), so
+\(x(t):=t+t^{-1}\) has the same value on an isogeny and its dual.
+
+The source map in~\eqref{eq:charzero} retains degree \(4\) modulo
+\(2\), since its reduced numerator \((t+1)^4\) and denominator \(t^3\)
+are coprime. It therefore extends to a finite morphism of projective
+lines over \(\Z_{(2)}\). The projective \(t\)-line is normal with
+function field \(\Q(t)=\Q(X_0(3))\), so it is the normalization of
+the projective \(j\)-line in that field. This normalization is the
+coarse modular curve \(X_0(3)\) over \(\Z_{(2)}\), and formation of
+the coarse space commutes with reduction modulo \(2\)
+\cite[Propositions~6.3(c) and~6.4(b)]{Cesnavicius}. Therefore, \(j_1(t)\)
+in~\eqref{eq:char2} gives the source \(j\)-invariant in characteristic
+\(2\). Composing with the Fricke involution gives the target
+\(j\)-invariant \(j_2(t)=j_1(t^{-1})\).
+
+For an ordinary elliptic curve \(E/\overline{\F}_2\), we have
+\(j(E)\ne0\) and \(\operatorname{Aut}(E)=\{\pm1\}\). The four cyclic
+subgroups of order \(3\) are the four lines in \(E[3]\simeq\F_3^2\).
+Both automorphisms preserve each line, so these subgroups give four
+distinct points of \(X_0(3)\) above \(j(E)\).
+
+\subsection{From level six to level three}
+
+The two degeneracy maps \(X_0(6)\to X_0(3)\) attach two cyclic
+\(3\)-isogenies to a level-six CM point. We shall relate their
+\(x\)-values after reduction at \(2\) to the level-six Hauptmodul
+\(J\) defined below. In characteristic zero, write a
+noncuspidal point of \(X_0(6)\) as \((E,C)\), where \(C\subset E\)
+is cyclic of order \(6\). Let \(C_\ell\) be its subgroup of order
+\(\ell\) for \(\ell=2,3\), and let
+\(\pi:E\to E/C_2\) be the quotient. The two maps send \((E,C)\) to
+\[
+ (E,C_3)\qquad\text{and}\qquad (E/C_2,\pi(C_3)),
+\]
+respectively. The corresponding pullbacks of \(t\) are
+\(t_1(z):=t(z)\) and \(t_2(z):=t(2z)\). 
+
+The Atkin--Lehner involution \(w_\ell\) replaces the
+degree \(\ell\) isogeny by its dual and transports the subgroup at the
+other prime. In particular, \(w_2\) interchanges \(t_1\) and \(t_2\).
+Following Zagier~\cite[\S8]{Zagier} and Lee and
+Zamorzaev~\cite[\S1]{LZ}, we let
+\begin{equation}\label{eq:U}
+ U:=\left(\frac{\eta(z)\eta(2z)}{\eta(3z)\eta(6z)}\right)^4
+ \qquad {\text {\rm and}}  \qquad J:=U+4+\frac{81}{U}.
+\end{equation}
+Here \(J\) is the Hauptmodul on \(X_0(6)/\langle w_2,w_3\rangle\)
+normalized by \(J=q^{-1}+O(q)\) at \(\infty\).
+For CM values, fix an embedding \(\overline{\Q}\hookrightarrow
+\overline{\Q}_2\) and write \(\bar u\) for the reduction of a
+\(2\)-integral value \(u\) in \(\overline{\F}_2\). We reduce
+polynomials coefficientwise.
+
+\begin{lemma}\label{lem:degeneracy}
+The two pullbacks satisfy
+\begin{equation}\label{eq:symmetric}
+ t_1t_2=U^3\qquad {\text {\rm and}}\qquad t_1+t_2=U^2+9U.
+\end{equation}
+At a CM point where both \(t_i\) are units at \(2\), \(U\) is also
+a unit. Counting multiplicities, we have
+\begin{equation}\label{eq:pair}
+ \{x(\bar t_1),x(\bar t_2)\}=\{\bar J,\bar J^{\,2}\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The eta products give \(t_1t_2=U^3\). The eta-quotient
+criterion~\cite[Theorem~1.64]{OnoWeb} applies with weight zero and
+congruence sums \(-24\) and \(24\). The character of \(U\) is trivial
+since \(3^{-8}\) is a square, and the rational Fourier coefficients
+give \(U\in\Q(X_0(6))\). Since \(w_2\) fixes \(U^3\),
+the ratio \((U\circ w_2)/U\) is a cube root of unity in the constant
+field \(\Q\). Thus \(w_2\) fixes \(U\).
+
+Only the cusps \(\infty\) and \(1/3\) lie over the pole of \(t\)
+under the first degeneracy map, and \(w_2\) exchanges them. Hence
+\(t_1,t_2\) and \(U\) can have poles only at these two cusps. At
+\(\infty\) the eta products give
+\[
+ t_1=q^{-1}-12+O(q),\quad t_2=q^{-2}-12+O(q^2),\quad
+ U=q^{-1}-4-2q+O(q^2).
+\]
+Therefore, \(t_1+t_2-U^2-9U\) vanishes at \(\infty\) and, by
+\(w_2\)-invariance, at \(1/3\). It is regular on the complete
+curve and therefore vanishes identically (see also
+Maier~\cite[Table~6]{Maier}).
+
+If the \(t_i\) are units at \(2\), so is \(U\) by the product
+identity. Reducing both identities gives
+\[
+ (X-\bar t_1)(X-\bar t_2)=(X-\bar U)(X-\bar U^2).
+\]
+Now apply \(x\) to each root. By~\eqref{eq:U},
+\(x(\bar U)=\bar J\), and \(x(\bar U^2)=\bar J^{\,2}\).
+\end{proof}
+
+\subsection{Recovering the level-six class polynomial}
+
+We apply Lemma~\ref{lem:degeneracy} at one CM point for each ideal
+class of \(\OO\). The resulting identities express the reduction of
+the level-six class polynomial in terms of level-three CM values.
+We then recover this polynomial from \(G(X)\)
+by pairing each cyclic \(3\)-isogeny between reduced CM curves with
+its dual.
+
+Since \(-D\equiv1\pmod{24}\), both \(2\) and \(3\) split in \(\OO\).
+For \(\ell=2,3\), choose a prime \(\pp_\ell\) above \(\ell\), with
+conjugate \(\bar{\pp}_\ell\). The subgroup of \(E_\A\) annihilated by
+\(\pp_\ell\) is \(E_\A[\pp_\ell]=\pp_\ell^{-1}\A/\A\). For
+\(P_\A:=(E_\A,E_\A[\pp_2],E_\A[\pp_3])\), put
+\begin{equation}\label{eq:level6}
+ H_D^*(X):=\prod_{[\A]\in\Cl(\OO)}\bigl(X-J(P_\A)\bigr).
+\end{equation}
+These points represent the Atkin--Lehner orbits used by Lee and
+Zamorzaev. To see the level condition, write
+\(\tau:=(-b+\sqrt{-D})/(2a)\) for the CM point of a primitive
+positive definite form \([a,b,c]\) of discriminant \(-D\).
+Since \(\OO=\Z+\Z a\tau\), the subgroup generated by \(1/6\)
+in \(E_\tau\) is \(\OO\)-stable precisely when \(6\mid a\),
+the condition defining their level-six forms. The two \(\OO\)-stable lines in
+\(E_\A[\ell]\) are the eigenspaces for
+\(\OO/\ell\OO\simeq\F_\ell\times\F_\ell\). Quotienting by
+\(E_\A[\pp_\ell]\) replaces \(\A\) by \(\pp_\ell^{-1}\A\), and
+the dual kernel is annihilated by \(\bar{\pp}_\ell\). Therefore,
+\(w_\ell\) swaps the two choices at \(\ell\) and preserves the
+choice at the other prime. Since isomorphisms of CM lattices preserve
+these choices, it follows that each orbit has exactly one representative with
+the chosen pair of primes~\cite[\S8]{Zagier}. Only the identity in
+the Atkin--Lehner group preserves both choices, and
+\(\OO^\times=\{\pm1\}\), so every projective stabilizer is trivial
+and each weight is one. Thus~\eqref{eq:level6} is the
+level-six class polynomial of Lee and Zamorzaev, who show that
+its coefficients are integers~\cite[(18) and the following remark]{LZ}.
+
+Set \(s_\A:=t(E_\A,E_\A[\pp_3])\). By~\eqref{eq:charzero}, \(s_\A\)
+is a root of the monic polynomial
+\[(X+27)(X+243)^3-j(E_\A)X^3.\]
+Its coefficients are algebraic integers
+and its constant term \(3^{18}\) is a unit at \(2\). Therefore, \(s_\A\)
+is a unit at \(2\). With \(g_\A:=\bar s_\A\), define
+\[
+ P_D(X):=\prod_{[\A]\in\Cl(\OO)}\bigl(X-x(g_\A)\bigr).
+\]
+
+\begin{proposition}\label{prop:comparison}
+The polynomial \(P_D(X)\) equals \(\overline{H_D^*}(X)\) and belongs
+to \(\F_2[X]\). Moreover, \(G(X)\) is square-free and reciprocal of
+degree \(2h\), satisfies \(G(0)=G(1)=1\), and is given by
+\begin{equation}\label{eq:edge}
+ G(X)=X^hP_D(X+X^{-1}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At \(P_\A\) the two degeneracy maps give \(t\)-coordinates \(s_\A\)
+and \(s_{\pp_2^{-1}\A}\). Write \(x_\A:=x(g_\A)\) and
+\(y_\A:=\overline{J(P_\A)}\). Taking the product of the monic
+quadratics given by~\eqref{eq:pair} over all ideal classes gives
+\[
+ \prod_{[\A]}(X-x_\A)(X-x_{\pp_2^{-1}\A})
+   =\prod_{[\A]}(X-y_\A)(X-y_\A^2).
+\]
+Multiplication by \([\pp_2^{-1}]\) permutes the ideal classes.
+Frobenius permutes the \(y_\A\) with multiplicities, since
+\(\overline{H_D^*}\) has coefficients in \(\F_2\). The two sides
+are therefore \(P_D(X)^2\) and \(\overline{H_D^*}(X)^2\).
+Injectivity of squaring gives the asserted equality.
+
+We next identify the roots of \(C_D(X)\). The curves \(E_\A\) have
+potentially good reduction since their \(j\)-invariants are integral.
+Their reductions are ordinary by Deuring's criterion, since \(2\)
+splits in \(K\)~\cite[\S3.1]{OS}. Specialization embeds \(\OO\)
+in each geometric endomorphism ring. The endomorphism algebra of an
+ordinary elliptic curve over \(\overline{\F}_2\) is imaginary
+quadratic, so it equals \(K\) under this embedding. Maximality of
+\(\OO\) now gives equality of the rings.
+
+To see that the reductions are distinct, pass to a common base of
+good reduction over which the CM endomorphisms are defined. The
+idempotents in \(\OO\otimes\Z_2\simeq\Z_2\times\Z_2\) split the
+connected--\'etale sequence of each \(2\)-divisible group.
+By Serre--Tate theory each \(E_\A\) is therefore the canonical lift
+of its reduction~\cite[Theorems~1.2.1 and~2.1]{Katz}. Isomorphic
+geometric reductions would give isomorphic lifts, hence the same
+ideal class~\cite[\S3.3]{OS}. Therefore, \(C_D(X)\) has \(h\) distinct
+roots, all nonzero by ordinarity.
+
+By~\eqref{eq:algorithm} and~\eqref{eq:char2}, the target and source
+conditions are given by \(V(X)=X^hC_D(j_2(X))\) and
+\(V^\vee(X)=X^{3h}C_D(j_1(X))\), respectively. Both have constant
+term one, and \(X=1\) gives the supersingular invariant \(j=0\).
+At every other nonzero finite value, the derivatives
+\[j_1'(X)=(X+1)^4/X^4 \qquad{\text {\rm and}} \qquad j_2'(X)=(X+1)^4/X^2\]
+are nonzero.
+Since \(C_D\) is separable, the common roots are simple, and they
+parametrize the cyclic \(3\)-isogenies between the reduced CM curves.
+
+There are exactly two such isogenies from each source. The kernels
+associated to \(\pp_3\) and \(\bar{\pp}_3\) remain distinct under
+reduction, since \(3\) is invertible, and their targets belong to
+the CM set by ideal multiplication. Conversely, any isogeny
+\(f:E\to E'\) of degree \(3\) between curves in the set identifies
+their endomorphism algebras by conjugation, with \(f^{-1}=f^\vee/3\).
+It identifies their endomorphism rings as well, since both are
+maximal orders. Therefore, \(\ker f\) is \(\OO\)-stable and is one of
+the two eigenlines in \(E[3]\). The two kernels give distinct points
+of \(X_0(3)\), as the only automorphisms of the source are \(\pm1\).
+
+The \(\pp_3\)-isogenies have coordinates \(g_\A\), and their duals
+have coordinates \(g_\A^{-1}\). Pairing the \(2h\) simple roots gives
+\[
+ G(X)=\prod_{[\A]}(X-g_\A)(X-g_\A^{-1})
+     =X^h\prod_{[\A]}\bigl(X+X^{-1}-x(g_\A)\bigr).
+\]
+This proves~\eqref{eq:edge} and reciprocity. Neither \(0\) nor \(1\)
+is a root, so \(G(0)=G(1)=1\) in \(\F_2\).
+\end{proof}
+
+\section{The two Lambert series}\label{sec:series}
+
+Keep \(D\) as in Section~\ref{sec:geometry}. The first of our two
+Lambert series records the odd values of \(p(N_D(m))\). A divisor
+sum of dilations of the second will isolate the even values.
+
+For admissible \(m\), let \(b(m)\in\F_2\) be the reduction of
+\(p(N_D(m))\) modulo \(2\), and put \(b(m):=0\) otherwise. For \(c:\Z_{>0}\to\F_2\), define
+\begin{equation}\label{eq:Lamop}
+ \mathcal L_D(c):=\sum_{m\ge1}c(m)
+       \sum_{\substack{v\ge1\\(v,D)=1}}q^{mv},
+ \qquad F_D:=\mathcal L_D(b).
+\end{equation}
+Write \(\ord_q\) for the least exponent with nonzero coefficient in
+a nonzero Laurent series. If \(r\) is the first index with \(c(r)=1\),
+then \(\ord_q\mathcal L_D(c)=r\), since only \(m=r\) and \(v=1\)
+contribute to the first nonzero term.
+
+\subsection{The trace series}
+
+The trace identities of Lee and Zamorzaev express \(F_D\) in terms
+of \(H_D^*(X)\). Proposition~\ref{prop:comparison} lets us replace
+this level-six polynomial by \(G(X)\) and write \(F_D\) as a
+logarithmic derivative in the level-three coordinate \(t\). In
+identities over \(\F_2\), \(t\) denotes its reduced \(q\)-expansion.
+
+\begin{lemma}\label{lem:lambert}
+In \(\F_2[[q]]\), the series \(F_D\) satisfies
+\begin{equation}\label{eq:log}
+ F_D=h+\frac{x(t)P_D'(x(t))}{P_D(x(t))}
+     =\frac{tG'(t)}{G(t)},
+\end{equation}
+where \(h\) is viewed in \(\F_2\).
+\end{lemma}
+\begin{proof}
+For \(r\ge1\), let \(J_r(X)\in\Z[X]\) be the monic polynomial of degree \(r\)
+characterized by \(J_r(J(z))=q^{-r}+O(q)\), and put \(J_0(X):=1\). These Faber
+polynomials are obtained by subtracting lower powers of \(J\) from
+\(J(z)^r\) to cancel the terms from \(q^{1-r}\) through the constant
+term. With
+\(\Theta:=q\,d/dq\), define the traces
+\[
+ A_r:=\sum_{[\A]\in\Cl(\OO)}J_r(J(P_\A)).
+\]
+For the fundamental discriminant \(-D\), Lee and
+Zamorzaev~\cite[Theorems~1.2 and~3.3]{LZ} give the identities
+\begin{align}
+ A_r&\equiv\sum_{\substack{m\mid r\\(m,6)=1\\(r/m,D)=1}}
+       p(N_D(m))\pmod 2\qquad(r\ge1),\label{eq:LZtrace}\\
+ \sum_{r\ge0}A_rq^r
+   &=-\frac{\Theta\bigl(H_D^*(J(z))\bigr)}
+            {H_D^*(J(z))}.\label{eq:LZlog}
+\end{align}
+The sum in~\eqref{eq:LZtrace} gives the coefficient of \(q^r\) in
+\(F_D\). Since \(A_0=h\), the series on the left
+of~\eqref{eq:LZlog} reduces to \(h+F_D\).
+
+If we let
+\(R(q):=\prod_{n\ge1}(1-q^n)/(1-q^{3n})\), then we have
+\(t=q^{-1}R(q)^{12}\) and \(U=q^{-1}R(q)^4R(q^2)^4\).
+Since \(R(q^2)\equiv R(q)^2\pmod2\), \(U\) reduces to \(t\)
+and \(J\) to \(x(t)\). The derivative of \(R(q)^{12}\) vanishes
+in characteristic \(2\), so \(\Theta t=t\) and \(\Theta x(t)=x(t)\).
+Proposition~\ref{prop:comparison} and the chain rule now give
+\[
+ h+F_D=\frac{x(t)P_D'(x(t))}{P_D(x(t))}.
+\]
+Taking the logarithmic derivative of \(G(t)=t^hP_D(x(t))\) gives
+\(tG'(t)/G(t)=h+(h+F_D)=F_D\).
+\end{proof}
+
+\subsection{The series of admissible multipliers}
+
+To isolate the even partition values, we need the contribution of
+every admissible \(m\). A divisor sum in Section~\ref{sec:proof}
+will impose the condition \((v,D)=1\). Here we allow all \(v\ge1\)
+and compute the series
+\[
+ E(q):=\sum_{\substack{m\ge1\\(m,6)=1}}\ \sum_{v\ge1}q^{mv}
+ \quad\text{in }\F_2[[q]].
+\]
+
+\begin{lemma}\label{lem:even}
+In \(\F_2[[q]]\), we have \(E(q)=1/(1+t)\).
+\end{lemma}
+
+\begin{proof}
+Write \(n=2^i3^jw\) with \((w,6)=1\). The coefficient of \(q^n\)
+in \(E(q)\) is the number of divisors of \(w\) modulo \(2\), so it
+is \(1\) precisely when \(w\) is a square. Doubling \(n\) preserves
+this coefficient. Since \(E(q)^2=E(q^2)\) in \(\F_2[[q]]\), the
+even powers cancel in \(E(q)^2+E(q)\). The remaining exponents are
+the odd squares and three times the odd squares, according as \(j\)
+is even or odd. We therefore obtain
+\begin{equation}\label{eq:AS}
+ E(q)^2+E(q)
+ =\sum_{\substack{r\ge1\\r\ \mathrm{odd}}}
+   \bigl(q^{r^2}+q^{3r^2}\bigr).
+\end{equation}
+
+Differentiating Jacobi's triple product~\cite[Theorem~2.8, (2.2.10)]{Andrews}
+and using \((1-q^n)^8\equiv1-q^{8n}\pmod2\), we obtain
+\[
+ \sum_{\substack{r\ge1\\r\ \mathrm{odd}}}q^{r^2}
+ \equiv q\prod_{n\ge1}(1-q^{8n})^3
+ \equiv \Delta(z)\pmod2.
+\]
+Since \(E_4\equiv1\pmod2\), equation~\eqref{eq:j-expansion} identifies
+the two theta series in~\eqref{eq:AS} with the reductions of \(1/j(z)\)
+and \(1/j(3z)\), respectively. Substituting the formulas
+in~\eqref{eq:char2} gives
+\[
+ E(q)^2+E(q)
+ =\frac{1}{j_1(t)}+\frac{1}{j_2(t)}
+ =\frac{t^3+t}{(t+1)^4}
+ =\frac{t}{(t+1)^2}.
+\]
+The two roots of this quadratic are \(1/(1+t)\) and \(t/(1+t)\).
+Since \(t\) has a simple pole at the cusp \(\infty\), their constant
+terms are \(0\) and \(1\), respectively. The defining series for
+\(E(q)\) has zero constant term, so \(E(q)=1/(1+t)\).
+\end{proof}
+
+
+\section{First occurrences and examples}\label{sec:proof}
+
+The order of \(F_D\) gives the first odd multiplier. For the first
+even multiplier, we add a divisor sum of dilations of \(E\) that
+accounts for all admissible \(m\). Combining the term \(d=1\) with
+\(F_D\) gives a rational function of \(t\). We shall show that for
+prime \(D\) its leading term survives, giving the second degree formula
+in Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:squarefree}
+Let \(D\equiv23\pmod{24}\) be positive and square-free, and let \(\ell\)
+be its least prime factor. For \(G(X)\) and \(L(X)\) as
+in~\eqref{eq:algorithm}, put
+\[
+ r:=2h+1-\deg\bigl((X+1)L(X)+G(X)\bigr).
+\]
+Then we have
+\[
+ \mo(D)=2h-\deg L\le h\qquad {\text {\rm and}} \qquad
+ \me(D)=\ord_q\left(\frac{L(t)}{G(t)}+\sum_{d\mid D}E(q^d)\right).
+\]
+If \(r\ne\ell\), then \(\me(D)=\min(r,\ell)\). If \(r=\ell\), then
+\(\me(D)>\ell\).
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:squarefree}]
+Since \(t\) has a simple pole at \(\infty\), nonzero polynomials
+\(A(X),B(X)\in\F_2[X]\) satisfy
+\begin{equation}\label{eq:degreeorder}
+ \ord_q\frac{A(t)}{B(t)}=\deg B-\deg A.
+\end{equation}
+\smallskip
+
+
+\noindent
+{\bf The odd values.} The square-free polynomial \(G(X)\) has
+positive degree, so \(G'\ne0\). By Lemma~\ref{lem:lambert},
+\(F_D=L(t)/G(t)\). By~\eqref{eq:Lamop}
+and~\eqref{eq:degreeorder}, we have
+\(\mo(D)=\ord_q F_D=2h-\deg L\). By reciprocity, if \(i\) is an
+odd exponent occurring in \(G(X)\), so is \(2h-i\). At least one
+is \(\ge h\), which gives \(\deg L\ge h\) and \(\mo(D)\le h\).
+\smallskip
+
+\noindent
+{\bf The even values.} Let \(a\) be the indicator function of the admissible
+multipliers. Over \(\F_2\), \(a+b\) indicates those admissible \(m\)
+for which \(p(N_D(m))\) is even. To impose \((v,D)=1\) in the series
+for \(a\), we use the divisor sum of~\cite[(3.8)]{OnoParity}
+and~\cite[(4.3)--(4.4)]{OS}. For a fixed admissible \(m\), the term
+\(q^{mv}\) occurs in the inner sum of \(E(q^d)\) precisely when
+\(d\mid v\), with inner index \(v/d\). Summing over \(d\mid D\)
+counts the divisors of \(\gcd(v,D)\). Since \(D\) is square-free,
+this count is odd precisely when \((v,D)=1\).  Therefore, we have
+\[
+ \mathcal L_D(a+b)=F_D+\sum_{d\mid D}E(q^d).
+\]
+An even value exists by~\cite[Theorem~1]{OS}, so the order of this
+series is \(\me(D)\).
+
+Separate the term \(d=1\). By Lemmas~\ref{lem:lambert}
+and~\ref{lem:even}, we have
+\begin{equation}\label{eq:evenratio}
+ F_D+E(q)=\frac{(t+1)L(t)+G(t)}{(t+1)G(t)}.
+\end{equation}
+The numerator polynomial has degree at most \(2h\) and value
+\(G(1)=1\) at \(X=1\). By~\eqref{eq:degreeorder}, the quotient has
+order \(r\), with \(1\le r\le2h+1\). Among the remaining terms,
+only \(E(q^\ell)\) contributes at \(q^\ell\), and none contributes
+earlier. Therefore, the order is \(\min(r,\ell)\) if \(r\ne\ell\).
+If \(r=\ell\), the two leading terms cancel. In that case the
+author and Swaminathan~\cite[Theorem~1, (1.2)]{OS} give the bound
+\[
+ \me(D)\le(12h+2)\prod_{p\mid D}(p+1).
+\]
+Expanding~\eqref{eq:evenratio} and the remaining divisor terms
+through this exponent determines \(\me(D)\).
+\smallskip
+
+\noindent
+{\bf Prime discriminants.} For prime \(D\) it suffices to show
+that \(2h+1<D=\ell\). Every ideal class has a reduced representative
+\([a,b,c]\) with \(4ac-b^2=D\) and \(|b|\le a\le c\)
+\cite[Theorems~2.8 and~7.7(ii)]{Cox}. Therefore, we have \(a\le\sqrt{D/3}\),
+and for each \(a\) there are at most \(a+1\) odd choices of \(b\),
+each determining \(c\). With \(M:=\lfloor\sqrt{D/3}\rfloor\), we get
+\[
+ 2h+1\le 2\sum_{a=1}^M(a+1)+1=M(M+3)+1
+       \le D/3+\sqrt{3D}+1<D
+\]
+for \(D\ge23\). This proves \(\me(D)=r\) and hence
+Theorem~\ref{thm:main}. Finally, \(D\) is the square-free part of
+\(24N_D(m)-1=Dm^2\), so different \(D\) yield different indices.
+Dirichlet's theorem gives infinitely many primes \(D\equiv23\pmod{24}\),
+so both sequences are infinite.
+\end{proof}
+
+\begin{remark}
+The primes need not give the indices in increasing order. For
+example, \(D=47\) gives \(\noo(47)=49\), whereas \(D=71\) gives
+\(\noo(71)=3\). To enumerate either sequence through \(B\), it
+suffices to take primes \(D\equiv23\pmod{24}\) with \(D\le24B-1\), retain the indices at most
+\(B\), and sort them. Indeed, \(D\le Dm^2=24N_D(m)-1\).
+To obtain increasing indices directly, take \(D_1:=23\) and let
+\(D_{i+1}\) be the least prime congruent to \(23\) modulo \(24\)
+that exceeds \(D_i^3\). Both least multipliers at \(D_i\) satisfy
+\(m<D_i\), so for either one and every admissible \(m'\) we have
+\[
+ 24N_{D_i}(m)-1<D_i^3<D_{i+1}\le24N_{D_{i+1}}(m')-1.
+\]
+This gives two increasing subsequences, each with \(O(\log\log B)\)
+terms up to \(B\), since \(D_i\ge23^{3^{i-1}}\).
+\end{remark}
+
+
+\subsection{Examples}\label{sub:examples}
+
+The bounds for prime \(D\) are sharp. The example \(D=23\) attains
+the bound for the first even value, and \(D=47\) attains the bound
+for the first odd value. The composite example \(D=95\) shows how
+the divisor sum changes the first even multiplier when \(r=\ell\).
+
+For \(D=23\), substituting \(C_{23}(X)=X^3+X+1\)
+into~\eqref{eq:algorithm} gives
+\[
+ G(X)=1+X+X^2+X^3+X^4+X^5+X^6,\qquad L(X)=X+X^3+X^5.
+\]
+Thus \((X+1)L(X)+G(X)=1\), giving \(\mo(23)=1\) and
+\(\me(23)=7=2h+1\) at the indices \(1\) and \(47\) in
+Table~\ref{tab:opening}. This example also checks the class polynomial
+comparison directly. Lee and Zamorzaev~\cite[remark following (18)]{LZ}
+give \(H_{23}^*(X)=X^3+13X^2-274X-4265\). Its reduction is
+\(P_{23}(X)=X^3+X^2+1\), and \(X^3P_{23}(X+X^{-1})\) gives
+the same \(G(X)\).
+
+For \(D=47\), the polynomial \(C_{47}(X)\) in the introduction gives
+\[
+ G(X)=X^{10}+X^6+X^5+X^4+1,\qquad L(X)=X^5.
+\]
+Now \((X+1)L(X)+G(X)=X^{10}+X^4+1\), so \(\mo(47)=5=h\)
+and \(\me(47)=1\), at indices \(49\) and \(2\), respectively.
+Table~\ref{tab:examples} also illustrates the role of the coefficients
+of the Hilbert class polynomial. The last two primes have the same
+class number, but the partition values at \(m=1\) have opposite
+parities, and the other parity first occurs at \(m=11\) and \(13\),
+respectively.
+
+\begin{table}[htbp]
+\caption{Multipliers and indices of the first odd and even partition numbers for six primes \(D\).}
+\label{tab:examples}
+\centering
+\begin{tabular}{|r|r|r|r|r|r|}
+\hline
+\(D\)&\(h(-D)\)&\(\mo(D)\)&\(\me(D)\)&\(\noo(D)\)&\(\nee(D)\)\\
+\hline
+23  &3  &1  &7  &1    &47\\
+47  &5  &5  &1  &49   &2\\
+71  &7  &1  &5  &3    &74\\
+167 &11 &1  &5  &7    &174\\
+311 &19 &1  &11 &13   &1568\\
+359 &19 &13 &1  &2528 &15\\
+\hline
+\end{tabular}
+\end{table}
+
+Finally, take \(D=95=5\cdot19\). Substituting \(C_{95}(X)\)
+into~\eqref{eq:algorithm} and~\eqref{eq:evenratio} gives
+\[
+ F_{95}+E(q)=\frac{t^{12}+t^8+1}{t^{17}+t^{12}+t^9+t^8+t^5+1}.
+\]
+The degree difference \(r=5\) equals the least prime divisor of
+\(95\). The eta quotient gives \(t^{-1}\equiv q+q^5+q^9+q^{13}
+\pmod{q^{14}}\). Substitution yields
+\[
+ F_{95}+E(q)\equiv q^5+q^{10}+q^{13},\qquad
+ E(q^5)\equiv q^5+q^{10}\pmod{q^{14}}.
+\]
+The terms of degrees \(5\) and \(10\) cancel, while \(E(q^{19})\) and \(E(q^{95})\)
+have orders \(19\) and \(95\). Hence \(\me(95)=13\) and
+\(\nee(95)=669\). At \(m=5\), for comparison, the partition value
+is \(p(99)=169\,229\,875\).
+
+\section*{AI Declaration and Formal Verification}
+
+In view of the author's work in
+AI for math at Axiom Math,
+a few words about this paper are appropriate.
+The ideas behind this work emerged on a flight from London,
+at 35,000 feet over the Atlantic, without Wi-Fi and hence without
+access to AI tools. 
+To be precise, while writing a letter of recommendation for his former
+University of Virginia undergraduate advisee Catherine Cossaboom, now studying
+with James Maynard at Oxford, the author found himself revisiting
+her REU work with Zhou~\cite{CZ} on Hecke nilpotency and partition
+parity. This led him back to the work of Lee and
+Zamorzaev~\cite{LZ}, students in his 2010 REU, whose trace
+identities are central to this paper. Returning to this circle
+of ideas led to the solution of Newman's
+Problem presented here. The mathematical ideas and original proofs presented in this paper were developed by the author without AI assistance.
+AI tools provided editorial assistance.
+
+
+
+
+Subsequently, this paper was formalized end-to-end in Lean
+by AxiomProver, the automated theorem-proving system developed
+by Axiom Math. 
+The formalization is end-to-end, consisting of all the proofs of the
+requisite mathematical ingredients, with no additional
+mathematical assumptions.
+To be clear,  these include the requisite theory
+of complex multiplication, cyclic isogenies and reduction in
+characteristic two, the modular and Jacobi form identities,
+the trace identities of Lee and Zamorzaev~\cite{LZ},
+the Lambert series identities, and the nonvanishing arguments.
+The formalization also includes certified algorithms for
+computing Hilbert class polynomials, determining the least
+admissible multipliers of prescribed parity, constructing
+the two infinite sequences that solve Newman's Problem,
+and verifying the computational examples in this paper.
+The complete Lean source code is available at
+\begin{center}
+\url{https://github.com/AxiomMath/NewmanParity}.
+\end{center}
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Andrews}
+G.~E. Andrews, \emph{The Theory of Partitions},
+Encyclopedia of Mathematics and its Applications, vol.~2,
+Addison-Wesley, Reading, MA, 1976. Reprinted in Cambridge Mathematical
+Library, Cambridge University Press, Cambridge, 1998.
+
+\bibitem{Cesnavicius}
+K.~\v{C}esnavi\v{c}ius,
+\artlink{10.2140/ant.2017.11.2001}{A modular description of \(\mathcal X_0(n)\)},
+Algebra Number Theory \textbf{11} (2017), no.~9, 2001--2089.
+
+\bibitem{CZ}
+C.~Cossaboom and S.~Zhou,
+\artlink{10.1007/s11139-023-00720-6}{Hecke nilpotency for modular forms mod 2 and an application to partition numbers},
+Ramanujan J. \textbf{62} (2023), no.~3, 899--923.
+See also \href{https://arxiv.org/pdf/2207.14768\#page=4}{arXiv:2207.14768, p.~4}.
+
+\bibitem{Cox}
+D.~A. Cox,
+\artlink{10.1002/9781118400722}{Primes of the Form \(x^2+ny^2\): Fermat, Class Field Theory, and Complex Multiplication},
+second ed., Pure and Applied Mathematics, John Wiley \& Sons,
+Hoboken, NJ, 2013.
+
+\bibitem{Elkies}
+N.~D. Elkies,
+\artlink{10.1090/amsip/007/03}{Elliptic and modular curves over finite fields and related computational issues},
+in \emph{Computational Perspectives on Number Theory}
+(D.~A. Buell and J.~T. Teitelbaum, eds.), AMS/IP Stud. Adv. Math.,
+vol.~7, Amer. Math. Soc., Providence, RI, 1998, 21--76.
+
+\bibitem{Eriksson}
+N.~Eriksson,
+\artlink{10.1155/S0161171299220558}{\(q\)-series, elliptic curves, and odd values of the partition function},
+Internat. J. Math. Math. Sci. \textbf{22} (1999), no.~1, 55--65.
+
+\bibitem{Katz}
+N.~M. Katz,
+\artlink{10.1007/BFb0090648}{Serre--Tate local moduli},
+in \emph{Surfaces alg\'ebriques} (Orsay, 1976--78),
+Lecture Notes in Math., vol.~868, Springer, Berlin, 1981, 138--202.
+
+\bibitem{Kolberg}
+O.~Kolberg,
+\artlink{10.7146/math.scand.a-10584}{Note on the parity of the partition function},
+Math. Scand. \textbf{7} (1959), 377--378.
+
+\bibitem{LZ}
+P.-H. Lee and A.~Zamorzaev,
+\artlink{10.1142/S1793042112500236}{Parity of the partition function and traces of singular moduli},
+Int. J. Number Theory \textbf{8} (2012), no.~2, 395--409.
+\href{https://web.archive.org/web/20190204042925id_/http://www.mathcs.emory.edu:80/~ono/REUs/archive/results/REU2010PHLAZ.pdf}{Authors' manuscript}.
+
+\bibitem{Maier}
+R.~S. Maier,
+\href{https://arxiv.org/abs/math/0611041}{\textit{On rationally parametrized modular equations}},
+J. Ramanujan Math. Soc. \textbf{24} (2009), no.~1, 1--73.
+
+\bibitem{Newman60}
+M.~Newman,
+\artlink{10.1090/S0002-9947-1960-0115981-2}{Periodicity modulo \(m\) and divisibility properties of the partition function},
+Trans. Amer. Math. Soc. \textbf{97} (1960), no.~2, 225--236.
+
+\bibitem{Newman61}
+M.~Newman, Problem 4944, in \artlink{10.2307/2311378}{Problems for Solution: 4941--4946},
+Amer. Math. Monthly \textbf{68} (1961), no.~1, 66--67, at 67.
+\href{https://archive.org/details/sim_american-mathematical-monthly_1961-01_68_1/page/n72/mode/1up}{Facsimile of p.~67}.
+
+\bibitem{OnoAP}
+K.~Ono,
+\artlink{10.1515/crll.1996.472.1}{Parity of the partition function in arithmetic progressions},
+J. Reine Angew. Math. \textbf{472} (1996), 1--16.
+
+\bibitem{OnoOdd}
+K.~Ono,
+\artlink{10.1016/S0012-365X(96)00117-3}{Odd values of the partition function},
+Discrete Math. \textbf{169} (1997), nos.~1--3, 263--268.
+
+\bibitem{OnoWeb}
+K.~Ono,
+\artlink{10.1090/cbms/102}{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and \(q\)-series},
+CBMS Regional Conf. Ser. in Math., vol.~102, Amer. Math. Soc.,
+Providence, RI, 2004.
+
+\bibitem{OnoParity}
+K.~Ono,
+\artlink{10.1016/j.aim.2010.02.023}{Parity of the partition function},
+Adv. Math. \textbf{225} (2010), no.~1, 349--366.
+
+\bibitem{OS}
+K.~Ono and A.~Swaminathan,
+\href{https://arxiv.org/abs/2509.09553v4}{\textit{Parity of the partition function in quadratic progressions}},
+with an appendix by Q.-Y. Zheng, arXiv:2509.09553v4 [math.NT] (2026).
+
+\bibitem{ParkinShanks}
+T.~R. Parkin and D.~Shanks,
+\artlink{10.1090/S0025-5718-1967-0227126-9}{On the distribution of parity in the partition function},
+Math. Comp. \textbf{21} (1967), no.~99, 466--480.
+
+\bibitem{Radu}
+C.-S. Radu,
+\artlink{10.1515/CRELLE.2011.165}{A proof of Subbarao's conjecture},
+J. Reine Angew. Math. \textbf{672} (2012), 161--175.
+
+\bibitem{Ramanujan1919}
+S.~Ramanujan,
+\href{https://ramanujan.sirinudi.org/Volumes/published/ram25.html}{\textit{Some properties of \(p(n)\), the number of partitions of \(n\)}},
+Proc. Cambridge Philos. Soc. \textbf{19} (1919), 207--210.
+
+\bibitem{Ramanujan1921}
+S.~Ramanujan,
+\artlink{10.1007/BF01378341}{Congruence properties of partitions},
+Math. Z. \textbf{9} (1921), 147--153.
+
+\bibitem{Sutherland}
+A.~V. Sutherland,
+\artlink{10.1090/S0025-5718-2010-02373-7}{Computing Hilbert class polynomials with the Chinese remainder theorem},
+Math. Comp. \textbf{80} (2011), no.~273, 501--538.
+
+\bibitem{Wang}
+L.~Wang,
+\href{https://arxiv.org/abs/2611.10899v2}{\textit{New lower bounds for even and odd values of the partition function}},
+arXiv:2611.10899v2 [math.NT] (2026).
+
+\bibitem{Zagier}
+D.~Zagier,
+\href{https://people.mpim-bonn.mpg.de/zagier/files/tex/TracesSingModuli/fulltext.pdf}{\textit{Traces of singular moduli}},
+in \emph{Motives, Polylogarithms and Hodge Theory, Part~I}
+(F.~Bogomolov and L.~Katzarkov, eds.), Int. Press Lect. Ser.,
+vol.~3, International Press, Somerville, MA, 2002, 211--244.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1604 @@
+\NeedsTeXFormat{LaTeX2e}
+%Submitted for Advances in Mathematics on December 16, 2026
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the Modularity of Eulerian Series},
+ pdfauthor={Ken Ono},pdfsubject={Direct proofs of two modular transformation laws},
+ pdfkeywords={Durfee squares, Rogers-Ramanujan identities, Dedekind eta-function, partitions}}
+\textwidth6.75in \textheight9in
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\newcommand{\SL}{\mathrm{SL}_2(\ZZ)}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\colvec}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\Gs}{\mathcal S}
+\newcommand{\qb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\calclayout
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{problemstatement}{\problemheading}
+\newenvironment{problem}[1]
+  {\def\problemheading{#1}\begin{problemstatement}}
+  {\end{problemstatement}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\DeclareMathOperator{\arsinh}{arsinh}
+\newcommand{\refdoi}[2]{\href{https://doi.org/#1}{#2}}
+\definecolor{squarefill}{RGB}{104,146,165}
+\definecolor{rightfill}{RGB}{218,194,151}
+\definecolor{lowerfill}{RGB}{221,231,234}
+\definecolor{cellrule}{RGB}{44,57,66}
+% Draw rows of cells starting at the top left. No external figure files are needed.
+\newcommand{\partpiece}[2]{%
+  \foreach \rowlength [count=\rowidx from 0] in {#1}{%
+    \foreach \colidx in {1,...,\rowlength}{%
+      \path[draw=cellrule,fill=#2,line width=.35pt]
+        (\colidx-1,\rowidx) rectangle (\colidx,\rowidx+1);}}}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+
+\title{On the Modularity of Eulerian Series}
+\author{Ken Ono}
+\address{Axiom Math\\124 University Avenue\\Palo Alto, CA 94301}
+\email{\href{mailto:ken@axiommath.ai}{ken@axiommath.ai}}
+\subjclass[2020]{Primary 11F03, 11F20, 11P84, Secondary 05A17, 11P82}
+\keywords{Durfee squares, Rogers--Ramanujan identities, Dedekind eta-function,
+vector-valued modular functions, partitions, twisted lattice Laplacians}
+\date{}
+
+\begin{abstract}
+The Durfee square identity for \(p(n)\) and the two
+Rogers--Ramanujan identities, among the most celebrated in the theory of partitions, express three Eulerian series as
+infinite products. Up to powers of \(q\), the first is the Fourier
+expansion of a weight $-1/2$ modular form,
+and the other two form a vector-valued modular function. The shape of the infinite products
+explains their modularity. In 2003, Andrews asked for a direct
+proof of modularity from the Durfee square sum. The analogous Ehrenpreis--Andrews
+problem for the Rogers--Ramanujan series dates to the 1970s. We solve both problems by adapting, via combinatorics, a method that
+Bringmann and the author applied to the mock theta functions arising from Dyson's ranks.
+In place of a contour integral, we use the symmetry of the determinant
+of a discrete Laplacian on a finite rectangular lattice. Interchanging
+the two lattice directions realizes the modular substitution
+\(\tau\mapsto-1/\tau\). Averaging over the
+boundary conditions leads to a direct proof of the modularity of
+the Durfee square series. Conveniently, two choices of these
+same boundary conditions, together with the Durfee result, yield
+the full vector-valued modularity of the Rogers--Ramanujan series. These results have been formalized in Lean by AxiomProver.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statement of results}\label{sec:intro}
+
+In his last letter to Hardy, dated January~12, 1920, Ramanujan
+\cite{LastLetter} gave two examples of series admitting ``a very neat
+and closed exponential form'' as \(q\) approaches \(1\). His example
+(A) was the Durfee square Eulerian series
+\begin{equation}\label{eq:durfee}
+ P(q):= 1+\frac{q}{(1-q)^2}
+       +\frac{q^4}{(1-q)^2(1-q^2)^2}+\cdots
+ =1+\sum_{n=1}^\infty\frac{q^{n^2}}{(1-q)^2\cdots(1-q^n)^2}.
+\end{equation}
+In (B) the numerators are unchanged, but each denominator factor
+occurs once. This gives the first of the two celebrated
+Rogers--Ramanujan series. For \(|q|<1\), the first Rogers--Ramanujan
+identity is
+\begin{equation}\label{eq:G}
+ G(q):= 1+\sum_{n=1}^\infty\frac{q^{n^2}}{(1-q)\cdots(1-q^n)}
+      =\prod_{m=0}^\infty\frac{1}{(1-q^{5m+1})(1-q^{5m+4})},
+\end{equation}
+and the second is
+\begin{equation}\label{eq:H}
+ H(q):= 1+\sum_{n=1}^\infty\frac{q^{n^2+n}}{(1-q)\cdots(1-q^n)}
+      =\prod_{m=0}^\infty\frac{1}{(1-q^{5m+2})(1-q^{5m+3})}.
+\end{equation}
+Series of this shape, whose summands are quotients of powers of \(q\) by
+products of factors \(1-q^j\), are called {\it Eulerian series}.
+
+All three Eulerian series are modular after multiplying by suitable powers of \(q\).
+To make this precise, we let
+\(\HH:=\{\tau \in\CC:\operatorname{Im}\tau>0\}\) denote the upper half-plane,
+and throughout we let \(q:=e^{2\pi i\tau}\) for \(\tau\in\HH\), so that \(|q|<1\).
+The modular group \(\SL\) of integer matrices with determinant one acts on \(\HH\) by
+\[
+ \gamma\tau:=\frac{a\tau+b}{c\tau+d}
+ \qquad\text{for }\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in \SL.
+\]
+It is generated (for example, see \cite[Ch.~2]{Apostol}) by the two matrices
+\[
+ T:=\begin{pmatrix}1&1\\0&1\end{pmatrix}\qquad {\text {\rm and}} \qquad
+ S:=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\]
+which act by \(T\tau=\tau+1\) and \(S\tau=-1/\tau\). Loosely speaking, a
+holomorphic function on \(\HH\) is {\it modular} if it transforms in a prescribed
+way under this action. In view of these generators, it suffices to describe
+its behavior under translation and inversion.
+Ramanujan's examples illustrate two versions of this notion.
+The transformation of (A) involves a square root, while that of
+(B) involves a vector formed from $G(q)$ and $H(q)$. In each case, we seek to explain this modularity
+from the summands (i.e. the sums in \eqref{eq:durfee}, \eqref{eq:G} and \eqref{eq:H}) defining these Eulerian $q$-series.
+
+We begin with example (A), which is the generating function for the partition function.
+Let \(p(n)\) denote the number of partitions of \(n\), with
+\(p(0):=1\). Counting partitions by the side of their Durfee
+square, or by the multiplicities of their parts, gives the identity
+\begin{equation}\label{eq:euler}
+P(q)=\sum_{n\ge0}p(n)q^n=\prod_{j\ge1}\frac{1}{1-q^j},
+\end{equation}
+and we recall the first of these counts in Section~\ref{sec:pictures}. This identity relates
+\(P\) to Dedekind's eta-function. Namely, if we let
+\[
+ \eta(\tau):= q^{1/24}\prod_{j\ge1}(1-q^j)\qquad {\text {\rm and}} \qquad
+ E(\tau):= q^{-1/24}P(q),
+\]
+then \eqref{eq:euler} asserts that \(E(\tau)=1/\eta(\tau)\).
+
+For the two generators of \(\SL\), Dedekind's transformation laws
+\cite[Ch.~3]{Apostol} are
+\begin{equation}\label{eq:eta}
+ \eta(\tau+1)=e^{\pi i/12}\eta(\tau)\qquad {\text {\rm and}}
+\qquad  \eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau),
+\end{equation}
+where the square root is positive when \(\tau\) is on the positive imaginary axis.
+The first identity follows at once from the factor \(q^{1/24}\).
+The second is much deeper.
+Together they make \(\eta\) a modular form of weight \(1/2\), and so
+\(E\) is a modular form of weight \(-1/2\). 
+
+In 2003,  Andrews \cite[\S6, pp.~398--399]{AndrewsInterface} asked
+for a proof of \eqref{eq:eta} that stems from the Durfee square expansion \eqref{eq:durfee} for $P.$ In his
+words, ``The catch in this problem is the single word
+`directly.\textquoteright\textquotedblright{}
+
+\begin{problem}{Andrews's Problem}
+Derive the inversion formula for \(P\) directly from the sum
+in \eqref{eq:durfee}, without invoking Dedekind's transformation law for $\eta(\tau).$
+\end{problem}
+
+Our first theorem derives both transformations directly from the Durfee summands.
+
+\begin{theorem}\label{thm:durfee}
+If \(P\) is given by \eqref{eq:durfee} and \(E(\tau)= q^{-1/24}P(q)\),
+then for every \(\tau\in\HH\) we have
+\begin{equation}\label{eq:scalar}
+ E(\tau+1)=e^{-\pi i/12}E(\tau)\qquad {\text {\rm and}} \qquad
+ E(-1/\tau)=\frac{E(\tau)}{\sqrt{-i\tau}},
+\end{equation}
+where the holomorphic square root is positive for \(\tau=it\), with \(t>0\).
+\end{theorem}
+
+\begin{remark}
+Taking reciprocals recovers \eqref{eq:eta}. For \(P\) itself, inversion takes the form\footnote{In
+\cite[(6.2)]{AndrewsInterface} the base of the exponential should
+be \(e\) in place of \(q\).}
+\begin{equation}\label{eq:inversion}
+ P(e^{2\pi i\tau})=\sqrt{-i\tau}\,
+ \exp\!\left(\frac{\pi i}{12}\left(\tau+\frac1\tau\right)\right)
+ P(e^{-2\pi i/\tau}).
+\end{equation}
+\end{remark}
+
+
+We now turn to the analogous problem for the Rogers--Ramanujan series. L.~J.~Rogers proved the identities \eqref{eq:G} and \eqref{eq:H} in 1894 \cite{Rogers}.
+Ramanujan rediscovered them independently, and Schur
+\cite{Schur} proved them by finite recurrences in 1917.
+We make use of  the normalizations
+\begin{equation}\label{eq:F}
+ g(\tau):= q^{-1/60}G(q)\qquad {\text {\rm and}} \qquad
+ h(\tau):= q^{11/60}H(q)
+\end{equation}
+to form the column vector
+\[
+ \bF(\tau):=\colvec{g(\tau)}{h(\tau)}.
+\]
+
+The classical transformation law for these functions takes the form
+\begin{equation}\label{eq:representation}
+ \bF(\gamma\tau)=\rho(\gamma)\bF(\tau)\qquad(\gamma\in\SL),
+\end{equation}
+where \(\rho\colon\SL\to\mathrm{GL}_2(\CC)\) is a group homomorphism. A vector of holomorphic functions on \(\HH\)
+with this property, whose components have expansions in powers of
+\(q^{1/60}\) with only finitely many negative exponents, is called a
+{\it weakly holomorphic vector-valued modular function} of weight zero
+for \(\SL\). Translation acts diagonally, while inversion takes
+each component into a linear combination of both.
+Classically, one derives \eqref{eq:representation} from the infinite products.
+Indeed, by Jacobi's triple product identity, \(g\) and \(h\) are
+quotients of theta series by \(\eta\), and their
+modularity follows from the theory of theta functions.
+
+Predating Andrews's question about the modularity of the Durfee generating series, we have the analogous problem of Ehrenpreis and Andrews (see \cite{Andrews75}, \cite{AndrewsAskey}, \cite{Askey}) for the Rogers--Ramanujan series.
+Proving a suitable infinite product identity is one way to recognize modularity.
+How can we recognize modularity if no infinite product is known? In 1993,
+Ehrenpreis \cite[\S3]{Ehrenpreis} studied this question for series of Rogers--Ramanujan type. On the
+very page on which Andrews stressed the word ``directly,'' he
+quoted Ehrenpreis on ``why automorphicity is difficult to prove''
+\cite[p.~399]{AndrewsInterface}. 
+
+\begin{problem}{The Ehrenpreis--Andrews Problem}
+Determine the matrices \(\rho(S)\) and \(\rho(T)\) in
+\eqref{eq:representation} directly from the two sums in
+\eqref{eq:G} and \eqref{eq:H}, without invoking the Rogers--Ramanujan
+product identities or assuming any modular transformation law.
+\end{problem}
+
+In \cite{OnoModularity}, the author obtained a solution, together with a general
+criterion for the modularity of vectors of \(q\)-series based on $q$-differential equations and monodromy. Here we give a
+different and much simpler solution, which is self-contained. It makes use of
+the finite alternating sums that arise in Schur's proof \cite{Schur}, but not
+of the product identities themselves. In fact, the product identities follow as a
+by-product (see Section~\ref{sec:schur}).
+Theorem~\ref{thm:durfee}, which we prove directly from the Durfee summands, and the symmetry of the determinant
+behind it supply the only modular input for the solution.
+We emphasize that we never invoke the modularity of an infinite product or of a theta function.
+Schur's formula is an identity between polynomials, and the inversion formula for the theta series that
+arise in the limit, which is classically obtained by Poisson summation, is here a consequence of the same
+symmetry (see Lemma~\ref{lem:shift}). We derive the exponents in \eqref{eq:F} and all four entries
+of \(\rho(S)\) from the summands. For convenience, we let \(\zeta_m:= e^{2\pi i/m}\).
+
+\begin{theorem}\label{thm:RR}
+The vector \(\bF\) defined by \eqref{eq:F} is a weakly holomorphic
+vector-valued modular function of weight zero for \(\SL\).
+More precisely, for every \(\tau\in\HH\) we have
+\[
+ \bF(\tau+1)=D\,\bF(\tau)\qquad {\text {\rm and}} \qquad
+ \bF(-1/\tau)=\Gs\,\bF(\tau),
+\]
+where the matrices \(D=\rho(T)\) and \(\Gs=\rho(S)\) are given by
+\[
+ D:=\begin{pmatrix}\zeta_{60}^{-1}&0\\0&\zeta_{60}^{11}\end{pmatrix}
+ \qquad {\text {\rm and}} \qquad
+ \Gs:=\frac{2}{\sqrt5}
+ \begin{pmatrix}
+ \sin(2\pi/5)&\sin(\pi/5)\\
+ \sin(\pi/5)&-\sin(2\pi/5)
+ \end{pmatrix}.
+\]
+\end{theorem}
+
+
+The idea behind these proofs stems from the author's work
+with Bringmann \cite{BringmannOno} on the generating function for Dyson's rank.
+To describe it, we let \((z;q)_n:=\prod_{j=0}^{n-1}(1-zq^j)\), where the empty
+product is \(1\), and we abbreviate \((q)_n:=(q;q)_n\).
+For \(|w|=1\), this generating function is the Eulerian series
+\begin{equation}\label{eq:rank}
+ R(w;q):=\sum_{n\ge0}\frac{q^{n^2}}{(wq;q)_n(w^{-1}q;q)_n}.
+\end{equation}
+For roots of unity \(w\ne1\) of odd order, Bringmann and the
+author determined its modular transformation properties.
+Suitably normalized, these specializations are mock theta functions, that is, they are
+the holomorphic parts of harmonic Maass forms of weight \(1/2\).
+In the proof of \cite[Theorem~2.2]{BringmannOno}, a single contour
+integral is evaluated in two ways, and comparing the two evaluations
+gives the behavior under inversion. At \(w=1\) the series in \eqref{eq:rank}
+is precisely the Durfee square series \(P(q)\) in \eqref{eq:durfee}.
+However, the argument for nontrivial roots
+of unity does not cover this case. A direct proof of inversion
+at \(w=1\) would answer Andrews's question.
+
+Here we adapt the idea of
+evaluating a single quantity in two ways to this missing case.
+The resulting construction replaces the contour integral by the
+determinant of a discrete Laplacian on a finite rectangular lattice.
+
+Here we sketch the idea. We consider the Laplacian on an
+\(N\)-by-\(M\) rectangular lattice of aspect ratio \(t:=M/N\), with boundary
+conditions that depend on two real parameters. Interchanging the two sides of the rectangle
+replaces \(t\) by \(1/t\), realizing the substitution \(S(it)=i/t\),
+and the determinant is unchanged by this interchange.
+After normalization and after taking the limit, the determinant becomes an
+explicit function built from the Durfee summands! Then averaging over the
+boundary conditions gives \(E(it)^2/\sqrt{2t}\). The symmetry of the
+determinant gives Theorem~\ref{thm:durfee}. 
+
+For the second
+problem on the Rogers--Ramanujan series, Schur's recurrence singles out two choices of boundary
+conditions. Dividing the corresponding limits by the average
+removes a common factor. Theorem~\ref{thm:durfee} then supplies
+exactly the factor needed to recover the vector transformation.
+
+This paper is organized as follows. In Section~\ref{sec:pictures}, we recall the
+combinatorial meaning of the three Eulerian series. In Section~\ref{sec:coeff},
+we use the Durfee summands to construct a function of two variables, and we
+express its mean square in terms of \(E(it)\). In Section~\ref{sec:finite} we
+introduce the lattice determinant, and in Section~\ref{sec:limit} we compute
+its limit and prove Theorem~\ref{thm:durfee}. In Section~\ref{sec:schur}, we
+recall Schur's recurrence, which identifies the boundary conditions that are
+relevant for \(G\) and \(H\), and in Section~\ref{sec:rr} we prove
+Theorem~\ref{thm:RR}. 
+
+
+\section{Durfee squares and partitions with prescribed gaps}\label{sec:pictures}
+
+Here we recall the partition-theoretic meaning of the three
+Eulerian series. These facts are classical, and we will use the gap conditions in
+Section~\ref{sec:gaps} to supply the initial conditions of Schur's recurrence in
+Section~\ref{sec:schur}. 
+The Durfee square series is
+\begin{equation}\label{eq:three}
+ P(q)=\sum_{n\ge0}\frac{q^{n^2}}{(q)_n^2},
+\end{equation}
+and the two Rogers--Ramanujan series are
+\begin{equation}\label{eq:GH}
+ G(q)=\sum_{n\ge0}\frac{q^{n^2}}{(q)_n}\qquad {\text {\rm and}} \qquad
+ H(q)=\sum_{n\ge0}\frac{q^{n(n+1)}}{(q)_n}.
+\end{equation}
+
+\subsection{Durfee squares}
+We explain why \(P(q)\) is the generating function for
+\(p(n)\). A {\it partition} of \(m\) is a nonincreasing sequence of positive
+integers with sum \(m\). Draw its parts as left-justified rows of
+cells. The largest square in the upper left corner of this
+\emph{Ferrers diagram} is the \emph{Durfee square}.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.35cm,y=-.35cm,font=\small]
+  \partpiece{3,3,3}{squarefill}
+  \begin{scope}[shift={(3,0)}]\partpiece{4,2,1}{rightfill}\end{scope}
+  \begin{scope}[shift={(0,3)}]\partpiece{2,1}{lowerfill}\end{scope}
+  \draw[cellrule,line width=1pt] (0,0) rectangle (3,3);
+  \draw[->,line width=.65pt] (8,2.4)--(10,2.4);
+  \begin{scope}[shift={(11,1)}]\partpiece{3,3,3}{squarefill}
+    \node[anchor=north] at (1.5,4.4){square};\end{scope}
+  \begin{scope}[shift={(16,1)}]\partpiece{4,2,1}{rightfill}
+    \node[anchor=north] at (2,4.4){right};\end{scope}
+  \begin{scope}[shift={(22,1)}]\partpiece{2,1}{lowerfill}
+    \node[anchor=north] at (1,4.4){below};\end{scope}
+\end{tikzpicture}
+\caption{The partition \((7,5,4,2,1)\) of \(19\) and its three
+pieces. Reading the two pieces outside the square by rows gives
+\((4,2,1)\) and \((2,1)\), so that \(19=3^2+7+3\).}
+\label{fig:durfee}
+\end{figure}
+
+In general, for a Durfee square of side \(n\), every column on
+the right has height at most \(n\), and every row below has
+length at most \(n\), since a longer row would complete a square of
+side \(n+1\). Conversely, any multiset of such columns and any
+multiset of such rows determine a unique partition. To form it, we attach the
+columns in nonincreasing order of height and the rows in
+nonincreasing order of length.
+
+We now count. For each \(1\le j\le n\), the columns of height \(j\) contribute
+\(1+q^j+q^{2j}+\cdots=(1-q^j)^{-1}\) to the generating function.
+Independently, the rows of length \(j\) contribute the same factor.
+The square accounts for \(q^{n^2}\), and so summing over \(n\) gives
+the series in \eqref{eq:three}, where the term \(n=0\) counts the
+empty partition. 
+
+\subsection{Partitions with gaps}\label{sec:gaps}
+We now turn to \(G\) and \(H\), where only one of the two factors
+\((q)_n\) remains in the denominators. These series count partitions whose
+parts are far apart. To see this, we fix \(n\ge0\) and we consider a partition
+\(\lambda_1>\lambda_2>\cdots>\lambda_n\ge1\) into exactly \(n\) parts in
+which consecutive parts differ by at least two. We say that such a
+partition has {\it gaps at least two}. The smallest example is
+\((2n-1,2n-3,\ldots,1)\), which is a partition of \(n^2\). Subtracting it
+part by part, we let
+\[
+ r_i:=\lambda_i-(2n-2i+1)\qquad(1\le i\le n).
+\]
+The gap condition on \(\lambda\) is equivalent to the inequalities
+\(r_1\ge r_2\ge\cdots\ge r_n\ge0\), and every such sequence arises from
+exactly one \(\lambda\).
+
+The nonzero \(r_i\) form a partition into at most
+\(n\) parts. Reading its Ferrers diagram by columns, we see that such
+partitions correspond to partitions into parts of size at most \(n\), which
+have generating function \(1/(q)_n\). Therefore \(q^{n^2}/(q)_n\) is the
+generating function for partitions into exactly \(n\) parts with gaps at
+least two. Summing over \(n\), we find that \(G(q)\) is the generating
+function for all partitions with gaps at least two.
+
+For \(H\), the extra factor \(q^n\) in \eqref{eq:GH} adds one to each \(r_i\), which is
+equivalent to requiring that \(\lambda_n\ge2\). Hence \(H(q)\) is the generating
+function for partitions with gaps at least two and no part equal to one.
+For example, the partition \((11,6,2)\) is counted by both series, whereas
+\((9,5,1)\) is counted only by \(G\). These two descriptions
+will give the initial values in Schur's recurrence.
+
+\section{Laurent coefficients and their mean square}\label{sec:coeff}
+
+The modularity of \(E\) arises from a function of two variables rather
+than from \(P\) itself. Here we construct this function from the
+Durfee summands. The starting point is the observation that, for
+\(0<q<1\), the \(n\)-th Durfee summand is the square of
+\[\frac{(-1)^n q^{n^2/2}}{(q)_n}.\]
+We form the generating series \(A_q(z)\) of
+these signed square roots, and we multiply it by the same series with the
+variable inverted. The constant term of the product \(L_q(z)\) is then the sum of the squares
+of these coefficients, which is \(P(q)\), and it turns out that every other Laurent coefficient is a
+multiple of \(P(q)\) as well (see Lemma~\ref{lem:coeff}). We then integrate
+\(|L_q|^2\) over an annulus against a suitable weight, and we find that this
+mean square is \(E(it)^2/\sqrt{2t}\) (see Lemma~\ref{lem:average}).
+
+Throughout, we assume that \(0<q<1\). We shall repeatedly use
+the fact that the products \((q)_n\) are then bounded below by a positive
+constant that is independent of \(n\). Indeed, they decrease to the infinite
+product \(\prod_{j\ge1}(1-q^j)\), which is positive because \(\sum_{j\ge1}q^j\) converges.
+
+\subsection{Durfee rectangles}
+We first require a variation of the Durfee square series in which the two
+factors in each denominator have different lengths. In the next subsection
+it will give all of the Laurent coefficients of \(L_q\) at once.
+We prove it by a direct manipulation of the summands.
+
+\begin{lemma}\label{lem:rect}
+If \(0<q<1\) and \(k\ge0\) is an integer, then
+\begin{equation}\label{eq:rect}
+ \sum_{n\ge0}\frac{q^{n(n+k)}}{(q)_n(q)_{n+k}}=P(q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(k=0\) this is the Durfee square series \eqref{eq:three}.
+Therefore, it suffices to prove that the sum is independent of \(k\).
+To this end, we let
+\[
+ u_{n,k}:=\frac{q^{n(n+k)}}{(q)_n(q)_{n+k}}.
+\]
+We claim that
+\begin{equation}\label{eq:urec}
+ u_{n,k+1}=q^nu_{n,k}+(1-q^{n+1})u_{n+1,k}.
+\end{equation}
+Indeed, the definition gives the two quotients
+\[
+ \frac{q^nu_{n,k}}{u_{n,k+1}}=1-q^{n+k+1}\qquad {\text {\rm and}} \qquad
+ \frac{(1-q^{n+1})u_{n+1,k}}{u_{n,k+1}}=q^{n+k+1},
+\]
+which sum to one. We now sum \eqref{eq:urec} over \(n\ge0\). The
+terms are positive, and the series converge because \(u_{n,k}\) is at most a
+constant multiple of \(q^{n^2}\). Therefore, we may shift the index
+in the second sum to obtain
+\[
+ \sum_{n\ge0}u_{n,k+1}
+   =\sum_{n\ge0}q^nu_{n,k}+\sum_{n\ge1}(1-q^n)u_{n,k}
+   =\sum_{n\ge0}u_{n,k}.
+\]
+Here the coefficient of \(u_{n,k}\) is \(q^n+(1-q^n)=1\) for \(n\ge1\),
+and it is \(1\) for \(n=0\).
+\end{proof}
+
+\begin{remark}
+Identity \eqref{eq:rect} also has a combinatorial proof. Instead of the Durfee
+square, one chooses the largest \(n\)-by-\((n+k)\) rectangle that fits in
+the upper left corner of the Ferrers diagram, and the counting argument
+of Section~\ref{sec:pictures} gives the summands in \eqref{eq:rect}.
+Sudler~\cite{Sudler} uses this decomposition in his proof of
+Jacobi's triple product identity.
+\end{remark}
+
+
+\subsection{The Laurent series \texorpdfstring{$L_q$}{L\_q}}
+We now introduce the function of two variables; it is the product of two
+copies of a single series \(A_q\), one in the variable \(z\) and one in
+\(1/z\). The purpose of this subsection is to compute its Laurent
+coefficients, and to express \(A_q\) as an infinite product.
+For \(z\in\CC\), we let
+\begin{equation}\label{eq:A}
+ A_q(z):=\sum_{n\ge0}\frac{(-1)^n q^{n^2/2}}{(q)_n}z^n,
+\end{equation}
+and for \(z\ne0\) we let
+\begin{equation}\label{eq:L}
+ L_q(z):= A_q(z)A_q(1/z).
+\end{equation}
+The coefficient of \(z^k\) in \(L_q(z)\) pairs the terms of \(A_q\) whose indices differ
+by \(k\), exactly as in the rectangle identity \eqref{eq:rect}.
+The next lemma makes this precise. It is a form of Jacobi's triple product identity in which
+the constant term retains its Durfee square expansion
+\cite{Sudler}. Here \([z^k]L_q\) denotes the coefficient of \(z^k\) in the
+Laurent expansion of \(L_q(z)\).
+The alternating signs in \(A_q\) give the factors
+\(1-zq^{j+1/2}\) that we shall encounter in the determinant.
+
+\begin{lemma}\label{lem:coeff}
+If \(0<q<1\), then the following are true.
+\begin{enumerate}
+\item For \(z\in\CC\), we have
+\[
+ A_q(z)=\prod_{j\ge0}(1-zq^{j+1/2}).
+\]
+\item For every integer \(k\), we have
+\begin{equation}\label{eq:H-coeff}
+ [z^k]L_q(z)=(-1)^k q^{k^2/2}P(q).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first address convergence. Since the products \((q)_n\) are bounded
+below, the factor \(q^{n^2/2}\) ensures that \(A_q\) converges absolutely
+and uniformly on every closed disk. On any closed annulus
+\(0<r\le |z|\le R<\infty\), we may therefore multiply the series for
+\(A_q(z)\) and \(A_q(1/z)\) term by term and collect like powers of
+\(z\).
+
+To prove (1), we let \(c_n:=[z^n]A_q(z)\).
+The definition gives \((1-q^n)c_n=-q^{n-1/2}c_{n-1}\) for \(n\ge1\).
+Comparing coefficients of \(z^n\), we find that this recurrence is equivalent to the functional equation
+\[
+ A_q(z)=(1-zq^{1/2})A_q(qz).
+\]
+Iterating this relation \(m\) times
+produces the first \(m\) factors of the claimed product, followed by
+\(A_q(q^mz)\), which tends to \(A_q(0)=1\) as \(m\to\infty\).
+
+To prove (2), we first let \(k\ge0\). The terms that contribute to \([z^k]L_q\) have indices
+\(n+k\) and \(n\). Their signs multiply to \((-1)^k\), and their
+exponents of \(q\) add to \(k^2/2+n(n+k)\). After removing the common
+factor \((-1)^kq^{k^2/2}\), the remaining sum is precisely the left-hand side
+of \eqref{eq:rect}, and so Lemma~\ref{lem:rect} gives the claim. The symmetry \(L_q(z)=L_q(1/z)\) gives the
+coefficients with negative indices.
+\end{proof}
+
+\subsection{A weighted mean square}
+We now restrict \(L_q\) to the annulus \(q^{1/2}\le |z|\le q^{-1/2}\), and we
+compute its mean square.
+Two operations on the Laurent series will be
+important. Integration over a circle eliminates the cross terms in
+the squared modulus. Varying the radius then converts the sum
+over the Laurent indices into a single Gaussian integral.
+
+To set this up, for \(t>0\) we let \(q:= e^{-2\pi t}\), which corresponds to
+\(\tau=it\). We describe the points of the annulus by two real parameters \(0\le a,b\le1\),
+where \(a\) determines the radius and \(b\) the angle. Namely, we let
+\(Y:= e^{2\pi ib}\), and we consider the point \(z:= q^{a-1/2}\,Y\),
+which has modulus \(q^{a-1/2}\).
+
+By Lemma~\ref{lem:coeff}, the \(k\)-th Laurent term of \(L_q\) at such a point has
+absolute value \(P(q)\,q^{k^2/2+(a-1/2)k}\). Multiplying by
+\(q^{(a-1/2)^2/2}\) completes the square in \(k\), and the further factor
+\(q^{-1/24}\) converts \(P(q)\) into \(E(it)\). The product of these two
+factors is \(q^{B_2(a)/2}\), where \(B_2\) is the second Bernoulli polynomial
+\[
+ B_2(a):= a^2-a+\tfrac16=(a-\tfrac12)^2-\tfrac1{12}.
+\]
+Its square \(q^{B_2(a)}\) is therefore the natural weight for \(|L_q|^2\). The same polynomial will
+occur independently in a Riemann sum in Section~\ref{sec:limit}.
+With this notation, we define
+\begin{equation}\label{eq:Jdef}
+ K_t(a,b):= q^{B_2(a)}\,|L_q(q^{a-1/2}Y)|^2\qquad {\text {\rm and}} \qquad
+ J(t):=\int_0^1\!\!\int_0^1 K_t(a,b)\,db\,da.
+\end{equation}
+Two identities in the next lemma will play complementary roles. The
+average \(J(t)\) gives \(E(it)\), while the formula for \(K_t(a,b)\) with \(a,b\)
+fixed retains the shifts needed for the Rogers--Ramanujan series.
+
+\begin{lemma}\label{lem:average}
+If \(t>0\) and \(0\le a,b\le1\), then we have
+\begin{equation}\label{eq:fixed}
+ K_t(a,b)=E(it)^2\,\biggl|\,\sum_{k\in\ZZ}(-1)^k
+     e^{-\pi t(k+a-1/2)^2}e^{2\pi i bk}\biggr|^2.
+\end{equation}
+Moreover, we have
+\begin{equation}\label{eq:Jvalue}
+ J(t)=\frac{E(it)^2}{\sqrt{2t}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:coeff}~(2), the Laurent expansion of \(L_q\) is
+\(P(q)\sum_{k\in\ZZ}(-1)^kq^{k^2/2}z^k\). We substitute \(z=q^{a-1/2}Y\)
+and multiply by \(q^{B_2(a)/2}\). The elementary identity
+\[
+ B_2(a)+k^2+(2a-1)k=(k+a-\tfrac12)^2-\tfrac1{12}
+\]
+shows that the exponent of \(q\) in the \(k\)-th term is
+\(\tfrac12(k+a-\tfrac12)^2-\tfrac1{24}\). Since \(q=e^{-2\pi t}\) and \(E(it)=q^{-1/24}P(q)\), we obtain
+\begin{equation}\label{eq:phase}
+ q^{B_2(a)/2} L_q(q^{a-1/2}Y)
+ = E(it)\sum_{k\in\ZZ}(-1)^k e^{-\pi t(k+a-1/2)^2}\,Y^k.
+\end{equation}
+Taking the squared modulus proves \eqref{eq:fixed}.
+We shall return to the unsquared identity \eqref{eq:phase} in Section~\ref{sec:rr},
+where it will determine two signs.
+
+To prove \eqref{eq:Jvalue}, we expand the squared modulus in \eqref{eq:fixed}. A pair of indices \(k,\ell\)
+contributes the factor \(e^{2\pi i(k-\ell)b}\), whose integral
+over \(0\le b\le1\) is one if \(k=\ell\) and zero otherwise. The series converges
+absolutely and uniformly, which justifies
+termwise integration. Therefore, we obtain
+\[
+ \frac{J(t)}{E(it)^2}
+ =\sum_{k\in\ZZ}\int_0^1 e^{-2\pi t(k+a-1/2)^2}\,da
+ =\int_{\RR}e^{-2\pi t x^2}\,dx.
+\]
+Indeed, as \(a\) runs from \(0\) to \(1\), the point \(k+a-1/2\)
+traverses the unit interval centered at \(k\), and together these
+intervals cover the real line with disjoint interiors. 
+Equation \eqref{eq:Jvalue} follows as
+the last
+integral is positive and its square, in polar coordinates, is
+\[
+ 2\pi\int_0^\infty r e^{-2\pi t r^2}\,dr=\frac1{2t}.
+\]
+\end{proof}
+
+By \eqref{eq:Jvalue}, the inversion law for \(E(it)\) follows from
+ \(J(t)=J(1/t)\). We shall prove
+the stronger identity \(K_t(a,b)=K_{1/t}(b,a)\) by exhibiting
+\(K_t\) as a limit of finite determinants which have this symmetry.
+
+\section{A lattice determinant with two boundary parameters}\label{sec:finite}
+
+Here we introduce the finite object whose symmetry explains modularity.
+Interchanging the sides of a rectangle replaces its aspect ratio
+by its reciprocal. To realize the  interchange of
+\(a\) and \(b\), we use two boundary conditions of
+a rectangular lattice. Throughout, we fix \(t>0\), parameters \(0\le a,b\le1\), and
+positive integers \(N\) and \(M\), and we let
+\[
+ X:= e^{2\pi ia}\qquad {\text {\rm and}} \qquad Y:= e^{2\pi ib}.
+\]
+
+To see what the lattice must reproduce, we note that if \(q:= e^{-2\pi t}\), then
+Lemma~\ref{lem:coeff}~(1) gives
+\begin{equation}\label{eq:Lprod}
+ L_q(q^{a-1/2}Y)=
+ \prod_{j\ge0}(1-Yq^{j+a})(1-Y^{-1}q^{j+1-a}).
+\end{equation}
+The shifts \(a\) and \(1-a\) have a simple origin. Consider a
+map \(x\mapsto e^{2\pi i\xi x}\) on the integers that acquires the factor \(X\)
+after \(N\) steps. The allowed values modulo one
+are \(\xi_j:=(j+a)/N\) for \(0\le j<N\), and their distances
+from the two ends of the unit interval are 
+\[
+ N\xi_j=j+a\qquad {\text {\rm and}} \qquad N(1-\xi_{N-1-j})=j+1-a.
+\]
+Therefore, the two sequences of exponents in \eqref{eq:Lprod} arise from
+opposite ends of a single list of values. In Section~\ref{sec:laplacian},
+we define the determinant and record its symmetry, and in
+Section~\ref{sec:rows} we factor it into a form that we compare
+with \eqref{eq:Lprod}.
+
+\subsection{The discrete Laplacian}\label{sec:laplacian}
+We now describe the lattice and its boundary conditions.
+Identifying opposite edges of an \(N\)-by-\(M\) array of unit
+lattice squares gives a discrete torus with \(NM\) vertices.
+We consider functions \(\phi\colon\ZZ^2\to\CC\) which satisfy the boundary conditions
+\[
+ \phi(x+N,y)=X\phi(x,y)\qquad {\text {\rm and}} \qquad \phi(x,y+M)=Y\phi(x,y).
+\]
+The two factors \(X\) and \(Y\)
+are called \emph{twists}. For \(X=Y=1\) these are the usual
+periodic boundary conditions. For any twists, the values on one
+\(N\)-by-\(M\) array determine the function, and so these functions
+form a complex vector space of dimension \(NM\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.43cm,y=.43cm,font=\small]
+ \begin{scope}
+  \draw[step=1,gray!68,thin] (0,0) grid (5,3);
+  \draw[cellrule,thick] (0,0) rectangle (5,3);
+  \draw[<->] (0,-.65)--(5,-.65) node[midway,below] {\(N,\ X\)};
+  \draw[<->] (-.65,0)--(-.65,3) node[midway,left] {\(M,\ Y\)};
+ \end{scope}
+ \draw[<->,thick] (6.0,1.5)--(8.15,1.5) node[midway,above] {\(\scriptstyle x\leftrightarrow y\)};
+ \begin{scope}[shift={(12,-1)}]
+  \draw[step=1,gray!68,thin] (0,0) grid (3,5);
+  \draw[cellrule,thick] (0,0) rectangle (3,5);
+  \draw[<->] (0,-.65)--(3,-.65) node[midway,below] {\(M,\ Y\)};
+  \draw[<->] (-.65,0)--(-.65,5) node[midway,left] {\(N,\ X\)};
+ \end{scope}
+\end{tikzpicture}
+\caption{The same periodic rectangle with the two coordinates exchanged.
+Each label gives the period length and the twist acquired on walking
+that period. Identifying opposite edges leaves \(NM\) lattice points.}
+\label{fig:swap}
+\end{figure}
+
+The \emph{discrete Laplacian} takes four times the value of a function at a vertex
+and subtracts its values at the four neighboring vertices. It preserves the
+boundary conditions, and its eigenfunctions are easy to describe.
+Consider a function of the form \(\phi_{u,v}(x,y):= u^xv^y\).
+It obeys the boundary conditions exactly when \(u^N=X\) and \(v^M=Y\),
+and the Laplacian multiplies it by \(4-u-u^{-1}-v-v^{-1}\). There are
+\(NM\) such pairs \((u,v)\). Distinct pairs
+give functions which are orthogonal for the Hermitian inner product that sums
+\(\phi\overline{\psi}\) over the array, since summing over a
+coordinate in which the pairs differ gives a geometric sum of roots of
+unity that vanishes. These \(NM\) functions therefore form a basis of eigenfunctions.
+
+The determinant of the Laplacian with twists \(X\) and \(Y\) is the product
+of its eigenvalues, namely
+\begin{equation}\label{eq:det}
+ D_{N,M}(X,Y):=\prod_{u^N=X}\ \prod_{v^M=Y}
+     (4-u-u^{-1}-v-v^{-1}).
+\end{equation}
+We only make use of this product, and so the reader may
+take \eqref{eq:det} as the definition of \(D_{N,M}(X,Y)\).
+Exchanging the coordinates as in Figure~\ref{fig:swap} permutes the
+factors, and so we have the symmetry
+\begin{equation}\label{eq:swap}
+ D_{N,M}(X,Y)=D_{M,N}(Y,X).
+\end{equation}
+This identity is the source of the modular inversion laws.
+
+\subsection{Factorization by rows}\label{sec:rows}
+To compare the determinant with the product \eqref{eq:Lprod} for \(L_q\), we fix
+a horizontal frequency (that is, a value of \(u\)) and take the product over all vertical
+frequencies. We refer to the \(M\) factors in \eqref{eq:det} with a fixed
+\(u\) as a {\it row}. The \(N\)-th roots of \(X\) are
+\(u_j:= e^{2\pi i(j+a)/N}\) for \(0\le j<N\), and the row of \(u_j\)
+consists of the factors
+\[
+ 4-2\cos\!\left(\frac{2\pi(j+a)}{N}\right)-v-v^{-1}\qquad(v^M=Y).
+\]
+To evaluate the product of these factors, we express the first two terms as a hyperbolic cosine.
+The identity \(\cosh(2s)=1+2\sinh^2s\) gives
+\(4-2\cos(2\pi x)=2+4\sin^2(\pi x)=2\cosh f(x)\), where
+\begin{equation}\label{eq:f}
+ f(x):= 2\arsinh(\sin\pi x)\qquad(0\le x\le1).
+\end{equation}
+Accordingly, for the row of \(u_j\) we let
+\[
+ s_j:= f\!\left(\frac{j+a}{N}\right)\qquad(0\le j<N).
+\]
+We note that \(s_j\ge0\).
+Since the roots of \(v+v^{-1}=2\cosh s_j\) are \(e^{s_j}\)
+and \(e^{-s_j}\), the product along the row can be evaluated
+by factoring \(v^M-Y\).
+
+\begin{lemma}\label{lem:row}
+With the preceding notation, we have
+\begin{equation}\label{eq:row}
+ D_{N,M}(X,Y)=\exp\!\biggl(M\sum_{j=0}^{N-1}s_j\biggr)
+     \prod_{j=0}^{N-1}\lvert1-Ye^{-Ms_j}\rvert^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The row of \(u_j\) consists of the factors
+\[
+ 2\cosh s_j-v-v^{-1}
+   =e^{s_j}(1-ve^{-s_j})(1-v^{-1}e^{-s_j}),
+\]
+where \(v\) runs over the \(M\)-th roots of \(Y\).
+The polynomial \(z^M-Y\) is the product of the factors \(z-v\). Replacing
+\(z\) by \(1/z\) and multiplying by \(z^M\) gives the identity
+\[
+ \prod_{v^M=Y}(1-vz)=1-Yz^M.
+\]
+The inverses of these roots are the \(M\)-th roots of \(Y^{-1}\),
+and so the product along the row is
+\[
+ e^{Ms_j}(1-Ye^{-Ms_j})(1-Y^{-1}e^{-Ms_j})
+ =e^{Ms_j}\lvert1-Ye^{-Ms_j}\rvert^2 .
+\]
+We have used the fact that \(|Y|=1\) and that \(e^{-Ms_j}\) is real.
+Multiplying over all the rows proves \eqref{eq:row}, including the case
+where \(s_j=0\) and \(Y=1\), in which both sides vanish.
+\end{proof}
+
+The Laurent product is now visible.
+Since \(f(x)\sim 2\pi x\) as \(x\to0^+\), for each fixed \(j\) we have
+\(e^{-Ms_j}\to q^{j+a}\) as \(N\to\infty\) with \(M/N\to t\).
+At the other end of the product, the corresponding limit is
+\(q^{j+1-a}\). These are precisely the factors in \eqref{eq:Lprod}.
+It remains to determine
+the contribution of the exponential prefactor, and to show that the
+remaining rows have a uniformly negligible effect. We carry this out in the next section.
+
+\section{The determinant limit and the proof of Theorem~\ref{thm:durfee}}\label{sec:limit}
+
+Here we let \(N,M\to\infty\) with \(M/N\to t>0\), and we show
+that a suitable normalization of the determinant converges to the
+function \(K_t(a,b)\) of Section~\ref{sec:coeff}. The symmetry
+\eqref{eq:swap} passes to the limit, and this gives
+Theorem~\ref{thm:durfee}. The proof has two analytic ingredients, which
+correspond to the two factors in  \eqref{eq:row}. The
+exponential prefactor is controlled by a Riemann sum with a boundary
+correction (see Section~\ref{sec:EM}), and the product is controlled by a
+uniform tail estimate (see Section~\ref{sec:uniform}). We then deduce the
+theorem in Section~\ref{sec:inversion}. Throughout, we let
+\[
+ I:=\int_0^1 f(x)\,dx,
+\]
+where \(f\) is the function defined in \eqref{eq:f}.
+
+\subsection{A Riemann sum with a boundary term}\label{sec:EM}
+The exponent in \eqref{eq:row} is \(M\) times the sum of the \(s_j\), and
+this sum is \(N\) times a Riemann sum for the integral \(I\). The leading term of the exponent is therefore \(MNI\), which depends only on the
+area of the rectangle, and so removing it preserves the symmetry under
+exchange of the sides. The term of order \(1/N\) in the Riemann sum
+survives multiplication by \(M\), and it supplies precisely the
+Bernoulli polynomial in \eqref{eq:Jdef}. The next result,
+Euler--Maclaurin summation, plays a key role.
+We include its short proof for completeness.
+
+\begin{lemma}\label{lem:boundary}
+As \(N\to\infty\), uniformly in \(0\le a\le1\), we have
+\begin{equation}\label{eq:boundary}
+ \sum_{j=0}^{N-1}f\!\left(\frac{j+a}{N}\right)
+       =NI-\frac{2\pi}{N}B_2(a)+O(N^{-2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We divide \([0,1]\) into the \(N\) cells \([j/N,(j+1)/N]\), and we let
+\(x_j:=(j+a)/N\), which is a point of the \(j\)-th cell. For a
+function \(\psi\) on \([0,1]\), we write
+\[
+ S_\psi:=\sum_{j=0}^{N-1}\psi(x_j)\qquad {\text {\rm and}} \qquad
+ \Delta \psi:= \psi(1)-\psi(0).
+\]
+The idea is to compare \(S_f\) with \(NI\) by means of the Taylor expansion of
+\(f\) about \(x_j\) on each cell. On the \(j\)-th cell the
+mean values of \(x-x_j\) and \((x-x_j)^2/2\) are \(c/N\) and \(d/N^2\),
+respectively, where
+\[
+ c:=\tfrac12-a\qquad {\text {\rm and}} \qquad d:=\tfrac16\big((1-a)^3+a^3\big).
+\]
+
+The function \(f\) is smooth on \([0,1]\), and so \(f'''\) is bounded.
+Averaging the second order Taylor expansion of \(f\) about \(x_j\) over the
+\(j\)-th cell, and then summing over \(j\), we obtain
+\begin{equation}\label{eq:EM1}
+ NI=S_f+\frac{c}{N}\,S_{f'}+\frac{d}{N^2}\,S_{f''}+O(N^{-2}).
+\end{equation}
+Indeed, the remainder in each cell average is \(O(N^{-3})\), because
+\(|x-x_j|\le 1/N\), and there are \(N\) cells. In the same way, we
+integrate the first order expansion of \(f'\) over each cell, and
+we evaluate the integral of \(f'\) over \([0,1]\) by the fundamental theorem of calculus.
+This gives
+\begin{equation}\label{eq:EM2}
+ \Delta f=\frac1N\,S_{f'}+\frac{c}{N^2}\,S_{f''}+O(N^{-2}).
+\end{equation}
+Similarly, approximating \(f''\) by its value at \(x_j\) on each cell gives
+\begin{equation}\label{eq:EM3}
+ \Delta f'=\frac1N\,S_{f''}+O(N^{-1}).
+\end{equation}
+We note that \eqref{eq:EM1} sums cell averages, whereas \eqref{eq:EM2} and
+\eqref{eq:EM3} sum cell integrals, which accounts for the extra factor
+of \(1/N\). All of the implied constants depend only on the bound for
+\(f'''\), and so these estimates are uniform in \(a\).
+
+Eliminating \(S_{f'}\) and \(S_{f''}\) from these three relations gives
+\[
+ S_f=NI-c\,\Delta f+\frac{c^2-d}{N}\,\Delta f'+O(N^{-2}).
+\]
+A short calculation shows that \(c^2-d=\tfrac12 B_2(a)\).
+Moreover, we have \(f(0)=f(1)=0\), and so \(\Delta f=0\). Finally, differentiation gives
+\[
+ f'(x)=\frac{2\pi\cos(\pi x)}{\sqrt{1+\sin^2(\pi x)}},
+\]
+and so \(\Delta f'=f'(1)-f'(0)=-4\pi\). This proves \eqref{eq:boundary}.
+\end{proof}
+
+\subsection{Uniform convergence in the boundary parameters}\label{sec:uniform}
+We now normalize the determinant by the contribution of its area, and we
+prove that the normalized determinants converge. The convergence must be
+uniform in the boundary parameters, because we shall evaluate the limit at
+specific parameters and also integrate over all of them.
+For \(0\le a,b\le1\), we let
+\begin{equation}\label{eq:C}
+ K_{N,M}(a,b):= e^{-MNI}D_{N,M}(e^{2\pi ia},e^{2\pi ib}).
+\end{equation}
+The symmetry \eqref{eq:swap} of the determinant gives
+\begin{equation}\label{eq:both}
+ K_{N,M}(a,b)=K_{M,N}(b,a).
+\end{equation}
+Our goal is to show that \(K_{N,M}\) converges to the function \(K_t\)
+defined in \eqref{eq:Jdef}.
+
+There is a substantial literature on these determinants. Nash and
+O'Connor \cite{NashOConnor} used the interchange of the lattice directions
+to study modular symmetry, and the square lattice product occurs in
+Ivashkevich, Izmailian, and Hu \cite[(4), (11)]{IIH}. For asymptotics
+at a fixed nontrivial twist, see Friedli
+\cite[Theorems~1.1--1.2]{Friedli} and Kenyon, Sun, and Wilson \cite[Theorem~1]{KSW}. Sachs and Wipf
+\cite[(83) and the following display]{SachsWipf} evaluated the
+corresponding continuum average in terms of Dedekind's eta-function.
+Here we require an estimate that remains valid as the twists vary,
+even through the trivial twist \(X=Y=1\), where the determinant vanishes.
+For completeness,  we give a proof.
+
+\begin{proposition}\label{prop:limit}
+As \(N\to\infty\) with \(M/N\to t>0\), the functions
+\(K_{N,M}(a,b)\) converge uniformly on the unit square \(0\le a,b\le1\) to
+\(K_t(a,b)\). Consequently, for all \(t>0\) and \(0\le a,b\le1\), we have
+\begin{equation}\label{eq:reciprocal}
+ K_t(a,b)=K_{1/t}(b,a)\qquad {\text {\rm and}} \qquad J(t)=J(1/t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We let \(q:= e^{-2\pi t}\) and \(Y:= e^{2\pi ib}\). By Lemma~\ref{lem:row}, we have
+\begin{equation}\label{eq:twofactors}
+ K_{N,M}(a,b)=\exp\!\biggl(M\sum_{j=0}^{N-1}s_j-MNI\biggr)
+     \prod_{j=0}^{N-1}\lvert1-Ye^{-Ms_j}\rvert^2 .
+\end{equation}
+We treat the two factors in turn, and give the proof in four steps.
+
+\smallskip
+\noindent
+{\it Step 1: The exponential factor.}
+By Lemma~\ref{lem:boundary}, we have
+\[
+ M\sum_{j=0}^{N-1}s_j-MNI
+   =-2\pi\,\frac{M}{N}\,B_2(a)+O\!\left(\frac{M}{N^2}\right),
+\]
+which tends to \(-2\pi t B_2(a)\) uniformly in \(a\). Exponentiating, we find that the first factor in
+\eqref{eq:twofactors} converges uniformly to \(q^{B_2(a)}\), which is the weight
+in \eqref{eq:Jdef}.
+
+\smallskip
+\noindent
+{\it Step 2: The rows near the two ends.}
+We next consider the factors \(\lvert1-Ye^{-Ms_j}\rvert^2\) for a fixed number
+of indices \(j\) at either end of the range \(0\le j<N\). At the left end,
+since \(f(0)=0\) and \(f'(0)=2\pi\), we have
+\(Ms_j\to2\pi t(j+a)\) for each fixed \(j\), uniformly in \(a\), and so
+\(e^{-Ms_j}\to q^{j+a}\).
+At the right end, the symmetry \(f(1-x)=f(x)\) gives
+\(s_{N-1-j}=f((j+1-a)/N)\), and so \(e^{-Ms_{N-1-j}}\to q^{j+1-a}\)
+with the same uniformity.
+Since \(\lvert1-Yr\rvert=\lvert1-Y^{-1}r\rvert\) for real \(r\),
+the factors at the right end may be written
+with \(Y^{-1}\) in place of \(Y\). The expected limit of the product in
+\eqref{eq:twofactors} is therefore
+\begin{equation}\label{eq:endprod}
+ \biggl|\,\prod_{j\ge0}(1-Yq^{j+a})(1-Y^{-1}q^{j+1-a})\biggr|^2.
+\end{equation}
+
+\smallskip
+\noindent
+{\it Step 3: The remaining rows.}
+To justify the limit, we show that the rows away from the
+ends contribute a factor that is uniformly close to one.
+Uniformity near the trivial twist requires an absolute estimate, rather
+than a relative one, since a factor at one end may vanish there.
+We fix a positive integer \(\ell\), and we truncate to the first
+and last \(\ell\) rows.
+The quotient \(f(x)/\min(x,1-x)\)
+is positive on \((0,1)\),
+and extends continuously to both endpoints with value \(2\pi\).
+Therefore, there is a constant \(c_0>0\) for which \(f(x)\ge c_0\min(x,1-x)\) on \([0,1]\).
+Since \((j+a)/N\ge j/N\) and \(1-(j+a)/N\ge(N-1-j)/N\), this gives
+\(s_j\ge(c_0/N)\min(j,N-1-j)\). We let \(\delta:= c_0t/2\).
+For sufficiently large \(N\), we have \(M/N\ge t/2\), and so
+\[
+ r_j:= e^{-Ms_j}\le e^{-\delta\min(j,N-1-j)}.
+\]
+Each value of the minimum occurs at most twice, and so for \(N>2\ell\) we obtain
+\[
+ \sum_{\ell\le j<N-\ell}r_j\le\frac{2e^{-\delta \ell}}{1-e^{-\delta}} .
+\]
+
+To pass from sums to products, we make use of the elementary inequality
+\[
+ \biggl|\,\prod_\nu(1+z_\nu)-1\biggr|
+   \le\prod_\nu(1+|z_\nu|)-1
+   \le\exp\!\biggl(\sum_\nu |z_\nu|\biggr)-1,
+\]
+which holds for every finite collection of complex numbers \(z_\nu\).
+We apply it with \(z_j:= |1-Yr_j|^2-1\), which satisfies
+\(|z_j|\le 3r_j\) because \(0\le r_j\le1\). It follows that the product over the
+middle rows \(\ell\le j<N-\ell\) differs from one by
+\(O(e^{-\delta \ell})\), where the implied constant depends only on \(t\).
+This estimate is uniform in \(a\) and \(b\), and in all sufficiently
+large \(N\). The same inequality with \(\ell=0\) shows that the product over
+any subset of the rows is bounded, with the same uniformity. Therefore,
+discarding the middle rows changes the full product by \(O(e^{-\delta\ell})\).
+The tails of the infinite product in \eqref{eq:endprod} are controlled in the same way,
+since \(q^{j+a}\) and \(q^{j+1-a}\) are at most \(q^j\).
+
+We now conclude as follows. Given \(\varepsilon>0\), we first choose \(\ell\)
+so that both truncation errors are at most \(\varepsilon\). By Step~2, the
+product of the \(2\ell\) retained factors is then within \(\varepsilon\) of its
+limit for all sufficiently large \(N\), uniformly in \(a\) and \(b\).
+Therefore, the product in \eqref{eq:twofactors} converges uniformly
+to \eqref{eq:endprod}.
+
+\smallskip
+\noindent
+{\it Step 4: Conclusion.}
+By \eqref{eq:Lprod}, the expression in \eqref{eq:endprod} is
+\(|L_q(q^{a-1/2}Y)|^2\). Combining this with Step~1, we find that
+\(K_{N,M}(a,b)\to K_t(a,b)\) uniformly on the unit square.
+To deduce \eqref{eq:reciprocal}, we fix \(t>0\) and we choose any sequence of
+rectangles with \(N,M\to\infty\) and \(M/N\to t\). Then we have \(N/M\to1/t\),
+and so the convergence just proved gives both
+\[
+ K_{N,M}(a,b)\to K_t(a,b)\qquad {\text {\rm and}} \qquad K_{M,N}(b,a)\to K_{1/t}(b,a).
+\]
+By \eqref{eq:both} the two limits agree, which is the first identity in
+\eqref{eq:reciprocal}. Integrating it over the unit square, and interchanging
+the names of the two variables of integration, gives \(J(t)=J(1/t)\).
+\end{proof}
+
+\subsection{Inversion of the Durfee series}\label{sec:inversion}
+We now solve Andrews's problem.
+The second identity in \eqref{eq:reciprocal} gives the inversion law
+on the positive imaginary axis, and analytic continuation then gives it on all of \(\HH\).
+We set aside the first identity in \eqref{eq:reciprocal} until Section~\ref{sec:rr}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:durfee}]
+By Lemma~\ref{lem:average} and Proposition~\ref{prop:limit}, for \(t>0\) we have
+\[
+ \frac{E(it)^2}{\sqrt{2t}}=J(t)=J(1/t)
+      =\frac{E(i/t)^2}{\sqrt{2/t}} .
+\]
+The terms of the Durfee sum \eqref{eq:durfee} are positive for \(q=e^{-2\pi t}\),
+and so \(E(it)\) and \(E(i/t)\) are positive.
+Taking positive square roots therefore gives
+\begin{equation}\label{eq:axis}
+ E(i/t)=t^{-1/2}E(it)\qquad(t>0).
+\end{equation}
+This is the inversion law in \eqref{eq:scalar} for \(\tau=it\).
+
+To extend it to \(\HH\), we first show that \(E\) is holomorphic there.
+For \(|q|\le r<1\) we have
+\(\lvert(q)_n\rvert\ge\prod_{j\ge1}(1-r^j)>0\), uniformly in \(n\).
+Comparison with \(\sum_{n\ge0}r^{n^2}\) proves that the three sums in
+\eqref{eq:three} and \eqref{eq:GH} converge uniformly on compact subsets of \(|q|<1\). In particular,
+\(E\), \(g\), and \(h\) are holomorphic on \(\HH\).
+Next, the map \(\tau\mapsto-1/\tau\) preserves \(\HH\), and \(-i\tau\)
+lies in the right half-plane, where the square root has a holomorphic
+branch which is positive on the positive real axis. Hence both sides of the
+inversion law in \eqref{eq:scalar} are holomorphic on \(\HH\). They agree on
+the positive imaginary axis by \eqref{eq:axis}, and so they agree
+everywhere by the identity theorem. Substituting the definition of
+\(E\) gives \eqref{eq:inversion}. Finally, \(P(e^{2\pi i\tau})\) has period one, and so translation
+multiplies \(E(\tau)=e^{-2\pi i\tau/24}P(e^{2\pi i\tau})\) by the factor \(e^{-\pi i/12}\).
+\end{proof}
+
+\section{Schur's recurrence and the two shifts}\label{sec:schur}
+
+We turn to the Rogers--Ramanujan series.
+The symmetry \(K_t(a,b)=K_{1/t}(b,a)\) interchanges a shift in a
+Gaussian with a phase in its Fourier expansion. To apply it to
+\(G\) and \(H\), we express these series in terms of shifted
+Gaussians, and we must identify the shifts. Both tasks are accomplished by a
+finite recurrence that occurs in
+Schur's proof of the Rogers--Ramanujan identities, at the stage
+where it yields alternating sums. We shall need
+only this part of his proof. The subsequent step, in which Jacobi's triple product
+identity converts the alternating sums into the Rogers--Ramanujan products, plays no role here.
+In Section~\ref{sec:schurrec} we prove Schur's
+formula, and in Section~\ref{sec:schurlimit} we pass to the limit and read
+off the normalizations in \eqref{eq:F}.
+
+\subsection{Schur's finite recurrence}\label{sec:schurrec}
+We approximate \(G\) and \(H\) by polynomials that satisfy a three-term
+recurrence, and we then solve this recurrence in closed form.
+Fix \(0<q<1\). For \(\epsilon\in\{0,1\}\) and \(L\ge1\), let \(X_L^{(\epsilon)}\)
+be the generating polynomial for partitions with gaps at least two
+and all parts in the interval \([1+\epsilon,L-1]\). Each nonempty
+partition enters as soon as \(L\) exceeds its largest part, and
+the empty partition is always present. By Section~\ref{sec:gaps},
+as \(L\to\infty\) these polynomials increase to
+\(G(q)\) when \(\epsilon=0\), and to \(H(q)\) when \(\epsilon=1\).
+
+We keep \(\epsilon\) fixed
+for the moment, and we abbreviate \(X_L^{(\epsilon)}\) to \(X_L\).
+If the largest allowed part \(L-1\) occurs, then removing it leaves a partition with
+parts at most \(L-3\). Otherwise all parts are at most \(L-2\).
+Consequently, for \(L\ge3\) we have
+\begin{equation}\label{eq:rec}
+  X_L=X_{L-1}+q^{L-1}X_{L-2},
+\end{equation}
+with the initial values
+\[
+  X_1=1\qquad {\text {\rm and}} \qquad X_2=1+(1-\epsilon)q.
+\]
+Schur \cite{Schur} solved this recurrence in terms of the
+Gaussian polynomials, which are also called \(q\)-binomial
+coefficients. For integers \(0\le k\le L\), they are defined by
+\[
+ \qb{L}{k}_q:=\frac{(q)_L}{(q)_k(q)_{L-k}},
+\]
+and we let \(\qb{L}{k}_q:=0\) if \(k<0\) or \(k>L\). For \(L\ge1\) and every
+integer \(k\), they satisfy two analogues of Pascal's rule, namely
+\begin{equation}\label{eq:pascal1}
+ \qb{L}{k}_q=\qb{L-1}{k-1}_q+q^k\qb{L-1}{k}_q
+\end{equation}
+and
+\begin{equation}\label{eq:pascal2}
+ \qb{L}{k}_q=\qb{L-1}{k}_q+q^{L-k}\qb{L-1}{k-1}_q .
+\end{equation}
+Both follow by taking common denominators, and in the cases \(k\le0\) and \(k\ge L\)
+they follow from the zero convention.
+The alternation of signs in Schur's formula allows the two terms of
+\eqref{eq:rec} to be recovered by cancellation.
+
+\begin{lemma}\label{lem:schur}
+If \(L\ge1\), then we have
+\begin{equation}\label{eq:schur}
+ X_L=\sum_{j\in\ZZ}(-1)^j q^{e_j}\qb{L}{k_j}_q,
+\end{equation}
+where the exponents \(e_j\) and the indices \(k_j\), which depend on \(L\), are
+\[
+ e_j:=\frac{j(5j+1+2\epsilon)}2\qquad {\text {\rm and}} \qquad
+ k_j:=\left\lfloor\frac{L-5j-\epsilon}{2}\right\rfloor .
+\]
+\end{lemma}
+\begin{proof}
+Only finitely many terms in \eqref{eq:schur} are nonzero, since
+\(\qb{L}{k_j}_q\) vanishes unless \(0\le k_j\le L\). We denote the sum in
+\eqref{eq:schur} by \(\widetilde X_L\), and we show that
+\(\widetilde X_L\) has the same initial values as \(X_L\) and satisfies the same
+recurrence. For \(L=1\) and \(L=2\), only the term \(j=0\)
+is nonzero, and it gives \(\widetilde X_1=1\) and \(\widetilde X_2=1+(1-\epsilon)q\).
+
+Now suppose that \(L\ge3\). We fix \(j\), we let \(k:= k_j\), and we compute the
+contribution of the index \(j\) to
+\(\widetilde X_L-\widetilde X_{L-1}-q^{L-1}\widetilde X_{L-2}\),
+suppressing the common factor \((-1)^j q^{e_j}\). There are two cases,
+according to the parity of \(L-5j-\epsilon\).
+
+If \(L-5j-\epsilon=2k\) is even, then the lower indices of the Gaussian
+polynomials for \(L-1\) and \(L-2\) are both \(k-1\).
+By \eqref{eq:pascal1} for \(L\), the contribution is
+\[
+ \qb{L}{k}_q-\qb{L-1}{k-1}_q-q^{L-1}\qb{L-2}{k-1}_q
+       =q^k\qb{L-1}{k}_q-q^{L-1}\qb{L-2}{k-1}_q ,
+\]
+and by \eqref{eq:pascal2} for \(L-1\) this equals \(q^k\qb{L-2}{k}_q\).
+If \(L-5j-\epsilon=2k+1\) is odd, then these two lower indices are \(k\) and \(k-1\).
+By \eqref{eq:pascal2} for \(L\), the contribution is
+\[
+ \qb{L}{k}_q-\qb{L-1}{k}_q-q^{L-1}\qb{L-2}{k-1}_q
+       =q^{L-k}\qb{L-1}{k-1}_q-q^{L-1}\qb{L-2}{k-1}_q ,
+\]
+and by \eqref{eq:pascal1} for \(L-1\) this equals \(q^{L-k}\qb{L-2}{k-2}_q\).
+
+These contributions cancel in pairs. Indeed, suppose that the index
+\(j\) is in the even case, with \(L-5j-\epsilon=2k\). Then the index \(j-1\)
+is in the odd case, since \(L-5(j-1)-\epsilon=2k+5\), and its lower index is
+\(k_{j-1}=k+2\). Its contribution is therefore
+\(q^{L-k-2}\qb{L-2}{k}_q\), which involves the same Gaussian polynomial as
+the contribution \(q^k\qb{L-2}{k}_q\) of the index \(j\). Restoring the suppressed
+factors, we find that the powers of \(q\) agree because
+\[
+ e_j-e_{j-1}=5j+\epsilon-2=L-2k-2,
+\]
+and the signs \((-1)^j\) and \((-1)^{j-1}\) are opposite. Every index is
+in exactly one of the two cases, and the map \(j\mapsto j-1\) matches the
+indices in the even case with those in the odd case. Hence all of the contributions
+cancel, which gives
+\(\widetilde X_L=\widetilde X_{L-1}+q^{L-1}\widetilde X_{L-2}\).
+By induction, we have \(\widetilde X_L=X_L\) for all \(L\ge1\).
+\end{proof}
+
+\begin{remark}
+This cancellation explains the number \(5\). To pair an
+index in the even case with one in the odd case, the lower index must
+increase by \(2\), and \(5\) is the unique odd increment of \(2k\) that
+accomplishes this, since \(\lfloor(2k+5)/2\rfloor=k+2\).
+\end{remark}
+
+
+\subsection{The limiting series}\label{sec:schurlimit}
+We now let \(L\to\infty\) in Schur's formula. This expresses \(G\) and
+\(H\) as products of \(P\) with alternating sums whose exponents are
+quadratic in \(j\). Completing the square gives both
+the fractional powers of \(q\) in \eqref{eq:F} and the shifted Gaussians that we seek.
+
+For each fixed \(j\), both \(k_j\) and \(L-k_j\) tend to infinity with \(L\).
+Consequently, we have \(\qb{L}{k_j}_q\to1/(q)_\infty\), where
+\((q)_\infty:=\prod_{j\ge1}(1-q^j)\), and \(1/(q)_\infty=P(q)\) by \eqref{eq:euler}. The same quantity bounds
+every Gaussian polynomial in \eqref{eq:schur}. Indeed, we have
+\((q)_L/(q)_{L-k}\le1\) for \(0\le k\le L\), and so
+\(\qb{L}{k}_q\le1/(q)_k\le1/(q)_\infty\). The series
+\(\sum_{j\in\ZZ}q^{e_j}\) converges, and so dominated convergence applied to \eqref{eq:schur} gives
+\begin{equation}\label{eq:bilateralG}
+ G(q)=P(q)\sum_{j\in\ZZ}(-1)^j q^{j(5j+1)/2}
+\end{equation}
+and
+\begin{equation}\label{eq:bilateralH}
+ H(q)=P(q)\sum_{j\in\ZZ}(-1)^j q^{j(5j+3)/2}.
+\end{equation}
+Schur's recurrence has introduced the modulus \(5\) in the
+exponents without changing the argument \(q\).
+
+We now complete the square. For \(s\in\{1,3\}\), we have
+\[
+ \frac{j(5j+s)}2+\frac{s^2}{40}=\frac{(10j+s)^2}{40}.
+\]
+Moreover, the number \(s^2/40-1/24\) equals \(-1/60\) for \(s=1\), and it
+equals \(11/60\) for \(s=3\). In view of the factor \(q^{-1/24}\) in the
+definition of \(E\), this accounts for the powers of \(q\) in \eqref{eq:F}.
+To state the result, we let \(q:= e^{-2\pi t}\) with \(t>0\), and for \(s\in\{1,3\}\) we let
+\[
+ \Theta_s(t):=\sum_{j\in\ZZ}(-1)^j e^{-\pi t(10j+s)^2/20}.
+\]
+Then \eqref{eq:bilateralG} and \eqref{eq:bilateralH} are equivalent to
+the factorization
+\begin{equation}\label{eq:B}
+ \bF(it)=E(it)\colvec{\Theta_1(t)}{\Theta_3(t)}.
+\end{equation}
+
+The sums \(\Theta_s\) are shifted Gaussian sums of the kind that appear in
+Lemma~\ref{lem:average}. Indeed, since \((10j+s)^2/20=5(j+s/10)^2\), comparison with
+\eqref{eq:fixed} shows that
+\begin{equation}\label{eq:twists}
+ K_{5t}\bigl(\tfrac12+\tfrac{s}{10},0\bigr)=E(5it)^2\,\Theta_s(t)^2
+ \qquad(s=1,3).
+\end{equation}
+In other words, Schur's recurrence has selected the boundary parameters
+\((a,b)=(3/5,0)\) and \((4/5,0)\) on a rectangle of aspect ratio \(5t\).
+
+\begin{remark}
+We emphasize what has been used to obtain \eqref{eq:B}.
+Schur's formula \eqref{eq:schur} is an identity between polynomials, and its proof requires only
+the recurrence \eqref{eq:rec} and the two analogues of Pascal's rule.
+The passage to the limit involves a single infinite product, namely \((q)_\infty\), and it enters
+only through the identity \eqref{eq:euler}.
+This is an identity between power series which makes no reference to modularity.
+In fact, it also follows from Lemma~\ref{lem:rect} by letting \(k\to\infty\), since only the
+term \(n=0\) survives in the limit.
+In particular, we have used neither the Rogers--Ramanujan products nor the modularity of any
+infinite product.
+
+The alternating sums in \eqref{eq:bilateralG} and \eqref{eq:bilateralH} are theta series, and it is
+well known that Jacobi's triple product identity expresses them as infinite products.
+We make no use of this fact.
+Instead, in Section~\ref{sec:rr} we derive the behavior of these sums under inversion from the
+symmetry of the determinant, without assuming any transformation law for a theta series.
+\end{remark}
+
+\begin{remark}
+Although we make no use of them, the product identities \eqref{eq:G} and \eqref{eq:H}
+follow from \eqref{eq:bilateralG} and \eqref{eq:bilateralH}.
+Indeed, Lemma~\ref{lem:coeff}~(2) with \(q\) replaced by \(q^5\) gives the
+Laurent expansion
+\[
+ L_{q^5}(z)=P(q^5)\sum_{k\in\ZZ}(-1)^kq^{5k^2/2}z^k.
+\]
+Letting \(z:= q^{s/2}\) for \(s\in\{1,3\}\), and comparing with
+\eqref{eq:bilateralG} and \eqref{eq:bilateralH}, we obtain
+\[
+ G(q)=\frac{P(q)}{P(q^5)}\,L_{q^5}(q^{1/2})\qquad {\text {\rm and}} \qquad
+ H(q)=\frac{P(q)}{P(q^5)}\,L_{q^5}(q^{3/2}).
+\]
+By Lemma~\ref{lem:coeff}~(1), the factors of \(L_{q^5}(q^{s/2})\) are
+\(1-q^{5j+(5\pm s)/2}\) for \(j\ge0\). By \eqref{eq:euler},
+the quotient \(P(q)/P(q^5)\) is the product of the factors \((1-q^m)^{-1}\)
+over the positive \(m\) that are not divisible by \(5\). Canceling the
+common factors gives both identities.
+\end{remark}
+
+\section{Reciprocity and the proof of Theorem~\ref{thm:RR}}\label{sec:rr}
+
+Here we prove Theorem~\ref{thm:RR}. In view of
+\eqref{eq:B}, it suffices to determine how \(\Theta_1\) and \(\Theta_3\)
+transform under \(t\mapsto1/t\), since Theorem~\ref{thm:durfee} gives the
+behavior of \(E\).
+The classical tool for this purpose is Poisson summation. We do not use it.
+Instead, we show that the required formula is again a consequence of the symmetry of the determinant.
+There is one apparent obstacle. The determinant
+values in \eqref{eq:twists} involve the partition factor at \(5it\),
+whereas \eqref{eq:B} requires its value at \(it\). The average \(J\)
+removes this obstacle. Indeed, dividing \(K\) by \(J\) cancels the partition
+factor altogether, and what remains is a symmetric identity between
+shifted Gaussian sums (see Section~\ref{sec:gauss}). Evaluating it at
+the two boundary parameters selected by Schur's recurrence gives the
+inversion matrix (see Section~\ref{sec:matrix}), and
+Theorem~\ref{thm:durfee} then restores the correct partition factor
+(see Section~\ref{sec:proofRR}).
+
+\subsection{Reciprocity for a shifted Gaussian}\label{sec:gauss}
+We first isolate the identity between Gaussian sums. The idea is to divide
+\(K\) by its average \(J\), which cancels the partition factor, and then to
+apply the symmetry in Proposition~\ref{prop:limit}.
+For \(x>0\) and \(0\le a,b\le1\), Lemma~\ref{lem:average} gives
+\begin{equation}\label{eq:divide}
+ \frac{K_x(a,b)}{J(x)}
+  =\sqrt{2x}\;\biggl|\,\sum_{j\in\ZZ}(-1)^j
+       e^{-\pi x(j+a-1/2)^2} e^{2\pi ibj}\biggr|^2.
+\end{equation}
+On the other hand, Proposition~\ref{prop:limit} gives
+\begin{equation}\label{eq:quotsym}
+ \frac{K_x(a,b)}{J(x)}=\frac{K_{1/x}(b,a)}{J(1/x)} .
+\end{equation}
+After the interchange of \(a\) and \(b\), the shift \(a-1/2\) occurs
+in a complex exponential rather than in a Gaussian. For \(b=0\) the resulting identity
+admits the following real form.
+
+\begin{lemma}\label{lem:shift}
+If \(x>0\) and \(-1/2<v<1/2\), then we have
+\begin{equation}\label{eq:shift}
+ \sqrt{x}\sum_{j\in\ZZ}(-1)^j e^{-\pi x(j+v)^2}
+ =\sum_{\substack{u\in\ZZ\\u\ {\rm odd}}}
+       e^{-\pi u^2/(4x)}\cos(\pi uv).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We write \(A\) for the sum on the left-hand side of \eqref{eq:shift} without its factor
+\(\sqrt{x}\), and we write \(B\) for the sum on the right-hand side.
+We let \(a:=1/2+v\) and \(b:=0\). Then \eqref{eq:divide} shows that
+the left-hand side of \eqref{eq:quotsym} equals \(\sqrt{2x}\,A^2\).
+For the right-hand side of \eqref{eq:quotsym}, we apply \eqref{eq:divide}
+with \((x,a,b)\) replaced by \((1/x,0,1/2+v)\). The series inside the
+absolute value is then
+\[
+ \sum_{j\in\ZZ}(-1)^j e^{-\pi(j-1/2)^2/x}e^{2\pi i(1/2+v)j}
+  = e^{\pi iv}\sum_{u\ {\rm odd}}e^{-\pi u^2/(4x)}e^{\pi iuv}
+  = e^{\pi iv} B .
+\]
+Here the two factors \((-1)^j\) cancel, we have let \(u:=2j-1\), and the
+terms with \(u\) and \(-u\) have opposite imaginary parts.
+Therefore, \eqref{eq:quotsym} asserts that
+\(\sqrt{2x}\,A^2=\sqrt{2/x}\,B^2\), and so we have \(|B|=\sqrt{x}\,|A|\).
+
+It remains to show that \(A\) and \(B\) are positive. For this we return to
+the identity \eqref{eq:phase}, which holds before taking absolute values.
+We first apply \eqref{eq:phase} with \(t:=x\), \(a:=1/2+v\), and \(b:=0\), so that \(Y=1\).
+With \(q:= e^{-2\pi x}\), its right-hand side is \(E(ix)A\), and by
+\eqref{eq:Lprod} its left-hand side is a positive multiple of
+\[
+  \prod_{j\ge0}(1-q^{j+1/2+v})(1-q^{j+1/2-v}).
+\]
+This product is positive because \(|v|<1/2\). Since \(E(ix)>0\), we conclude that \(A>0\).
+
+We next apply \eqref{eq:phase} with \(t:=1/x\), \(a:=0\), and \(b:=1/2+v\).
+We let \(Q:= e^{-2\pi/x}\) and \(Y:= e^{2\pi i(1/2+v)}=-e^{2\pi iv}\).
+By the computation above, the right-hand side of \eqref{eq:phase} is now
+\(E(i/x)\,e^{\pi iv}B\). By \eqref{eq:Lprod}, its left-hand side is a positive multiple of
+\[
+ L_Q(Q^{-1/2}Y)
+   =(1-Y)\prod_{j\ge1}|1-YQ^j|^2 .
+\]
+The infinite product is positive. Moreover, we have
+\(1-Y=1+e^{2\pi iv}=e^{\pi iv}\cdot2\cos(\pi v)\), and \(\cos(\pi v)>0\) because \(|v|<1/2\).
+Comparing the two sides and removing the phase \(e^{\pi iv}\), we find that \(B>0\).
+This proves \eqref{eq:shift}.
+\end{proof}
+
+\begin{remark}
+Formula \eqref{eq:shift} is the classical inversion formula for a theta series, which is usually
+obtained by Poisson summation
+for a Gaussian. We emphasize that we have not used Poisson summation.
+Here its proof came from the equality \eqref{eq:swap} of two finite
+products and their limits. In other words, the lattice determinant supplies the inversion formula
+for these theta series in the same way that it supplies the inversion formula for \(E\) in
+Theorem~\ref{thm:durfee}. We never snuck in a transformation
+formula for a theta series or for an infinite product.
+\end{remark}
+
+\subsection{The inversion matrix}\label{sec:matrix}
+We now apply Lemma~\ref{lem:shift} to the sums \(\Theta_1\) and
+\(\Theta_3\). The lemma converts each \(\Theta_s(1/t)\) into a sum over odd
+integers \(u\), and sorting these integers by their residue classes
+modulo \(10\) brings back \(\Theta_1(t)\) and \(\Theta_3(t)\). The
+coefficients that arise are the entries of the inversion matrix.
+
+Fix \(s\in\{1,3\}\). By definition, we have
+\(\Theta_s(1/t)=\sum_{j\in\ZZ}(-1)^je^{-\pi(5/t)(j+s/10)^2}\), and so
+Lemma~\ref{lem:shift} with
+\(x:=5/t\) and \(v:= s/10\) gives
+\begin{equation}\label{eq:U}
+ \sqrt{\frac5t}\;\Theta_s(1/t)
+  =\sum_{u\ {\rm odd}}e^{-\pi t u^2/20}
+                      \cos\!\left(\frac{\pi su}{10}\right).
+\end{equation}
+Of the five odd residue classes modulo \(10\), the class of \(5\)
+contributes zero, because \(\cos(\pi su/10)\) vanishes when \(u\) is an odd
+multiple of \(5\) and \(s\) is odd. The other four classes form the pairs
+\(\pm1\) and \(\pm3\). For \(r\in\{1,3\}\) and \(u=10j+r\), we have
+\[
+ \cos\!\left(\frac{\pi s(10j+r)}{10}\right)
+     =(-1)^j\cos\!\left(\frac{\pi sr}{10}\right),
+\]
+again because \(s\) is odd.
+Thus the class of \(r\) contributes
+\(\cos(\pi sr/10)\,\Theta_r(t)\) to \eqref{eq:U}, and replacing \(u\) by \(-u\) shows
+that the class of \(-r\) contributes the same amount. This gives
+\begin{equation}\label{eq:mix}
+ \sqrt{\frac5t}\colvec{\Theta_1(1/t)}{\Theta_3(1/t)}
+ =2\begin{pmatrix}
+   \cos(\pi/10)&\cos(3\pi/10)\\
+   \cos(3\pi/10)&\cos(9\pi/10)
+   \end{pmatrix}
+   \colvec{\Theta_1(t)}{\Theta_3(t)} .
+\end{equation}
+The entries of this matrix are the numbers \(\cos(\pi sr/10)\), and so it is symmetric.
+The two positive values are
+\(\cos(\pi/10)=\sin(2\pi/5)\) and
+\(\cos(3\pi/10)=\sin(\pi/5)\), and the lower right entry is
+\(\cos(9\pi/10)=-\cos(\pi/10)\). In particular, the minus sign in the lower right corner of
+\(\Gs\) comes from \(3\cdot3=9\).
+
+\subsection{Proof of Theorem~\ref{thm:RR}}\label{sec:proofRR}
+We now assemble the pieces. The identity \eqref{eq:mix} gives the inversion
+law on the positive imaginary axis, and as in the proof of
+Theorem~\ref{thm:durfee} we extend it to \(\HH\) by analytic continuation.
+We then verify that the two matrices \(D\) and \(\Gs\) define a representation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:RR}]
+We multiply \eqref{eq:mix} by \(E(it)/\sqrt5\). On the left-hand side the
+scalar factor is now \(E(it)/\sqrt t\), which equals \(E(i/t)\) by \eqref{eq:axis}.
+Consequently, the factorization \eqref{eq:B}, applied at both \(1/t\) and \(t\), gives
+\[
+ \bF(i/t)=\Gs\,\bF(it)\qquad(t>0).
+\]
+Both components of \(\bF\) are holomorphic on \(\HH\), as shown in the
+proof of Theorem~\ref{thm:durfee}, and so the identity theorem
+gives \(\bF(-1/\tau)=\Gs\,\bF(\tau)\) for all \(\tau\in\HH\). The translation law
+\(\bF(\tau+1)=D\,\bF(\tau)\) follows from the definition
+\eqref{eq:F}, since \(G(q)\) and \(H(q)\) have period one in \(\tau\).
+
+It remains to verify that \(D\) and \(\Gs\) define a representation
+\(\rho\) of \(\SL\), and that \(\bF\) satisfies the condition on its expansion. Since \(S\) and \(T\) generate \(\SL\), every
+\(\gamma\in\SL\) can be written as a word in \(S\), \(T\), and their inverses. The
+two laws above show that \(\bF(\gamma\tau)=W\,\bF(\tau)\), where \(W\) is
+the corresponding word in \(\Gs\), \(D\), and their inverses. We must show
+that \(W\) depends only on \(\gamma\), and not on the choice of the word.
+If two words represent the same matrix \(\gamma\), then the two matrix
+products agree on all of the vectors \(\bF(\tau)\). These
+vectors span \(\CC^2\). Indeed, \(g\) and \(h\) are positive on the positive
+imaginary axis, and their quotient is not constant, because
+\(h(it)/g(it)\sim e^{-2\pi t/5}\) as \(t\to\infty\).
+Thus the two matrix products are equal, and so \(\rho(\gamma):=W\) is well defined.
+It is a homomorphism because concatenating words multiplies the corresponding matrices.
+
+Finally, the components of \(\bF\) are holomorphic on \(\HH\), and their
+expansions in powers of \(q^{1/60}\) have only the single negative
+exponent \(-1/60\). Therefore, \(\bF\) is a weakly holomorphic vector-valued modular function.
+\end{proof}
+
+
+
+\section*{Acknowledgment}\noindent
+The author thanks George Andrews for his comments on a preliminary
+version of the work on the Durfee-square series.
+
+
+\section*{Declaration on the use of AI}
+This work is the result of human-AI collaboration.
+The author initiated the project by proposing an adaptation of the
+method developed in his earlier joint work with Kathrin Bringmann
+\cite{BringmannOno} on the generating function for Dyson's rank
+\eqref{eq:rank}, beginning with the specialization \(w=1\),
+which corresponds to the Durfee square series for the partition
+function. The initial objective was to solve Andrews's problem.
+The project subsequently expanded to the analogous
+Askey--Ehrenpreis problem for the Rogers--Ramanujan series.
+The proofs were developed in collaboration with AxiomProver.
+AI also assisted with the mathematical exposition and editing
+of the manuscript.
+
+AxiomProver subsequently formalized in Lean the proofs of
+Theorems~\ref{thm:durfee} and \ref{thm:RR},
+including all of the requisite mathematical ingredients.
+The formalization includes the combinatorial arguments in
+Section~\ref{sec:pictures},
+Lemmas~\ref{lem:rect}, \ref{lem:coeff}, \ref{lem:average},
+\ref{lem:row}, \ref{lem:boundary}, \ref{lem:schur},
+and \ref{lem:shift}, and Proposition~\ref{prop:limit}.
+In particular, it includes the spectral description and symmetry
+of the twisted discrete Laplacian, the uniform convergence of the
+normalized determinants, Schur's finite recurrence and its limiting
+identities, and the derivation of the shifted Gaussian reciprocity
+formula. The formalization of Theorem~\ref{thm:RR} includes the
+construction of the representation \(\rho\) in
+\eqref{eq:representation}, the exact transformation matrices,
+holomorphy, and the required Laurent expansions.
+It also includes the recovery of Dedekind's transformation laws
+\eqref{eq:eta}, the inversion formula \eqref{eq:inversion},
+and the Rogers--Ramanujan product identities
+\eqref{eq:G} and \eqref{eq:H}.
+
+The formalized proofs follow the lattice determinant approach
+developed in this paper, without invoking Poisson summation,
+the classical modular transformation laws of the Dedekind
+eta-function or theta functions, or the Rogers--Ramanujan
+product identities as inputs.
+The formalization is unconditional, with no additional
+mathematical assumptions or custom axioms beyond the standard
+foundations of Lean and Mathlib.
+The GitHub repository is
+\begin{center}
+\url{https://github.com/AxiomMath/EulerianModularity}.
+\end{center}
+
+
+\begingroup
+\renewcommand{\bibliofont}{\normalfont\small}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+
+\bibitem{Andrews75}
+G. E. Andrews, \refdoi{10.1016/B978-0-12-064850-4.50008-2}{\emph{Problems
+and prospects for basic hypergeometric functions}}, in \emph{Theory and
+Application of Special Functions} (Madison, Wis., 1975), R. Askey, ed.,
+Academic Press, New York, 1975, 191--224.
+
+\bibitem{AndrewsInterface}
+G. E. Andrews, \refdoi{10.1023/A:1026224002193}{\emph{Partitions: at the
+interface of \(q\)-series and modular forms}}, Ramanujan J. \textbf{7}
+(2003), 385--400.
+
+\bibitem{AndrewsAskey}
+G. E. Andrews and R. Askey, \refdoi{10.1007/978-94-010-1220-1_1}{\emph{Enumeration
+of partitions: The role of Eulerian series and \(q\)-orthogonal
+polynomials}}, in \emph{Higher Combinatorics}, M. Aigner, ed.,
+NATO Adv. Study Inst. Ser. C \textbf{31}, Reidel, Dordrecht, 1977,
+3--26.
+
+\bibitem{Apostol}
+T. M. Apostol, \refdoi{10.1007/978-1-4612-0999-7}{\emph{Modular
+functions and Dirichlet series in number theory}}, 2nd ed.,
+Graduate Texts in Mathematics \textbf{41}, Springer, New York, 1990.
+
+\bibitem{Askey}
+R. Askey, \href{https://www.mat.univie.ac.at/~slc/wpapers/s42askey.pdf}{\emph{The work of
+George Andrews: A Madison perspective}}, S\'em. Lothar. Combin. \textbf{42}
+(1999), Art.~B42b, 24 pp.
+
+\bibitem{BringmannOno}
+K. Bringmann and K. Ono, \refdoi{10.4007/annals.2010.171.419}{\emph{Dyson's
+ranks and Maass forms}}, Ann. of Math. (2) \textbf{171} (2010), 419--449.
+
+\bibitem{Ehrenpreis}
+L. Ehrenpreis, \refdoi{10.1090/conm/143/01000}{\emph{Function theory for
+Rogers--Ramanujan-like partition identities}}, in \emph{A Tribute to Emil
+Grosswald: Number Theory and Related Analysis}, Contemp. Math.
+\textbf{143}, Amer. Math. Soc., Providence, RI, 1993, 259--320.
+
+\bibitem{Friedli}
+F. Friedli, \refdoi{10.4171/AIHPD/66}{\emph{The bundle Laplacian on
+discrete tori}}, Ann. Inst. Henri Poincar\'e D \textbf{6} (2019), 97--121.
+
+\bibitem{IIH}
+E. V. Ivashkevich, N. Sh. Izmailian and C.-K. Hu,
+\refdoi{10.1088/0305-4470/35/27/302}{\emph{Kronecker's double series
+and exact asymptotic expansions for free models of statistical mechanics
+on torus}}, J. Phys. A: Math. Gen. \textbf{35} (2002), 5543--5561.
+
+\bibitem{KSW}
+R. W. Kenyon, N. Sun and D. B. Wilson,
+\refdoi{10.1007/s00440-015-0687-8}{\emph{On the asymptotics of dimers
+on tori}}, Probab. Theory Related Fields \textbf{166} (2016), 971--1023.
+
+\bibitem{NashOConnor}
+C. Nash and D. O'Connor, \refdoi{10.1006/aphy.1998.5868}{\emph{Modular
+invariance, lattice field theories, and finite size corrections}},
+Ann. Physics \textbf{273} (1999), 72--98.
+
+\bibitem{OnoModularity}
+K. Ono, \href{https://arxiv.org/abs/2509.20316}{\emph{Modularity from
+\(q\)-series}}, preprint, arXiv:2509.20316.
+
+\bibitem{LastLetter}
+S. Ramanujan, \href{https://www.imsc.res.in/~rao/ramanujan/newnow/lastletter.pdf}{\emph{Letter
+to G. H. Hardy, January 12, 1920}}, excerpts in \emph{Collected Papers
+of Srinivasa Ramanujan}, G. H. Hardy, P. V. Seshu Aiyar and
+B. M. Wilson, eds., Cambridge University Press, Cambridge, 1927, 354--355.
+
+\bibitem{Rogers}
+L. J. Rogers, \refdoi{10.1112/plms/s1-25.1.318}{\emph{Second memoir on the
+expansion of certain infinite products}}, Proc. London Math. Soc. (1)
+\textbf{25} (1894), 318--343.
+
+\bibitem{SachsWipf}
+I. Sachs and A. Wipf, \refdoi{10.1006/aphy.1996.0077}{\emph{Generalized
+Thirring models}}, Ann. Physics \textbf{249} (1996), 380--429.
+
+\bibitem{Schur}
+I. Schur, \emph{Ein Beitrag zur additiven Zahlentheorie und zur Theorie
+der Kettenbr\"uche}, Sitzungsber. K\"onigl. Preuss. Akad. Wiss. Berlin
+(1917), 302--321.
+
+\bibitem{Sudler}
+C. Sudler, Jr., \refdoi{10.1017/S0013091500013377}{\emph{Two enumerative
+proofs of an identity of Jacobi}}, Proc. Edinburgh Math. Soc. (2)
+\textbf{15} (1966), 67--71.
+
+\end{thebibliography}
+\endgroup
+\end{document}

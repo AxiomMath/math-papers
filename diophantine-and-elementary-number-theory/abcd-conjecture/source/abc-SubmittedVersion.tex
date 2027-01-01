@@ -1,0 +1,1926 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+ 
+  
+ 
+  
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem*{inputA}{Input A (linear forms bound)}
+\newtheorem*{inputB}{Input B (sharp higher $abc$)}
+\newtheorem*{inputC}{Input C (height bound on the geometric open)}
+\newtheorem*{inputD}{Input D (smallest four-term exception)}
+\newtheorem*{inputE}{Input E (strong Bombieri--Lang)}
+\newtheorem*{inputF}{Function field inequality}
+\newtheorem*{conjV}{Theorem V}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\numberwithinsections}{%
+  \counterwithin{theorem}{section}\counterwithin{proposition}{section}%
+  \counterwithin{lemma}{section}\counterwithin{corollary}{section}%
+  \counterwithin{conjecture}{section}\counterwithin{definition}{section}%
+  \counterwithin{remark}{section}}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{The $abc\ldots d$-conjecture and beyond}
+\author{Andrew Granville with Claude}
+ 
+\begin{document}
+% \sloppy
+\maketitle
+
+
+\begin{abstract}
+ Fix integer $n\ge2$ and $\varepsilon\in(0,1)$. There
+exists a nonzero homogeneous polynomial $P=P_{n,\varepsilon}\in\QQ[x_1,\dots,x_n]$
+such that if
+\[
+a_0+a_1+\cdots+a_n=0 
+\]
+in nonzero integers $a_0,\dots,a_n$ satisfying  $\gcd(a_0,\dots,a_n)=1$ and $P(a_1,\dots,a_n)\ne0$  then 
+\[
+\text{each } \ \ |a_i|  \ll_{n,\varepsilon} \bigg( \prod_{p\mid a_0\cdots a_n}p \bigg)^{1+\varepsilon}.
+\]
+This was more-or-less, a conjecture of Vojta \cite{Vo} though he formulated the exceptional set of solutions (that is, the solutions to $P=0$) rather differently.
+In general it is difficult to identify the polynomial $P$, though
+for $n=2$ we may take $P=1$, giving the usual $abc$-conjecture.
+
+We can avoid the exceptions from the polynomials $P$ at the expense of a weaker exponent: If $a_0+a_1+\cdots+a_n=0 $  in nonzero integers with
+$\gcd(a_0,\dots,a_n)=1$ and no vanishing proper subsum then 
+\[
+\text{each } \ \ |a_i|  \ll_{n,\varepsilon} \bigg( \prod_{p\mid a_0\cdots a_n}p \bigg)^{\binom n2+\varepsilon}.
+\]
+This was a conjecture of Wooley   \cite{W94}. For $n=3$, four terms,   this was a conjecture of Browkin and Brzezi\'nski, and the exponent $3$ is best possible in general, though if $a_0,\dots,a_3$ are pairwise coprime then we can improve the exponent to $2+\varepsilon$.  
+We also consider further refinements. 
+To control points satisfying $P=0$ we prove
+a logarithmic Brownawell--Masser inequality in arbitrary dimension.
+ 
+ As an application we establish a multi-term Fermat's Last theorem: 
+ If $r+s\geq 3$ and $k>3\binom{r+s}3$ then there are only finitely many non-zero integer solutions to
+\[
+x_1^k+\dots+x_r^k = y_1^k+\dots+y_s^k
+\]
+where  no proper subsum of the   terms vanishes and $\gcd(x_1,\dots,x_r,y_1,\dots,y_s)=1$.
+ Another application is a finiteness criterion for rational points in terms of the lattice
+width of a Newton polytope.
+
+ 
+ 
+  
+All of this follows from Vojta's conjecture, which was proved in the December 2026 OpenAI manuscript \cite{OAI}  and its Lean
+formalization \cite{Lean}. Vojta already observed in 1998 that his conjecture implies the first result above; for the others we combine it with 
+inequalities in function fields going back to Brownawell and Masser. We explain what the OpenAI proof gives beyond what was implicit in 
+Vojta's 1998 paper.
+
+The results of this paper were formalized in Lean by AxiomProver \cite{AX}.
+
+ \end{abstract}
+
+%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%
+\section{Introduction}
+
+%%%%%%%%%%%%
+\subsection*{From three terms to many}
+
+
+In the early 1980s Mason and Stothers independently proved that if 
+\[ a+b=c \]
+in coprime, non-constant polynomials with integer coefficients then the largest degree is
+less than the number of distinct roots of $abc$. This, density considerations, and connections to elliptic curves,
+led to the \emph{$abc$-conjecture} of Masser and Oesterl\'e:
+
+\begin{conjecture} [The $abc$-conjecture] If  $a+b+c=0$ in
+coprime nonzero integers $a,b,c$ then 
+\[
+\max(|a|,|b|,|c|)\ll_\varepsilon\rad(abc)^{1+\varepsilon}.
+\]
+\end{conjecture}
+
+ The radical of a nonzero integer $N$ is defined by  $\rad(N):=\prod_{p|N} p$.
+
+
+This has been one of the outstanding problems in Diophantine geometry and arguably in all of mathematics.
+This was recently claimed as proved both by Claude and by OpenAI (who provided evidence; it follows as a consequence of the ideas in \cite{OAI}).
+
+The polynomial theorem was quickly extended to more terms: Mason followed by
+Voloch \cite{V} and Brownawell and Masser \cite{BM} who showed that if
+\begin{equation} \label{eq:xsum=0}
+x_0+\cdots+x_n=0
+\end{equation}
+ in the function field of a curve of genus $g$, with no
+vanishing subsum, and the $x_i$ are $S$-units, then the height
+\[
+H(x_0:\cdots:x_n) \leq \binom n2\,\max\{0,\,2g-2+|S|\}.
+\]
+Further refinements are due
+to Zannier \cite{Z}, and versions with truncated counting functions, in
+positive characteristic and over function fields of higher dimension, due to Wang
+\cite{W} and Hsia and Wang \cite{HW}; see also my recent preprint  \cite{G}, very recent though written in the ``classical period''. 
+The constant $\binom n2$ may at first be surprising but it cannot be replaced by $1$ since
+Browkin and Brzezi\'nski \cite{BB} exhibited identities with $g=0$ and $|S|=3$
+in which the height is $2n-3$ (that is, $2n-3$ times $2g-2+|S|$). The first open question of this sort is to determine whether for $g=0,\, n=4$ there are identities with $H(x_0:\cdots:x_4) >5 (|S|-2)$.
+
+
+Browkin and Brzezi\'nski then asked for the analogue over the integers, making the following conjecture:
+
+\begin{conjecture} [The Browkin-Brzezi\'nski  $n$-level conjecture] If
+\begin{equation} \label{eq:asum=0}
+ a_0+\cdots+a_n=0 
+\end{equation}
+in  nonzero integers $a_0,\dots,a_n$ satisfying  $\gcd(a_0,\dots,a_n)=1$ with no vanishing proper subsum
+ then 
+\[
+\max(|a_0|,\dots,|a_n|)\ll_\varepsilon\rad(a_0\cdots a_n)^{2n-3+\varepsilon}.
+\]
+\end{conjecture}
+
+Throughout this paper a sum has $n+1$ terms, indexed $0,\dots,n$. In \cite{BB} and much of the later literature the number of terms is 
+written $N=n+1$, and the exponent $2n-3$ appears there as $2N-5$. We write $N$ for the number of terms whenever that is more natural.
+
+For $n=3$ (four terms) the exponent is $3$,  so Theorem~\ref{thm:abcd} below is a proof of the four-term case of their conjecture. 
+For larger $n$ we obtain the exponent   $\binom n2+ \epsilon$ in Theorem \ref{thm:general}, which is weaker but along the right lines.
+Here is a slightly less technical statement of that Theorem, which is a conjecture of Wooley \cite[\S8]{W94}.
+
+\begin{theorem}\label{thm:ntermsVojta}
+Fix integer $n\ge2$ and $\varepsilon\in(0,1)$. 
+If $a_0+a_1+\cdots+a_n=0 $ in  nonzero integers $a_0,\dots,a_n$ satisfying
+$\gcd(a_0,\dots,a_n)=1$ with no vanishing proper subsum then 
+\[
+\max(|a_0|,\dots,|a_n|) \ll_{n,\varepsilon} \bigg( \prod_{p\mid a_0\cdots a_n}p \bigg)^{\binom n2+\varepsilon}.
+\]
+\end{theorem}
+
+
+Wooley and I formulated  a sharper (bit more technical) conjecture at the end of \cite[\S8]{W94}, more in line with what has been proved over function fields. Recently I sharpened \cite{G} what is known in function fields which suggested the following conjecture in the integers:
+
+Given integers $d_0,d_1,\dots,d_n$, reorder them so that $d_0\le d_1\le\cdots\le d_n$ and let
+\[
+\mathcal E(d_0,\dots,d_n)=\sum_{j=1}^{n}\Big(d_j-\max_{1\le i\le j}\big(d_i-(i-1)\big)\Big).
+\]
+For $a$ as in \eqref{eq:asum=0}  let $\mathcal E_p(a)=\mathcal E(v_p(a_0),\dots,v_p(a_n))$, where $v_p$ is the $p$-adic valuation.
+ In \cite{G} I proved the function field analogue of the following conjecture and showed that $0\le\mathcal E_p(a)\le\binom n2$.
+
+\begin{conjecture}[The extended $abc$-conjecture \cite{G}]\label{conj:extended}
+If integers $a_0,\dots,a_n$ with  $\gcd(a_0,\dots,a_n)=1$ satisfy \eqref{eq:asum=0}  with no vanishing proper subsum
+then
+\[
+\max(|a_0|,\dots,|a_n|) \ \ll_{n,\varepsilon}\ \Big(\prod_{ p\mid a_0\cdots a_n}p^{\mathcal E_p(a)}\Big)^{1+\varepsilon}.
+\]
+\end{conjecture}
+
+This  conjecture yields a stronger bound than Theorem \ref{thm:ntermsVojta} for $n\geq 3$ (and is equivalent for $n=2$).
+ We prove the four-term case below. Section~\ref{sec:five} gives a partial extension to five terms.
+
+\begin{theorem}\label{thm:extended}
+Conjecture~\ref{conj:extended} holds for $n=3$.
+\end{theorem}
+
+ For four terms ($n=3$) write the ordered valuations as $0,0,u,v$ so that
+$\mathcal E_p=\min(u,1)+\min(v,v-u+1,2)$ and therefore we get
+\[
+\begin{array}{c|ccccc}
+ (u,v)&(0,0)&(0,1)&(0,v),\ v\ge2&(u,u),\ u>0&0<u<v\\ \hline
+ \mathcal E_p&0&1&2&2&3
+\end{array}
+\]
+In particular, if $(a_i,a_j)\le B$ for all $i\ne j$, then
+\[
+\max(|a_0|,\dots,|a_{ 3}|) \ \ll_{\varepsilon, B}\ \Big(\prod_{ p\mid a_0\cdots a_{3}}p \Big)^{2+\varepsilon}.
+\]
+
+ 
+For $n=4$ we prove, in Theorem~\ref{thm:five}, the slightly weaker estimate
+\[
+\max(|a_0|,\dots,|a_4|) \ \ll_{\varepsilon}\ \Big(\prod_{ p\mid a_0\cdots a_4}p^{\max(3,\mathcal E_p(a))}\Big)^{1+\varepsilon}
+\]
+when there is no vanishing proper subsum, and we discuss how one might hope to extend such results to larger $n$.
+
+ The extended $abc$-conjecture  is discussed further in Section~\ref{sec: ExceptionProps}.
+
+
+%%%%%%%%%%%%
+\subsection*{Exceptional sets}
+
+There are families of examples in which the exponent in \eqref{eq:asum=0} must exceed 1.
+The idea is to take a polynomial identity
+\[
+x_0(t)+\cdots+x_n(t)=0
+\]
+ in which $x_0\cdots x_n$ have few distinct roots, and then specialize at integer $t$ (or rationals after homogenizing), to find infinitely
+ many integer solutions of large height and small radical. 
+ For example, take $t^3+(1-t)^3+3t(1-t)-1=0$ and homogenize with $t=a/c$ to obtain $a^3+b^3+3abc-c^3=0$ where $a+b=c$. Selecting $a=2^m-1, b=1, c=2^m$ (or any other optimal $abc$-example) for large $m$ gives exponent at least $3$ when $n=3$.
+ However these   solutions lie on one curve in the hyperplane $x_0+\cdots+x_n=0$  (in our example, $x_2^3=-27x_0x_1x_3$). 
+ 
+ %Vojta \cite{Vo} placed this in a more general framework, predicting an exponent $1+\varepsilon$, provided one removes a proper Zariski closed subset depending on $\varepsilon$ (all of which arise from such examples and generalizations). 
+
+Vojta's 1998 note formulates a conjecture with truncated counting functions (which is now a theorem \cite{OAI} stated as Theorem V below)  and  proves that it follows from his earlier
+conjecture for algebraic points of bounded degree, by passing to covers ramified along the divisor
+(a method he attributes to his own earlier work and to \cite{DG}).  In \cite[\S2]{Vo} he observes that   his conjecture gives the exponent $1+\varepsilon$ outside a proper Zariski closed subset (including subvarieties like $\{ x_0+\cdots+x_3=0 \ \& \ x_2^3=-27x_0x_1x_3\}$ above), a result we now give in a different, slightly more explicit form:
+
+
+
+\begin{theorem}\label{thm:nterms}
+Fix integer $n\ge2$ and $\varepsilon\in(0,1)$. There
+exists a nonzero homogeneous polynomial $P=P_{n,\varepsilon}\in\QQ[x_1,\dots,x_n]$
+such that if
+\[
+a_0+a_1+\cdots+a_n=0 
+\]
+in  nonzero integers $a_0,\dots,a_n$ satisfying  $\gcd(a_0,\dots,a_n)=1$ and $P(a_1,\dots,a_n)\ne0$  then 
+\[
+\max(|a_0|,\dots,|a_n|) \ll_{n,\varepsilon} \bigg( \prod_{p\mid a_0\cdots a_n}p \bigg)^{1+\varepsilon}.
+\]
+ For $n=2$ one may take $P=1$.
+\end{theorem}
+
+
+Vojta  \cite[\S2]{Vo} remarked  that ``working with [the exceptional subset] is the hardest part in determining what the
+conjectural exponent should be''.  We observe  here that
+his conjecture, applied again and again to the components of the exceptional subset (Noetherian induction, which he uses in \cite{Vo} for another purpose), combined with a higher dimensional version of the Brownawell--Masser inequality, controls what can happen on the exceptional subset.
+This leads to two natural $abc$ generalizations, Theorem \ref{thm:nterms} (though it can be difficult to be precise about the exceptional set), and  Theorem~\ref{thm:ntermsVojta} which excludes only vanishing subsums and pays for
+this with a larger exponent.  
+
+
+  Every permissible exceptional hypersurface contains the image curves of identities satisfying the strict inequality in Proposition~\ref{prop:forced}(2). For four terms these curves are irreducible components. In \cite[\S5.2]{DG} and in \cite{G} we
+ suggest that there may be many such identities.  One might hope that an exceptional set might be avoided by 
+ an easily verified hypothesis,  though most suggested approaches have counterexamples.
+We discuss this further in section \ref{sec: ExceptionProps}.
+ In Section~\ref{sec:identities} we address the question of obtaining
+exceptional curves from polynomial identities.
+
+
+
+
+%%%%%%%%%%%%
+\subsection*{Sums of like powers}
+
+Euler conjectured that  if
+\[
+x_1^k+\dots+x_n^k = x_0^k
+\]
+in positive integers then $n\geq k$. This was refuted  by Lander and Parkin \cite{LP} for $k=5$ and 
+then  for $k=4$ in an extraordinary paper by Elkies \cite{E}. Lander, Parkin and Selfridge \cite{LPS} proposed
+instead that if 
+\[
+x_1^k+\dots+x_r^k = y_1^k+\dots+y_s^k
+\]
+in positive integers where $x_i^k\ne y_j^k$ for all $i,j$ then  $r+s\ge k$,  which remains open. If $r=s=2$ then there are 
+far fewer non-diagonal solutions than 
+diagonal ones  up to a given height (see Heath-Brown \cite{HB}, Browning \cite{Br} and Browning and
+Heath-Brown \cite{BHB}). Their arguments exploit  the curves of low degree or
+low genus lying on the surface, which is also important in Section~\ref{sec:powers}.
+Such paucity results go back to the sieve methods of Hooley and of
+Greaves, and were developed further by Skinner and Wooley \cite{SW95,SW97}
+and others (see \cite{SW95} for references). 
+
+\begin{corollary}\label{cor:rs}
+Fix $r,s\geq 1$ with $r+s\geq 3$. There are only finitely many non-zero integer tuples
+$(x_1,\dots,x_r,y_1,\dots,y_s,k)$ with $k>3\binom{r+s}3$  and $\gcd(x_1,\dots,x_r,y_1,\dots,y_s)=1$  such that
+\[
+x_1^k+\dots+x_r^k = y_1^k+\dots+y_s^k
+\]
+and no proper subsum of the   terms vanishes.
+\end{corollary}
+ 
+ For $r+s=4$, Theorem~\ref{thm:powers} improves $k\ge13$ here to $k\ge9$, and
+ Alpöge's announced four-term theorem \cite{Al} gives $k\ge7$, $k\ne8$, with
+ explicit constants (see Section~\ref{sec:powers}).
+ The Browkin--Brzezi\'nski conjecture, with $N=r+s$ terms, would give $k>N(2N-5)$.
+
+ 
+For   $r=s$, Corollary~\ref{cor:rs} was deduced by Wooley
+\cite[Theorem 8.1]{W94} from his conjecture stated after
+Theorem~\ref{thm:ntermsVojta}, in the same range $k>3\binom{2s}3$. 
+Davidson and Wooley \cite{DW} have recently shown Hooley's Hypothesis~K${}^*$, that the vast majority of integral solutions when $r=s=k$ are diagonal solutions, using  the weak Bombieri--Lang conjecture  (Input~E of Section~\ref{sec:inputs}), though the 
+Lander, Parkin and Selfridge conjecture implies that there are no solutions with $x_i^k\ne y_j^k$ for all $i,j$.
+
+ 
+The deduction of Corollary \ref{cor:rs} from Theorem~\ref{thm:ntermsVojta} is  
+analogous to the deduction of Fermat's last theorem  with exponent $\geq 4$ and finitely many exceptions from 
+  the $abc$-conjecture. In the same way the Fermat--Catalan conjecture of \cite{DG}, that there are only finitely many
+  coprime powers with $x^p+y^q=z^r$ and $\frac1p+\frac1q+\frac1r<1$, extends to more terms:
+  
+\begin{theorem}[Multi-term Fermat--Catalan]\label{thm:FC}
+Fix $N\ge3$. There are only finitely many $N$-tuples of powers $(b_1^{q_1},\dots,b_N^{q_N})$ of positive integers
+ with $\gcd(b_1,\dots,b_N)=1$ and
+ \[
+ \frac 1{q_1}+\cdots +  \frac 1{q_N}< \frac 2{(N-1)(N-2)}
+ \]
+for which
+ \[
+ b_1^{q_1}\pm b_2^{q_2}\pm \cdots \pm b_N^{q_N}=0
+ \]
+ for some choice of signs, with no vanishing proper subsum.
+\end{theorem}
+
+(We count the powers $b_i^{q_i}$ rather than the pairs $b_i,q_i$ because  of the possible term $1^{q_i}$, as in $1^q+2^3=3^2$.) 
+For $N=3$ the condition is $\frac 1{q_1}+\frac 1{q_2}+\frac 1{q_3}<1$, and this is the Fermat--Catalan conjecture, deduced from the $abc$-conjecture in \cite{DG}.\footnote{In fact we now know  \cite{Hotta2026} that the only solutions to $x^{q_1}+y^{q_2}=z^{q_3}$ with $\frac 1{q_1}+\frac 1{q_2}+\frac 1{q_3}<1$ are the ten solutions listed in \cite{DG}.}
+
+
+The Browkin--Brzezi\'nski conjecture would allow $\frac 1{q_1}+\cdots +  \frac 1{q_N}< \frac 1{2N-5}$
+ for $N\geq 4$, and if one could dispense with exceptional sets one would get $<1$.
+ Corollary~\ref{cor:rs} is the special case in which all the exponents are equal.
+
+%%%%%%%%%%%%
+%%%%%%%%%%%%
+\subsection*{Sparse forms and the width of the Newton polytope}
+ 
+Consider an inhomogeneous polynomial  
+\[
+f=\sum_{e\in \mathcal E}c_e\,x_1^{e_1}\cdots x_n^{e_n} \in\ZZ[x_1,\dots,x_n]
+\]
+of degree $D$ where $\mathcal E=\mathcal E_f$ is the set of exponent vectors $e=(e_1,\dots,e_n)$ of the
+monomials of $f$,  each $c_e\ne0$ and $|\mathcal E|=:m$.   The \emph{Newton polytope} of $f$ is
+the convex hull of $\mathcal E$ in $\mathbb R^n$; its corners belong to $\mathcal E$. Its dimension is at most $n$;
+we assume that its dimension equals $n$  (so that $f$ is not homogeneous) and we define the lattice width of the Newton polytope
+\[
+W(f):=\min_{w\in\ZZ^n\setminus\{ 0\} }\ \Bigl(\,\max_{e\in \mathcal E}\,e\cdot w\ -\ \min_{e\in \mathcal E}\,e\cdot w\Bigr),
+\]
+ which is a positive integer, where $e\cdot w:=e_1w_1+\cdots+e_nw_n$.  
+ 
+\begin{theorem}[Sparse forms]\label{thm:sparse}
+Let $f\in\ZZ[x_1,\dots,x_n]$ be inhomogeneous with $m\ge3$ monomials, whose
+Newton polytope has dimension $n$ and $k$ corners. If
+$W(f)>k\binom{m-1}2$
+then there are only finitely many rational solutions to $f(r_1,\dots,r_n)=0$
+for which $\sum_{e\in I}c_e\,r_1^{e_1}\cdots r_n^{e_n}\ne0$ for every non-empty proper
+subset $I$ of $\mathcal E$.
+\end{theorem}
+
+\begin{remark} We cannot hope for such a result if the Newton polytope has
+dimension less than $n$, for then there is a nonzero $w\in\ZZ^n$ with $e\cdot w$
+constant on $\mathcal E$, so that from one solution $(r_1,\dots, r_n)$ one obtains the solutions
+$(t^{w_1}r_1,\dots,t^{w_n}r_n)$ for every nonzero rational $t$. For example
+if $f=x^9y^9-3xy+2$ then $f(r_1,r_2)=0$ at $(r_1,r_2)=(t,1/t)$.
+
+If $W(f)$ is small then the conclusion of the theorem can be
+false, eg when $f=x+1-z^D$, as $(z^D-1,z)$ is a solution for every rational
+$z$ (and here $W(f)=1$, from $w=(1,0)$).
+\end{remark}
+
+\begin{remark}\label{rem:sparse-examples}
+If $f$ has a nonzero constant term and contains $x_i^D$ for each $i$, then the
+Newton polytope is the simplex with corners $0$ and $De_1,\dots,De_n$, so
+$k=n+1$ and $W(f)=D$, and the condition is $D>(n+1)\binom{m-1}2$. For a sum of
+$N$ like powers $\pm x_1^D\pm\cdots\pm x_{N-1}^D\pm1$ (that is,
+$\pm x_1^D\pm\cdots\pm x_N^D$ with $x_N=1$) we have $m=N$, and the condition is
+$D>N\binom{N-1}2=3\binom N3$, so we deduce Corollary~\ref{cor:rs}. Pure powers are not
+needed: if $f=x^{D-1}y+y^{D-1}+x$ with $D\ge3$ then $k=3$ and $W(f)=D-1$, so
+the theorem applies for $D\ge5$. 
+\end{remark}
+ 
+\begin{remark}\label{rem:direct} Let $f_d(x_1,\dots,x_n):=f(x_1^d,\dots,x_n^d)$ so that $W(f_d)=dW(f)$.
+Hence if $dW(f)>k\binom{m-1}2$ then  there are only finitely many rational solutions to
+\begin{equation}\label{eq:dthpowers}
+f(r_1^d,\dots,r_n^d)=0
+\end{equation}
+for which $\sum_{e\in I}c_e\,r_1^{de_1}\cdots r_n^{de_n}\ne0$ for every
+non-empty proper subset $I$ of $\mathcal E$. In particular this holds for every
+$d>k\binom{m-1}2$.  As a consequence  there is an integer $d_f$, depending only on $m$ and on the
+coefficients of $f$, such that if $d>d_f$ and $(r_1,\dots,r_n)$ is a rational
+solution to \eqref{eq:dthpowers} in which no proper subsum of the terms
+vanishes, then $r_i=\pm1$ for each $i$ (and this can give solutions for arbitrarily large odd $d$).
+
+Note that if    $f=x+y-1$, with $k=3$ and $W(f)=1$, and the previous remark
+gives the finiteness of the rational solutions to $r_1^d+r_2^d=1$ for $d\ge4$.
+
+If one applies the argument of
+Theorem~\ref{thm:FC} to the coprime integers $y_e=x_1^{e_1}\cdots x_n^{e_n} $  
+with $\sum_{e\in\mathcal E}c_e\,y_e^d=0$, one shows that there are only
+finitely many possibilities for the $y_e$ when $d>m\binom{m-1}2=3\binom m3$.  Using the width implies the smaller
+threshold $k\binom{m-1}2\big/W(f)$: for example $f=x^3+y^3+xy+1$ has $m=4$,
+$k=3$ and $W(f)=3$, so that $d\ge4$ suffices in place of $d\ge13$.
+ For uniformity in $d$, take primitive integral projective coordinates
+$(y_e)_e$ for $(r^e)_e$ and put $M=\max_e|y_e|$ and $c=\prod_e|c_e|$.
+At each prime some $y_e$ is a unit, so the common divisor of the
+$c_ey_e^d$ divides $c$. Their radical is at most $cM^m$.
+Theorem~\ref{thm:ntermsVojta} gives
+\[
+ M^d/c\ll_{m,\varepsilon}(cM^m)^{\binom{m-1}2+\varepsilon}.
+\]
+Taking $\varepsilon=1$ bounds $d$ in terms of $m,c$ if $M\ge2$.
+Otherwise every ratio $r^{e-e'}$ is $\pm1$, and full dimension gives
+$|r_i|=1$ for each $i$.
+\end{remark}
+ 
+ 
+%%%%%%%%%%%%
+ Our proofs use the rational-point case of Theorem V. Section~\ref{sec:inputs} compares this input with the additional results of \cite{Lean}.
+
+%%%%%%%%%%%%
+\subsection*{Acknowledgements and motivations}
+I began thinking about the $abcd$-conjecture, and beyond, during the spring 1993 thematic program at the Isaac Newton Institute, best known for its closing conference at which Andrew Wiles announced his proof of Fermat's Last Theorem. Together with Trevor Wooley, we found several  families of polynomial examples with exponent $>1$, and attempted to guess at the general picture. At that time, Bryan Birch speculated that maybe the exponent $1+\varepsilon$ would be correct if one excluded finitely many subvarieties, in analogy to the then recent work of Faltings.  Subsequently I tried on several occasions to substantially improve the paper of Brownawell and Masser \cite{BM}, the analogy in function fields, while realizing I never quite fully appreciated Voloch's \cite{V}, though I achieved some of these objectives in   my recent preprint \cite{G}.
+
+ On through the 1990s I wrote several papers on consequences of the $abc$-conjecture and particularly re-formulated how it could be applied to points on curves via Belyi maps from the given curve to $\mathbb P^1$. This led me to some appreciation of the strength and also limitations of what the $abc$-conjecture implies.  A few days ago I was pleasantly surprised by the preprint of 
+Radomskii \cite{R} resolving an old conjecture of Cilleruelo and me on lattice points on short arcs, that has substantial applications to harmonic analysis and additive combinatorics. Radomskii used a variant of the $abc$-conjecture but the more I looked at it the more I realized that it seemed to be somewhat stronger than the $abc$-conjecture, and seemed to be an application to something truly higher dimensional. This led me to start querying Claude about Radomskii's proof and exactly what kind of varieties it is applicable to. This quickly led to the general $abc\dots d$-conjecture presented here. I cannot take any credit for the proofs; this is Claude with a sanity check from Astra 6.3, but I can take credit for steering Claude in the right direction.
+
+Our work here stems directly from the extraordinary manuscript \cite{OAI} which proves Vojta's conjecture with truncated
+counting functions, with an exceptional set and constant that are computable
+in principle, and proves the strong form of the Bombieri--Lang conjecture. 
+Without it we would not have looked again at these questions, even though, as it turned out, most of the deductions here need only
+Vojta's conjecture in the form he gave it in 1998. The purpose of this note is to determine the exceptional sets as far as we can, to obtain an inequality
+when only vanishing subsums are excluded, and to
+draw the consequences for sums of powers.
+
+
+
+ I thank Trevor Wooley for pointing out \S8 of \cite{W94}, where the conjecture proved in Theorem~\ref{thm:ntermsVojta} and its consequences for equal sums of like powers were formulated, and for comments on the history of paucity problems.
+ About half of the research on this paper stems   from carefully curated AI discussions, primarily with Claude but also at the end with ChatGPT, through their scholars program; in particularly some of the more geometric proofs are more due to them than me.
+My work on this project has all taken place while visiting the  TSIMF in Sanya, China  and Tsinghua University in Beijing --- thanks to my hosts,   Zhi Qi, Han Wu, Ping Xi,   and Max Xu, for the wonderful meeting and working conditions.
+Finally thanks to Connor Olson  and Ken Ono at AxiomMath for formalizing this paper in Lean; this formalization is available at  
+
+\centerline{ https://github.com/AxiomMath/AbcDConjecture }
+
+%%%%%%%%%
+\numberwithinsections
+%%%%%%%%%%%%
+%%%%%%%%%%%%
+\section{Notation, the arithmetic input and Noetherian induction}\label{sec:notation}
+
+ 
+
+
+Throughout, $n\ge 2$ and $x=(x_0,\dots,x_n)$ is a tuple of nonzero integers with
+\begin{equation}\label{eq:sum}
+x_0+x_1+\cdots+x_n=0,\qquad \gcd(x_0,\dots,x_n)=1 .
+\end{equation}
+We write $H(x)=\max_i|x_i|$ and $\rad(x)=\prod_{p\mid x_0\cdots x_n}p$. Such a
+tuple is a rational point of the hyperplane $\Pi_n=\{x_0+\cdots+x_n=0\}\cong
+\PP^{n-1}$ lying off the divisor $D_n=\{x_0x_1\cdots x_n=0\}$, a union of $n+1$
+hyperplanes of $\Pi_n$ in general position. A \emph{vanishing subsum} is a
+relation $\sum_{i\in I}x_i=0$ with $2\le |I|\le n-1$.
+
+For an irreducible curve $Y\subset\Pi_n$ not contained in $D_n$, with
+normalization $V\to Y$, we write $g$ for the genus of $V$, $m$ for the degree
+of $Y$, and $r$ for the number of points of $V$ lying over $D_n$.
+In the introduction we wrote $a_i$ for $x_i$.
+
+%%%%%%%%%
+%%%%%%%%%%%%
+\subsection*{Vojta's conjecture}\label{sec:V}
+
+Vojta's conjecture with truncated counting functions is now a theorem.
+
+\begin{conjV}[Vojta's conjecture {\cite[Conjecture 2.3]{Vo}}; proved in {\cite[Theorem A]{OAI}}]
+Let $k$ be a number field, $S$ a finite set of places of $k$ containing the
+archimedean places, $X$ a smooth complete variety over $k$, $D$ a normal
+crossings divisor on $X$, $K$ the canonical line sheaf, $A$ a big line sheaf,
+$r\ge1$ an integer and $\varepsilon>0$. Then there is a proper Zariski closed
+subset $Z=Z(k,S,X,D,A,r,\varepsilon)$ of $X$ such that
+\[
+N^{(1)}(D,P)+d_k(P)\ \ge\ h_{K(D)}(P)-\varepsilon\,h_A(P)-O(1)
+\]
+for all $P\in X(\overline k)\setminus Z$ with $[k(P):k]\le r$.
+\end{conjV}
+
+Here $N^{(1)}(D,P)$ is the truncated counting function: on a fixed model, the
+sum of $\log N(\mathfrak p)/[k(P):k]$ over the primes $\mathfrak p\notin S$ of
+$k(P)$ at which $P$ reduces into $D$; and $d_k(P)$ is the normalised
+logarithmic discriminant of $k(P)$ over $k$. \emph{We use Theorem V only for
+$k=\QQ$, $S=\{\infty\}$ and $r=1$}, where $d_k(P)=0$ and $N^{(1)}(D,P)$ is the
+sum of $\log p$ over the primes $p$ at which $P$ reduces into $D$. Vojta
+proved \cite[Theorem 3.1]{Vo} that this statement follows from the same
+statement with the full counting function $N(D,P)$ in place of $N^{(1)}(D,P)$;
+that deduction passes to covers, and so uses points of bounded degree even
+when $r=1$.
+
+We shall use two facts from \cite[\S3]{Vo}. If $\pi:X'\to X$ is a proper
+birational morphism of smooth varieties and $D'=(\pi^*D)_{\mathrm{red}}$ has
+normal crossings, then $N^{(1)}(D',P')=N^{(1)}(D,\pi(P'))+O(1)$, since the two
+divisors have the same support. And if $B$ is a big line sheaf and $A$ is
+ample then $mB\otimes A^{-1}$ has a nonzero section for some $m\ge1$, so that
+$h_B\ge\frac1m h_A-O(1)$ outside a proper closed subset.
+
+\begin{proposition}[Noetherian induction]\label{prop:ind}
+Let $X\subset\PP^M_\QQ$ be
+a projective variety, $H=\mathcal O(1)$, and $c>0$. Let $D\subsetneq X$ be
+the support of an effective Cartier divisor, or empty, and let $W\subset X$ be
+a closed subset. Suppose that for every geometrically irreducible closed
+subvariety $Y\subset X$ of positive dimension, not contained in $D\cup W$,
+there is a resolution $f:V\to Y$ with $\Delta=(f^{-1}D)_{\mathrm{red}}$ a normal
+crossings divisor such that $K_V+\Delta-c\,f^*H$ is big. Then
+\[
+c\,h_H(x)\le N^{(1)}(D,x)+O(1)\qquad\text{for all }x\in X(\QQ)\setminus(D\cup W).
+\]
+In particular, if $D$ is empty then $X(\QQ)\setminus W$ is finite.
+\end{proposition}
+
+\begin{proof}
+We prove, by induction on the dimension and the number of components, that
+for every closed subset $Y\subseteq X$ the inequality holds for all
+$x\in Y(\QQ)\setminus(D\cup W)$, with a constant depending on $Y$. This is
+clear if $Y$ is finite, or is contained in $D\cup W$, and a finite union is
+handled componentwise. If $Y$ is irreducible over $\QQ$ but not geometrically
+irreducible, then $Y(\QQ)$ lies in the intersection of the geometric
+components, a proper closed subset of $Y$ defined over $\QQ$. So let $Y$ be
+geometrically irreducible, of positive dimension, and not contained in
+$D\cup W$, and let $f:V\to Y$ be as in the hypothesis, an isomorphism over a
+dense open $U\subseteq Y$. A point $x\in U(\QQ)$ lifts to $x'\in V(\QQ)$.   By openness of the big cone we may increase $c$ slightly to a rational number for this step. Clearing denominators and applying the preceding height comparison to $K_V+\Delta-cf^*H$, we see that there is $m$ such that
+\[
+h_{K_V+\Delta}(x')\ \ge\ c\,h_H(x)+\tfrac1m\,h_{f^*H}(x')-O(1)
+\]
+outside a proper closed subset $Z_1$ of $V$. Theorem V for
+$(V,\Delta)$, with $A=f^*H$ and $\varepsilon=1/m$, gives
+$N^{(1)}(\Delta,x')\ge h_{K_V+\Delta}(x')-\frac1m h_{f^*H}(x')-O(1)$ outside a
+proper closed subset $Z_2$. Hence
+$N^{(1)}(D,x)=N^{(1)}(\Delta,x')+O(1)\ge c\,h_H(x)-O(1)$ for
+$x\in U(\QQ)\setminus f(Z_1\cup Z_2)$. The remaining points of $Y(\QQ)$ lie in
+the proper closed subset $(Y\setminus U)\cup f(Z_1\cup Z_2)$, to which the
+induction hypothesis applies. If $D$ is empty then $N^{(1)}=0$, so the height
+is bounded on $X(\QQ)\setminus W$.
+\end{proof}
+
+\section{A logarithmic Brownawell--Masser inequality}
+ We use the inequality of Mason, Voloch and Brownawell--Masser.
+
+\begin{inputF}[Brownawell--Masser \cite{BM}; see {\cite[(6)]{G}}]\label{F}
+Let $Y\subset\Pi_n$ be an irreducible curve, not contained in $D_n$, whose
+coordinates $x_0,\dots,x_n$ span a space of dimension $n$ over the ground
+field. Then
+\begin{equation}\label{eq:BM}
+m\le\binom n2\,(2g-2+r).
+\end{equation}
+More precisely \cite[(7)]{G}, if $z_j$ denotes the number of points $P$ of $V$
+at which the coordinate $x_j$ vanishes, that is
+$\operatorname{ord}_Px_j>\min_i\operatorname{ord}_Px_i$, then
+\begin{equation}\label{eq:BM2}
+m\le (n-1)\Bigl(n(g-1)+\sum_{j=0}^{n}z_j\Bigr).
+\end{equation}
+Both inequalities are statements about functions on $V$: they hold for any
+$x_0,\dots,x_n$ in the function field of a curve $V$ of genus $g$ with
+$\sum x_j=0$ spanning a space of dimension $n$, with $m$ the projective height
+of $(x_0:\cdots:x_n)$, whether or not $V$ maps birationally to its image. Note
+that $z_j$ counts zeros of $x_j$ as a section, not as a function: for
+$(t,1,-t-1)$ on $\PP^1$ the coordinate $1$ vanishes at $\infty$, so
+$\sum_jz_j=3$. The case $d=1$ of Proposition~\ref{prop:det} below gives an
+independent proof of \eqref{eq:BM}, and shows that it holds whenever no
+proper subsum vanishes identically  and the $x_j$ are not all constant
+multiples of one of them, without the assumption on the span.
+\end{inputF}
+
+ Proposition~\ref{prop:det} extends \eqref{eq:BM} to varieties of any dimension and to
+sections spanning a space of any dimension; compare \cite{HW,GNSW}. The
+argument was supplied by OpenAI when  refereeing an earlier draft.
+
+ We use all constant relations as the initial rows of the determinant.
+To differentiate in several variables, we wedge logarithmic differentials
+of coordinate ratios. The resulting volume form converts each dual
+derivation into a logarithmic vector field twisted by $K_V+\Delta$.
+This permits us to keep track of the line bundle of the determinant
+and to divide by the coordinate sections even at boundary intersections.
+
+\begin{proposition}[Logarithmic Brownawell--Masser inequality]\label{prop:det}
+Let $V$ be a smooth projective variety of dimension $d\ge1$ over an
+algebraically closed field of characteristic zero, $\Delta$ a reduced divisor
+with simple normal crossings, $L$ a line bundle, and $s_0,\dots,s_n$ nonzero
+sections of $L$, with $n\ge2$, such that
+\begin{enumerate}
+\item[(a)] $s_0+\cdots+s_n=0$ and the $s_i$ have no common zero;
+\item[(b)] each $s_i$ vanishes only on $\Delta$;
+\item[(c)] the ratios $s_i/s_0$ generate a field of transcendence degree $d$;
+\item[(d)] no subsum $\sum_{i\in I}s_i$ with $\emptyset\ne I\subsetneq\{0,\dots,n\}$
+vanishes identically.
+\end{enumerate}
+Let $q$ be the dimension of the span of the $s_i$. Then $2\le q\le n$, and
+there are an integer $T$ with $1\le T\le\binom q2$ and a nonzero section of
+$\mathcal O\bigl(T(K_V+\Delta)\bigr)\otimes L^{-1}$.
+\end{proposition}
+
+\begin{proof}
+We have $q\le n$ by (a) and $q\ge2$ by (c). Write
+$A=\mathcal O(K_V+\Delta)=\det\Omega^1_V(\log\Delta)$.
+
+\emph{Derivations.} By (c) there are ratios $\phi_1,\dots,\phi_d$ of the $s_i$
+that are algebraically independent. By (b) the forms
+$\omega_j=d\phi_j/\phi_j$ are global sections of $\Omega^1_V(\log\Delta)$, and
+$\theta=\omega_1\wedge\cdots\wedge\omega_d$ is a nonzero section of $A$. Define
+derivations $\partial_1,\dots,\partial_d$ of the function field by
+$df=\sum_j\partial_j(f)\,\omega_j$, so that
+$\partial_j(f)\,\theta=\omega_1\wedge\cdots\wedge df\wedge\cdots\wedge\omega_d$,
+with $df$ in the $j$-th place. Let $a$ be a local generator of $A$ and write
+$\theta=\vartheta a$. Then $D_j=\vartheta\,\partial_j$ maps regular functions to
+regular functions, and if $x$ is a local equation of a component of $\Delta$
+then $D_j(x)/x$ is regular, because $dx/x$ is a logarithmic form. Hence $D_j$
+preserves the ideal generated by any product of a unit and a monomial in such
+equations.
+
+\emph{Rows.} Let $R$ be the space of constant vectors $c$ with
+$\sum_ic_is_i=0$; it has dimension $n+1-q$ and contains
+$\mathbf 1=(1,\dots,1)$. Choose a local generator $e$ of $L$ and write
+$s_i=\sigma_ie$. For $c\in R$ and a word $w$ in $D_1,\dots,D_d$ put
+\[
+\rho(c,w)=\bigl(c_i\,D_w\sigma_i\bigr)_{0\le i\le n}.
+\]
+Each $\rho(c,w)$ is orthogonal to $\mathbf 1$. Let $U_j$ be the span, over the
+function field, of the $\rho(c,w)$ with $w$ of length at most $j$. Replacing
+$e$ by $ue$ and $a$ by $va$, with units $u,v$, multiplies a row of length
+$\ell$ by $u^{-1}v^{-\ell}$ and adds a combination of rows of smaller length,
+so $U_j$ does not depend on the choices. Since no $\sigma_i$ is zero,
+$\dim U_0=n+1-q$.
+
+\emph{Rank.} We claim that if $U_j=U_{j+1}$ then $\dim U_j=n$. Indeed $U_j$ is
+then stable under each $D_i$ acting entrywise. Take its basis in reduced row
+echelon form. The derivative of a basis vector lies in $U_j$ and vanishes in
+every pivot position, so it is zero. Thus the entries of the basis are killed
+by every $\partial_i$, and so are constants. If $\dim U_j<n$ there is a
+constant vector $b$, not a multiple of $\mathbf 1$, orthogonal to $U_j$. Being
+orthogonal to $U_0$ means $\sum_ib_ic_i\sigma_i=0$ for all $c\in R$, that is,
+$\mathrm{diag}(b)R\subseteq R$. Hence $p(\mathrm{diag}(b))\mathbf 1\in R$ for
+every polynomial $p$. Choosing $p$ to be $1$ at one of the values taken by the
+entries of $b$ and $0$ at the others, we find that the indicator vector of a
+nonempty proper subset $I$ lies in $R$, contradicting (d).
+
+\emph{The determinant.} So $\dim U_j\ge n+1-q+j$ until the dimension reaches
+$n$. Choose rows forming a basis of $U_0$, extend by rows of length $1$ to a
+basis of $U_1$, and so on. This gives $n$ rows, of which $q-1$ have positive
+lengths $\ell_1\le\cdots\le\ell_{q-1}$ with $\ell_i\le i$. Put
+$T=\sum_i\ell_i$, so $1\le T\le\binom q2$. Since the rows are orthogonal to
+$\mathbf 1$, the signed maximal minors of this $n\times(n+1)$ matrix are all
+equal; call their common value $W$, which is not zero. By the transformation
+rule above, and because the rows chosen up to each length span the
+corresponding $U_j$, the expression $W\,e^{n}a^{T}$ is a well defined nonzero
+regular section of $L^{n}\otimes A^{T}$.
+
+\emph{Division.} Near a given point choose $i$ with $s_i$ a unit, by (a), and
+compute $W$ by omitting column $i$. By (b) every other $\sigma_k$ is a unit
+times a monomial in the local equations of $\Delta$, so every entry of column
+$k$ is divisible by $\sigma_k$. Hence $W$ is divisible by $\prod_k\sigma_k$,
+and $W e^na^T/\prod_ks_k$ is a nonzero regular section of
+$L^{n}\otimes A^T\otimes L^{-(n+1)}=A^T\otimes L^{-1}$.
+\end{proof}
+
+For $d=1$ the proposition gives $\deg L\le T(2g-2+r)$ with $T\le\binom q2\le\binom n2$,
+where $r$ is the number of points of $\Delta$. This is \eqref{eq:BM}, under the
+hypothesis (d) in place of the hypothesis that the span has dimension $n$
+ (hypothesis (c) says that the $s_i$ are not all constant multiples of one
+of them; without it the inequality can fail, as for the constants $(1,1,-2)$ on
+$\PP^1$ with $\Delta$ empty).
+
+%%%%%%%%%
+%%%%%%%%%%%%
+\section{Bounds for any number of terms}
+\subsection*{Any number of terms: exponent $1+\varepsilon$ off a hypersurface}
+
+\begin{proof}[Proof of Theorem \ref{thm:nterms} (Vojta)] This is from \cite[\S2]{Vo}.
+Take $X=\Pi_n\cong\PP^{n-1}$, $D=D_n$ and $A=\mathcal O(1)$. Then
+$K(D)=\mathcal O(-n)\otimes\mathcal O(n+1)=\mathcal O(1)$, and on the model
+$\PP^{n-1}_\ZZ$ a point with coprime integer coordinates reduces into $D$
+modulo $p$ exactly when $p\mid x_0\cdots x_n$. So Theorem V reads
+$\log\rad(x)\ge(1-\varepsilon')\log H(x)-O(1)$ outside a proper closed subset
+$Z$, which lies in a hypersurface $P=0$. For $n=2$ the set $Z$ is finite, and
+each of its points has two primitive representatives, so it may be absorbed
+into the constant.
+\end{proof}
+
+\begin{proposition}\label{prop:forced}
+Let $P$ and $\varepsilon$ be as in Theorem~\ref{thm:nterms}.
+\begin{enumerate}
+\item For every $I$ with $2\le|I|\le n-1$, the linear form $\sum_{i\in I}x_i$
+divides $P$ (after substituting $x_0=-x_1-\cdots-x_n$ if $0\in I$).
+\item Let $x_0(t)+\cdots+x_n(t)=0$ be an identity in $\ZZ[t]$ with no common
+root, in which no $x_i$ is identically zero and the $x_i$ are not all constant
+multiples of one polynomial. Let $D$ be the maximal degree, and suppose that $x_0\cdots x_n$ has $N$ distinct roots in
+$\PP^1$ (counting $\infty$ if some $\deg x_i<D$). If $D>(1+\varepsilon)(N-2)$
+then $P$ vanishes on the image curve.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $u$ and $v$ be coprime integer solutions, with nonzero entries, of
+$\sum_{i\in I}u_i=0$ and $\sum_{i\notin I}v_i=0$. The points $(2^ku,v)$ satisfy
+\eqref{eq:sum} for large $k$, have height $\asymp 2^k$ and bounded radical, so
+they violate the inequality for large $k$. Hence $P$ vanishes at infinitely
+many points of the line through $(u,0)$ and $(0,v)$, and so on that line.
+These lines are Zariski dense in the hyperplane $\sum_{i\in I}x_i=0$ of $\Pi_n$.
+
+(2) By hypothesis the map $t\mapsto(x_0(t):\cdots:x_n(t))$ is not constant, so
+$D\ge1$ and $N\ge2$. Homogenise to binary forms $x_i(s,t)$ of degree $D$ and let $F$ be the
+product of the distinct irreducible factors of $\prod_i x_i(s,t)$, so
+$\deg F=N$. By \cite[Lemma 3]{G} there are infinitely many coprime $(s,t)$
+with $\rad F(s,t)\ll\max(|s|,|t|)^{N-2}$. The $x_i(s,t)$ have bounded common
+factor, since the forms have no common root. Dividing it out gives solutions
+of \eqref{eq:sum} with $H\asymp\max(|s|,|t|)^{D}$ and $\rad\ll\max(|s|,|t|)^{N-2}$,
+which violate the inequality when $D>(1+\varepsilon)(N-2)$. So $P$ vanishes at
+infinitely many points of the image curve, which is irreducible.
+\end{proof}
+
+\begin{remark}\label{rem:ratio}
+Reparametrising $t\mapsto\phi(t)$ does not change the image curve. If the
+parametrisation $\PP^1\to V$ has degree $e$ then $D=em$ and, by
+Riemann--Hurwitz, $N-2\ge e(r-2)$. Hence, for any $c>0$,
+\begin{equation}\label{eq:ratio}
+D\ge c\,(N-2)\quad\Longrightarrow\quad em\ge c\,e\,(r-2),\ \text{ that is }\ m\ge c\,(r-2).
+\end{equation}
+We avoid dividing by $N-2$ or $r-2$, which vanish for identities such as
+$(t,-t,1,-1)$.
+\end{remark}
+
+%%%%%%%%%
+%%%%%%%%%%%%
+\subsection*{Any number of terms, with only vanishing subsums excluded}\label{sec:general}
+
+Let $B_n\subset\Pi_n$ be the union of the hyperplanes $\sum_{i\in I}x_i=0$ with
+$2\le|I|\le n-1$ (so $B_2$ is empty and $B_3$ consists of three lines). For an
+irreducible subvariety $Y\subset\Pi_n$ of positive dimension over
+$\overline\QQ$, not contained in $D_n$, and a resolution $f:V\to Y$ with
+$\Delta=(f^{-1}D_n)_{\mathrm{red}}$ a simple normal crossings divisor, put
+$t(Y,f)=\sup\{t\ge0: K_V+\Delta-t\,f^*\mathcal O(1)\text{ is pseudoeffective}\}$,
+and let $\tau_n$ be the infimum of $t(Y,f)$ over all $f$ and all $Y$ not
+contained in $D_n\cup B_n$.
+
+\begin{theorem}\label{thm:general}
+Let $n\ge2$.
+\begin{enumerate}
+\item A subvariety $Y$ as above not contained in $B_n$ is of log general type, that is, $K_V+\Delta$ is big;
+and through every point of $B_n\setminus D_n$ there is a line that is not of
+log general type. Moreover
+$\displaystyle \frac1{\binom n2}\le\tau_n\le\frac1{2n-3}$.
+\item For every
+$\varepsilon>0$ there is $C_{n,\varepsilon}$ such that
+\[
+H(x)\le C_{n,\varepsilon}\,\rad(x)^{\binom n2+\varepsilon}
+\]
+for every $x$ as in \eqref{eq:sum} with no vanishing subsum. The same holds
+with any exponent greater than $1/\tau_n$.
+\end{enumerate}
+\end{theorem}
+
+For $n=3$ we have $\tau_3=1/3$ and the exponent $3$ is best possible
+(Section~\ref{sec:four}). For $n\ge4$ the conjecture of \cite{BB} asks for the
+exponent $2n-3$ in place of $\binom n2$; this would follow
+from $\tau_n=1/(2n-3)$, which we have not decided.
+
+\begin{proof}
+(1) Let $p\in B_n\setminus D_n$, with $\sum_{i\in I}p_i=0$. Scaling the
+coordinates in $I$ and those outside $I$ independently gives a line in $\Pi_n$
+through $p$, not contained in $D_n$, that meets $D_n$ in two points only. It
+is not of log general type.
+
+Conversely let $Y$ be an irreducible subvariety of positive dimension not
+contained in $D_n\cup B_n$, and $f:V\to Y$ a resolution with
+$\Delta=(f^{-1}D_n)_{\mathrm{red}}$ a simple normal crossings divisor. Apply
+Proposition~\ref{prop:det} to $L=f^*\mathcal O(1)$ and $s_i=f^*x_i$.
+Conditions (a) and (b) are clear, (c) holds because $f$ is birational onto
+$Y$, and (d) holds because $Y$ lies in no coordinate hyperplane and in no
+hyperplane of $B_n$. So $T(K_V+\Delta)$ is the sum of $L$ and an effective
+divisor, for some $T\le\binom n2$. As $L$ is big, so is $K_V+\Delta$, and $Y$ is
+of log general type. Moreover
+$K_V+\Delta-tL$ is pseudoeffective for $t\le1/T$, so $\tau_n\ge1/\binom n2$.
+
+For the upper bound put $a=2n-3$ and write, as in \cite{BB},
+\[
+x^a+y^a=\sum_{i=0}^{n-2}\gamma_i\,(xy)^i(x+y)^{a-2i},\qquad \gamma_i\in\ZZ\setminus\{0\}.
+\]
+This is a relation among $n+1$ binary forms of degree $a$ without common zero.
+The forms $y^a$, $x^a$ and $(xy)^i(x+y)^{a-2i}$ for $1\le i\le n-2$ vanish to
+the distinct orders $0,a,1,\dots,n-2$ at $x=0$, so the $n+1$ forms span a space
+of dimension $n$. Hence the only relations are the multiples of $\mathbf 1$,
+and no proper subsum vanishes. The points over $D_n$ are $x=0$, $y=0$ and
+$x+y=0$. If the map to its image has degree $e$ then $1\ge e(r-2)$ by
+Riemann--Hurwitz, and $r\ge3$ by \eqref{eq:BM}, so $e=1$, $m=a$, $r=3$ and
+$g=0$. The image is a curve outside $D_n\cup B_n$ with $(2g-2+r)/m=1/(2n-3)$.
+
+(2) Let $0<c<\tau_n$, for instance $c=1/(\binom n2+\varepsilon)$. Apply
+Proposition~\ref{prop:ind} to $X=\Pi_n$, $D=D_n$ and $W=B_n$. Let
+$Y\not\subset D_n\cup B_n$ and $f:V\to Y$ be a resolution defined over $\QQ$.
+Then $K_V+\Delta-t f^*H$ is pseudoeffective for some $t>c$, and $f^*H$ is big,
+so $K_V+\Delta-cf^*H$ is big. The proposition gives
+$c\,h_H(x)\le N^{(1)}(D_n,x)+O(1)$ for rational points off $D_n\cup B_n$. For a
+point with coprime integer coordinates, $h_H(x)=\log H(x)$ and
+$N^{(1)}(D_n,x)=\log\rad(x)$, and it lies on $B_n$ exactly when it has a
+vanishing subsum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:ntermsVojta}]
+This is Theorem~\ref{thm:general}(2).
+\end{proof}
+
+
+
+%%%%%%%%%%%%
+\section{Exceptional polynomial identities}\label{sec:identities}
+
+By Proposition~\ref{prop:forced}(2), a polynomial identity
+\[
+f_0(x)+f_1(x)+\cdots+f_n(x)=0
+\]
+with $D>(1+\varepsilon)(N-2)$, in the notation there, forces the polynomial
+$P$ of Theorem~\ref{thm:nterms} to vanish on the curve $Y$ traced by
+$(f_0(x):\cdots:f_n(x))$ in $\Pi_n$. Here we show that the degree of $Y$ is
+$D$, once identities that come from smaller ones by a substitution are set
+aside.
+
+Throughout, $f_0,\dots,f_n\in\QQ[x]$ are nonzero, have no common factor, are not all
+constant multiples of one of them, and satisfy $f_0+f_1+\cdots+f_n=0$. Let
+$D=\max_i\deg f_i$, and let $Y\subset\Pi_n$ be the curve traced by
+$(f_0(x):\cdots:f_n(x))$, of degree $m$.
+
+\begin{definition}
+The identity $f_0+f_1+\cdots+f_n=0$ is \emph{imprimitive} if there is a
+rational function $g=p/q$ of degree $e\ge2$ (so $p,q\in\QQ[x]$ are coprime and
+$\max(\deg p,\deg q)=e$) and an identity $G_0+G_1+\cdots+G_n=0$ of degree $k$
+such that
+\[
+f_i(x)=q(x)^k\,G_i\bigl(p(x)/q(x)\bigr)\qquad(0\le i\le n),
+\]
+up to a common constant factor. Otherwise it is \emph{primitive}.
+\end{definition}
+
+\begin{remark}
+If $f_0+\cdots+f_n=0$ is obtained from $G_0+\cdots+G_n=0$ in this way, then
+for rational $r$ with $q(r)\ne0$ the point $(f_0(r):\dots:f_n(r))$ is the point
+$(G_0(g(r)):\dots:G_n(g(r)))$, and $g(r)$ is rational. So every solution of
+$a_0+a_1+\cdots+a_n=0$ coming from an imprimitive identity also comes from one
+of lower degree, and, repeating, from a primitive one, with the same curve
+$Y$. For the exceptional set it is therefore enough to consider primitive
+identities.
+\end{remark}
+
+\begin{lemma}\label{lem:primitive}
+The identity is primitive if and only if $m=D$. In general $m$ divides $D$.
+\end{lemma}
+
+\begin{proof}
+Let $F_i(s,t)=t^Df_i(s/t)$. These binary forms of degree $D$ have no common
+zero on $\PP^1$, since the $f_i$ have no common factor and some $f_i$ has
+degree $D$. So $\varphi=(F_0:\cdots:F_n)$ is a morphism from $\PP^1$ onto $Y$;
+let $e$ be its degree.
+
+ We first prove that $em=D$. Let $L$ be a general hyperplane of $\Pi_n$, say
+$c_1a_1+\cdots+c_na_n=0$. It meets $Y$ in $m$ distinct points, none of which is
+a branch point of $\varphi$, so exactly $em$ points of $\PP^1$ map into $L$.
+These are the zeros of the binary form $c_1F_1+\cdots+c_nF_n$ of degree $D$.
+This form is not zero, as $Y\not\subset L$, and for general $L$ its zeros are
+distinct, because the members of a linear system of binary forms without
+common zero have distinct zeros apart from a proper closed subset. Hence
+$em=D$.
+
+Next we show that  if $e\ge2$ then the identity is imprimitive. The field
+$K=\QQ(f_1/f_0,\dots,f_n/f_0)$ is the function field of $Y$, and
+$[\QQ(x):K]=e$. By L\"uroth's theorem $K=\QQ(g)$ for a rational function
+$g=p/q$ of degree $e$. Each $f_i/f_0$ is then a rational function of $g$, so
+there are binary forms $G_0,\dots,G_n$ of one degree $k$, with no common zero,
+and with $G_i(p,q)/G_0(p,q)=f_i/f_0$. Writing $P,Q$ for the binary forms of
+degree $e$ attached to $p,q$, the forms $G_i(P,Q)$ and $F_i$ are proportional
+and neither set has a common zero, so $F_i=\lambda G_i(P,Q)$ with $\lambda$ a
+constant, and $ke=D$. Summing, $\sum_{i=0}^nG_i(P,Q)=0$, and since $P$ and $Q$
+are algebraically independent, $G_0+G_1+\cdots+G_n=0$. Setting $t=1$ gives
+$f_i(x)=\lambda q(x)^kG_i(p(x)/q(x),1)$, so the identity is imprimitive.
+
+Finally we show that  if the identity is imprimitive then $e\ge2$. If
+$f_i=q^kG_i(p/q)$ with $g=p/q$ of degree at least $2$, then $\varphi$ is the
+map attached to the $G_i$ composed with $g$, so $\varphi$ has degree at least
+$2$.
+
+Therefore the identity is primitive if and only if $e=1$, which holds if and only if $m=D$.
+\end{proof}
+
+Each primitive identity with $D>(1+\varepsilon)(N-2)$ gives a
+degree-$D$ curve contained in the zero set of $P$ in
+Theorem~\ref{thm:nterms}. For $n=3$ it is an irreducible component.
+ 
+
+
+%%%%%%%%%
+%%%%%%%%%%%%
+\section{Four terms}\label{sec:four}
+
+In this section $n=3$, and we write $(a,b,c,d)$ for $x$.
+
+\begin{theorem}\label{thm:abcd}
+For every $\varepsilon>0$
+there is $C_\varepsilon$ such that
+\[
+\max(|a|,|b|,|c|,|d|)\le C_\varepsilon\,\rad(abcd)^{3+\varepsilon}
+\]
+for all nonzero integers with $a+b+c+d=0$, $\gcd(a,b,c,d)=1$ and no vanishing
+subsum. The exponent $3$ cannot be replaced by a smaller number.
+\end{theorem}
+
+The inequality is the case $n=3$ of Theorem~\ref{thm:general}. For the plane
+the geometry can be made explicit, using only \eqref{eq:BM}.
+
+\begin{lemma}\label{lem:geometry}
+Let $Y\subset\Pi_3$ be an irreducible curve not contained in $D_3$.
+\begin{enumerate}
+\item $r\ge2$, and $2g-2+r\le0$ if and only if $Y$ is one of the three lines
+$a+b=0$, $a+c=0$, $a+d=0$.
+\item If $Y$ is not one of these lines then $m\le3(2g-2+r)$.
+\item The cubic $(a+b+c)^3=27abc$ has $(g,m,r)=(0,3,3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A point of the plane lies on at most two of the four lines, and $Y$ meets each
+line, so $r\ge2$, with equality only if the two points of $V$ map to two
+opposite vertices, say $\{a=b=0\}$ and $\{c=d=0\}$.
+
+Suppose first that $Y$ is a line. Then $m=1$, $g=0$, and $r$ is the number of
+points of $Y$ on $D_3$: it is $4$ in general, $3$ if $Y$ passes through exactly
+one vertex, and $2$ exactly when $Y$ joins two opposite vertices. The line
+through $\{a=b=0\}$ and $\{c=d=0\}$ is $a+b=0$. So (1) and (2) hold for lines.
+
+If $Y$ is not a line, its coordinates span a space of dimension $3$ and
+\eqref{eq:BM} gives $m\le3(2g-2+r)$, which is (2); in particular $2g-2+r\ge1$,
+which completes (1).
+
+For (3), the cubic is the image of $(x:y)\mapsto(z^3,-x^3,-y^3,-3xyz)$ with
+$z=x+y$, by the identity $z^3-x^3-y^3=3xyz$. This map is generically
+injective, so $g=0$ and $m=3$, and the points over $D_3$ are $x=0$, $y=0$,
+$z=0$.
+\end{proof}
+
+It follows that for a curve $Y$ the number $t(Y,f)$ of
+Section~\ref{sec:general} is $(2g-2+r)/m\ge1/3$, with equality for the cubic,
+and for $Y=\Pi_3$ it is $1$: on any resolution $f:V\to\Pi_3$ we have
+$K_V+\Delta=f^*(K+D_3)+A$ with $A$ effective and exceptional, since blowing up
+a point lying on $0$, $1$ or $2$ branches of the boundary adds $1$, $1$ or $0$
+times the exceptional curve. Hence $\tau_3=1/3$.
+
+\begin{proof}[Sharpness]
+Take $z=x+y$ with $x=1$ and $z=3^{2^k}$. Then $\rad(xyz)\le 3z/2^k$, and
+$(a,b,c,d)=(z^3,-x^3,-y^3,-3xyz)$ satisfies \eqref{eq:sum} with no vanishing
+subsum, $H=z^3$ and $\rad(abcd)\le 3\rad(xyz)\le 9z/2^k$. So
+$H\ge (2^k/9)^3\rad(abcd)^3$ with $k\to\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:examples}
+In the more familiar form, the cubic of Lemma~\ref{lem:geometry}(3) is the
+identity
+\[
+a^3+b^3+3abc-c^3=0\qquad\text{whenever } a+b=c ,
+\]
+with image the plane cubic $x_2^3=-27\,x_0x_1x_3$ in the coordinates
+$(x_0,x_1,x_2,x_3)=(a^3,b^3,3abc,-c^3)$. The height is $c^3$ and the radical is
+$\rad(3abc)$, so every $abc$-triple with $\rad(abc)<c/M$ gives a four-term
+solution with $H>(M/3)^3\rad^3$. This is the case $n=3$ of the identity of
+\cite{BB} used in Theorem~\ref{thm:general}; the next case is
+\[
+a^5+b^5+5abc^3-5a^2b^2c-c^5=0\qquad\text{whenever } a+b=c ,
+\]
+which gives the exponent $5$ for five terms. Vojta's example
+$(a^2,2ab,b^2,-c^2)$ in \cite[\S2]{Vo} is the conic $x_1^2=4x_0x_2$, with
+$(g,m,r)=(0,2,3)$; it has the same three points over the boundary as the
+cubic, and gives the exponent $2$. In each case the exponent is $m/(r-2)$,
+and by Lemma~\ref{lem:geometry}(2) no curve other than the three lines gives
+more than $3$.
+\end{remark}
+
+\begin{corollary}\label{cor:finite}
+Let $c>1$. The image
+curves of all identities $x_0(t)+x_1(t)+x_2(t)+x_3(t)=0$ in $\ZZ[t]$ as in
+Proposition~\ref{prop:forced}(2) (no common root, no $x_i$ identically zero,
+not all proportional), with $D\ge c\,(N-2)$, form a finite set.
+\end{corollary}
+
+\begin{proof}
+Choose $\varepsilon$ with $1+\varepsilon<c$ and let $P$ be as in
+Theorem~\ref{thm:nterms} for $n=3$. Since $N\ge2$ and $D\ge1$ we have
+$D>(1+\varepsilon)(N-2)$, so by Proposition~\ref{prop:forced}(2) the image
+curve is a component of the plane curve $P=0$.
+\end{proof}
+
+\begin{remark}
+By \eqref{eq:ratio} the image curve of such an identity has $g=0$ and
+$m\ge c\,(r-2)$. Conversely Theorem V on each curve suggests that the
+smallest exceptional set for the exponent $c$ consists of the curves with
+$g=0$ and $m\ge c(r-2)$, together with curves of genus $1$ with $m\ge c\,r$ if
+points over larger number fields are admitted. Input D below asserts that this is the smallest such set when
+the estimate is required over all number fields at once.
+
+Over $\QQ$ it suffices to exclude the curves in the box having
+infinitely many rational points. Among these, the minimal exceptional
+set must contain every curve of genus $0$ with $m>c(r-2)$, by
+Proposition~\ref{prop:forced}(2), and every such curve of genus $1$ with
+$m>c\,r$, since on a curve of genus $1$ one has
+$\log\rad(x)\le\frac rm\log H(x)+O\bigl(\sqrt{\log H(x)}\bigr)$. We have not
+decided the boundary cases $m=c\,(r-2)$ and $m=c\,r$.
+\end{remark}
+
+\begin{remark}
+The identities proposed in \cite[\S5.2]{G} are
+$r^2x^8+s^2y^8+u^2z^8+v^2w^8=0$ in $\mathbb C[t]$, with $r,s,u,v$ linear,
+$x,y,z,w$ of degree $\delta\ge1$ and $rsuvxyzw$ squarefree. (There is no such
+identity over $\mathbb R$, the left side being a sum of squares.) They have
+$D=8\delta+2$ and $N=4\delta+4$, so $D\ge\frac53(N-2)$. Such identities do not
+have coefficients in $\ZZ$, so Corollary~\ref{cor:finite} does not apply to
+them. For identities with coefficients in $\overline\QQ$, Input D(i) of
+Section~\ref{sec:inputs} shows that their image curves lie in a finite set; an
+infinite family of such identities with distinct image curves would
+contradict it.
+\end{remark}
+
+
+%%%%%%%%%%%%%%%%%%%%%
+\subsection*{The extended $abc$-conjecture for four terms}\label{sec:extended}
+
+ 
+
+
+We need two simple properties of $\mathcal E$. In what follows $d_0,\dots,d_n$ are non-negative integers whose minimum, $0$, is attained at least twice; this holds for $v_p(x_0),\dots,v_p(x_n)$, since $\gcd(x_0,\dots,x_n)=1$ and $x_0+\cdots+x_n=0$.
+
+\begin{lemma}\label{lem:Eprops}
+\begin{enumerate}
+\item[(a)] $\mathcal E(d_0,\dots,d_n)\ge\#\{i:\ d_i>0\}$, with equality if every $d_i\le 1$.
+\item[(b)] $\mathcal E(kd_0,\dots,kd_n)\ge\mathcal E(d_0,\dots,d_n)$ for every integer $k\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+With $d_0\le\cdots\le d_n$ (so $d_0=d_1=0$), the $j$-th term of $\mathcal E$ is $\min_{1\le i\le j}(d_j-d_i+i-1)$.
+(a) If $d_j>0$, the term with $i=1$ is $d_j\ge1$, and every term with $i\ge2$ is $\ge i-1\ge1$; so $j$ contributes at least $1$. If moreover every $d_i\le1$, the term with $i=1$ equals $1$.
+(b) Multiplying every $d_i$ by $k$ preserves the order, and $k(d_j-d_i)+i-1\ge d_j-d_i+i-1$ because $d_j\ge d_i$.
+\end{proof}
+
+The input from function fields is my sharpening of \eqref{eq:BM}.
+Let $Y\subset\Pi_3$ be an irreducible curve not contained in $D_3$, with normalization $V$ of genus $g$, and let $m$ be the degree of $Y$. The coordinates $x_i$ pull back to sections of a line bundle of degree $m$ on $V$; for a point $P$ of $V$ put
+\[
+E_P=\mathcal E\big(\operatorname{ord}_Px_0,\ \operatorname{ord}_Px_1,\ \operatorname{ord}_Px_2,\ \operatorname{ord}_Px_3\big),
+\]
+so that $E_P\le3$, and $E_P\ne0$ exactly at the points of $V$ lying over $D_3$.
+
+\begin{proposition}[{\cite[Theorem 1.2]{G}}]\label{prop:Gsum}
+If $Y$ is not contained in a line, then
+\[
+m\ \le\ 3(2g-2)+\sum_{P}E_P .
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extended}]
+Fix $\varepsilon>0$ and write $R(x)=\prod_p p^{\mathcal E_p(x)}$.
+Theorem V for $(\Pi_3,D_3)$, as in the proof of Theorem~\ref{thm:nterms}, gives $\log H(x)\le(1+\varepsilon)\log\rad(x)+O(1)$ outside a proper Zariski closed subset $Z$ of $\Pi_3$. By Lemma~\ref{lem:Eprops}(a), $\mathcal E_p(x)\ge1$ whenever $p\mid x_0x_1x_2x_3$, so $\rad(x)\le R(x)$, and the theorem holds off $Z$.
+
+Now $Z$ is a finite union of points and curves. A curve that is not geometrically irreducible, or that has genus $\ge2$, contains only finitely many rational points (as in the proof of Proposition~\ref{prop:ind}). Curves contained in $D_3\cup B_3$ contain no solutions with nonzero terms and no vanishing subsum. So it suffices to prove that, for each remaining curve $Y$, the inequality $\log H(x)\le(1+\varepsilon)\log R(x)+O_Y(1)$ holds for all solutions $x$ on $Y$.
+
+\emph{Local behaviour.} Let $V$ be the normalization of $Y$, and $P_1,\dots,P_r$ the points of $V$ over $D_3$.  Discard the finitely many singular points of $Y$, so that every remaining point lifts uniquely to $V$.  Choose $M$ so that $V$ has a smooth proper model over $\ZZ[1/M]$, the reduced boundary is finite \'etale and the coordinate divisors extend with their prescribed multiplicities. After base change to a splitting field the boundary points then give disjoint sections. We use $x$ also for its lift and interpret reduction geometrically. Then for every prime $p\nmid M$ and every solution $x$ on $Y$, either $p\nmid x_0x_1x_2x_3$, or $x$ reduces modulo $p$ to exactly one $P_j$, and then
+\[
+v_p(x_i)=k\cdot\operatorname{ord}_{P_j}x_i\qquad(0\le i\le3)
+\]
+for some integer $k\ge1$ (the order of contact of $x$ with $P_j$ modulo $p$). By Lemma~\ref{lem:Eprops}(b), $\mathcal E_p(x)\ge E_{P_j}$.
+
+\emph{Applying Theorem V on $V$.} For each integer $t\ge0$ let $S_t$ be the divisor $\sum_{E_{P_j}>t}P_j$. It is defined over $\QQ$, since $E_P$ is the same at Galois conjugate points.  For a divisor $B$ of degree zero and an ample divisor $A$, ampleness of $A\pm kB$ for every positive integer $k$ gives $|h_B|\le h_A/k+O_k(1)$. Thus equal-degree heights differ by $o(h_A)$ as $h_A\to\infty$, so Theorem V for $(V,S_t)$ gives
+\[
+\frac{2g-2+\deg S_t}{m}\,\log H(x)\ \le\ \sum_{p\nmid M:\ x\bmod p\,\in\, S_t}\log p\ +\ \varepsilon\log H(x)+O(1)
+\]
+for all solutions $x$ on $Y$, apart from finitely many (the exceptional set on a curve is finite). Add these inequalities for $t=0,1,\dots,T-1$. A prime $p\nmid M$ with $x\bmod p=P_j$ is counted $\min(E_{P_j},T)\le\mathcal E_p(x)$ times, and $\sum_{t<T}\deg S_t=\sum_j\min(E_{P_j},T)$. So
+\begin{equation}\label{eq:layers}
+\frac{C_T}{m}\,\log H(x)\ \le\ \log R(x)+T\varepsilon\log H(x)+O(1),\qquad C_T=T(2g-2)+\sum_{j}\min(E_{P_j},T).
+\end{equation}
+
+\emph{Choice of $T$.} Order the values so that $E_{(1)}\ge E_{(2)}\ge E_{(3)}\ge\cdots$. There are at least three points $P_j$: otherwise each $x_i/x_0$ is a constant times a power of one function, and grouping the $x_i$ by these powers gives a vanishing subsum, or shows that $Y$ is a point.
+If $g=0$, take $T=E_{(3)}$, so $C_T=\sum_jE_{P_j}-E_{(1)}-E_{(2)}$. If $g=1$, take $T=E_{(1)}$, so $C_T=\sum_jE_{P_j}$.
+
+If $Y$ is not a line, Proposition~\ref{prop:Gsum} gives $m\le\sum_jE_{P_j}-6\le C_T$ when $g=0$, because $E_{(1)}+E_{(2)}\le6$; and $m\le\sum_jE_{P_j}=C_T$ when $g=1$.
+If $Y$ is a line, then $g=0$ and $m=1$. Each $x_i$ is a linear form on $Y$ with one zero; the points $P_j$ correspond to the classes of indices whose forms share a zero, and $E_{P_j}$ is the size of the class, by Lemma~\ref{lem:Eprops}(a). There are at least three classes and their sizes add up to $4$, so $C_T=4-E_{(1)}-E_{(2)}\ge1=m$.
+
+In every case $C_T\ge m$ and $T\le3$, so \eqref{eq:layers} gives $(1-3\varepsilon)\log H(x)\le\log R(x)+O(1)$. Since $\varepsilon>0$ was arbitrary, this completes the proof.
+\end{proof}
+
+\begin{remark}
+For five terms the next section treats all curves, including those contained in a plane, and separates the remaining surface problem from the arithmetic of boundary intersections.
+\end{remark}
+
+
+ %%%%%%%%%
+%%%%%%%%%%%%
+ 
+ 
+\section{Five terms and prime-dependent weights}\label{sec:five}
+
+ 
+For $x$ as in \eqref{eq:sum} with $n=4$ and no vanishing proper
+subsum put
+\[
+ R_*(x)=\prod_{p\mid x_0\cdots x_4}p^{\max(3,\mathcal E_p(x))}.
+\]
+\begin{theorem}\label{thm:five}
+For each $\varepsilon>0$ we have $H(x)\ll_\varepsilon R_*(x)^{1+\varepsilon}$.
+\end{theorem}
+In particular, the weights $3,5,6$ suffice when respectively one,
+two or three terms are divisible by $p$. Indeed, the $j$-th summand
+of $\mathcal E$ is at most $j-1$ and is zero for a zero valuation.
+This gives the five-term case of the refinement in \cite[\S8]{W94}
+discussed in Section~\ref{sec: ExceptionProps}. For pairwise coprime
+terms the exponent is $3+\varepsilon$, on rescaling $\varepsilon$.
+
+\subsection*{The exact weights on curves}
+Let $Y$ be a geometrically integral curve in $\Pi_4$ over $\QQ$,
+not contained in $D_4\cup B_4$. Keep the notation of
+Section~\ref{sec:extended}, now with five coordinate sections $s_i$
+of $L$ and $E_P=\mathcal E((\operatorname{ord}_P s_i)_i)$.
+Write $q$ for their geometric span dimension.
+We claim that for some $1\le T\le6$,
+\[
+ m\le T(2g-2)+\sum_P\min(E_P,T).
+\]
+For $q=4$ take $T=6$ by \cite[Theorem 1.2]{G}. For $q=2$ the
+curve is a line meeting the boundary in at least three distinct points,
+by the two-class argument of Section~\ref{sec:extended}, so take $T=1$.
+
+For $q=3$ use the rows of Proposition~\ref{prop:det} with ordinary
+differentiation in a local parameter. There are two independent
+order-zero rows. The other two orders are $1,b$ with $b=1$ or $2$,
+by the same rank argument. Put $T=1+b$. Under a change of parameter
+a derivative of order $j$ acquires the $j$-th power of the transition
+factor and lower derivatives. Thus the common signed minor $W$ is
+a nonzero section of $L^4\otimes K_V^T$.
+Order the vanishing orders as $0,0,d_2,d_3,d_4$ and omit a column
+of order zero. In each determinant term distinct columns receive the
+two positive orders of differentiation. The loss from $\sum_i d_i$
+is at most
+\[
+ \min(1,d_3)+\min(b,d_4)\le\min(E_P,T).
+\]
+Indeed if $d_3=0$ then $E_P=\min(3,d_4)$. If $d_4=1$ use
+Lemma~\ref{lem:Eprops}(a). In the remaining positive case
+$d_3\ge1$, $d_4\ge2$, either three orders are positive or $d_2=0$
+and the last two contributions are at least one and two.
+Taking degrees after dividing $W$ by $\prod_i s_i$ proves the claim.
+
+Now apply Theorem V to the $T$ divisors $\sum_{E_P>t}P$ for
+$0\le t<T$. As in \eqref{eq:layers}, this gives the exact weights
+$\mathcal E_p$ on $Y$, with a constant depending on $Y$.
+The finitely many singular points are absorbed into that constant.
+
+\subsection*{A surface estimate}
+Let $f:V\to Y$ resolve a geometrically integral surface in $\Pi_4$
+over $\QQ$ outside the same exclusions, with simple normal crossings
+boundary $\Delta=(f^{-1}D_4)_{\rm red}$. Set $L=f^*\mathcal O(1)$
+and $A=\mathcal O(K_V+\Delta)$. We claim that
+\[
+ H^0(V,A^3\otimes L^{-1})\ne0.
+\]
+We can work geometrically since global sections commute with field
+extension. If $q=3$, Proposition~\ref{prop:det} gives the claim after
+multiplication by a suitable power of its logarithmic volume form.
+Otherwise $q=4$. In local frames write $s_i=\sigma_i e$ and take a
+basis $D_1,D_2$ of $T_V(-\log\Delta)$. The rows
+$\sigma,D_1\sigma,D_2\sigma$ have generic rank three since $f$
+is generically immersive. Choose two generically independent logarithmic
+one-forms from coordinate ratios. Via the rank-two identification
+$\Omega^1_V(\log\Delta)\simeq T_V(-\log\Delta)\otimes A$
+they give twisted vector fields $U_1,U_2$. Write $u_i$ for their
+representatives in the frame of $A$ dual to $D_1\wedge D_2$.
+
+Some fourth row $u_i(u_j\sigma)$ increases the generic rank.
+Otherwise the span of the first three rows, also spanned generically
+by $\sigma,u_1\sigma,u_2\sigma$, would be stable under both derivations,
+contrary to the rank argument of Proposition~\ref{prop:det}.
+Fix this pair $i,j$. If the tangent frame changes by a matrix $M$,
+the two first derivatives together contribute $\det M$ and the
+fourth row contributes $(\det M)^2$ modulo the first three rows.
+Changing $e$ to $he$ contributes $h^{-4}$ to each maximal minor.
+Thus the common signed minor defines a nonzero section of
+$L^4\otimes A^3$. Division by the five sections is legitimate as
+in Proposition~\ref{prop:det}, proving the claim.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+Off a proper closed subset of $\Pi_4$ use Theorem~\ref{thm:nterms}.
+On each remaining surface the claim gives
+$h_L\le3h_A+O(1)$ off a proper closed subset. Theorem V with
+error $\delta h_L$ gives
+\[
+ (1-3\delta)h_L\le3\log\rad(x)+O(1)
+ \le\log R_*(x)+O(1).
+\]
+Take $1/(1-3\delta)\le1+\varepsilon$ with $\delta>0$ small.
+The remaining curves were treated above. As in
+Proposition~\ref{prop:ind}, pass to the intersections of conjugate
+components when necessary and absorb finite sets into the constant.
+\end{proof}
+
+\subsection*{A further refinement for surfaces}
+The following argument concerns the exact weights and is independent
+of the preceding theorem. Suppose $q=4$. In ordinary local coordinates
+$u,v$ let $Q_{ij}$ be the common signed minor with rows
+$\sigma,\sigma_u,\sigma_v,\sigma_{ij}$, for $i,j\in\{u,v\}$.
+The chain rule adds only lower rows, so the symmetric matrix $Q$
+represents a section of $L^4\otimes K_V\otimes
+\operatorname{Sym}^2\Omega^1_V$. Assume $\det Q$ is generically
+nonzero, equivalently the projective second fundamental form is
+generically nondegenerate. Then
+\[
+ \frac{\det Q}{(\prod_i s_i)^2}
+ \quad\text{is a nonzero rational section of }K_V^4\otimes L^{-2}.
+\]
+At a boundary component $F$ take $u=0$ as local equation and put
+$d_i=\operatorname{ord}_F s_i$, $D=\sum_i d_i$ and $E_F=\mathcal E((d_i)_i)$.
+Omit a unit column. Tangential differentiation preserves the order,
+so $Q_{uu},Q_{uv},Q_{vv}$ have orders at least $D-3,D-2,D-1$,
+respectively. The quotient therefore has pole order at most four.
+If $E_F=1$, only one section vanishes, simply, so regularity of
+the minors gives pole order at most two. With
+$\Delta_j=\sum_{E_F\ge j}F$ this proves
+\[
+ 2K_V+\Delta_1+\Delta_2-L\quad\text{is $\QQ$-effective}.
+\]
+The two divisors are Galois invariant. Apply Theorem V to each and
+add. Away from finitely many primes, contact with $\Delta_2$
+forces either two positive coordinate valuations or one valuation
+at least two, by the local monomial expressions for the sections.
+Either condition gives $\mathcal E_p\ge2$. Contact with $\Delta_1$
+alone costs one. This remains valid at intersections since each
+divisor is counted only once. Hence the sum of the two counting
+functions is at most $\sum_p\mathcal E_p\log p+O(1)$.
+The curve argument deals with the remaining exceptional set.
+
+This leaves planes and full-span surfaces with identically degenerate
+second fundamental form for the exact five-term conjecture. Theorem~\ref{thm:five}
+uses the weaker surface estimate on both classes.
+ 
+
+\section{Applications to powers and sparse polynomials}
+\subsection*{Multi-term Fermat--Catalan}
+\begin{lemma}\label{lem:unitfractions}
+For each $n\geq 1$ there is no infinite strictly increasing sequence of numbers of the form $\frac 1{q_1}+\cdots +  \frac 1{q_n}$
+with each $q_i$ a positive integer. Hence, for any real $x$, the set of such numbers that are $<x$ has a largest element, if it is non-empty.
+\end{lemma}
+
+\begin{proof} By induction on $n$; for $n=1$ the $q_1$ would be a decreasing sequence of positive integers. Suppose that $s_1<s_2<\cdots$ is such a sequence for $n$, with
+$s_j=\frac 1{q_{1,j}}+\cdots +  \frac 1{q_{n,j}}$ and $q_{1,j}\leq \cdots\leq q_{n,j}$. Then $\frac n{q_{1,j}}\geq s_j\geq s_1$ so that $q_{1,j}\leq n/s_1$.
+Therefore some value $q$ of $q_{1,j}$ occurs infinitely often, and for those $j$ the numbers $s_j-\frac 1q$ form a strictly increasing sequence of sums of $n-1$ unit fractions, contradicting the induction hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:FC}]
+Let $E=\binom{N-1}2$ and let $\theta<1/E$ be the largest sum of $N$ unit fractions that is $<1/E$, which exists by Lemma~\ref{lem:unitfractions}.
+The $N$ terms $\pm b_i^{q_i}$ are nonzero integers with sum zero, no common factor and no vanishing proper subsum. Let $H=\max_i b_i^{q_i}$.
+Each $b_i\leq H^{1/q_i}$ and so the radical of the product of the terms is 
+\[
+\leq b_1\cdots b_N\leq H^{\frac 1{q_1}+\cdots +  \frac 1{q_N}}\leq H^\theta .
+\]
+Theorem~\ref{thm:ntermsVojta}, with $n=N-1$, gives $H\ll_{N,\varepsilon} H^{(E+\varepsilon)\theta}$. Choosing $\varepsilon>0$ so that $(E+\varepsilon)\theta<1$ we deduce that $H$ is bounded. 
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:rs}]
+This is the case of Theorem~\ref{thm:FC} with $N=r+s$ terms and every $q_i=k$, since $\frac Nk<\frac 2{(N-1)(N-2)}$ if and only if $k>3\binom N3$. 
+Not all of the $|x_i|$ and $|y_j|$ can equal $1$: otherwise the
+terms are $\pm1$ with sum zero, so $N$ is even, hence $N\ge4$,
+and two of them cancel.
+\end{proof}
+
+ 
+\subsection*{Sparse polynomials}
+\begin{proof}[Proof of Theorem \ref{thm:sparse}]
+Let $D$ be the degree of $f$ and $c=\prod_{e\in\mathcal E}|c_e|$. Let $r$ be a
+solution as in the statement, and write $r_i=x_i/x_0$ with integers $x_0\ge1$
+and $x_1,\dots,x_n$ such that $\gcd(x_0,x_1,\dots,x_n)=1$. For each
+$e\in\mathcal E$ let
+\[
+a_e=c_e\,x_0^{D-e_1-\cdots-e_n}x_1^{e_1}\cdots x_n^{e_n}=x_0^D\,c_e\,r_1^{e_1}\cdots r_n^{e_n}.
+\]
+Let $g$ be the greatest common divisor of the $a_e$, and $b_e=a_e/g$. The
+$b_e$ are $m$ nonzero coprime integers with sum zero and no vanishing proper
+subsum. Let $H=\max_{e\in\mathcal E}|b_e|$ and
+$R=\rad\bigl(\prod_{e\in\mathcal E}b_e\bigr)$.
+
+Let $p$ be a prime dividing $R$ but not $c$, let $p^{w_i}$ be the exact
+power of $p$ dividing $x_i$ for $0\le i\le n$, and put
+$w=(w_1-w_0,\dots,w_n-w_0)\in\ZZ^n$. The exact power of $p$ dividing $a_e$ has
+exponent $Dw_0+e\cdot w$. These exponents are not all equal, since $p$ divides
+some but not all of the $b_e$, so $w\ne0$; and the exact power of $p$ dividing
+$b_e$ has exponent $e\cdot w-\min_{e'\in\mathcal E}e'\cdot w$. The largest of
+these exponents is at least $W(f)$, and is attained at a corner of the Newton
+polytope. Hence $p^{W(f)}$ divides $b_e$ for some corner $e$. Multiplying over
+these primes,
+\[
+(R/c)^{W(f)}\ \le\ \prod_{e\ \text{a corner}}|b_e|\ \le\ H^{k} .
+\]
+Theorem~\ref{thm:ntermsVojta} with $m-1$ in place of $n$ gives
+\[
+H\ \ll_{m,\varepsilon}\ R^{\binom{m-1}2+\varepsilon}\ \le\
+\bigl(c\,H^{k/W(f)}\bigr)^{\binom{m-1}2+\varepsilon} .
+\]
+As $W(f)>k\binom{m-1}2$, the exponent of $H$ on the right is less than $1$
+once $\varepsilon$ is small enough, and so $H$ is bounded. Thus there are
+only finitely many possibilities for the $b_e$.
+
+It remains to show that the $b_e$ determine $r$ up to finitely many choices.
+For $e,e'\in\mathcal E$ we have
+\[
+\frac{b_e}{b_{e'}}=\frac{c_e}{c_{e'}}\prod_{i=1}^n r_i^{\,e_i-e'_i} .
+\]
+Since the Newton polytope has dimension $n$, the differences $e-e'$ span
+$\QQ^n$, and so for each $i$ some positive power of $r_i$ is a product of
+powers of the numbers $b_ec_{e'}/(b_{e'}c_e)$. Thus every $|r_i|$ is
+determined, and so $r$ is determined up to signs.
+\end{proof}
+ 
+
+\begin{remark}
+ The solutions excluded in Theorem~\ref{thm:sparse} are those with
+$f_I(r_1,\dots,r_n)=f_J(r_1,\dots,r_n)=0$ for some partition of the monomials
+of $f$ into non-empty sets $I$ and $J$, where $f_I$ denotes the sum of the
+terms of $f$ in $I$.
+The sets $f_I=f_J=0$ can contain infinitely many rational
+solutions, as for $x^D+y^D=z^D+1$ with $(x,y,z)=(t,1,t)$
+(although common factors of $f_I$ and $f_J$ do  not guarantee this; for example,
+$f=(x^3-1)^3=(x^9-1) -3x^3(x^3-1)$, in which $f_I=x^9-1$ and $f_J=-3x^3(x^3-1)$ share the common factor $x^3-1$, has only the rational solution $x=1$).
+\end{remark}
+\subsection*{Sums of four $k$-th powers}\label{sec:powers}
+
+Let $k\ge5$ and $\epsilon_0,\dots,\epsilon_3\in\{\pm1\}$, and let $S\subset\PP^3$
+be the surface
+\[
+\epsilon_0X_0^k+\epsilon_1X_1^k+\epsilon_2X_2^k+\epsilon_3X_3^k=0 .
+\]
+Write $u_i=\epsilon_iX_i^k$. A point of $S$ is \emph{diagonal} if
+$u_i+u_j=0$ for some $i\ne j$ (and then the other two terms also cancel). The
+equations $x^k+y^k\pm z^k=w^k$ are of this form.
+
+
+\begin{lemma}\label{lem:lines}
+Let $k\ge5$ and let $Y\subset S$ be an irreducible curve over $\overline\QQ$,
+of degree $h$, whose normalization $V$ has genus $g$. Then either $Y$ is a
+line on which $u_i+u_j=0$ identically for some $i\ne j$ (a \emph{diagonal
+line}), or
+\[
+2g-2\ \ge\ \frac{k-8}3\,h .
+\]
+In particular, for $k\ge9$ every curve of genus at most $1$ on $S$ is a
+diagonal line.
+\end{lemma}
+
+\begin{proof}
+The $X_i$ restrict to sections of a line bundle of degree $h$ on $V$ with no
+common zero. Note that $k-3\ge(k-8)/3$.
+
+\emph{A coordinate vanishes on $Y$.} Then $Y$ is a smooth plane curve of degree
+$k$, so $h=k$ and $2g-2=k(k-3)=(k-3)h$.
+
+\emph{A three-term relation.} Suppose $c_0u_0+c_1u_1+c_2u_2=0$ on $Y$ with all
+$c_i\ne0$ (and similarly for any three indices). The projection
+$(X_0:X_1:X_2)$ is defined everywhere on $S$, since $(0:0:0:1)\notin S$, and
+has finite fibres, so it maps $V$ onto a smooth plane curve of degree $k$, with
+some degree $e\ge1$, and $h=ek$. By Riemann--Hurwitz,
+$2g-2\ge e\,k(k-3)=(k-3)h$.
+
+\emph{The $u_i$ span a space of dimension $3$.} Assume no coordinate vanishes
+on $Y$. We apply \eqref{eq:BM2} with $n=3$ to the functions $(u_0:u_1:u_2:u_3)$
+on $V$, of projective height $kh$, each of which vanishes at no more than $h$
+points of $V$:
+\[
+kh\le 2\bigl(3(g-1)+4h\bigr),\qquad\text{that is}\qquad 2g-2\ge\frac{k-8}3\,h .
+\]
+
+\emph{The remaining case.} Otherwise no coordinate vanishes on $Y$, there is
+no three-term relation, and there is a relation $\sum c_iu_i=0$ on $Y$ not
+proportional to $(1,1,1,1)$. Subtracting $c_3\sum u_i$ gives a nontrivial
+relation among $u_0,u_1,u_2$. It has neither three nonzero coefficients nor
+exactly one. So $u_i=\lambda u_j$ on $Y$ for some $i\ne j$ and $\lambda\ne0$.
+Substituting into $\sum u_i=0$ gives $(1+\lambda)u_j+u_k+u_l=0$, which is a
+three-term relation unless $\lambda=-1$. Hence $u_i+u_j=0$ and $u_k+u_l=0$ on
+$Y$. As $Y$ is irreducible, $X_i=\mu X_j$ and $X_k=\nu X_l$ on $Y$ for constants
+$\mu,\nu$, so $Y$ is a diagonal line.
+\end{proof}
+
+\begin{remark} 
+That curves of low degree or low genus are scarce on Fermat varieties of large degree has long been
+known in other settings. Newman and Slater \cite{NS} treated sums of $k$-th
+powers of polynomials. Green \cite{Gr} showed that an entire holomorphic curve
+in a Fermat hypersurface of large degree lies in a linear subspace on which
+the terms cancel in groups; since rational and elliptic curves are images of
+entire curves, this contains statements of the type of Lemma~\ref{lem:lines}.
+As Green's theorem is quoted in the later literature, for the Fermat
+hypersurface of degree $d$ in $\PP^{N}$ the condition is $d\ge N^2$ and the
+linear subspace has dimension at most $\lfloor(N-1)/2\rfloor$; for surfaces
+this is $d\ge9$ and lines (we use only the direct argument above). So the last assertion of Lemma~\ref{lem:lines} is a consequence of
+Green's theorem; the lower bound for the genus in the lemma is what we need in addition.
+ Corvaja and
+Zannier \cite{CZ3} proved that the surface $x^a+y^a+z^c=1$ contains only
+finitely many curves of genus at most $1$ when $a\ge10^4$ and $c\ge2$.
+Lemma~\ref{lem:lines} obtains the threshold $9$ for the Fermat surface
+directly from the refined inequality \eqref{eq:BM2}.
+\end{remark}
+
+\begin{proposition}\label{prop:fixedk}
+For each fixed $k\ge9$,
+the surface $S$ has only finitely many rational points that are not diagonal.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:ind} to $X=S$, with $D$ empty, $W$ the union of
+the diagonal lines, and $c=1/4$. A point of $W$ is diagonal. For $Y=S$ and a
+resolution $f:V\to S$ we have $K_V=f^*\mathcal O(k-4)+A$ with $A$ effective,
+so $K_V-cf^*H$ is big. For a curve $Y$ that is not a diagonal line,
+Lemma~\ref{lem:lines} gives $2g-2\ge h/3>ch$, so $K_V-cf^*H$ has positive
+degree. (A rational point of $S$ has exactly two primitive integral
+representatives.)
+\end{proof}
+
+\begin{theorem}\label{thm:powers}
+There are only finitely many
+$(x,y,z,w,k)$ with $k\ge9$ and $x,y,z,w$ nonzero integers with
+$\gcd(x,y,z,w)=1$ such that
+\[
+x^k+y^k\pm z^k=w^k
+\]
+and no two of the four terms $x^k,\ y^k,\ \pm z^k,\ -w^k$ cancel.
+\end{theorem}
+
+\begin{proof}
+Put $(a,b,c,d)=(x^k,y^k,\pm z^k,-w^k)$ and $M=\max(|x|,|y|,|z|,|w|)$. Then
+\eqref{eq:sum} holds and there is no vanishing subsum.
+
+If $M=1$ then the four terms are $\pm1$ and sum to zero, so two of them cancel.
+Hence $M\ge2$.
+
+Theorem~\ref{thm:abcd} with $\varepsilon=1/4$ gives a constant $C$, not
+depending on $k$, with
+\[
+M^k\le C\,\rad(abcd)^{13/4}\le C\,|xyzw|^{13/4}\le C\,M^{13}.
+\]
+For each of the five values $9\le k\le13$, Proposition~\ref{prop:fixedk}
+applies. For $k\ge14$ we have $2^{k-13}\le M^{k-13}\le C$, so
+$k\le 13+\log_2C$ and $M\le C$, which leaves finitely many solutions.
+\end{proof}
+
+\begin{remark}
+For $k\ge14$ the proof uses only Theorem~\ref{thm:abcd}; taking
+$\varepsilon=1/8$ there, the same argument covers $k\ge13$. The bound on $k$ is
+not explicit.  For $5\le k\le8$ Proposition~\ref{prop:ind} does not apply,
+since Lemma~\ref{lem:lines} gives no positive lower bound for $(2g-2)/h$ that
+is uniform over the curves on $S$. Instead we argue as follows. The surface
+$S$ is smooth with $K_S=\mathcal O(k-4)$ ample, so Theorem V for $S$, with $D$
+empty, shows that the rational points of $S$ outside some proper closed
+subset have bounded height. That subset is a finite union of curves and
+points, and each of its curves of genus at least $2$ has only finitely many
+rational points, by Theorem V for the curve (or by Faltings's theorem).
+Hence all but finitely
+many rational points of $S$ lie on finitely many curves of genus at most $1$.
+By Lemma~\ref{lem:lines}, for $k=8$ the only curves of genus $0$ are the
+diagonal lines, and curves of genus $1$ are not excluded; for $5\le k\le7$
+neither genus is excluded.
+\end{remark}
+ 
+\begin{remark}
+Alpöge \cite{Al} has announced, as one of a set of statements whose Lean proofs
+have been checked by Sutherland \cite{SuA}, an explicit bound for the height of
+the points over a number field on the surface
+$c_1x_1^N+c_2x_2^N+c_3x_3^N+c_4x_4^N=0$, for nonzero coefficients $c_i$, $N\ge7$
+and $N\ne8$, excluding the points at which two of the four terms cancel (see
+\cite[\S35]{Ru}). For $c_i=\pm1$ over $\QQ$ this gives
+Proposition~\ref{prop:fixedk} for every $k\ge7$ with $k\ne8$, and, since the
+bound is uniform in $N$, Theorem~\ref{thm:powers} for $k\ge7$, $k\ne8$, with
+explicit constants. We include our arguments because they are short and use
+only Theorem V. The exclusion of $N=8$ in \cite{Al} matches
+Lemma~\ref{lem:lines}, which does not rule out curves of genus $1$ on $S$ when
+$k=8$.
+\end{remark}
+
+
+
+ 
+%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%
+\section{Avoiding exceptional sets} \label{sec: ExceptionProps}
+One might hope to avoid exceptional sets by an arithmetic hypothesis on the terms.
+Vojta \cite[Proposition 2.6]{Vo} showed that pairwise coprime solutions with radical smaller than any given multiple of the height are Zariski dense, so one cannot hope for an exponent smaller than $1$.
+Browkin \cite{B} formulated a
+conjecture with pairwise coprime terms, and recorded an observation of Konyagin that for an odd number $N\ge5$ of terms there are pairwise coprime solutions with exponent greater than $1$.
+Ramaekers proposed a version with exponent $1$ which retains the condition on
+subsums. H\"olzl, Kleine and Stephan \cite{HKS} recently showed that this
+fails for every $N\ge5$: they obtain exponent at least $5/3$ for odd $N\ge5$
+and at least $5/4$ for $N\ge6$. They report no such examples for $N=3$ or $4$.
+  For $N=4$ there are some: the identity $x^4+y^4+(x+y)^4=2(x^2+xy+y^2)^2$ has $D=4$ and $N=5$, and its terms have pairwise greatest common divisor at most $2$ when $(x,y)=1$, so the argument of Proposition~\ref{prop:forced}(2) gives four-term solutions with bounded pairwise gcds and exponent at least $4/3$. By Theorem~\ref{thm:extended} the exponent for such solutions is at most $2$. For five or more terms the exceptional set
+is a hypersurface, with room for infinite families of curves; for four terms
+it is, for each exponent $c>1$, a finite set of curves. If only vanishing
+subsums are excluded, Theorem~\ref{thm:ntermsVojta} gives the exponent
+$\binom{N-1}2+\varepsilon$ for $N$ terms, which agrees with $2N-5$ for
+$N\le4$ and is larger for $N\ge5$.
+
+Before \cite{OAI} little was known. Pasten and Sep\'ulveda-Manzo \cite{PS}
+proved a subexponential bound for four terms, under a hypothesis on the sizes
+of the variables, by linear forms in logarithms. The four-term conjecture has
+been used as a hypothesis in arithmetic dynamics by Looper \cite{L}.
+%%%%%%%%%
+%%%%%%%%%%%%
+\subsection*{The function field model for four terms}
+
+Over function fields the picture proposed here for four terms is largely a
+theorem. Corvaja and Zannier \cite{CZ3} study $1+u+v=z$ with $u,v$ $S$-units on
+a curve. Beyond the bound of \cite{BM} with constant $3$, they bound from below
+the number of zeros of $z$, and deduce that the height is at most
+$1+\varepsilon$ times the number of zeros and poles of $uvz$, provided $|S|$ is
+small compared with the height and $u,v$ are multiplicatively independent. The
+multiplicatively dependent cases give finitely many exceptional curves. This is
+the function field counterpart of Input~D of Section~\ref{sec:inputs}. Related cases of Vojta's conjecture
+for the plane with a divisor of degree four removed, and for ramified covers of
+the two-dimensional torus, are in \cite{CZ1,CZ2,CT}. For any number of terms,
+Guo, Nguyen, Sun and Wang \cite{GNSW} prove Vojta's generalized $abc$-conjecture
+for tori over function fields, with exceptional sets that can be determined
+effectively; that paper is the natural guide to what the exceptional
+hypersurface of Theorem~\ref{thm:nterms} should be when there are five or more
+terms.
+
+%%%%%%%%%
+%%%%%%%%%%%%
+\subsection*{What remains open for five or more terms}
+
+For $n\ge4$ the exceptional set of Theorem~\ref{thm:nterms} is a hypersurface,
+of dimension $n-2\ge2$, so it may contain infinite families of curves; the
+families of \cite[\S8.5]{G} are of this kind. That it cannot be avoided by
+assuming the terms pairwise coprime is shown by the examples of \cite{HKS}. Over function
+fields the exceptional sets are described in \cite{GNSW}. We have not
+determined $\tau_n$ for $n\ge4$: it is governed by the subvarieties $Y$ outside
+$D_n\cup B_n$ for which the number $T$ of Proposition~\ref{prop:det} must be
+large.
+
+
+At the end of \cite[\S8]{W94}, Wooley and I proposed a sharper form of
+Theorem~\ref{thm:ntermsVojta}, modelled on Brownawell and Masser's $abc\dots d$-theorem over function fields
+\cite[Lemma 2]{BM}. For a prime $p$
+let $\alpha_p$ be the number of the $s=n+1$ terms $a_0,\dots,a_n$ that are not
+divisible by $p$, and put
+$\beta_p=\frac12\bigl((s-1)(s-2)-(\alpha_p-1)(\alpha_p-2)\bigr)$. The conjecture
+is that, in the setting of Theorem~\ref{thm:ntermsVojta},
+\[
+\max(|a_0|,\dots,|a_n|)\ll_{n,\varepsilon}\prod_{p\mid a_0\cdots a_n}p^{\beta_p+\varepsilon}.
+\]
+Since $\beta_p\le\binom n2$, with equality when $\alpha_p\le2$, this is stronger
+than Theorem~\ref{thm:ntermsVojta} whenever some prime divides at most $n-2$
+of the terms.   Theorem~\ref{thm:five} proves it for $n=4$. The general case remains open here. A more precise (and more complicated) conjecture appears as 
+``the extended $abc$-conjecture'' of \cite{G}, modelled on my improvements to Brownawell and Masser's $abc\dots d$-theorem over function fields. We proved the simplest open case, $n=3$, of the extended $abc$-conjecture in Theorem \ref{thm:extended}.
+
+For $n=4$ the remaining discrepancy in  the bound of Theorem~\ref{thm:five} concerns exactly the primes of weight one or two.
+
+%%%%%%%%%
+%%%%%%%%%%%%
+\section{The statements of OpenAI, and what they add}\label{sec:inputs}
+
+\subsection*{What follows from Vojta's 1998 paper, and what the OpenAI proof adds}
+
+We first deduced the results here from statements in the Lean formalization \cite{Lean} that accompanies \cite{OAI}. Only afterwards did we 
+read Vojta's paper \cite{Vo} carefully and realize how much was already implicit there. To be clear about who did what:
+
+\smallskip
+
+\noindent \emph{What Vojta knew in 1998.} Vojta stated his conjecture with truncated counting functions, showed that it would follow from his earlier conjecture for algebraic points of bounded degree, and deduced Theorem~\ref{thm:nterms} from it. Both conjectures were open, so Theorem~\ref{thm:nterms} was a conditional result.
+He gave no information about the exceptional set beyond showing that it is necessary.
+
+\smallskip
+
+\noindent \emph{What we add to Vojta's argument.} Theorems~\ref{thm:ntermsVojta}, \ref{thm:FC}, \ref{thm:sparse}, \ref{thm:abcd}, \ref{thm:extended}, \ref{thm:five} and \ref{thm:powers} and Corollary~\ref{cor:rs} need nothing from \cite{OAI} beyond the statement that Vojta conjectured, and only for rational points. The new ingredient is a higher dimensional Brownawell--Masser inequality (Proposition~\ref{prop:det}), which 
+bounds what can happen on every subvariety of the exceptional set that is not contained in a hyperplane where a subsum vanishes. These deductions could have been made, conditionally, in 1998.
+
+\smallskip
+
+\noindent \emph{What the OpenAI proof gives beyond this.} Every result here is now a theorem! Moreover
+\begin{itemize}
+
+\item \emph{Computability.} In \cite{OAI} the exceptional set and the implicit constant in Vojta's conjecture are computable from the data (though we cannot bound   its running time). So the polynomial $P_{n,\varepsilon}$ of Theorem~\ref{thm:nterms} and   the implicit constants   are computable in principle. For three terms \cite{OAIabc} gives an explicit constant.  
+\item \emph{The exceptional curves for four terms.} Vojta wrote that working with the exceptional set is the hardest part. For four terms, \cite{Lean} determines it: for each exponent $c>1$ the smallest exceptional set for points over all number fields is a \emph{finite} set of curves, namely those of genus $0$ with $m\ge c(r-2)$ and those of genus $1$ with $m\ge cr$ (in the notation of Section~\ref{sec:notation}), and for rational $c$ their equations are computable, with an explicit bound on their degrees. In particular there are only finitely many curves supporting four-term polynomial identities of exponent $\geq c$, even with coefficients in $\overline{\QQ}$ (see Corollary~\ref{cor:finite} and the remarks after it). From Vojta's conjecture for rational points we get this inexplicitly and then only for identities over $\ZZ$.
+\item \emph{Uniformity over number fields.} The statements in \cite{Lean} hold over all number fields at once, with an error term that is polynomial in the degree of the field. In particular Theorem~\ref{thm:nterms} holds for points of bounded degree over any number field, and the $abc$-conjecture holds over every number field with this uniformity.  
+\item \emph{The geometry of exceptional sets.} \cite{OAI} proves Lang's conjecture that on a variety of general type the union of the subvarieties not of general type is a proper closed subset, and gives a height bound, with a single constant, on the complement of one geometrically defined exceptional set (Input C below). This packages once and for all the Noetherian induction that we use, and  we know no deduction of the closedness assertion from Vojta's conjecture alone. We do not need it, since in our cases we find the exceptional sets by hand.  Davidson and Wooley \cite{DW} deduce Hooley's Hypothesis~K${}^*$ in Waring's problem from the weak Bombieri--Lang conjecture, so Input~E makes their conclusions unconditional, insofar as they rest on that conjecture alone.
+\end{itemize}
+Neither \cite{OAI} nor \cite{OAIabc} discusses sums of more than three terms; the statements about them appear only in \cite{Lean}.  
+
+We now state the results of \cite{OAI,Lean} that bear on the above  precisely, in ordinary
+notation.
+ The Lean names refer to \cite{Lean}
+at commit \texttt{0a7d702ba75d}. Two quantities depending on number fields
+occur: $\mathrm{cost}_u(F)=[F:\QQ]^u\bigl(1+\log|\mathrm{Disc}\,F|/[F:\QQ]\bigr)$,
+and $\mathrm{charge}(F,E)$, the sum of $(e_{\mathfrak P}-1)\log N(\mathfrak P)/[E:\QQ]$
+over the primes $\mathfrak P$ of $E$, with $e_{\mathfrak P}$ the ramification
+index over $F$. In the deductions below we use the inputs only for rational
+points, that is with all fields equal to $\QQ$, where the cost is $1$ and the
+charge is $0$.
+
+
+\begin{inputA}[\lean{LinearForms.uniformFormsBound}]
+Let $\alpha,\beta,\gamma$ be finite index sets with $|\alpha|,|\beta|\ge 2$.
+For each $b\in\beta$ let $\mathrm{idx}_b:\alpha\to\gamma$ be a map (a ``basis''),
+fix $b_0\in\beta$, and let $M_b\in \mathrm{GL}_\alpha(\ZZ)$. Let $E\ge 10|\alpha|$
+be an integer. Then there is a nonzero homogeneous $P\in\QQ[y_i:i\in\alpha]$
+such that for every $u>0$ there is a constant $C$ with the following property.
+Let $K$ be a number field and $a=(a_j)_{j\in\gamma}$ a tuple of nonzero elements
+of $K$ with $M_b\cdot(a\circ \mathrm{idx}_b)=a\circ \mathrm{idx}_{b_0}$ for all
+$b$, and $P(a\circ\mathrm{idx}_{b_0})\ne 0$. Then for every choice of a basis
+$b(v)\in\beta$ at each place $v$ of $K$,
+\[
+\sum_v w_v\sum_{i\in\alpha}\lambda_v\bigl(a_{\mathrm{idx}_{b(v)}(i)}\bigr)
+\;\le\;\Bigl(|\alpha|+\frac{100\,|\alpha|^2|\gamma|}{E}\Bigr)h(a)+R(a)+C\cdot\mathrm{cost}_u(K).
+\]
+Here $w_v$ is the local degree over $[K:\QQ]$, $\lambda_v(a_j)=\log\max_k|a_k|_v-\log|a_j|_v$,
+$h(a)=\sum_v w_v\log\max_k|a_k|_v$ is the projective height, and $R(a)$ is the sum
+of $\log N(\mathfrak p)/[K:\QQ]$ over the primes $\mathfrak p$ at which the
+valuations of the $a_j$ are not all equal. For $K=\QQ$ one has $\mathrm{cost}_u(\QQ)=1$.
+\end{inputA}
+
+\begin{inputB}[\lean{sharp\_higher\_abc}]
+For every $n\ge 2$, $\varepsilon>0$ and $b\ge 1$ there is a nonzero homogeneous
+$P\in\QQ[y_0,\dots,y_{n-1}]$, with $P=1$ if $n=2$, such that for every $u>0$
+there is $C$ with
+\[
+h(a)\le(1+\varepsilon)\bigl(R(a)+\mathrm{charge}(F,E)\bigr)+C\cdot\mathrm{cost}_u(F)
+\]
+for all number fields $F\subseteq E$ and all $a\in (E^\times)^{n+1}$ with
+$\sum a_i=0$, $P(a_0,\dots,a_{n-1})\neq0$ and $[F(a_i/a_j):F]\le b$. For
+$F=E=\QQ$ the charge is $0$ and the cost is $1$.
+\end{inputB}
+
+\begin{inputC}[{\cite[Theorem B]{OAI}}, \allowbreak\lean{height\_bound\_}\allowbreak\lean{on\_open}]
+Let $X$ be projective and geometrically integral of positive dimension over a
+number field $K$, let $D\subsetneq X$ be closed with $(X,D)$ of log general
+type, and let $H$ be ample. Let $E(X,D)$ be the union of $D$ and all
+positive-dimensional subvarieties $Y\not\subset D$ that are not of log general
+type relative to $D$, and put
+\[
+\tau=\inf_{Y,f}\ \sup\{t\ge0: K_V+\Delta-t f^*H \text{ is pseudoeffective}\},
+\]
+over positive-dimensional $Y\not\subset E(X,D)$ and resolutions $f:V\to Y$ with
+$\Delta=(f^{-1}D)_{\mathrm{red}}$ a simple normal crossings divisor. Then for every
+$0<c<\tau$ and $r\ge1$,
+\[
+c\,h_H(x)\le d(F)+N^{(1)}(D,x)+O(1)
+\]
+for all $x\in (X\setminus E(X,D))(\overline K)$ with $F=K(x)$, $[F:K]\le r$.
+Here $d(F)=\log|\mathrm{Disc}\,F|/[F:\QQ]$ and $N^{(1)}$ counts each prime of
+contact with $D$ once.
+\end{inputC}
+
+\begin{inputD}[\lean{minimal\_four\_term\_exception}, $n=3$]
+For a curve $Y\subset\Pi_3$ say that $Y$ is \emph{in the box for $c$} if
+\[
+g=0 \text{ and } m\ge c\,(r-2),\qquad\text{or}\qquad g=1 \text{ and } m\ge c\,r .
+\]
+For every real $c>1$: (i) only finitely many curves are in the box for $c$,
+and the product of their equations has rational coefficients; (ii) for every
+$u>0$ there is $C$ such that
+$h(x)\le c\,R_E(x)+C\cdot\mathrm{cost}_u(E)$ for every number field $E$ and
+every point $x$ of $\Pi_3\setminus D_3$ over $E$ lying on no curve in the box;
+(iii) any closed set off which the estimate in (ii) holds contains every curve
+in the box. Here curves are taken over a fixed algebraic closure of $\QQ$, in
+the chart $(1:x:y:-1-x-y)$; $m$ is the total degree of the irreducible
+equation, $g$ is the genus of its function field, and $r$ is the number of
+places at which the four coordinates do not all have the same order. The
+formalization also asserts (\lean{CanCompute}) that a single computable
+function takes a rational $c>1$, given as a numerator and denominator, to the
+list of equations of the curves in the box, with coefficients given by
+isolating intervals, and to their product over $\QQ$; and that for
+$c\ge 1+1/N$ the curves in the box have degree at most an explicit primitive
+recursive bound. We use only (i) and (ii), and (ii) only for $E=\QQ$.
+\end{inputD}
+
+\begin{inputE}[{\cite[Theorem C(i) and Theorem 14.1]{OAI}}, \allowbreak\lean{strong\_}\allowbreak\lean{bombieri\_lang}]
+Let $X$ be a geometrically integral projective variety of general type over a
+number field $K$. Let $E(X)$ be the union of the positive-dimensional
+subvarieties of $X_{\overline K}$ that are not of general type. Then $E(X)$ is
+a proper closed subset, and $X(K)\setminus E(X)$ is finite.
+\end{inputE}
+
+%%%%%%%%%%%%
+\subsection*{Comparison with Theorem V}
+
+The first theorem of \cite{OAI} (in \cite{Lean},
+\lean{truncated\_height\_inequality}) is Theorem V over number fields, as
+stated above, for smooth proper $X$, a normal crossings divisor $D$ and a big
+line bundle $A$; this is all that we have used. The other inputs relate to
+Theorem V as follows.
+
+\begin{itemize}
+\item \textbf{Input C is Proposition~\ref{prop:ind} in a canonical form.} It
+gives the height bound on the complement of one geometrically defined set
+$E(X,D)$, for every slope below the threshold $\tau$, for points of bounded
+degree. Given Theorem V this is Noetherian induction, as in
+Proposition~\ref{prop:ind}. For $(\Pi_n,D_n)$, Theorem~\ref{thm:general}(1) says
+that $E(\Pi_n,D_n)=D_n\cup B_n$ and that the threshold is $\tau_n$, so
+Theorem~\ref{thm:general}(2) is a direct application of Input C. Likewise
+Proposition~\ref{prop:fixedk} follows from Input C or Input E.
+\item \textbf{Lang's geometric conjecture.} Input E includes the assertion that
+the union of the subvarieties not of general type is a proper closed subset.
+This is a statement of geometry  for which we know no deduction from Theorem V alone. It
+is not needed above, since in our cases the exceptional sets are found by
+hand.
+\item \textbf{Computability.} In \cite{OAI} the exceptional set and constant of
+Theorem V are computable from the data, by a search with no bound on its
+running time; \cite{OAIabc} gives an explicit constant for three terms.
+The statement that Vojta conjectured asserts existence only. For the results above this makes
+$C_{n,\varepsilon}$, the polynomial $P_{n,\varepsilon}$ and the bound on $k$ in
+Theorem~\ref{thm:powers} computable in principle; we have not attempted to
+make any of them explicit.
+\item \textbf{Uniformity in the field.} Inputs A, B and D hold for all number
+fields simultaneously, with an error term $C\cdot\mathrm{cost}_u(F)$ that is
+polynomial in the degree, and with a relative ramification term. Theorem V
+bounds the degree and lets the constant depend on the bound. We do not use
+this uniformity.
+\item \textbf{The smallest exceptional set for four terms.} Input D identifies,
+for each $c>1$, the smallest closed set off which the exponent $c$ holds for
+points over all number fields: the curves with $g=0$ and $m\ge c(r-2)$ or $g=1$
+and $m\ge c\,r$. That this set suffices follows from Theorem V applied
+to the plane and to each curve. That it is finite follows as in
+Corollary~\ref{cor:finite}. That it is the smallest requires constructing
+points of small radical on every such curve over a suitable number field,
+which extends Proposition~\ref{prop:forced}(2) to curves over $\overline\QQ$ and
+to genus $1$. Input D also asserts that the curves are computable for rational
+$c$, with a bound on their degrees. With Input D,
+Corollary~\ref{cor:finite} holds for identities over $\overline\QQ$, and
+Theorem~\ref{thm:abcd} has a second proof: for $c>3$ every curve other than
+the three lines has $m\le3(r-2)<c(r-2)$ if $g=0$ and $m\le3r<cr$ if $g=1$, by
+Lemma~\ref{lem:geometry}(2), so the box consists of the three lines.
+\item \textbf{Three terms.} In Input B one may take $P=1$ for $n=2$, which is
+the $abc$-conjecture over all number fields with the uniformity just
+described.
+\end{itemize}
+
+For rational points, Theorem~\ref{thm:nterms} is the case $F=E=\QQ$, $b=1$ of
+Input B: for $x$ as in \eqref{eq:sum} we have $h(x)=\log H(x)$ and
+$R(x)=\log\rad(x)$. It also follows from Input A, as follows.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nterms} from Input A]
+Let $\gamma=\{0,\dots,n\}$, $|\alpha|=n$, $\beta=\gamma$, and let
+$\mathrm{idx}_b$ enumerate $\gamma\setminus\{b\}$, with $b_0=0$. Passing from
+the basis omitting $x_b$ to the basis omitting $x_0$ replaces $x_0$ by
+$x_b=-\sum_{i\ne b}x_i$; the corresponding integer matrix has unit rows except
+for one row of $-1$'s, whose entry in the $x_0$-column is $-1$, so its
+determinant is $\pm1$. This gives $M_b$, with $M_0$ the identity. Fix any
+$u>0$.
+
+At each place $v$ choose $b(v)$ with $|x_{b(v)}|_v=\max_k|x_k|_v$. Then
+$\lambda_v(x_{b(v)})=0$, so the inner sum over the basis equals the sum over all
+of $\gamma$:
+\[
+\sum_{j=0}^{n}\lambda_v(x_j)=(n+1)\log\max_k|x_k|_v-\sum_{j=0}^n\log|x_j|_v .
+\]
+Summing over $v$ and using the product formula for each $x_j$, the left side
+of Input A is $(n+1)h(x)$. Hence, with $\varepsilon'=100n^2(n+1)/E$,
+\[
+(n+1)\,h(x)\le(n+\varepsilon')\,h(x)+R(x)+C ,
+\]
+that is, $(1-\varepsilon')\log H(x)\le\log\rad(x)+C$. Choose
+$E\ge 100n^2(n+1)(1+\varepsilon)/\varepsilon$, so that
+$1/(1-\varepsilon')\le1+\varepsilon$. For $n=2$ the zero set of the binary form
+$P$ is finite in $\PP^1$, and each rational point has two primitive integral
+representatives, so we may enlarge $C$ to cover them and take $P=1$.
+\end{proof}
+
+\begin{remark}
+In \cite{Lean} Input A is also the source of the joint radical inequality on
+products of three-marked lines, which is applied to lattice points on short
+arcs and to divisors in short intervals in \cite{R}.
+\end{remark}
+ 
+\begin{thebibliography}{99}
+
+\bibitem{Al}   L. Alpöge, statements archive (\texttt{FourTermEquation.lean}),
+announced 7 December 2026, \url{https://alpo.ge/statements_only.tar.gz}.
+
+\bibitem{AX}  AxiomProver, AbcDConjecture, Lean formalization,  \url{https://github.com/AxiomMath/AbcDConjecture} .
+
+\bibitem{B} J. Browkin, \emph{The $abc$-conjecture}, in: Number Theory, Trends
+Math., Birkh\"auser, 2000, 75--105. 
+\href{https://doi.org/10.1007/978-3-0348-7023-8_5}{doi}.
+
+\bibitem{BB} J. Browkin and J. Brzezi\'nski, \emph{Some remarks on the
+$abc$-conjecture}, Math. Comp. \textbf{62} (1994), 931--939.
+
+\bibitem{BM} W. D. Brownawell and D. W. Masser, \emph{Vanishing sums in function
+fields}, Math. Proc. Cambridge Philos. Soc. \textbf{100} (1986), 427--434.
+
+\bibitem{Br} T. D. Browning, \emph{Equal sums of two $k$th powers}, J. Number
+Theory \textbf{96} (2002), 293--318.
+
+\bibitem{BHB} T. D. Browning and D. R. Heath-Brown, \emph{Plane curves in boxes
+and equal sums of two powers}, Math. Z. (2005).
+\href{https://doi.org/10.1007/s00209-004-0719-z}{doi}.
+
+\bibitem{CT} L. Capuano and A. Turchet, \emph{Lang--Vojta conjecture over
+function fields for surfaces dominating $\mathbb G_m^2$}, Eur. J. Math.
+\textbf{8} (2022), 573--610.
+
+\bibitem{CZ1} P. Corvaja and U. Zannier, \emph{Some cases of Vojta's conjecture
+on integral points over function fields}, J. Algebraic Geom. \textbf{17}
+(2008), 295--333.
+
+\bibitem{CZ3} P. Corvaja and U. Zannier, \emph{An $abcd$ theorem over function
+fields and applications}, Bull. Soc. Math. France \textbf{139} (2011), 437--454.
+
+\bibitem{CZ2} P. Corvaja and U. Zannier, \emph{Algebraic hyperbolicity of
+ramified covers of $\mathbb G_m^2$ (and integral points on affine subsets of
+$\mathbb P_2$)}, J. Differential Geom. \textbf{93} (2013), 355--377.
+
+
+ 
+
+\bibitem{DW}  M. Davidson and T. D. Wooley, \emph{Bombieri--Lang,
+Hypothesis K${}^*$, and Waring's problem over number fields}, Hexagon
+2612.01183v1 (11 December 2026), \url{https://hexagonmath.org/2612.01183v1}.
+
+\bibitem{DG} H. Darmon and A. Granville, \emph{On the equations $z^m=F(x,y)$ and
+$Ax^p+By^q=Cz^r$}, Bull. London Math. Soc. \textbf{27} (1995), 513--543.
+
+\bibitem{E} N. D. Elkies, \emph{On $A^4+B^4+C^4=D^4$}, Math. Comp. \textbf{51}
+(1988), 825--835.
+
+\bibitem{GA}  A. Granville, \emph{Finding integers $k$ for which a given Diophantine Equation has no solution in $k$th powers of
+integers},  Acta Arithm.  \textbf{60} (1992), 203--212.
+
+\bibitem{G} A. Granville, \emph{A sum formula for finite subspaces in function
+fields and extensions of the $abc$-conjecture}, preprint, \href{https://arxiv.org/abs/2611.39170}{arXiv:2611.39170}.
+
+\bibitem{Gr} M. L. Green, \emph{Some Picard theorems for holomorphic maps to
+algebraic varieties}, Amer. J. Math. \textbf{97} (1975), 43--75.
+
+ 
+
+\bibitem{GNSW} J. Guo, K. D. Nguyen, C.-L. Sun and J. T.-Y. Wang, \emph{Vojta's
+$abc$ conjecture for algebraic tori and applications over function fields},
+Adv. Math. (2025). \href{https://doi.org/10.1016/j.aim.2025.110358}{doi};
+\href{https://arxiv.org/abs/2106.15881}{arXiv:2106.15881}.
+
+\bibitem{HB} D. R. Heath-Brown, \emph{The density of rational points on curves
+and surfaces}, Ann. of Math. \textbf{155} (2002), 553--595.
+
+ 
+\bibitem{Hotta2026}
+K.~Z.-U.~Hotta, \emph{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan conjecture}, preprint, December 2026, \texttt{hexagon:2612.02415v1}, available at \url{https://hexagonmath.org}.
+ 
+
+\bibitem{HKS} R. H\"olzl, S. Kleine and F. Stephan, \emph{Improved lower bounds
+for strong $n$-conjectures}, J. Aust. Math. Soc. \textbf{119} (2025), 61--81.
+
+\bibitem{HW} L.-C. Hsia and J. T.-Y. Wang, \emph{The ABC theorem for
+higher-dimensional function fields}, Trans. Amer. Math. Soc. \textbf{356}
+(2004), 2871--2887.
+
+\bibitem{LP} L. J. Lander and T. R. Parkin, \emph{Counterexample to Euler's
+conjecture on sums of like powers}, Bull. Amer. Math. Soc. \textbf{72} (1966), 1079.
+
+\bibitem{LPS} L. J. Lander, T. R. Parkin and J. L. Selfridge, \emph{A survey of
+equal sums of like powers}, Math. Comp. \textbf{21} (1967), 446--459.
+
+\bibitem{L} N. R. Looper, \emph{Dynamical uniform boundedness and the
+$abc$-conjecture}, Invent. Math. (2021).
+\href{https://doi.org/10.1007/s00222-020-01029-7}{doi}.
+
+\bibitem{NS} D. J. Newman and M. Slater, \emph{Waring's problem for the ring of
+polynomials}, J. Number Theory \textbf{11} (1979), 477--487.
+
+\bibitem{OAI} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+manuscript dated 11 December 2026, in the repository \cite{Lean}.
+
+\bibitem{OAIabc} OpenAI, \emph{The $abc$ conjecture}, manuscript dated
+11 December 2026, in the repository \cite{Lean}.
+
+\bibitem{Lean} OpenAI, \emph{openai/math}, Lean formalization,
+\url{https://github.com/openai/math}, commit \texttt{0a7d702ba75d}.
+
+\bibitem{PS} H. Pasten and R. Sep\'ulveda-Manzo, \emph{On the $abc$ and the
+$abcd$ conjectures}, Bull. Braz. Math. Soc. (N.S.) \textbf{56} (2025), no.~4,
+article 54. \href{https://arxiv.org/abs/2406.05083}{arXiv:2406.05083}.
+
+\bibitem{R} A. Radomskii, \emph{Lattice points on short arcs and divisors in
+short intervals}, preprint, \href{https://arxiv.org/abs/2612.26799}{arXiv:2612.26799} (2026).
+
+\bibitem{Ru}  M. Rubinstein (ed.), \emph{Alpöge's 41 Lean files described},
+draft 0.6, 19 December 2026,
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}.
+
+\bibitem{SW95} C. M. Skinner and T. D. Wooley, \emph{Sums of two $k$th
+powers}, J. Reine Angew. Math. \textbf{462} (1995), 57--68.
+
+\bibitem{SW97} C. M. Skinner and T. D. Wooley, \emph{On the paucity of
+non-diagonal solutions in certain diagonal Diophantine systems}, Quart. J.
+Math. (1997).
+
+\bibitem{S}  A. V. Sutherland, verification notes,
+\url{https://math.mit.edu/~drew/vojta/}, version of 15 December 2026.
+
+\bibitem{SuA}  A. V. Sutherland, \emph{Verification of the
+Alpöge--Anonymous--Claude Lean proofs},
+\url{https://math.mit.edu/~drew/alpoge-anon-claude/}, version of 16 December 2026.
+
+\bibitem{Vo} P. Vojta, \emph{A more general $abc$ conjecture}, Internat. Math.
+Res. Notices \textbf{1998}, no.~21, 1103--1116.
+\href{https://arxiv.org/abs/math/9806171}{arXiv:math/9806171}.
+
+\bibitem{V} J. F. Voloch, \emph{Diagonal equations over function fields}, Bol.
+Soc. Brasil. Mat. \textbf{16} (1985), 29--39.
+
+\bibitem{W} J. T.-Y. Wang, \emph{The truncated second main theorem of function
+fields}, J. Number Theory \textbf{58} (1996), 139--157.
+
+\bibitem{Z} U. Zannier, \emph{Some remarks on the $S$-unit equation in function
+fields}, Acta Arith. \textbf{64} (1993), 87--98.
+
+\bibitem{W94} T. D. Wooley, \emph{Quasi-diagonal behaviour in certain mean
+value theorems of additive number theory}, J. Amer. Math. Soc. \textbf{7}
+(1994), 221--245.
+
+\end{thebibliography}
+
+\end{document}

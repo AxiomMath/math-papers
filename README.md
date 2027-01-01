@@ -60,7 +60,6 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 
 | Title | Authors | Venue | Date | Files |
 |---|---|---|---|---|
-| [The abc…d-conjecture and beyond](diophantine-and-elementary-number-theory/abcd-conjecture/) | A. Granville | [hexagon:2612.06917v2](https://hexagonmath.org/2612.06917v2) | Dec 24, 2026 | PDF+src |
 | [A sum formula for finite subspaces in function fields and extensions of the abc-conjecture](diophantine-and-elementary-number-theory/abc-function-field-sum-formula/) | A. Granville | [arXiv:2611.39170v1](https://arxiv.org/abs/2611.39170v1) | Nov 29, 2026 | PDF+src |
 | [Explicit positive lower density for the Collatz Conjecture](diophantine-and-elementary-number-theory/collatz-lower-density/) | K. Lau | [hexagon:2610.00249v2](https://hexagonmath.org/2610.00249v2) | Oct 14, 2026 | PDF+src |
 | [Integer values of tan(arctan 1 + arctan 2 + ⋯ + arctan n) are rare](diophantine-and-elementary-number-theory/tan-arctan-integer-values/) | K. Ono | [arXiv:2607.05739v1](https://arxiv.org/abs/2607.05739v1) | Jul 7, 2026 | link |

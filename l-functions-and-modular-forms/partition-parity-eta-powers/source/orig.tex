@@ -1,0 +1,3829 @@
+\NeedsTeXFormat{LaTeX2e}
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Axiom Math},pdftitle={The Parity of the Partition Function and the Arithmetic of Eta Powers},
+pdfsubject={Partition parity and prime coefficients of eta powers modulo two},
+pdfkeywords={Partitions, parity, eta-function, Faber polynomials, Hecke operators}}
+\textwidth6.42in \textheight9.00in
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\calclayout
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{problemstatement}{\problemheading}
+\newenvironment{problem}[1]
+ {\def\problemheading{#1}\begin{problemstatement}}
+ {\end{problemstatement}}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbf F_2}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\K}{\mathcal K}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\prset}{\mathcal P}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\hh}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\av}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\refdoi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\title[Partition parity and eta powers]{The Parity of the Partition Function\\ and the Arithmetic of Eta Powers}
+\author{Axiom Math}
+\address{Axiom Math\\124 University Avenue\\Palo Alto, CA 94301}
+\subjclass[2020]{Primary 11P83, 11F33, Secondary 11F11, 11F25, 11N36}
+\keywords{Partition function, parity, Dedekind eta-function, Faber polynomials,
+Hecke operators, Chebotarev density theorem}
+\date{}
+\begin{abstract}
+Let \(N(X)\) be the smaller of the counts of even and odd values
+of the partition function \(p(n)\) for \(0\le n\le X\).
+For all sufficiently large \(X\), we obtain
+\[
+             N(X)\gg\frac{X^{3/4}}{\sqrt{\log X}\log\log X},
+\]
+which improves the previous best result by a factor of $\sqrt{\log X}.$
+Let \(\lambda\) be the supremum of the exponents \(\alpha\) for which
+both counts exceed \(X^\alpha\) for every sufficiently large \(X\).
+Let \(\Lambda\) be the corresponding supremum when we require this
+only for arbitrarily large \(X\). By dilating a Faber polynomial
+identity, we show that a small lower exponent forces a large upper
+exponent. More precisely, we prove
+\[
+  \Lambda\ge\max\left\{\lambda,\frac12+\frac{1}{4\lambda}\right\}
+        \ge\frac{1+\sqrt5}{4}=0.80901699\ldots .
+\]
+If no exponent above \(3/4\) holds uniformly, then \(\Lambda\) is
+at least \(5/6=0.83333\ldots\). We also prove that the set of
+cutoffs \(X\) for which both counts exceed \(X^{0.809}\) has
+lower logarithmic density greater than \(6.5\%\).
+Our uniform bound also holds for each parity of \(p(k)+p(25k-1)\)
+for \(1\le k\le X\). For any fixed finite set of positive integers
+\(j\), we determine the limiting joint distribution modulo two of
+the coefficients of \(q^\ell\) in \(\eta(24z)^j\) as \(\ell\) runs
+over the primes congruent to \(11\) modulo~\(24\).
+\end{abstract}
+\maketitle
+
+\section{Introduction and statement of results}\label{sec:intro}
+
+Let \(p(n)\) denote the number of partitions of \(n\).
+How often is \(p(n)\) even? Parkin and Shanks
+\cite[(15)--(16)]{Parkin} studied the excess of one parity over the
+other. With the convention \(p(0)\coloneqq1\), write
+\[
+ N_j(X)\coloneqq\#\{0\le n\le X:p(n)\equiv j\pmod2\}
+ \quad(j=0,1),\qquad N(X)\coloneqq\min\{N_0(X),N_1(X)\}.
+\]
+The sum of the two counts is \(\lfloor X\rfloor+1\). We can therefore
+state the usual form of their conjecture in terms of the smaller
+count alone.
+
+\begin{problem}{The Parkin--Shanks conjecture}
+Prove that \(N(X)\) is asymptotic to \(X/2\) as \(X\) tends to infinity.
+\end{problem}
+
+Kolberg \cite{Kolberg} proved that each parity occurs infinitely
+often. For many years the quantitative results centered on
+\(\sqrt X\). Nicolas, Ruzsa and S\'ark\"ozy \cite{NRS} obtained
+the bounds \(N_0(X)\gg\sqrt X\) and \(N_1(X)\ge X^{1/2-o(1)}\).
+Bella\"iche and Nicolas \cite{BN} obtained
+\(N_0(X)\gg\sqrt X\log\log X\). For the odd values,
+Bella\"iche, Green and Soundararajan \cite{BGS} proved the bound
+\(N_1(X)\gg\sqrt X/\log\log X\), and Zheng subsequently obtained
+\(N_1(X)\gg\sqrt X\) in the appendix to \cite{OS}. Wang
+\cite[Theorem~1.1]{Wang} proved the simultaneous bound
+\begin{equation}\label{eq:wang}
+                 N(X)\gg\frac{X^{3/4}}{\log X\log\log X}.
+\end{equation}
+Theorem~\ref{th:comparison} improves Wang's bound by a factor of
+\(\sqrt{\log X}\).
+
+\subsection{The two limiting exponents}
+Can we also increase the exponent \(3/4\)? We can for arbitrarily
+large \(X\). Whether we can do so uniformly remains open.
+
+At a large cutoff \(X\), both counts exceed \(X^\alpha\) precisely
+when \(\log N(X)/\log X\) exceeds \(\alpha\). Which exponents work
+for \emph{every sufficiently large} \(X\)? Which work for
+\emph{arbitrarily large} \(X\)? The respective suprema are
+\[
+ \lambda\coloneqq\liminf_{X\to\infty}\frac{\log N(X)}{\log X},
+ \qquad
+ \Lambda\coloneqq\limsup_{X\to\infty}\frac{\log N(X)}{\log X}.
+\]
+We take the minimum before passing to either limit. Thus for
+every \(\alpha<\Lambda\) there are arbitrarily large cutoffs \(X\)
+at which \emph{both} counts exceed \(X^\alpha\). If the less
+frequent parity changes infinitely often, the counts tie at
+arbitrarily large \(X\), in which case \(\Lambda\) equals one.
+
+Wang's estimate \eqref{eq:wang} and the elementary upper bound
+\(N(X)\le(\lfloor X\rfloor+1)/2\) give
+\[
+                     \frac34\le\lambda\le\Lambda\le1.
+\]
+The logarithmic saving in Theorem~\ref{th:comparison} leaves
+the lower bound for \(\lambda\) unchanged. The Parkin--Shanks
+conjecture would give \(\lambda=\Lambda=1\). The same would hold
+if \(N(X)\) had order \(X/\log X\). In this example every exponent
+below one works uniformly, although \(N(X)/X\) tends to zero.
+
+Why should a small \(\lambda\) force a large \(\Lambda\)?
+For \(1\le k\le (Z+1)/25\), the sum \(p(k)+p(25k-1)\) is odd
+precisely when the parities disagree. Each disagreement uses one
+index of each parity up to \(Z\), and each index occurs at most
+twice. Hence at most \(2N(Z)\) pairs disagree. Sums of this kind are
+the terms of the identities we use. If either parity is scarce up to
+\(Z\), few of these terms are odd, so they seldom cancel one another
+modulo two. Multiplying one index of an identity by a power of four,
+which we call a dilation, then forces many disagreements at a larger
+cutoff. We outline the argument at the end of this introduction.
+
+The positive fixed point of \(u\mapsto 1/2+1/(4u)\) is half the
+golden ratio. Put
+\[
+ R\coloneqq\frac{1+\sqrt5}{4}=0.80901699\ldots,\qquad
+ \varphi\coloneqq2R,\qquad \mu\coloneqq\frac{R-3/4}{R}.
+\]
+For a measurable set \(E\subseteq[e^e,\infty)\) define its lower
+logarithmic density by
+\[
+ \underline d_{\log}(E)\coloneqq\liminf_{T\to\infty}
+ \frac{1}{\log T}\int_{E\cap[e^e,T]}\frac{dX}{X}.
+\]
+
+\begin{theorem}\label{th:dilation}
+We have
+\begin{equation}\label{eq:lim}
+                  \Lambda\ge\frac12+\frac1{4\lambda}.
+\end{equation}
+There is a constant \(c>0\) such that every sufficiently large \(Z\)
+admits an \(X\in[Z,Z^\varphi]\) for which
+\(N(X)\) is at least \(X^{R-c/\log\log X}\).
+Moreover, we have
+\begin{equation}\label{eq:frequency}
+ \underline d_{\log}\{X\ge e^e:N(X)\ge X^{R-c/\log\log X}\}
+ \ \ge\ d_*\coloneqq\frac{\mu}{1+\varphi\mu}=0.06524758\ldots .
+\end{equation}
+\end{theorem}
+
+Since the upper limit is at least the lower limit, \eqref{eq:lim}
+gives
+\[
+ \Lambda\ge\max\left\{\lambda,\frac12+\frac{1}{4\lambda}\right\}
+          \ge R.
+\]
+The maximum is smallest at \(\lambda=R\), where the two curves in
+Figure~\ref{fig:exponents} meet. If the ratio \(\log N(X)/\log X\) converges, its limit
+must be at least \(R\). If no exponent above \(3/4\) holds
+uniformly, the ratio must oscillate, with lower limit \(3/4\)
+and upper limit at least \(5/6\).
+
+Since \(R\) exceeds \(0.809\), the bound for \(\Lambda\) gives
+arbitrarily large \(X\) at which both counts exceed \(X^{0.809}\).
+How often does this happen? By \eqref{eq:frequency}, these cutoffs
+have lower logarithmic density greater than \(6.5\%\). This holds
+for every fixed exponent below \(R\), since \(R-c/\log\log X\)
+tends to \(R\). We measure cutoffs on the scale of \(\log X\).
+Whether either parity has positive lower density among the
+integers \(n\) remains open.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.80cm,y=0.46cm,>=stealth,font=\small]
+% The origin on these axes represents (.75,.78).
+\pgfmathsetmacro{\xx}{100*((1+sqrt(5))/4-.75)}
+\pgfmathsetmacro{\yy}{\xx-3}
+\fill[black!7] plot[domain=0:\xx,samples=60] (\x,{-28+25/(.75+\x/100)})
+  -- (12,9) -- (0,9) -- cycle;
+\draw[->] (0,0) -- (12.75,0) node[right] {\(\lambda\)};
+\draw[->] (0,0) -- (0,9.55) node[above] {\(\Lambda\)};
+\draw[densely dashed,black!55] (0,\yy) -- (\xx,\yy) -- (\xx,0);
+\draw[very thick,black!80!blue]
+ plot[domain=0:\xx,samples=60] (\x,{-28+25/(.75+\x/100)}) -- (12,9);
+\draw (0,5.33333) -- (-.10,5.33333) node[left] {\(5/6\)};
+\draw (0,\yy) -- (-.10,\yy) node[left] {\(R\)};
+\draw (\xx,0) -- (\xx,-.15) node[below] {\(R\)};
+\node[below] at (0,-.15) {\(3/4\)};
+\node at (3.3,6.9) {\(\Lambda=\frac12+\frac{1}{4\lambda}\)};
+\node at (10.3,4.25) {\(\Lambda=\lambda\)};
+\fill (0,5.33333) circle(1.55pt) (\xx,\yy) circle(1.65pt);
+\end{tikzpicture}
+\caption{The lower bounds \(\Lambda\ge\lambda\) and \eqref{eq:lim}
+agree at \(\lambda=R\). The shaded region, drawn only near this point,
+consists of the pairs \((\lambda,\Lambda)\) that satisfy both.}\label{fig:exponents}
+\end{figure}
+
+\subsection{Mean exponents}
+How large is the exponent on average? We now give equal weight
+to equal intervals of \(t\coloneqq\log\log X\). The proof compares
+counts at \(X\) and \(X^v\). In the variable \(t\), raising \(X\)
+to the power \(v\) amounts to translation by \(\log v\), which
+preserves long averages for fixed \(v>0\). For \(t\ge1\) put
+\(X\coloneqq\exp(\exp t)\) and define
+\[
+ r_j(t)\coloneqq\frac{\log N_j(X)}{\log X},\qquad
+ r(t)\coloneqq\min\{r_0(t),r_1(t)\},\qquad
+ \av(f)\coloneqq\liminf_{T\to\infty}\frac1T\int_1^T f(t)\,dt.
+\]
+We take the minimum before averaging. This allows the less frequent
+parity to change as \(X\) increases.
+
+\begin{theorem}\label{th:means}
+The lower means satisfy
+\begin{equation}\label{eq:mean1}
+ \av(\log r)\ge\log\sqrt{5/8},\qquad
+ \av(r)>0.79059,\qquad \av(r_0)\ge R.
+\end{equation}
+If \(\Lambda\) is at most \(49/60\), then we have
+\begin{equation}\label{eq:mean2}
+ \av(r)\ge\frac{2160583}{2700000}=0.8002159\ldots .
+\end{equation}
+\end{theorem}
+
+Thus either \(\Lambda\) exceeds \(49/60\) or the lower mean
+exponent exceeds \(4/5\). For even values alone, the lower mean
+exponent is at least \(R\).
+
+\subsection{Comparing partition numbers}
+How often do \(p(k)\) and \(p(25k-1)\) have the same parity?
+How often do they have opposite parities? Even asymptotic formulas
+for the separate counts need not settle these questions. Two
+sequences in which each parity has density one half could agree
+in parity at every index.
+
+The choice of \(25k-1\) has a simple explanation. For \(z\) in the
+upper half-plane put \(q\coloneqq e^{2\pi iz}\). Recall the
+definition of Dedekind's eta-function and Euler's identity
+\[
+  \eta(z)\coloneqq q^{1/24}\prod_{n\ge1}(1-q^n),\qquad
+  \frac{1}{\eta(24z)}=\sum_{n\ge0}p(n)q^{24n-1}.
+\]
+The two partition numbers are therefore coefficients whose indices
+differ by a factor of \(25\), since we have
+\[
+              24(25k-1)-1=25(24k-1).
+\]
+This suggests comparing coefficients whose indices are fixed
+multiples of a common integer.
+
+Let \(F\) be a nonempty finite set of positive integers in a
+single residue class \(g\bmod24\), with \(g\) prime to six.
+Every unit modulo \(24\) is its own inverse. Consequently all the
+arguments in the sum
+\[
+ D_F(n)\coloneqq\sum_{m\in F}p\left(\frac{mn+1}{24}\right)\pmod2,
+ \qquad n\in\mathcal N_g\coloneqq\{n\ge1:n\equiv-g\pmod{24}\},
+\]
+are positive integers. For \(\mathcal N\subseteq\mathcal N_g\) put
+\[
+ H_i(X)\coloneqq\#\{n\in\mathcal N:n\le X,\ D_F(n)=i\},\qquad
+ H(X)\coloneqq\min\{H_0(X),H_1(X)\}.
+\]
+\begin{theorem}\label{th:comparison}
+For all sufficiently large \(X\), we have
+\begin{equation}\label{eq:uniformnew}
+                   N(X)\gg\frac{X^{3/4}}{\sqrt{\log X}\log\log X}.
+\end{equation}
+For \(\mathcal N=\mathcal N_g\) the same bound and all the conclusions
+of Theorem~\ref{th:dilation} hold with \(N\) replaced by \(H\).
+They also hold for the minimum taken over any fixed nonempty finite family
+of these comparisons, allowing different classes \(g\). The constants
+may depend on the family.
+\end{theorem}
+
+For a family we obtain a common set of cutoffs on which every
+member satisfies the lower bound. Take \(F=\{1,25\}\) and
+\(n=24k-1\). Among the integers
+\(1\le k\le X\), the bound \eqref{eq:uniformnew} applies both to
+the count of agreements and to the count of disagreements in
+parity between \(p(k)\) and \(p(25k-1)\). Applying the theorem to
+both entries and their sum, we find that for every sufficiently
+large \(X\) at least three of the four parity pairs satisfy the
+same lower bound. The three may depend on \(X\)
+(Corollary~\ref{cor:patterns}). For an example with neither
+multiplier equal to one, taking \(F=\{29,149\}\) and \(n=24k+19\)
+compares \(p(29k+23)\) and \(p(149k+118)\).
+
+The singleton \(F=\{m\}\) gives a quantitative result for the
+progression \(24k\equiv1\pmod m\). Subbarao \cite[p.~851]{Subbarao} asked whether
+each arithmetic progression contains infinitely many terms of each
+parity. Ono \cite{Ono} proved this for even values and reduced the
+odd case to finding one odd term in each progression.
+Radu \cite{Radu} completed the proof. In conjunction with Radu's
+theorem, Ahlgren's estimates \cite{Ahlgren} give lower bounds \(\gg\sqrt X\) and
+\(\gg\sqrt X/\log X\) for the even and odd counts, respectively, in a fixed progression.
+Griffin and Ono \cite{GriffinOno} bounded the first occurrence of an
+odd value in the special progressions above. We give a local version
+of Theorem~\ref{th:comparison} in Section~\ref{sec:reduce}.
+
+\subsection{The coefficients of eta powers}
+The two improvements use the same identity in different ways.
+For the bound on \(\Lambda\) we dilate one index. For the uniform
+bound we let the powers of the eta-function grow with \(X\).
+Over the field \(\F\) of two elements put
+\[
+      C(q)\coloneqq\eta(24z)\pmod2
+        =\sum_{\substack{u\ge1\\(u,6)=1}} q^{u^2}\in\F[[q]] .
+\]
+Write \(c_j(n)\coloneqq[q^n]C^j\). Since every exponent in \(C\)
+is congruent to \(1\) modulo \(24\), the coefficient \(c_j(n)\)
+vanishes unless \(n\) is congruent to \(j\) modulo \(24\).
+For \(d\ge1\) the normalized Faber polynomial \(P_d\in\F[T]\) is the
+unique polynomial for which \(P_d(1/C)\) has the form
+\[
+             P_d(1/C)=q^{-d}+\sum_{s>0}b(d,s)q^s.
+\]
+When \(d\) and \(s\) are coprime and their product is congruent to
+\(-1\) modulo \(24\), the coefficient \(b(d,s)\) gives the parity
+of \(p((ds+1)/24)\).
+
+For a power of two \(a\) we have \(C(q)^a=C(q^a)\). Multiplying
+the last display by \(C^a\) shifts each exponent by the numbers
+\(au^2\) with \(u\ge1\) prime to six. We cancel each negative
+power \(q^{av^2-d}\) by subtracting \(P_{d-av^2}(1/C)\).
+Comparing coefficients of \(q^s\) and using Wang's symmetry
+\(b(r,s)=b(s,r)\) gives two lists of terms, \(b(d,s-au^2)\) and
+\(b(s,d-av^2)\), with positive indices (see \eqref{eq:shift}).
+Apart from a possible contribution from the pole, their sum is
+the contribution from positive powers of \(C\). By Wang's
+formula \eqref{eq:fabercoeff} this is
+\[
+ M_a(d,s)\coloneqq\sum_{0<j<a} c_j(d)c_{a-j}(s).
+\]
+For \(d\equiv5\), \(s\equiv11\pmod{24}\) and \(a=16\), this is
+just \(c_5(d)c_{11}(s)\), as in \cite[(3.8)]{Wang}. Enlarging
+\(a\) shortens both lists of shifts. It also requires us to
+understand many coefficients at the same prime.
+
+Monsky \cite{Monsky} described the Hecke algebra acting on the
+powers of \(C\) of degree prime to six. Charlton, Mauth and
+Medvedovsky \cite[Theorem~6.2 and Remark~6.4]{CMM} studied the
+densities of primes at which individual forms have odd coefficient.
+To use \(M_a\), we need to know how the coefficients vary together.
+The first three relevant powers already illustrate the issue.
+For primes \(\ell\equiv11\pmod{24}\), the coefficients
+\(c_{11}(\ell)\) and \(c_{35}(\ell)\) cannot both be one. Yet for
+each of the three remaining pairs, \(c_{59}(\ell)\) takes its
+two values equally often in the limit (Example~\ref{ex:sixtyfour}).
+The independence of this last coefficient is part of a general
+phenomenon.
+
+\begin{theorem}\label{th:etaintro}
+Fix \(a=4^k\) with \(k\ge3\). For primes \(\ell\equiv11\pmod{24}\),
+the coefficients \(c_j(\ell)\) with
+\[
+              j\equiv11\pmod{24},\qquad a/2+3<j<a
+\]
+are jointly uniformly distributed in the limit, independently of
+all the coefficients \(c_i(\ell)\) with \(0<i\le a/2+3\).
+\end{theorem}
+
+The lower endpoint is sharp. Among these primes the coefficient
+\(c_{a/2+3}(\ell)\) equals one with relative density \(2/\sqrt a\)
+(Section~\ref{sec:law}). On the span of the \(C^j\) with \(0<j<a\) and
+\(j\equiv11\pmod{24}\), the kernel of the Hecke operator \(T_{13}\) has dimension
+\(\sqrt a/4\). Theorem~\ref{thm:law} describes its coefficient
+distribution by means of the ideals of \(\mathbb Q(\sqrt{-6})\).
+In any basis extending a basis of this kernel, all remaining
+coordinates are independent and uniform, even after the kernel
+coordinates have been specified with positive limiting probability.
+
+\subsection{Two uses of the shift identity}
+First take \(a=1\), so that \(M_a\) vanishes. Fix a prime
+\(\ell>3\) and a power of four \(B\). By Frobenius and the
+normalization of the Faber polynomials, we have
+\(P_{B\ell}(1/C)=P_\ell(1/C)^B\). Thus we can multiply all the
+indices in the row \(b(\ell,t)\), \(t>0\), by \(B\). In the
+first sum of \eqref{eq:basicdil}, the entry \(b(\ell,t)\)
+then contributes at each index
+\[
+                       d=Bt+u^2,\qquad u\ge1,\quad (u,6)=1.
+\]
+Two entries with \(t\ne t'\) can cancel only if they contribute
+at the same index. This requires the factorization
+\[
+                    B(t'-t)=(u-u')(u+u').
+\]
+For \(t\le U/4\) there are of order \(\sqrt{BU}\) choices of \(u\)
+with \(d\le BU\). Each competing nonzero entry with \(t'\le U\)
+excludes at most as many choices as there are divisors of
+\(B|t'-t|\). When the row is sparse up to \(U\), we can therefore
+isolate many nonzero contributions. Unless \(d+B\ell\) is a square,
+each such contribution forces a nonzero entry in row \(d\).
+
+To handle either scarce parity, we apply this argument to sums of
+coefficients that detect disagreements, as in Section~\ref{sec:reduce}.
+Hecke operators supply enough nonzero entries in the initial rows.
+We then bound the number of times the same partition argument can
+arise from the isolated contributions.
+
+How does this give the decreasing curve in Figure~\ref{fig:exponents}?
+When \(\lambda\) is less than \(R\), choose \(\rho\) strictly
+between them. At arbitrarily large \(Z\), the
+exponent \(\log N(Z)/\log Z\) falls below \(\rho\) by a fixed
+amount. Proposition~\ref{prop:alternative} and Section~\ref{sec:frequency}
+then give a cutoff \(X=Z^t\), with \(1<t\le2\rho\), at which
+the exponent exceeds \(3/4\) by at least \((1-\rho)/(2t)-o(1)\).
+The smallest guaranteed gain occurs at \(t=2\rho\), giving
+the exponent \(1/2+1/(4\rho)-o(1)\). Letting \(\rho\) decrease
+to \(\lambda\) gives \eqref{eq:lim}.
+
+For the density bound we take \(\rho=R\) and apply the alternative
+at every sufficiently large \(Z\). When the gain occurs before
+\(Z^{2R}\), monotonicity of \(N\) keeps the required bound valid
+over an interval. Controlling the overlap of these intervals
+gives \eqref{eq:frequency}. For Theorem~\ref{th:means} a sieve
+restricts the possible cutoffs to a fixed finite list of powers
+of \(Z\).
+
+To prove \eqref{eq:uniformnew} for every sufficiently large \(X\),
+we let \(a\) grow with \(X\). A rank estimate and a translation in the Galois
+group give many pairs on which the sum of products of eta
+coefficients is odd. We can then take \(a\) of order \(\log X\),
+shortening the lists of square shifts by a factor of order
+\(\sqrt{\log X}\). This gives precisely the saving in
+\eqref{eq:uniformnew}.
+Here we use the zero-free half-plane of Cureton and Thorner
+\cite{CT} and the effective Chebotarev theorem of Frei, Sofos and
+Widmer \cite{FSW}. These two results enter only through
+Proposition~\ref{prop:transfer}, Corollary~\ref{cor:exceptionalrange}
+and Lemma~\ref{lem:scaled}. Theorems~\ref{th:dilation},
+\ref{th:means} and~\ref{th:etaintro} do not depend on them, and
+neither do the assertions of Theorems~\ref{th:comparison}
+and~\ref{th:local} about the limiting exponents and the frequency.
+We close in Section~\ref{sec:questions} with
+a question about prime coefficients of eta powers. An affirmative
+answer would increase the uniform exponent \(3/4\).
+
+\section{Finite sums of partition numbers}\label{sec:reduce}
+
+\subsection{Quadratic residue conditions}
+The example \(p(k),p(25k-1)\) suggests sorting the indices \(24k-1\)
+by their quadratic character modulo \(5\). The following local
+form of Theorem~\ref{th:comparison} describes the restrictions one
+can impose in the proof. For an odd prime \(p\) put
+\(\chi_p(u)\coloneqq\leg u p\), and write \(v_p(n)\) for the
+exponent of \(p\) in \(n\).
+
+\begin{theorem}\label{th:local}
+Let \(F,g\) be as in Theorem~\ref{th:comparison}. Fix a finite
+set \(S_0\) of primes greater than three. For each \(p\in S_0\) fix
+\(k_p\in\mathbb Z_{\ge0}\) and \(\sigma_p\in\{-1,1\}\). Let \(\mathcal N\)
+consist of those \(n\in\mathcal N_g\) satisfying
+\[
+ v_p(n)=k_p,\qquad \chi_p(-n/p^{k_p})=\sigma_p
+ \quad(p\in S_0).
+\]
+At each \(p\) with \(k_p=0\), impose the condition
+\begin{equation}\label{eq:primsign}
+             \chi_p(m)=-\sigma_p\qquad(m\in F,\ p\nmid m).
+\end{equation}
+Then \eqref{eq:uniformnew} and all the conclusions of
+Theorem~\ref{th:dilation} hold with \(N\) replaced by \(H\).
+The constants may depend on the fixed data.
+\end{theorem}
+
+At a prime \(p\) with \(k_p=0\), the condition \eqref{eq:primsign}
+says that \(-mn\) is a quadratic nonresidue modulo \(p\) whenever
+\(n\in\mathcal N\), \(m\in F\) and \(p\nmid m\). Our identities
+require it. It removes the pole of \(1/C\) and certain unwanted terms
+from the formulas of Section~\ref{sec:primitive}.
+For \(k_p>0\) either sign is allowed. The same is true if \(p\)
+divides every member of \(F\). For \(F=\{1,25\}\), \(S_0=\{5\}\)
+and \(k_5=0\) the allowed sign is \(-1\). Thus we may require
+\(1-24k\) to be a quadratic nonresidue modulo \(5\) in the example
+above. Taking \(S_0=\varnothing\) recovers the unrestricted problem.
+
+\subsection{How to obtain both parities from one coefficient}
+For \(n\in\mathbb Z\) define
+\[
+ f(n)\coloneqq
+ \begin{cases}p((n+1)/24)\bmod2& n\ge-1,\ n\equiv-1\pmod{24},\\
+ 0&\text{otherwise},\end{cases}
+ \qquad
+ \Delta_F(n)\coloneqq\sum_{m\in F}f(mn)\in\F .
+\]
+The value \(f(-1)=1\) will account for the pole of \(1/C\).
+On \(\mathcal N_g\) the function \(\Delta_F\) agrees with \(D_F\).
+
+Call the data in Theorem~\ref{th:local} \emph{restricted} if
+\(S_0\) is nonempty, every \(k_p\) equals zero, and every prime
+factor of every member of \(F\) belongs to \(S_0\). We retain the condition
+\eqref{eq:primsign}. For restricted data put
+\[
+ M\coloneqq\prod_{p\in S_0}p,\qquad
+ A_F(X)\coloneqq\#\{n\in\mathcal N:n\le X,\ \Delta_F(n)=1\}.
+\]
+
+\begin{lemma}\label{lem:dom}
+For the count \(H\) of Theorem~\ref{th:local}, there are restricted
+data \(F',M',\sigma'\) and a constant \(K\ge1\) for which we have
+\[
+                     A_{F'}(X)\le K H(KX)\quad(X\ge1).
+\]
+This also holds if \(H\) is the simultaneous minimum in
+Theorem~\ref{th:comparison}.
+\end{lemma}
+\begin{proof}
+First consider one comparison. Choose a prime \(q>\max(3,\max F)\)
+outside \(S_0\), and put \(G\coloneqq F\cup q^2F\), a disjoint union.
+If the sum \(\Delta_G(t)\) is odd, then the values of
+\(\Delta_F(t)\) and \(\Delta_F(q^2t)\) are different. Thus a single
+odd sum supplies an occurrence of each parity. The square \(q^2\)
+preserves the required residue class modulo \(24\) and all
+prescribed quadratic characters.
+Let \(S_0'\) be the union of \(S_0\) and the prime divisors of all
+members of \(G\). Put
+\[
+ D\coloneqq\prod_{p\in S_0}p^{k_p}\prod_{p\in S_0'\setminus S_0}p,\qquad
+ F'\coloneqq DG,\qquad M'\coloneqq\prod_{p\in S_0'}p .
+\]
+Take \(\sigma'_p\coloneqq\chi_p(D/p^{k_p})\sigma_p\) on \(S_0\),
+and choose either sign elsewhere. At primes dividing \(D\) all
+the new multipliers are divisible by the prime. For every
+\(p\in S_0'\) not dividing \(D\) we have \(p\in S_0\) and \(k_p=0\).
+The square \(q^2\) and the choice of \(\sigma'_p\) preserve
+\eqref{eq:primsign}. These data are therefore restricted.
+
+For \(n\) in the new set, both \(Dn\) and \(q^2Dn\) belong to
+the original set. Indeed, \(n\) is congruent to \(-Dg\) modulo
+\(24\) and is a unit at all primes of \(S_0'\) with the prescribed signs.
+The identity \(\Delta_{F'}(n)=\Delta_G(Dn)\) now shows that
+each \(n\) counted by \(A_{F'}(X)\) supplies both original parities.
+Indeed, \(D_F\) takes different values at \(Dn\) and \(q^2Dn\), and
+both arguments are at most \(q^2DX\). A given member of
+\(\mathcal N\) arises in this way from at most two values of \(n\).
+We may therefore take \(K\coloneqq 2q^2D\).
+
+For a family of comparisons, the large counts must occur at
+the same scale. We obtain them all from one odd sum.
+Let \(F_1,\ldots,F_r\) give the unrestricted comparisons.
+Define the dilation operator by \((U_m f)(n)\coloneqq f(mn)\)
+and form the product
+\[
+       \prod_{i=1}^r\left(\sum_{m\in F_i}U_m\right)
+                   =\sum_{m\in F}U_m,\qquad U_aU_b=U_{ab},
+\]
+over \(\F\). This defines the set \(F\). It consists of the products
+\(m_1\cdots m_r\) with \(m_i\in F_i\) that arise an odd number of
+times. The largest product arises once, so \(F\) is nonempty, and
+all members of \(F\) are congruent modulo \(24\).
+Apply the first construction to \(F\) with \(S_0=\varnothing\).
+The passage from \(F\) to \(F\cup q^2 F\) multiplies the product
+by \(1+U_{q^2}\). For each \(i\), group this new factor with the
+\(i\)-th factor and expand the others.
+A nonzero sum gives a product \(b\) of the other multipliers
+with \(\Delta_{F_i}(bDn)\ne\Delta_{F_i}(q^2bDn)\).
+Both arguments have the required residue class for \(F_i\).
+Since only finitely many \(b\) occur, increasing \(K\) gives the
+claim for the minimum over all \(i\).
+\end{proof}
+
+For the rest of the proof we write \(F,M,\sigma\) for the new
+restricted data and set \(A(X)\coloneqq A_F(X)\). The count \(H\)
+keeps its original meaning. We need only
+the inequalities
+\begin{equation}\label{eq:major}
+             A(X)\le K H(KX),\qquad H(X)\le X\quad(X\ge1),
+\end{equation}
+and the monotonicity of \(H\). All constants may depend on the
+fixed data. In particular, the argument will allow the comparison
+or the parity attaining the minimum to change with \(X\).
+
+\section{Faber polynomials and square shifts}\label{sec:faber}
+
+How can coefficients of positive powers of the eta-function tell
+us about its reciprocal? We shall use a polynomial in the reciprocal
+whose expansion has a single polar term. If the pole order is
+prime to six, each coefficient of positive index is a sum of
+partition numbers modulo two. Multiplication by \(C^a\), for \(a\)
+a power of two, shifts these sums by \(a\) times a square and
+brings in the coefficients of positive powers of \(C\).
+
+\subsection{The symmetric coefficients}
+Recall the series $C$ of the introduction. Over $\F$ we have
+\[
+ \U\coloneqq\{u\ge1:(u,6)=1\},\qquad
+ C(q)=\sum_{u\in\U}q^{u^2},\qquad
+ \mathcal K(q)\coloneqq C(q)^{-1}=\sum_{n\ge0}p(n)q^{24n-1}.
+\]
+Indeed, by Euler's pentagonal number theorem the exponents in
+$\eta(24z)$ are $(6k-1)^2$ for $k\in\mathbb Z$, and the signs
+disappear modulo two. Thus $[q^t]\mathcal K$ agrees with $f(t)$ for
+every integer $t$. As before, $c_j(n)$ denotes $[q^n]C^j$. We call
+the residue class of an exponent modulo $24$ its \emph{grade}.
+Each $u\in\U$ has square congruent to $1$ modulo $24$, so every
+exponent occurring in $C^j$ has grade $j$.
+
+For $d\ge1$ the normalized Faber polynomial $P_d$ is the unique
+polynomial satisfying
+\[
+ P_d(\mathcal K)=q^{-d}+\sum_{s>0}b(d,s)q^s .
+\]
+Starting with $\mathcal K^d$, we subtract multiples of successively
+lower powers of $\mathcal K$ to cancel the terms of degrees $-d+1,\ldots,0$.
+Wang \cite[Lemma~2.1 and (2.11)]{Wang} obtained the identities
+\begin{equation}\label{eq:fabercoeff}
+ P_d(T)=\sum_{j=1}^d c_j(d)T^j,\qquad b(d,s)=b(s,d).
+\end{equation}
+To see both identities at once, take an auxiliary variable $x$.
+The difference
+\[
+ \frac{1}{1+\mathcal K(q)C(x)}-\frac{q}{q+x}
+   =\frac{xC(q)+qC(x)}{(q+x)(C(q)+C(x))}
+\]
+belongs to $qx\F[[q,x]]$. In fact, $(C(q)+C(x))/(q+x)$ is a unit.
+After removing $qx$ from the numerator we are left with a sum of
+terms $q^{u^2-1}+x^{u^2-1}$. Each is divisible by $(q+x)^2$ because
+$u^2-1$ is even. Expanding the left side in $x$ over $\F((q))$, we
+find that the coefficient of $x^d$ is
+\[
+             \sum_{j=1}^d c_j(d)\mathcal K(q)^j-q^{-d}.
+\]
+It has only positive powers of $q$, so uniqueness gives the formula
+for $P_d$. Now $b(d,s)$ is the coefficient of $x^dq^s$ in the
+symmetric series on the right. This proves the second identity.
+Moreover, every $j$ occurring in $P_d$ has grade $d$, so $b(d,s)$
+vanishes unless $d+s$ is divisible by $24$.
+
+\subsection{The divisor formula}
+We extend Wang's calculation for a prime index
+\cite[Lemmas~2.2 and 2.3]{Wang} to every positive index prime to
+six. When the indices are coprime, their product alone determines
+the coefficient. In general each common divisor contributes a term. To include the pole,
+set $b(d,-s)\coloneqq\one_{d=s}$ for $s>0$ and $b(d,0)\coloneqq0$.
+
+\begin{lemma}\label{lem:coeff}
+For every positive integer $m$ prime to six and every integer $t$,
+we have
+\begin{equation}\label{eq:div}
+ b(m,t)=\sum_{e\mid(m,t)} f(mt/e^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $t<0$, a nonzero summand requires $mt/e^2=-1$, which forces
+$m=e=-t$. The case $t=0$ is immediate. For $t>0$ we work first
+in characteristic zero. The idea is to obtain the same function
+from a Faber polynomial and from a Hecke operator. Put
+\[
+ H_9(z)\coloneqq\frac{E_4(3z)}{\eta(3z)^8}=q^{-1}+O(q^2),
+ \qquad E_4(z)\coloneqq 1+240\sum_{n\ge1}\sum_{d\mid n}d^3q^n .
+\]
+The numerator and denominator are forms of weight four on
+$\Gamma_0(9)$, and the denominator has no zeros in the upper
+half-plane. The transformation laws of $E_4$ and $\eta$ give
+\[
+ H_9(-1/(9z))=H_9(z),\qquad
+ H_9(z+1/3)=\zeta_3^{-1}H_9(z),\qquad
+ \zeta_r\coloneqq e^{2\pi i/r}.
+\]
+Let $F_m$ be the monic polynomial for which $F_m(H_9)$ has
+expansion $q^{-m}+O(q)$. Its coefficients are integral by the
+successive subtractions above. Compare $F_m(H_9)$ with the
+weight-zero Hecke sum
+\[
+ H_{9,m}(z)\coloneqq
+ \sum_{ab=m}\sum_{r=0}^{b-1}H_9\left(\frac{az+r}{b}\right).
+\]
+Summing over $r$ selects terms of $H_9$ of index divisible by $b$
+and multiplies their coefficients by $b$. Only $b=1$ contributes
+a pole at infinity. Taking $e=a$ in the sum, we obtain
+\[
+ H_{9,m}=q^{-m}+O(q),\qquad
+ [q^t]H_{9,m}=\sum_{e\mid(m,t)}\frac me [q^{mt/e^2}]H_9 .
+\]
+Each exponent of $H_{9,m}$ is congruent to $-m$ modulo three,
+since the square of $b$ is congruent to one modulo three.
+
+As $m$ is prime to nine, the Hecke operator commutes with the Fricke
+involution at level nine. This follows from the prime case used in
+\cite[Lemma~2.2]{Wang} and the Hecke relations. Thus both functions
+are invariant under the involution. They also both acquire the
+factor $\zeta_3^{-m}$ under translation by $1/3$. For $F_m(H_9)$
+this follows from uniqueness applied to
+$\zeta_3^mF_m(\zeta_3^{-1}T)$. Their difference vanishes at
+$\infty$, hence at $0$ by the involution, and then at $1/3$ and
+$2/3$ by translating the cusp $0$. These are all the cusps of
+$\Gamma_0(9)$.
+The difference is therefore a holomorphic function on the compact
+curve $X_0(9)$ vanishing at a point. It follows that $H_{9,m}$
+equals $F_m(H_9)$.
+
+Finally, reducing modulo two gives $E_4(3z)\equiv1$ and
+$\eta(3z)^8\equiv\eta(24z)$. Thus $H_9$ reduces to
+$\mathcal K$ and $F_m$ to $P_m$. Each $m/e$ is odd, which gives
+\eqref{eq:div}.
+\end{proof}
+
+\subsection{Shifts and dilations}
+Fix a power of two $a\ge1$ and positive integers $d,s$. We use
+\[
+ M_a(d,s)=\sum_{0<j<a} c_j(d)c_{a-j}(s),\qquad
+ \gamma_a(d,s)\coloneqq\one_{\{d+s=aw^2\text{ for some }w\in\U\}} .
+\]
+Wang's calculation for $a=4,16$ \cite[(3.5)--(3.8)]{Wang}
+extends to every power of two and gives
+\begin{equation}\label{eq:shift}
+ \sum_{\substack{u\in\U\\au^2<s}} b(d,s-au^2)
+ +\sum_{\substack{v\in\U\\av^2<d}} b(s,d-av^2)
+                 = M_a(d,s)+\gamma_a(d,s).
+\end{equation}
+Indeed, Frobenius gives $C^a=\sum_{u\in\U}q^{au^2}$. In the product
+$C^aP_d(\mathcal K)$ the negative powers of $q$ are precisely
+$q^{av^2-d}$ with $av^2<d$. Subtracting the corresponding
+$P_{d-av^2}(\mathcal K)$ leaves a Laurent polynomial in $C$ with
+no negative powers of $q$. Since $C$ has leading term $q$, the
+remainder must be a polynomial in $C$. Its positive powers of $C$
+come entirely from the initial product and contribute $M_a(d,s)$
+at $q^s$ by \eqref{eq:fabercoeff}. On the other hand, in the
+initial product the coefficient of $q^s$ is the first sum in
+\eqref{eq:shift} plus the contribution $\gamma_a(d,s)$ from
+$q^{-d}$. By symmetry the polynomials we subtracted contribute
+the second sum. This proves \eqref{eq:shift}.
+
+The choice $a=1$ makes $M_a$ vanish. We can then introduce a
+second parameter by dilating just one index. For every power of
+two $B$ and integer $\ell\ge1$, Frobenius and uniqueness give
+$P_{B\ell}(\mathcal K)=P_\ell(\mathcal K)^B$. Hence for all $t$
+we have
+\[
+ b(B\ell,t)=
+ \begin{cases}b(\ell,t/B)&\text{if }B\mid t,\\
+               0&\text{otherwise}.\end{cases}
+\]
+Taking $a=1$ and the indices $B\ell,d$ in \eqref{eq:shift}, we obtain
+\begin{equation}\label{eq:basicdil}
+ \sum_{\substack{Bt+u^2=d\\t>0,\ u\in\U}} b(\ell,t)
+ +\sum_{\substack{v\in\U\\v^2<B\ell}} b(d,B\ell-v^2)
+       =\gamma_1(d,B\ell).
+\end{equation}
+Suppose that $d+B\ell$ is not a square. If exactly one nonzero
+coefficient $b(\ell,t)$ contributes to the first sum, then at least
+one coefficient in the second sum must be nonzero. The freedom
+to choose $B$ will let us isolate such a coefficient in the first
+sum and thereby force nonvanishing at much larger indices.
+
+\begin{example}
+Take \(B=16\), \(\ell=5\) and \(d=425\) in \eqref{eq:basicdil}.
+In the first sum, \(t\) must have grade \(19\). This leaves only
+\((t,u)=(19,11)\). We have \(b(5,19)=p(4)\equiv1\pmod2\).
+The second sum has three terms, corresponding to \(v=1,5,7\).
+Since \(425+80\) is not a square, we obtain
+\[
+  1=b(425,79)+b(425,55)+b(425,31)
+   \equiv p(1399)+p(974)+p(39)+p(549)\pmod2 .
+\]
+The only odd summand is \(p(39)=31185\). It comes from the
+divisor \(e=5\) in \eqref{eq:div} for \(b(425,55)\), since \(425\cdot55/5^2\)
+equals \(24\cdot39-1\).
+\end{example}
+
+\section{Removing unwanted multipliers}\label{sec:primitive}
+
+For the restricted data $F,M,\sigma$ put
+\[
+ H_F(d,t)\coloneqq\sum_{e\mid(d,t)}\Delta_F(dt/e^2)
+        \quad(d>0,\ t\in\mathbb Z).
+\]
+To apply the dilation argument to a comparison, we need the
+two identities of Section~\ref{sec:faber} with $H_F$ in place of
+$b$. The difficulty is already visible when $p>3$ is prime and
+$d,t$ are coprime positive integers prime to $6p$. By
+\eqref{eq:div} we have
+\[
+ b(pd,pt)=f(p^2dt)+f(dt).
+\]
+The second term has lost the multiplier $p^2$. We need the
+multipliers in $F$ to occur together in every surviving sum,
+with all others cancelling in pairs. We achieve this by combining
+identities in both indices before summing over the square roots.
+
+\subsection{Hecke operators in the two variables}
+For every positive integer $a$ prime to six, define $T_a$ on
+series over $\F$ by
+\begin{equation}\label{eq:Tm}
+ [q^n]T_a G\coloneqq\sum_{e\mid(a,n)}[q^{an/e^2}]G .
+\end{equation}
+It carries grade $h$ to grade $ah$, since the squares of $a$ and
+$e$ are congruent to $1$ modulo $24$. We also use the formal
+algebra over $\F$ with basis the symbols $T_a$ and multiplication
+\begin{equation}\label{eq:heckeprod}
+ T_aT_c=\sum_{e\mid(a,c)}T_{ac/e^2}.
+\end{equation}
+This is the polynomial algebra in the $T_p$ for primes $p>3$.
+Indeed, we can generate the prime powers by the recurrence
+$T_{p^{r+1}}=T_pT_{p^r}+T_{p^{r-1}}$ for $r\ge1$, with $T_1=1$,
+and multiply over distinct primes. These polynomials are monic
+in their respective variables. Induction on the smaller exponent
+gives \eqref{eq:heckeprod} for prime powers, hence in general.
+To check the recurrence for the operators in \eqref{eq:Tm}, put
+$U_pG\coloneqq\sum_n([q^{pn}]G)q^n$ and $V_pG\coloneqq G(q^p)$.
+The divisor sum in \eqref{eq:Tm} gives
+\[
+ T_{p^r}=\sum_{i=0}^r V_p^i U_p^{r-i},\qquad U_pV_p=1 .
+\]
+For $r\ge1$, multiplying on the left by $U_p+V_p$ gives
+$T_{p^{r+1}}+T_{p^{r-1}}$.
+Multiplicativity at coprime indices follows by separating the
+divisors in \eqref{eq:Tm}.
+
+View \(M_L\) as the matrix of coefficients of the tensor
+\(\sum_{0<j<L} C^j\otimes C^{L-j}\). In \(T_a\otimes T_c\), the
+operators act on the row and column indices, respectively. When
+\(d\) is prime to \(a\) and \(s\) is prime to \(c\), the entry at
+\((d,s)\) of \((T_a\otimes T_c)M_L\) is \(M_L(ad,cs)\).
+
+Let $\mathcal S_M$ consist of all positive integers whose prime
+divisors divide $M$. In particular, it contains $1$. Put
+\[
+ Z_p\coloneqq T_p^2=T_{p^2}+1,\qquad
+ \mathcal A_F\coloneqq\sum_{b\in F}T_b .
+\]
+The operator $\mathcal A_F$ introduces the desired multipliers.
+To cancel the extra terms at each $p\mid M$, we apply $Z_p$ to the
+row and to the column separately and add the two results. Define
+the coefficients $w_{a,c}$ and the set of shifts $\mathcal J_F$ by
+\begin{align}
+ \mathcal W_F&\coloneqq\prod_{p\mid M}(Z_p\otimes1+1\otimes Z_p)
+        (\mathcal A_F\otimes\mathcal A_F)
+        =\sum_{a,c}w_{a,c}T_a\otimes T_c,\label{eq:primtensor}\\
+ \mathcal J_F&\coloneqq
+ \left\{j\in\mathcal S_M:M\mid j,\quad
+       \sum_{h\mid M}\one_{j/h^2\in F}\equiv1\pmod2\right\}.\label{eq:primj}
+\end{align}
+The array $(w_{a,c})$ is symmetric and has zero diagonal. Indeed,
+on a symmetric array the two summands of each factor
+$Z_p\otimes1+1\otimes Z_p$ give identical diagonal entries, and
+$M$ has at least one prime divisor. All indices in the support
+and all members of $\mathcal J_F$ have grade $g$. The largest
+member of $\mathcal J_F$ is $J\coloneqq M^2\max F$. The largest pair
+in the support in lexicographic order is $(J,\max F)$, obtained
+uniquely by increasing each prime exponent on the first side.
+In particular $\mathcal W_F$ is nonzero as a formal tensor.
+
+For example, the comparison of $p(k)$ and $p(25k-1)$ corresponds
+to $F=\{1,25\}$. Take $M=5$ and $\sigma_5=-1$. The identity
+$T_{25}+1=T_5^2$ gives $\mathcal A_F=Z_5$, whence we obtain
+\[
+ \mathcal W_F=Z_5^2\otimes Z_5+Z_5\otimes Z_5^2,\qquad
+ \mathcal J_F=\{625\}.
+\]
+In \eqref{eq:primj} the condition $M\mid j$ rules out $1$.
+The index $25$ occurs once as $25\cdot1^2$ and once as $1\cdot5^2$,
+so it cancels. The single shift $625$ will give both multipliers
+$1$ and $25$ in every $\Delta_F$.
+
+\subsection{The two identities for a finite sum}
+Set
+\[
+ \mathcal R_{F,L}(d,s)\coloneqq\sum_{a,c}w_{a,c}M_L(ad,cs).
+\]
+When $ds$ is prime to $M$, this is the $(d,s)$ entry of
+$\mathcal W_F M_L$, since $a,c$ are supported on the primes of $M$.
+
+\begin{theorem}\label{th:primshift}
+Suppose that $d,s$ are positive integers prime to $6M$ and that
+$\chi_p(d)$ and $\chi_p(s)$ both equal $\sigma_p$ for every
+$p\mid M$. For every power of four $L$ we have
+\begin{align}
+ \mathcal R_{F,L}(d,s)
+ &=\sum_{j\in\mathcal J_F}
+   \sum_{\substack{u\in\U,\ (u,M)=1\\Lu^2<js}}
+             H_F(d,js-Lu^2) \notag\\
+ &\quad+\sum_{j\in\mathcal J_F}
+   \sum_{\substack{v\in\U,\ (v,M)=1\\Lv^2<jd}}
+             H_F(s,jd-Lv^2).
+ \label{eq:primshift}
+\end{align}
+For $\ell,s$ satisfying the same hypotheses as $d,s$ and any
+power of four $B$ we have
+\begin{align}
+ \sum_{j\in\mathcal J_F}
+  \sum_{\substack{Bt+u^2=js,\ t>0\\u\in\U,\ (u,M)=1}}
+  H_F(\ell,t)
+ &=\sum_{j\in\mathcal J_F}
+  \sum_{\substack{v\in\U,\ (v,M)=1\\v^2<jB\ell}}
+  H_F(s,jB\ell-v^2).
+ \label{eq:primdil}
+\end{align}
+Every argument $n$ of $\Delta_F$ in the two formulas is prime to
+$M$ and satisfies $\chi_p(-n)=\sigma_p$ for all $p\mid M$.
+Whenever $\Delta_F(n)$ is nonzero, $n$ is also congruent to
+$-g$ modulo $24$.
+\end{theorem}
+
+The two identities have distinct uses. In \eqref{eq:primshift},
+a nonzero entry on the left forces at least one of the prescribed
+partition sums to be odd. In \eqref{eq:primdil}, isolating one
+nonzero summand on the left forces a nonzero summand on the right.
+
+\subsection{Grouping the roots}
+We first include the pole in the calculation, so that we can
+treat every root of the first sum in the same way. In
+\eqref{eq:shift} with indices $ad,cs$ and shift $L$, allow all
+$y\in\U$ in the first sum. The newly included terms
+$b(ad,cs-Ly^2)$ sum to $\gamma_L(ad,cs)$ by the definition at
+nonpositive indices. Thus the two sums now give $M_L(ad,cs)$
+exactly. In the second sum we still keep only the positive differences.
+
+Multiply this identity by $w_{a,c}$ and sum over $a,c$. Two roots
+$y$ attached to different column multipliers $c$ can give the
+same ratio $y^2/c$. To collect all such terms, remove the largest
+square dividing both $y^2$ and $c$. For a nonzero difference
+$cs-Ly^2$ put
+\[
+ h\coloneqq\prod_{p\mid M}p^{\min(v_p(y),\lfloor v_p(c)/2\rfloor)},
+ \qquad j\coloneqq c/h^2,\qquad u\coloneqq y/h,\qquad
+ m\coloneqq js-Lu^2 .
+\]
+Then we have $cs-Ly^2=h^2m$. At each prime $p\mid M$, divisibility
+of $j$ by $p^2$ forces $u$ to be a unit at $p$. Conversely,
+given $j,u$ satisfying this condition, each $c=jh^2$ in
+$\mathcal S_M$ gives exactly one root $y=hu$ with this reduction.
+
+We separate the divisors supported on the primes of $M$ from the
+others. Write $m=zm_0$, where $z>0$ is the part of $|m|$ supported
+on these primes. Since $d$ is prime to $M$, \eqref{eq:div} gives
+\[
+ b(ad,h^2m)=\sum_{e_0\mid(d,m_0)}
+         \sum_{e_1\mid(a,h^2z)}
+           f\left(\frac{ah^2z}{e_1^2}\frac{d m_0}{e_0^2}\right).
+\]
+For fixed $e_0$ the inner sum evaluates $T_aT_{h^2z}$ under the
+linear map $T_k\mapsto f(kd m_0/e_0^2)$. Define a linear operator by
+\[
+ L_{j,z}(T_c)\coloneqq
+ \begin{cases}T_{h^2z}&\text{if }c=jh^2,\\0&\text{otherwise}.\end{cases}
+\]
+Denote multiplication of the tensor factors by $\mu_\times$.
+Summing over the group $j,u$, that is, over all $a$ and all
+$c=jh^2$, we must therefore evaluate the element
+\[
+ \mu_\times(1\otimes L_{j,z})\mathcal W_F
+      =\sum_{a,h}w_{a,jh^2}\,T_aT_{h^2z}
+\]
+under the same linear map. We shall prove the identity
+\begin{equation}\label{eq:primcoeff}
+ \mu_\times(1\otimes L_{j,z})\mathcal W_F
+    =\one_{j\in\mathcal J_F}\one_{(u,M)=1}\,\mathcal A_F ,
+\end{equation}
+and show that $z$ equals one whenever the right side is nonzero.
+Thus for each $e_0$ the contributions in this group either cancel
+or give exactly $\Delta_F(d m_0/e_0^2)$.
+
+\subsection{Cancellation at a prime}
+Fix a prime $p\mid M$. Let $Z$ denote multiplication by $Z_p$.
+For any linear map $D$ on the formal algebra we have
+\[
+ \mu_\times(1\otimes D)(Z\otimes1+1\otimes Z)
+   =\mu_\times\bigl(1\otimes(ZD+DZ)\bigr).
+\]
+Thus the two ways of applying $Z_p$ cancel wherever $Z$ commutes
+with $D$. We apply this observation to the local part of $L_{j,z}$.
+
+Write $E_i\coloneqq T_{p^i}$ for $i\ge0$ and
+$E_i\coloneqq0$ otherwise. Let $t\coloneqq v_p(j)$ and
+$\lambda_p\coloneqq v_p(z)$. The local part $D$ of $L_{j,z}$
+sends $E_i$ to $E_{i-t+\lambda_p}$ for $i\ge t$ of the same parity
+as $t$, and to zero otherwise. The rule
+\[
+ ZE_i=E_{i+2}+E_{i-2}+\one_{i=0}E_0\qquad(i\ge0)
+\]
+gives the following table of the possible cases.
+\[
+\begin{array}{c|c|l}
+ t&\lambda_p&(ZD+DZ)E_i\\ \hline
+ t\ge2&0&(\one_{i=t}+\one_{i=t-2})E_0\\
+ 1&0&\one_{i=1}E_0\\
+ 1&1&0\\
+ 0&0&0\\
+ 0&\ge1&\one_{i=0}(E_{\lambda_p}+E_{\lambda_p-2})
+\end{array}
+\]
+When $t\ge2$, $u$ is a unit at $p$, so $\lambda_p$ vanishes.
+The two shifts of the index by $2$ commute with
+$D$ except at the lower boundary. At $i=t-2$ the upward shift
+reaches $E_t$, and at $i=t$ the image $DE_t=E_0$ contributes the
+extra $E_0$ in $ZE_0$. For $t=1$ and $p\mid u$ we have
+$\lambda_p=1$ exactly, since $s$ is a unit. Here $D$ is the projection
+onto odd indices and commutes with $Z$. If instead $t=1$ and
+$p\nmid u$, the same boundary calculation as in the first line
+applies, but the index $t-2$ is absent. At $t=0$ the projection
+onto even indices is followed by the shift by $\lambda_p$, giving
+the last two lines.
+
+The elements involved lie in the tensor product of the algebras
+$\F[T_p]$ with $p\mid M$, on which $L_{j,z}$ acts as the tensor
+product of its local parts. Applying the identity at the beginning
+of this subsection at each prime in turn, we find that the left side of
+\eqref{eq:primcoeff} equals $\mathcal A_F$ times the result of applying
+the product of the local operators in the table to $\mathcal A_F$.
+We can now see the role of the sign condition \eqref{eq:primsign}.
+If $T_b$ in $\mathcal A_F$ survives every factor, then at each
+$p\mid M$ the difference $v_p(j)-v_p(b)$ is either zero or two.
+Thus we have $j=b(h')^2$ for some $h'\mid M$. If the last line
+occurs at $p$, then $p$ divides neither $j$ nor $bh'$.
+By \eqref{eq:primsign} we have
+$\chi_p(js)=\chi_p(b)\sigma_p=-1$. Yet $js$ is congruent to $Lu^2$
+modulo $p$, and $L$ is a square. Thus only the first two lines
+can contribute. They force $M\mid j$, $(u,M)=1$ and $z=1$.
+Conversely under these conditions they give $1$ for each
+$b\in F$ with $j/b=(h')^2$, $h'\mid M$. Their sum gives precisely
+the parity in \eqref{eq:primj}, proving \eqref{eq:primcoeff}.
+
+\begin{proof}[Proof of Theorem~\ref{th:primshift}]
+Evaluating \eqref{eq:primcoeff} and summing over $e_0$ leaves
+$H_F(d,js-Lu^2)$ for the indicated $j,u$. This calculation applies
+also for negative $m$. Only finitely many terms are nonzero,
+since each original list has at most one nonzero polar term
+and only finitely many $a,c$ occur. A nonzero term for $m<0$ requires
+$1\in F$ and $d=-m$, since $-1$ is the only negative index at
+which $f$ is nonzero. For every $p\mid M$, the congruence
+$-m\equiv Lu^2\pmod p$ gives $\chi_p(-m)=1$, whereas
+\eqref{eq:primsign} forces $\chi_p(d)=\sigma_p=-1$.
+The integer $M$ has at least one prime factor. Thus no polar term survives.
+Applying the same grouping to the second list by symmetry proves
+\eqref{eq:primshift}.
+
+For \eqref{eq:primdil}, start with $L=1$ and indices $Ba\ell,cs$,
+so the right side vanishes after incorporating the pole.
+In the first list apply Frobenius before the divisor formula.
+Since $h$ is odd, $b(Ba\ell,h^2m)$ vanishes unless $B$ divides
+$m$, in which case it equals $b(a\ell,h^2m/B)$, even at negative
+indices. Division by $B$ preserves all the valuations and quadratic
+characters at $p\mid M$ used above. Thus the same calculation
+leaves the first list in \eqref{eq:primdil} with $t=m/B$.
+For the other list replace $s$ in the grouping calculation by
+$B\ell$. The local calculation uses only its valuations and
+characters at $p\mid M$, where $B$ is a unit square. This gives
+the second list.
+
+Finally every surviving difference $m$ is a unit at $p\mid M$
+with $\chi_p(-m)=1$, and each $e_0$ is prime to $M$. The claimed
+signs follow. The grade restriction follows from the support of
+$f$ and $g^2\equiv1\pmod{24}$.
+\end{proof}
+
+\section{Nonvanishing with prescribed residues}\label{sec:nonzero}
+
+Could the cancellation in Theorem~\ref{th:primshift} annihilate
+the entire matrix $\mathcal W_F M_L$? We show that every fixed
+nonzero tensor of the indicated grades leaves a matrix of rank
+proportional to $L$, even after imposing congruences on the two
+indices. In Section~\ref{sec:seed} we shall need just one nonzero
+entry. In Section~\ref{sec:log} the size of the rank will control
+how often the coefficient is odd.
+
+\begin{theorem}\label{lem:rank}
+Let $\mathcal V\coloneqq\sum_{a,c}v_{a,c}T_a\otimes T_c$ be a fixed
+nonzero finite formal tensor over $\F$, with all indices prime to
+six. Suppose that all first indices in its support have grade
+$h_1$ and all second indices have grade $h_2$. Let $M\ge1$ be
+prime to six and fix unit classes
+$r_0,s_0$ modulo $M$. For all sufficiently large powers of four
+$L$, the matrix of $\mathcal V M_L$ has rank $\gg L$ on the rows
+and columns given by
+\[
+ \begin{array}{ll}
+  d\equiv5h_1\pmod{24}, & d\equiv r_0\pmod M,\\
+  s\equiv11h_2\pmod{24},& s\equiv s_0\pmod M,
+ \end{array}
+ \qquad 1\le d,s\le 2L .
+\]
+The implied constant may depend on all the fixed data.
+\end{theorem}
+
+\begin{proof}
+Since we work over $\F$, it suffices to find a set of columns
+of the required size such that every nonempty subset has nonzero
+sum. The vanishing of $M_L(r,s)$ for $r+s<L$ will let us isolate
+the largest first index of the tensor. To detect an odd entry in
+the sum of the chosen columns we shall compare the expansions of
+a modular function at $\infty$ and $0$.
+
+Let $D$ be the largest first index in the support and put
+$E\coloneqq\{c:v_{D,c}=1\}$. Choose a prime $\ell>|E|$ prime to
+$6M$ and all indices in the tensor. For a small fixed $\epsilon>0$
+take the permitted columns in $[\epsilon L,2\epsilon L]$ with
+$s\equiv1\pmod\ell$ and $s$ coprime to every second index. There
+are $\gg\epsilon L$ such columns by the Chinese remainder theorem.
+The numbers $cs$ for $c\in E$ and these $s$ are all distinct. In
+fact the part supported on primes dividing the second indices is
+exactly $c$.
+
+Fix a nonempty subset $\mathcal I$ of the chosen columns.
+Put $m\coloneqq DM\ell$ and choose a class $b_0$ modulo $m$ with
+\[
+ b_0\equiv D r_0-L\pmod{DM},\qquad
+ b_0\not\equiv-c\pmod\ell\quad(c\in E).
+\]
+The first condition will give a row of the form $(L+t)/D$ with
+the required residue modulo $M$. The second will remove the
+poles at infinity. We shall find a positive integer $t$ satisfying
+\begin{equation}\label{eq:rankwitness}
+ t\equiv b_0\pmod m,\qquad t\ll\epsilon L,\qquad
+              \sum_{s\in\mathcal I}\sum_{c\in E} b(cs,t)=1 .
+\end{equation}
+The constant in the middle bound is independent of $\epsilon$
+and $\mathcal I$.
+
+Use the functions $F_n(H_9)$ of Lemma~\ref{lem:coeff} and put
+\[
+ F^*(z)\coloneqq\sum_{s\in\mathcal I}\sum_{c\in E}F_{cs}(H_9(z)),
+ \qquad G(z)\coloneqq\frac1m\sum_{j=0}^{m-1}
+                      \zeta_m^{-b_0j}F^*(z+j/m).
+\]
+Then $G$ is a modular function on $\Gamma_1(N)$ for
+$N\coloneqq9m^2$. Indeed, conjugating
+$\left(\begin{smallmatrix}A&B\\ C'&D'\end{smallmatrix}\right)
+\in\Gamma_1(N)$ by translation by $r\coloneqq j/m$ leaves
+the lower left entry $C'$ unchanged and gives upper right entry
+$B+(D'-A)r-C'r^2$. This and both diagonal entries are integers,
+so the conjugate lies in $\Gamma_0(9)$. At infinity, $G$ retains
+exactly the coefficients of $F^*$ with indices $b_0$ modulo $m$.
+They are integers. Our choice of $b_0$ excludes every polar
+index $-cs$, since $-cs$ is congruent to $-c$ modulo $\ell$.
+There is no constant term.
+
+At the cusp $0$ a pole survives. Write $j/m=u/v$ in lowest
+terms, with $v>0$. As $3$ does not divide $v$, we can choose
+integers $A_0,B_0$ with $A_0v-9B_0u=1$.
+Applying the inverse of
+$\left(\begin{smallmatrix}A_0&u\\9B_0&v\end{smallmatrix}\right)$
+and then the Fricke involution gives
+\[
+ H_9(u/v-1/z)
+ = H_9\left(\frac{-v^2}{z+9B_0v}\right)
+ = H_9\left(\frac{z+9B_0v}{9v^2}\right).
+\]
+Write $n_*\coloneqq\max_{s\in\mathcal I,\,c\in E}cs$.
+The leading term of $G(-1/z)$ is $m^{-1}q^{-n_*/9}$. Indeed,
+only one product $cs$ attains $n_*$. Every nonzero translation
+has denominator $v>1$, reducing the pole order by a factor of $v^2$.
+
+We use this pole to prove that some coefficient of $G$ at
+infinity is odd. Put $\Delta(z)\coloneqq\eta(z)^{24}$.
+Choose $J_0\ge1$ so that
+$\Delta^{J_0}H_9(z+j/m)$ is holomorphic at all cusps for every $j$.
+Such a $J_0$ depends only on $m$, since $\Delta$ vanishes at every
+cusp. Thus $G_0\coloneqq\Delta^{J_0n_*}G$ is a holomorphic modular
+form of weight $12J_0n_*$ on $\Gamma_1(N)$.
+If the coefficients of $G$ at infinity were all even, those of
+$G_0/2$ there would be integers. By the $q$-expansion principle
+\cite[Theorem~12.3.4 and Remark~12.3.5]{DI}, its expansion at zero
+would have coefficients in $\mathbb Z[1/N,\zeta_N]$. But applying
+the weight-$12J_0n_*$ slash operator for
+$\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$
+gives the leading term
+\[
+             \frac{1}{2m}q^{J_0 n_*-n_*/9},
+\]
+since $\Delta$ has level one. The denominator $2m$ contradicts
+integrality at $2$, since $N$ is odd.
+Hence $G$ and also $G_0$ have nonzero reductions modulo two.
+Sturm's bound \cite{Sturm} puts the first odd coefficient of $G_0$
+at an index at most $J_0n_*[\mathrm{SL}_2(\mathbb Z):\Gamma_1(N)]$.
+The first odd coefficient of $G$ occurs no later, since $\Delta$
+has leading term $q$. The bound $n_*\ll\epsilon L$ and reduction
+of $F_{cs}(H_9)$ modulo two now give \eqref{eq:rankwitness}.
+
+It remains to verify that the sum in \eqref{eq:rankwitness} is
+the desired sum of entries in one row. Since $cs$ has grade $11$
+for each $c\in E$, the integer $t$ has grade $-11$. Every power of
+four $L\ge16$ has grade $16$, so $L+t$ has grade $5$. Our choice
+of $b_0$ makes $d\coloneqq (L+t)/D$ an integer congruent to $r_0$
+modulo $M$. Since $D$ has grade $h_1$ and is its own inverse modulo
+$24$, the row $d$ has grade $5h_1$. Taking $\epsilon$ sufficiently
+small ensures $d\le2L$.
+In \eqref{eq:Tm} the column contributes only $cs$, by the choice of
+$s$. For every pair in the support and $e\mid(a,d)$, except when
+$a=D$ and $e=1$, we have
+\[
+ \frac{ad}{e^2}+cs
+    =\frac{a}{De^2}(L+t)+cs<L
+\]
+for sufficiently small fixed $\epsilon$. Indeed, the fraction
+$a/(De^2)$ is bounded away from one in these cases. Since $C^j$
+has leading term $q^j$, the entry $M_L(r,s')$ vanishes for
+$r+s'<L$. Thus only the terms with $a=D$ and $e=1$
+remain. For these terms we have $cs<L$ and
+\[
+ M_L(L+t,cs)=[q^{L+t}]C^LP_{cs}(\mathcal K)=b(cs,t).
+\]
+The first equality follows from \eqref{eq:fabercoeff}. The second
+uses $C^L=q^L+O(q^{25L})$ and $L+t+cs<25L$. Thus the sum over
+$\mathcal I$ in row $d$ is one. Over $\F$ this proves independence
+of all the chosen columns.
+\end{proof}
+
+\section{Fixed Hecke operators and the supply of coefficients}\label{sec:seed}
+Theorem~\ref{lem:rank} gives a nonzero entry of a matrix of
+eta coefficients. How can we use one such entry to find many
+partition sums of odd parity? The key is that distinct primes
+can induce the same Hecke operator on a fixed finite space.
+We first vary the primes while keeping the entry equal to one.
+We then use \eqref{eq:primshift} to locate nonzero entries in
+the rows of $H_F$ that we wish to dilate.
+
+In this section we also allow \(F=\{1\}\) and \(M=1\), with
+\(g=K=1\) and no local conditions. In this case put
+\[
+ \mathcal W_F\coloneqq 1\otimes1,\quad \mathcal J_F\coloneqq\{1\},
+ \quad H_F(d,t)\coloneqq b(d,t),\quad \mathcal R_{F,L}\coloneqq M_L.
+\]
+For these data we use \eqref{eq:shift} and must retain the polar term
+\(\gamma_L(d,s)\). We shall need this case in
+Section~\ref{sec:grid} for the ordinary partition function.
+
+\subsection{Two families of primes}
+We shall vary one prime in each index to count odd sums, and a
+second prime in each index to locate these sums in specified rows.
+Choose a prime $\alpha\equiv5g\pmod{24}$ with $\alpha\nmid M$.
+For each $i\in\{1,2\}$ apply Theorem~\ref{lem:rank} to
+\[
+             (T_\alpha^i\otimes T_\alpha^i)\mathcal W_F .
+\]
+This formal tensor is nonzero. The largest pair in lexicographic
+order comes from multiplying both indices of the largest pair
+of $\mathcal W_F$ by $\alpha^i$, without any divisor reduction.
+Both indices in every term have grade $g\alpha^i$ modulo $24$. Take
+$r_0=s_0=1$ modulo $M$ in the theorem and fix a sufficiently
+large power of four $L$ valid for both applications. For each
+$i$ choose $d_i$ and $s_i$ both congruent to $1$ modulo $M$
+so that the displayed tensor acting on $M_L$ has entry one at
+$(d_i,s_i)$. The prescribed grades give
+\[
+ d_i\equiv 5g\alpha^i,\qquad s_i\equiv 11g\alpha^i\pmod{24}.
+\]
+
+\subsection{Varying the primes without changing the coefficient}
+By Monsky \cite[Theorem 2.17]{Monsky}, the space spanned by $C^j$
+with $0<j<L$ and $(j,6)=1$ is stable under $T_p$ for primes $p>3$.
+Here $C$ is Monsky's $D$. The operators on this space are determined
+by Frobenius in a finite Galois extension unramified outside $2,3$.
+Indeed, Charlton, Mauth and Medvedovsky
+\cite[\S6.1(viii)--(ix)]{CMM} show that these powers belong to
+their space $K(9)$ and give a continuous Galois pseudorepresentation
+$t_9$ with $t_9(\Frob_p)=T_p$ for all primes $p>3$.
+Its restriction to the finite stable space therefore factors
+through a finite Galois group. To see why this space suffices,
+observe that at the chosen pair $(d_i,s_i)$ only the terms
+\[
+       \sum_{\substack{0<j<L\\j\equiv5\ (24)}}C^j\otimes C^{L-j}
+\]
+of $M_L$ contribute. Indeed, the operators multiply each grade by
+$g\alpha^i$, which is its own inverse modulo $24$. Thus the two
+original grades must be $5$ and $11$, respectively, in agreement
+with $L\equiv16\pmod{24}$.
+
+Include the cyclotomic character modulo $24$ in this fixed extension.
+We may independently prescribe the residue class modulo $M$,
+since every nontrivial subfield of $\mathbb Q(\zeta_M)$ ramifies
+at a prime of $M$, whereas the fixed extension is unramified
+at all these primes. Among the primes in the Frobenius class of
+$\alpha$ in the fixed extension, let $\mathcal P$ consist of those
+$\ell$ satisfying $\chi_p(\ell)=\sigma_p$ for every $p\mid M$, and
+let $\mathcal Q$ consist of those $r$ satisfying $\chi_p(r)=1$ for
+every $p\mid M$. By the Chebotarev density theorem
+\cite{Chebotarev,LO}, both sets have $\asymp V/\log V$ members
+in $[V,2V]$ for large $V$. All these primes have grade $5g$
+and act as $T_\alpha$.
+
+We can now replace each occurrence of $T_\alpha$ independently
+by an operator at a prime in one of these sets. For sufficiently large primes we obtain
+\begin{align}
+ \mathcal R_{F,L}(d_1\ell,s_1\ell')&=1
+                      &&(\ell,\ell'\in\mathcal P),\label{eq:firstseed}\\
+ \mathcal R_{F,L}(d_2\ell r,s_2\ell'r')&=1
+            &&(\ell,\ell'\in\mathcal P,\ r,r'\in\mathcal Q),
+                       \label{eq:secondseed}
+\end{align}
+where in the second line we require $\ell\ne r$ and $\ell'\ne r'$.
+Indeed, the Hecke operators commute, and at an index coprime to
+the new prime the corresponding operator simply multiplies the
+index by that prime. For instance, taking the coefficient at $d_2$
+after applying $T_\ell T_r$ extracts the original coefficient at
+$d_2\ell r$, since $\ell$ and $r$ are distinct and neither divides
+$d_2$. For $M>1$ the factors $\ell,\ell'$ supply
+the signs required by Theorem~\ref{th:primshift}. The extra primes
+$r,r'$ preserve those signs and will let us control the common
+divisors in \eqref{eq:primshift}.
+
+\subsection{Counting the entries of a row}\label{sec:inputs}
+
+Fix $1/4<x<1/2$. In terms of a large parameter $Z$ set
+\[
+       P\coloneqq Z^x,\qquad S\coloneqq \frac{Z}{4KP},\qquad
+       \mathcal L\coloneqq \mathcal P\cap[P,2P].
+\]
+Write
+\begin{align*}
+ \mathcal T&\coloneqq \{t>0:t\equiv19\pmod{24},\
+                    \chi_p(-t)=1\text{ for all }p\mid M\},\\
+ B_\ell(U)&\coloneqq \#\{t\in\mathcal T:t\le U,\ H_F(\ell,t)=1\}.
+\end{align*}
+We call an index $t\in\mathcal T$ with $H_F(\ell,t)=1$ an
+\emph{input} in row $\ell$. Thus $B_\ell(U)$ counts inputs up to $U$.
+For $\ell\in\mathcal L$, every nonzero entry on the left of
+\eqref{eq:primdil} is such an input. Indeed, the congruences $g\ell\equiv5$ and
+$g\ell t\equiv-1\pmod{24}$ force $t$ to have grade $19$.
+For $p\mid M$, the congruence $Bt\equiv-u^2\pmod p$ gives
+the required sign. For $M=1$ only the grade matters, and this
+follows from the support of $b$.
+
+For restricted data, a small value of $H(Z)$ bounds the total
+number of inputs up to $S$. More precisely, we have
+\begin{equation}\label{eq:upperfixed}
+                \sum_{\ell\in\mathcal L}B_\ell(S)\ll H(Z)+S .
+\end{equation}
+For $\ell\nmid t$ we have $H_F(\ell,t)=\Delta_F(\ell t)$.
+The argument $\ell t$ has the required grade and signs and is
+at most $Z/K$.
+It has only $O_x(1)$ prime divisors of size at least $P$, so
+\eqref{eq:major} bounds the contribution of these inputs by
+$O(H(Z))$. The multiples of $\ell$ contribute at most
+$\sum_{\ell\in\mathcal L} S/\ell\ll S$.
+
+Our lower estimate concerns \emph{every} subset containing a
+fixed positive proportion of the primes in $\mathcal L$.
+Consequently it will remain available after we discard the rows
+for which the upper estimate is poor.
+
+\begin{lemma}\label{lem:manyinputs}
+For fixed $\kappa>0$ and $C_2>0$, uniformly for
+$(\log Z)^{-C_2}\le\delta\le1$ and subsets
+$\mathcal A\subseteq\mathcal L$ of size $I\ge\kappa P/\log Z$,
+we have
+\[
+        \sum_{\ell\in\mathcal A}B_\ell(\delta S)
+               \gg \delta^{3/4} Z^{3/4}/(\log Z)^4 .
+\]
+\end{lemma}
+\begin{proof}
+We choose the auxiliary prime on each side of \eqref{eq:secondseed}
+so that it divides every input obtained from that side. We shall
+then be able to recover this prime from an input in boundedly
+many ways.
+Set $Q\coloneqq c_0\sqrt{\delta Z}/P$ with $c_0>0$ a sufficiently
+small constant. Thus each product of a row prime and an auxiliary
+prime has size comparable to \(\sqrt{\delta Z}\). In
+\eqref{eq:secondseed} take
+$d\coloneqq d_2\ell r$ and $s\coloneqq s_2\ell'r'$ with
+$\ell,\ell'\in\mathcal A$ and distinct $r,r'\in\mathcal Q\cap[Q,2Q]$.
+We require
+\[
+                \leg{js}{r}=\leg{jd}{r'}=-1
+                     \qquad(j\in\mathcal J_F).
+\]
+These conditions ensure that $r$ divides none of the differences
+$js-Lu^2$ and that $r'$ divides none of the differences $jd-Lv^2$.
+Although there may be many $j$, they all have the same Legendre
+symbol modulo $r$. Indeed, $r$ is a square at every prime dividing
+$j$, and all $j$ agree modulo four. The assertion follows from
+quadratic reciprocity, as does its analogue for $r'$. Thus for
+given $r,r'$ we need only one sign on $\ell'$ modulo $r$ and one
+on $\ell$ modulo $r'$.
+
+The set $\mathcal A$ is arbitrary, so we cannot assume that
+its primes are equidistributed in residue classes. Instead we
+average over the auxiliary primes. For complex weights $\epsilon_r$
+of absolute value at most one supported on these primes,
+Cauchy--Schwarz gives
+\[
+ \left|\sum_{\ell\in\mathcal A}\sum_r\epsilon_r\leg{\ell}r\right|^2
+ \le I\sum_{n\le2P}\left|\sum_r\epsilon_r\leg n r\right|^2
+       \ll I(PQ+Q^3\log Q).
+\]
+The diagonal contributes $O(PQ)$. Off the diagonal the product
+of two Legendre symbols is a primitive character modulo the
+product of two distinct primes. The P\'olya--Vinogradov inequality
+\cite[Theorem~12.5]{IK} bounds each such sum by $O(Q\log Q)$.
+The square root of the bound is $o(IQ/\log Z)$ since both $Q$ and $P/Q$
+grow at least as fixed positive powers of $Z$. Choose each
+$\epsilon_r$ to be the sign of $\sum_{\ell\in\mathcal A}\leg{\ell}r$.
+The sum of the absolute values is then $o(IQ/\log Z)$, so all
+but $o(Q/\log Z)$ auxiliary primes allow at least $I/4$ choices
+of each sign.
+
+This supplies $\gg\delta Z/(\log Z)^4$ ordered pairs $(d,s)$.
+Indeed, the two auxiliary primes have $\gg(Q/\log Z)^2$
+admissible ordered choices, and each choice permits $\gg I^2$
+pairs of row primes. The factorizations are unique after division
+by the fixed factors since $P>2Q$.
+
+For $M=1$ our sign restriction also removes the polar term.
+Indeed, an equality $d+s=Lw^2$ would force $s$ to be a square
+or zero modulo $r$, contrary to the sign prescribed for $j=1$.
+Thus \eqref{eq:primshift}, or \eqref{eq:shift} when $M=1$, has
+a summand equal to one. If it occurs on the first list, put
+$w\coloneqq js-Lu^2$. Since $r$ does not divide $w$, expanding
+the divisor sum gives
+\[
+       H_F(d_2\ell r,w)=
+          \sum_{e\mid(d_2,w)} H_F(\ell,d_2 r w/e^2).
+\]
+Indeed, a divisor of $(d_2\ell r,w)$ is uniquely the product of
+a divisor $e$ of $(d_2,w)$ and a divisor of $(\ell,w)$, since
+$\ell$ is prime to $d_2r$. The latter divisors are exactly those of
+$(\ell,d_2rw/e^2)$. Thus the identity also holds when $\ell$
+divides $w$. Hence some divisor $e$ gives
+a nonzero entry in row $\ell$ at $t\coloneqq d_2rw/e^2$.
+Writing $J\coloneqq\max\mathcal J_F$, we have $t\le8d_2s_2JPQ^2$.
+The choice $32Kd_2s_2Jc_0^2\le1$ ensures that $t\le\delta S$.
+For each prime $p\mid M$, the integer $-w$ is congruent to the
+nonzero square $Lu^2$ modulo $p$ because $p$ divides $j$ and
+does not divide $u$. Since $d_2$ and $r$ are also squares
+modulo $p$, the input $t$ has the required signs. Its grade is
+$19$ by the support condition on $H_F(\ell,t)$. The reversed
+list gives the same conclusion with $s_2,r',\ell'$ in place of
+$d_2,r,\ell$.
+
+Conversely, suppose we know the row $\ell$ and the input $t$
+from the first list. The prime $r$ survives as a divisor of $t$,
+since $e$ divides the fixed integer $d_2$ and $r$ exceeds $d_2$
+for large $Z$. Thus there are $O_x(1)$
+choices for $r$, since $Q$ grows at least as a fixed positive power
+of $Z$. Once we fix $j,e,r$, the input determines $w$. The root
+$u$ then determines $s=(w+Lu^2)/j$, and hence its two variable
+prime factors. The bound $s\ll PQ\ll\sqrt{\delta Z}$ leaves
+$O((\delta Z)^{1/4})$ possible roots. The same bound holds for the
+other list. Dividing the count of pairs by this multiplicity
+gives the exponent $1-1/4=3/4$ in the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:crude}
+For every fixed family in Theorem~\ref{th:comparison} and for
+every choice of data in Theorem~\ref{th:local}, we have
+\[
+                         H(Z)\gg Z^{3/4}/(\log Z)^4 .
+\]
+\end{corollary}
+\begin{proof}
+Use the restricted data furnished by Lemma~\ref{lem:dom} and
+apply Lemma~\ref{lem:manyinputs} with $\delta=1$ and
+$\mathcal A=\mathcal L$. In \eqref{eq:upperfixed}, the term
+$S$ is negligible since $1-x<3/4$.
+\end{proof}
+
+This estimate suffices to start the argument for the limiting
+exponents. Section~\ref{sec:log} will sharpen the bound valid at
+every large argument. Until Section~\ref{sec:grid} we return to
+the restricted data with $M>1$.
+
+\section{How scarcity at one argument forces abundance at another}
+\label{sec:isol}
+
+A sparse row has an advantage in characteristic two. The fewer
+nonzero entries it contains, the easier it is to prevent them from
+cancelling one another in \eqref{eq:primdil}. For $U$ near $S$,
+each input $t_0\le U/4$ supplies about $\sqrt{BU}$ possible
+columns $s$ through the relation $Bt_0+u^2=Js$. Each competing
+pair $(j,t')$ can spoil only a few of them. Even an input with
+$t'=t_0$ must be considered if the shift $j$ is different.
+
+We choose $B$ so that $\sqrt{BU}$ exceeds the number of
+competing pairs by enough to cover the divisor estimates below. If $H(Z)$ is small, then
+\eqref{eq:upperfixed} allows us to do this with $B\le P$. Every
+column that survives forces a nonzero entry on the opposite side
+of the identity. Counting the resulting arguments of $\Delta_F$
+gives the following alternative.
+
+\begin{proposition}\label{prop:alternative}
+Fix $3/4<\rho<5/6$. For all sufficiently large $Z$, we either have
+\[
+             H(Z)\ge Z^{\rho-O(1/\log\log Z)}
+\]
+or we can find $t$ in $[1,2\rho]$ satisfying
+\begin{equation}\label{eq:surplusfixed}
+      \log_Z H(Z^t)\ge\frac{3t}{4}+\frac{1-\rho}{2}
+                                      -O(1/\log\log Z).
+\end{equation}
+The constants depend on $\rho$ and the fixed comparison data.
+\end{proposition}
+\begin{proof}
+We choose $x\coloneqq\rho-1/2$ so that $Z^\rho/P=\sqrt Z$.
+At this choice of $x$, a bound of order $Z^\rho$ in
+\eqref{eq:upperfixed} allows at most $\sqrt Z$ inputs per row
+on average, up to a logarithmic factor. Put
+$\eta\coloneqq C_3/\log\log Z$, with $C_3$ sufficiently large to absorb
+fixed powers of the divisor function on arguments $\ll Z^4$.
+We use the usual bound $\tau(n)\le\exp(O(\log n/\log\log n))$.
+Assume $H(Z)<Z^{\rho-20\eta}$.
+Write $k\coloneqq \lceil1/\eta\rceil$ and $U_i\coloneqq S/4^i$ for $0\le i\le k$.
+By \eqref{eq:upperfixed} and Lemma~\ref{lem:manyinputs}, all but
+$o(|\mathcal L|)$ row primes satisfy
+\[
+       B_\ell(S)\le Z^{1/2-10\eta},\qquad
+       B_\ell(U_k)\ge Z^{3/4-x-\eta}.
+\]
+The first inequality follows by summing over the exceptional rows
+in \eqref{eq:upperfixed} and using $1-x<\rho$. If the second failed
+on a fixed positive proportion of rows, their total contribution
+would be $O(Z^{3/4-\eta})$, contradicting Lemma~\ref{lem:manyinputs}
+since $4^{-k}$ is bounded below by a fixed inverse power of $\log Z$.
+
+\hh{Choosing the dilation.}
+We shall use inputs up to $U/4$ and must count competitors all
+the way up to $U$. We therefore seek a cutoff at which these counts
+are close on the logarithmic scale. In each of the above rows
+the $k$ drops of $\log_Z B_\ell(U_i)$ sum to less than $1$.
+As $k\eta\ge1$, some drop is at most $\eta$. Group the rows by
+the index $i$ of such a drop, from $U_i$ to $U_{i+1}$, and by
+the value $h$ obtained by rounding $\log_Z B_\ell(U_i)$ down to
+a multiple of $\eta$. There are $O(\eta^{-2})$ groups. Hence
+for common $U\coloneqq U_i$ and $h$ we find $\gg\eta^2P/\log Z$
+rows satisfying
+\begin{equation}\label{eq:plateau}
+ Z^{h-\eta}\le B_\ell(U/4)\le B_\ell(U)\le Z^{h+\eta},\qquad
+ 3/4-x-2\eta\le h\le1/2-10\eta .
+\end{equation}
+Since $U$ has size $Z^{1-x}$ up to powers of $\log Z$, the
+choice $B\asymp Z^{2h-1+x}$ would give about $Z^h$ columns per
+input. To leave room for the divisor bound, put
+$b\coloneqq 2h-1+x+6\eta$ and take $B$ to be the largest power
+of four at most $Z^b$. For large $Z$ this gives
+\[
+ 1/2-x\le b\le x,\qquad 16\le B\le P,\qquad
+ W\coloneqq\sqrt{BU}\ge Z^{h+5\eta/2}.
+\]
+
+\hh{Separating one input.}
+For each $t_0$ counted by $B_\ell(U/4)$, use the largest
+shift $J$ in $\mathcal J_F$ and take
+\[
+          W/3<u<W/2,\qquad s\coloneqq(Bt_0+u^2)/J .
+\]
+We can choose a single residue class of $u$ modulo $6JM$
+such that $u$ is congruent to $1$ modulo six, $s$ is integral,
+and $\chi_p(s)$ equals $\sigma_p$ for every $p\mid M$.
+Indeed, the input condition makes $-t_0$ a nonzero square
+modulo $p$, and $B$ is also a unit square there. Lift a nonzero
+square root of $-Bt_0$ modulo $p$ to one modulo $p^{v_p(J)}$. Its $p$ next lifts let $s$ run
+through all residues modulo $p$ since $2u$ is a unit there.
+Combine the choices by the Chinese remainder theorem.
+The grades of $B,t_0,J$ and $u^2$ are $16,19,g$ and $1$,
+respectively. Hence $gs$ has grade $17$, so $s$ is prime to six.
+This gives $\gg W$ choices.
+
+Using the largest shift ensures that $B_\ell(U)$ counts
+every competing input. Indeed, we have $s<BU/(2J)$ and any
+competing input satisfies $Bt'\le js\le Js$. A collision with
+a different pair $(j,t')$ requires
+\[
+          ju^2-J(u')^2=B(Jt'-jt_0).
+\]
+The right side is nonzero, since $t',t_0$ are units at the primes
+of $M$ and $j,J$ are supported on them. Equality to zero would
+give $j=J$ and $t'=t_0$, then $u'=u$ by positivity.
+Each competitor excludes at most $Z^\eta$ choices of $u$.
+To see this, multiply the equation by $j$. If $Jj$ is a square,
+factor the difference of squares. Otherwise the principal ideal
+of $ju+u'\sqrt{Jj}$ in the fixed real quadratic field has prescribed
+norm $|Bj(Jt'-jt_0)|\ll BU$. Prime ideal factorization gives
+at most $\tau(|Bj(Jt'-jt_0)|)$ such ideals. Generators of one
+ideal differ by units. Both real embeddings of a generator of
+this form have absolute value $O(W)$, and their product is a
+nonzero integer. Thus each absolute value is also $\gg1/W$. The unit theorem
+therefore gives $O(\log Z)$ choices. Both bounds are covered by the
+choice of $C_3$.
+
+By \eqref{eq:plateau} these exclusions cost $O(Z^{h+2\eta})=o(W)$
+choices for each input. The remaining columns in a row are distinct,
+even as $t_0$ varies. Each has just one nonzero term on the left
+of \eqref{eq:primdil}, so the right side must contain a one.
+Multiplying the numbers of rows, inputs and surviving columns
+per input, we obtain the lower bound
+\begin{equation}\label{eq:forced}
+ \#\{(\ell,s)\text{ obtained}\}
+     \gg \frac{\eta^2 P}{\log Z}Z^{h-\eta}\sqrt{BU}
+     \gg P\sqrt{BS}\,Z^{h-3\eta}.
+\end{equation}
+Here the loss from $U/S$ is at most a fixed power of $\log Z$.
+
+\hh{Retaining every common divisor.}
+A common divisor $e$ reduces the argument of $\Delta_F$ by
+a factor of $e^2$. We can afford this reduction because the
+proposition allows us to choose the output anywhere in an
+interval. Put $v_*\coloneqq 1+2b$ and $X\coloneqq Z^{v_*}$.
+Each pair supplies $j,v,e$ with
+\[
+ m\coloneqq jB\ell-v^2>0,\qquad e\mid(s,m),\qquad
+ n\coloneqq sm/e^2,\qquad \Delta_F(n)=1.
+\]
+The sign assertion of Theorem~\ref{th:primshift} ensures that
+$A$ counts the argument $n$. The bounds $s<BS/(2J)$ and $m\le2JBP$
+imply $Kn\le X/e^2$ and $e\le\sqrt{X/K}$. For fixed $n,e$, the
+ordered factorizations of $n$ determine $s/e$ and $m/e$ in at
+most $Z^\eta$ ways.
+For each fixed $j$ the congruence $v^2\equiv-m\pmod B$ has at
+most four odd root classes since $B$ is a power of two. The bounds
+$v\le\sqrt{2JBP}$ and $B\le P$ therefore leave $O(\sqrt{P/B})$
+choices for $v$, each fixing $\ell$. Since
+$P\sqrt{BS}/\sqrt{P/B}\asymp\sqrt X$, combining \eqref{eq:major}
+and \eqref{eq:forced} gives
+\[
+       \sum_{e\le\sqrt X} H(X/e^2)\gg \sqrt X\, Z^{h-4\eta}.
+\]
+We must ensure that the sum comes mainly from arguments at
+least $Z$. By monotonicity, the scarcity assumption and the trivial
+bound $H(Y)\le Y$ for $Y\ge1$, the part with $X/e^2<Z$ is at most
+\[
+   \sum_{e\ge1}\min\{Z^\rho,X/e^2\}\ll\sqrt X\,Z^{\rho/2},
+\]
+where we split at $e=\sqrt{X/Z^\rho}$. This is negligible
+because \eqref{eq:plateau} gives $h\ge5/4-\rho-2\eta$, and the
+condition $\rho<5/6$ is precisely what makes $5/4-\rho$ exceed
+$\rho/2$. Bound each remaining term by
+$(\sqrt X/e)\max_{Z\le Y\le X}H(Y)/\sqrt Y$. Summing $1/e$ costs
+only $O(\log X)$, so for some $1\le t\le v_*\le2\rho$ we obtain
+\[
+ \log_Z H(Z^t)\ge t/2+h-5\eta
+    \ge 3t/4+(1-\rho)/2-8\eta ,
+\]
+where the last inequality follows by substituting
+$h=(v_*+1-2x)/4-3\eta$ and using $v_*\ge t$. This proves the
+proposition.
+\end{proof}
+
+\section{The limiting exponents and the frequency of large values}\label{sec:frequency}
+For brevity write $\lambda_H,\Lambda_H$ for the lower and upper
+limits of $\log H(X)/\log X$. By Corollary~\ref{cor:crude}
+these are defined and at least $3/4$.
+\begin{proof}[Proof of the exponent and frequency assertions for comparisons]
+Suppose that $\lambda_H$ is less than $R$. Choose
+$\lambda_H<\rho<R$ and a sequence of $Z$ tending to infinity
+on which the exponent stays below $\rho$ by a fixed amount.
+Only the second alternative in Proposition~\ref{prop:alternative}
+can hold for large $Z$ in this sequence. Dividing
+\eqref{eq:surplusfixed} by $t$, we see that the gain over $3/4$
+is smallest at the last possible scale, $t=2\rho$. Thus we obtain
+\[
+       \Lambda_H\ge\frac34+\frac{1-\rho}{4\rho}
+                   =\frac12+\frac{1}{4\rho}.
+\]
+Let $\rho$ tend down to $\lambda_H$. If $\lambda_H$ is at least
+$R$, the assertion already follows since $\Lambda_H$ is at least
+$\lambda_H$ and the function $u\mapsto1/2+1/(4u)$ decreases
+through its fixed point $R$. This proves the analogue of
+\eqref{eq:lim}.
+
+\hh{Frequency of the exponent $R$.}
+When the large value occurs before the last possible scale,
+the excess in \eqref{eq:surplusfixed} gives a whole interval
+on which the exponent is large. To quantify this, take $\rho=R$
+and put $s\coloneqq\log Z$, $v\coloneqq\varphi s$ and
+$\alpha\coloneqq R-3/4$. The fixed point identity gives $\alpha\varphi=(1-R)/2$.
+For large $s$, either we have $\log H(e^s)\ge Rs-O(s/\log s)$
+or \eqref{eq:surplusfixed} gives, with $u\coloneqq ts$ in $[s,v]$,
+\[
+              \log H(e^u)\ge Ru+\alpha(v-u)-O(s/\log s).
+\]
+Take a sufficiently large $C$ and put
+$G\coloneqq\{t\ge e:\log H(e^t)\ge Rt-Ct/\log t\}$, with the
+convention $\log 0=-\infty$. If $s$ is large and lies outside $G$,
+the second alternative holds. Monotonicity of $H$ lets us
+increase $u$ by as much as $\alpha(v-u)/R=\mu(v-u)$ while staying
+in $G$. Thus the interval $[u,v]$ has at least a proportion
+$\mu$ in $G$ whenever $u<v$.
+
+These intervals may overlap. To count their right endpoints,
+fix $T>L_0$ with $L_0$ sufficiently large and put
+$G_0\coloneqq G\cap[L_0,\varphi T]$. For $0<\beta<\mu$ the set of real $v$
+admitting some $w<v$ with $|G_0\cap[w,v]|>\beta(v-w)$ has measure
+at most $|G_0|/\beta$. To see this, put
+\[
+   D(v)\coloneqq |G_0\cap(-\infty,v]|-\beta v .
+\]
+The condition on $v$ says precisely that $D(v)$ exceeds its
+running minimum. On each component $(a,b)$ of this open set
+the running minimum is constant and $D$ has equal endpoint
+values. By the definition of $D$, we have $|G_0\cap(a,b)|=\beta(b-a)$. Summing over the components
+proves the estimate. By one-sided differentiation, the set contains almost every point
+of $G_0$. This covers the case $u=v$, in which $v$ itself belongs
+to $G_0$. Apply the estimate to
+$v=\varphi s$ for $s\in[L_0,T]\setminus G$, taking $w=u$ when $u<v$,
+and let $\beta$ increase to $\mu$. We obtain
+\[
+ \varphi(T-L_0-|G\cap[L_0,T]|)\le |G_0|/\mu .
+\]
+Using $|G\cap[L_0,T]|\le |G_0|$ and rearranging gives
+\[
+ \frac{|G_0|}{\varphi T}\ge
+       \frac{\mu}{1+\varphi\mu}\left(1-\frac{L_0}{T}\right).
+\]
+Under $X=e^t$, length in $t$ is logarithmic measure in $X$.
+This proves the claimed lower density. For the interval assertion,
+the required argument in $[Z,Z^\varphi]$ is $X=Z$ in the first case
+and $X=e^u$ in the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:dilation}]
+Take $F=\{1\}$ and no local conditions. Then
+$H(24X-1)$ is the smaller count for $1\le n\le X$ and differs
+from $N(X)$ by at most one. Since $\log(24X-1)/\log X$ tends to
+one and the counts tend to infinity, the lower and upper
+exponents are unchanged.
+
+For the interval assertion and the frequency one may simply
+use $N(X)\ge H(X)$ for $X\ge1$, since each positive argument
+$(n+1)/24$ counted by $H(X)$ is at most $X$.
+\end{proof}
+
+\section{Dilation at prescribed scales}\label{sec:grid}
+
+In Section~\ref{sec:isol} a common divisor \(e\) could change the
+argument from \(X\) to \(X/e^2\). For the mean in Theorem~\ref{th:means}
+we want to prescribe a finite list of possible arguments \(Z^v\) in
+advance. Each fixed \(v\) then gives a translation by \(\log v\) in
+the variable \(t\coloneqq\log\log Z\), and such a translation preserves
+long averages. We shall force every common divisor in the second
+sum of \eqref{eq:basicdil} to equal one. The way we do this depends
+on which parity is scarce.
+
+\begin{lemma}\label{lem:grid}
+Fix \(3/4<\rho<5/6\) and choose a finite list satisfying
+\[
+ 3-2\rho\le v_1<\cdots<v_m=2\rho.
+\]
+Put
+\[
+ g_\rho(v)\coloneqq\frac{v+2-2\rho}{4},\qquad
+ h_1\coloneqq\frac54-\rho,\qquad h_i\coloneqq g_\rho(v_{i-1})
+ \quad(2\le i\le m).
+\]
+For any fixed \(\eps,\xi>0\) and all sufficiently large \(Z\), if
+\(N_j(Z)\) is less than \(Z^{\rho-\eps}\), then we have
+\begin{align}
+ N_0(Z^{2\rho})&\gg Z^{\rho+1/2}/(\log Z)^2 &&(j=0),\label{eq:grid-even}\\
+ N_1(Z^{v_i})&\ge Z^{v_i/2+h_i-\xi} \quad\text{for some }i &&(j=1).
+ \label{eq:grid-odd}
+\end{align}
+The even assertion holds throughout \(3/4<\rho<1\).
+\end{lemma}
+
+With \(v_0\coloneqq3-2\rho\) we have \(h_i=g_\rho(v_{i-1})\) for
+every \(i\), since \(g_\rho(3-2\rho)\) equals \(5/4-\rho\). The
+exponent in \eqref{eq:grid-odd} should be compared with
+\eqref{eq:surplusfixed}, whose main term at \(t=v\) is
+\(v/2+g_\rho(v)\). Prescribing the scales in advance therefore
+costs \((v_i-v_{i-1})/4\) in the exponent.
+
+Write
+\[
+ x\coloneqq\rho-1/2,\qquad P\coloneqq Z^x,\qquad
+ S\coloneqq Z/(4P).
+\]
+Take primes \(\ell\equiv5\pmod{24}\) in \([P,2P]\).
+For \(U\le S\) put
+\[
+ E_{\ell,j}(U)\coloneqq
+ \#\{1\le t\le U:t\equiv19\pmod{24},\ b(\ell,t)=j\}.
+\]
+The coefficient \(b(\ell,t)\) vanishes outside this residue class.
+The argument of \eqref{eq:upperfixed} gives
+\begin{equation}\label{eq:mean-scarcity}
+ \sum_\ell E_{\ell,j}(S)\ll N_j(Z)+S.
+\end{equation}
+Indeed, multiples of \(\ell\) cost \(O(S)\) in total. Otherwise
+\eqref{eq:div} gives a partition index \(n\) with
+\(24n-1=\ell t\le 2PS=Z/2\). Each such \(24n-1\) has only
+\(O_x(1)\) prime divisors of size at least \(P\).
+
+In \eqref{eq:basicdil} take \(B\) a power of four at least \(16\)
+and take \(d\equiv17\pmod{24}\). The entries on the second list
+are \(b(d,B\ell-v^2)\) for \(v\in\U\) with \(v^2<B\ell\).
+Each difference \(B\ell-v^2\) is congruent to \(7\) modulo \(24\).
+When \(d\) and \(B\ell-v^2\) are coprime, the divisor formula
+\eqref{eq:div} identifies this entry with the parity of
+\(p((d(B\ell-v^2)+1)/24)\).
+
+\subsection{Even values}
+If even values are scarce, then almost all the entries of the
+array \(b(\ell,t)\) with \(t\le S\) in the permitted residue class are ones.
+Replacing every entry in this class by one makes the first sum
+independent of the row prime \(\ell\).
+If all the entries of the second sum were also ones, its parity
+would simply be the parity of its length. We exploit the dependence
+of this length on \(\ell\).
+
+We first choose \(B\asymp P\) with \(B\le P\) so that each parity
+of the length
+\[
+             L_B(\ell)\coloneqq\#\{v\in\U:v^2<B\ell\}
+\]
+occurs on \(\gg P/\log P\) row primes. The freedom to choose
+among a bounded number of powers of four will suffice.
+
+Fix a large positive integer \(k\), let \(B_0\) be the largest power
+of four at most \(P/64^{k-1}\), and put \(B_i\coloneqq64^iB_0\)
+for \(0\le i<k\). Counting the two allowed residues modulo six gives
+\[
+ L_{B_i}(\ell)\equiv1\pmod2
+   \quad\Longleftrightarrow\quad
+ \{8^i\vartheta(\ell)\}\in(1/6,5/6),\qquad
+ \vartheta(y)\coloneqq\sqrt{B_0y}/6.
+\]
+No prime \(\ell\) gives an endpoint, since \(B_i\ell\) is never
+a square.
+For any prescribed sequence of \(k\) parities let \(E\subset[0,1)\)
+denote the set of possible initial phases. It is a union of \(O_k(1)\)
+intervals of total length at most \((3/4)^{k-1}\). To see this, start
+with uniform measure and divide the circle into sixths. Restricting to
+one parity and applying multiplication by eight preserves constancy
+of the density on each sixth. Each sixth maps uniformly to eight
+consecutive sixths, counted with multiplicity. At least two give
+each parity, so prescribing the next parity retains at most three
+quarters of the mass.
+
+For \(1\le m\le P^{1/10}\) we have
+\[
+ \#\{P\le y\le2P:m\mid y,\ \{\vartheta(y)\}\in E\}
+      = |E|P/m+O_k(P^{3/4}).
+\]
+In fact the second derivative of \(h \vartheta(mw)\) has absolute value
+\(\asymp_k hm^2/P\) for \(mw\asymp P\). The second derivative estimate
+\cite[Corollary~8.13]{IK} bounds the exponential sum over \(w\) by
+\(O_k(\sqrt{hP}+\sqrt P/(m\sqrt h))\). Summing with weights
+\(1/h\) up to \(P^{1/4}\) in the Erd\H{o}s--Tur\'an inequality
+\cite{ET} gives the stated error.
+The linear upper sieve \cite[Lemma~2]{Matomaki}, with level
+\(P^{1/10}\), sieving limit \(P^{1/20}\) and local densities \(1/p\),
+now bounds the number of primes among these \(y\) for \(m=1\) by
+\[
+       C |E|P/\log P+O_k(P^{17/20})
+\]
+with an absolute \(C\), by Mertens' theorem. This also holds for
+\(|E|=0\) since no row prime attains an endpoint.
+By the prime number theorem in progressions, for fixed sufficiently
+large \(k\) this accounts for fewer than half the row primes. If the
+minority parity at every \(i\) occurred on fewer than \(1/(2k)\)
+of the rows, the majority sequence would occur on more than half.
+Thus we can fix a single \(B=B_i\) for which each parity occurs
+on at least \(1/(2k)\) of the rows.
+
+Put \(D\coloneqq BS\asymp Z\) and take primes \(d\equiv17\pmod{24}\)
+in \([D/2,D]\). Suppose that \(N_0(Z)\) is smaller than
+\(cZ^{1/2+x}/(\log Z)^2\), with \(c>0\) sufficiently small.
+For large \(Z\) this follows from the hypothesis of Lemma~\ref{lem:grid}
+with \(j=0\).
+In the first sum of \eqref{eq:basicdil} replace \(b(\ell,t)\) by
+\(\one_{t\equiv19\pmod{24}}\). The resulting parity depends only on
+\(d\). Keep the columns \(d\) giving its more frequent value, breaking
+ties arbitrarily, and take rows with the opposite length parity.
+This gives us \(\gg PD/(\log Z)^2\) pairs. The number affected by
+the replacement or the polar term is
+\[
+        O\bigl((N_0(Z)+S+P)\sqrt D\bigr).
+\]
+Indeed, each exceptional entry counted in \eqref{eq:mean-scarcity}
+affects at most \(\sqrt D\) columns, and the polar term affects
+\(O(\sqrt D)\) per row. The contribution from \(N_0(Z)\) is
+\(O(cPD/(\log Z)^2)\). The terms from \(S\) and \(P\) are negligible
+since \(x\) lies strictly between \(1/4\) and \(1/2\). Thus a positive
+proportion of the pairs remain. For these the second sum differs
+modulo two from the length of its list, so some entry must vanish.
+The bounds \(d\ge D/2\asymp Z\) and \(B\ell\ll Z^{2x}\) imply
+that \(d\) exceeds every \(B\ell-v^2\) for large \(Z\).
+This gives the required coprimality. We obtain
+an index \(n\) satisfying
+\[
+       24n-1=d(B\ell-v^2),\qquad 0<n\le Z^{1+2x},\qquad 2\mid p(n).
+\]
+Each \(n\) admits \(O(1)\) choices of the large prime factor \(d\).
+For each such \(d\) there are at most four odd root classes for
+\(v^2\equiv-(24n-1)/d\pmod B\), and we have \(v=O(B)\). Each root
+determines \(\ell\). This proves \eqref{eq:grid-even} and, taking
+\(\rho=R\), gives the stronger conclusion
+\begin{equation}\label{eq:two-even}
+    N_0(X)\gg X^R/(\log X)^2
+       \qquad\text{for at least one of }X=Z,\ Z^{2R}.
+\end{equation}
+The two bounds have the same exponent relative to their respective
+arguments because \(R+1/2\) equals \(2R^2\).
+
+\subsection{Sieving the columns for odd values}
+When the first list consists of zeros and the polar term vanishes,
+the identity allows every entry in the second list to vanish as well.
+We therefore select an individual nonzero entry
+\(b(\ell,t)\) and form \(d=Bt+u^2\).
+The variable \(u\) must give a column in which this entry is
+isolated. It must also make \(d\) coprime to every positive
+\(B\ell-v^2\).
+
+The second requirement is less restrictive than it might appear.
+Since \(B\) is a square, a prime \(p\ne2,\ell\) can divide one of
+these differences only if \(\ell\) is a square modulo \(p\).
+We shall show that, apart from a small exceptional set of pairs
+\((\ell,t)\), this restriction gives sieve dimension \(1/2\).
+We also exclude all small prime factors of \(d\) so that each
+partition index will arise from a bounded number of columns.
+
+\begin{lemma}\label{lem:mean-sieve}
+Fix \(1/4<x<1/3\) and \(1/2-x\le b\le x\). Choose \(U\le S\)
+with \(U\asymp S\), and let \(B\asymp Z^b\) be a power of four.
+Put \(W\coloneqq\sqrt{BU}\).
+Except for \((\log Z)^{O(1)}\) row primes \(\ell\) and, for each
+remaining prime, at most \(\sqrt S(\log Z)^{O(1)}\) integers
+\(t\equiv19\pmod{24}\) in \([1,U/4]\), there are
+\(\gg W/(\log Z)^2\) integers
+\[
+ u\equiv1\pmod6,\qquad W/3<u<W/2
+\]
+such that \(d=Bt+u^2\) has no prime divisor below \(Z^\theta\)
+and is coprime to every positive \(B\ell-v^2\), \(v\in\U\).
+Here \(\theta>0\) is absolute.
+\end{lemma}
+
+\begin{proof}
+Write \(V\coloneqq\sqrt{2BP}\). All possible \(v\) lie below \(V\).
+From the ranges of \(b\) and \(x\) we obtain
+\[
+  Z^{1/4}\ll V\ll Z^{1/3},\qquad W/V\gg Z^{1/6}.
+\]
+There are \(O(V)\) differences to consider. We shall sieve up to
+a point \(z\) slightly larger than \(V\). Each difference is smaller
+than \(V^2\), so at most one prime factor of each difference will
+remain to be considered. Choose a small fixed \(\theta>0\), and put
+\[
+      y\coloneqq Z^\theta,\qquad z\coloneqq VZ^{1/96},\qquad
+      Q\coloneqq z^{9/8}\ll V Z^{1/16}.
+\]
+All candidates \(d\) are prime to six. For \(5\le p<y\) sieve out
+every multiple of \(p\). For \(y\le p<z\) do this only if
+\(B\ell\) is a square modulo \(p\), including zero. Let \(g(p)\)
+be the proportion of residue classes of \(u\bmod p\) removed and
+extend \(g\) multiplicatively to squarefree integers.
+There are \(N\coloneqq W/36+O(1)\) candidates. The number divisible by
+a squarefree product \(m\) of sieving primes equals
+\[
+        Ng(m)+O(2^{\omega(m)}),
+\]
+where \(\omega(m)\) counts distinct prime factors. This follows
+from the Chinese remainder theorem, since each prime excludes at most two classes.
+
+\smallskip
+\noindent\emph{The sieve dimension.}
+We first establish the estimate
+\begin{equation}\label{eq:mean-dimension}
+       \sum_{w\le p<w'}g(p)\log p
+                       =\frac12\log(w'/w)+O(1)
+\end{equation}
+on every interval \(y\le w<w'\le z\), apart from the indicated
+exceptions. The error is absolute for \(Z\) sufficiently large
+in terms of \(\theta\). For \(p\ne\ell\) in this range the local count is
+\[
+       pg(p)=\frac12\left(1+\leg{\ell}{p}\right)
+                       \left(1+\leg{-t}{p}\right).
+\]
+Expanding this product, we obtain the desired main term from
+the constant coefficient \(1/2\) by Mertens' theorem. To control
+the other three terms, it suffices to prove that all but
+\((\log Z)^{O_\theta(1)}\) positive odd squarefree integers \(h\le Z\)
+satisfy
+\[
+       \sum_{w\le p<w'}\frac{\log p}{p}\leg{\pm h}{p}=O(1)
+       \qquad(y\le w<w'\le Z)
+\]
+for both signs. Indeed, apply this to \(\ell\) and to the squarefree
+parts of \(t\) and \(\ell t\). For fixed \(\ell\) multiplication
+by \(\ell\) permutes square classes, each with at most \(\sqrt S\)
+representatives up to \(S\). We have \(\ell t\le 2PS=Z/2\),
+so all three squarefree parts are within range. The prime divisors
+of \(\ell t\) at least \(y\) contribute \(O(\log(\ell t)/y)\).
+
+On each dyadic block \([T,2T)\) starting at \(y\), consider first
+subintervals whose endpoints lie on a mesh \(T/(\log Z)^5\).
+We raise one such sum to a fixed integer power \(k>4/\theta\)
+so that the length of the resulting character sum exceeds \(Z^4\).
+This allows us to use orthogonality over complete periods. Repeated
+primes contribute \(O_k((\log Z)^k/T)\) by the trivial bound.
+The other terms give
+\(\sum_{n\le(2T)^k}\alpha_n\psi_h(n)\), where \(\psi_h\) is the primitive
+quadratic character of \(\mathbb Q(\sqrt h)\), with the trivial
+character for \(h=1\). On odd \(n\) it is \((h/n)\) in Jacobi
+notation, so the sign can be absorbed into \(\alpha_n\).
+Unique factorization gives
+\(\sum|\alpha_n|^2\ll_k T^{-k}(\log Z)^{2k}\).
+The matrix \((\psi_h(n))_{h,n}\) has squared operator norm
+\(O((2T)^k+Z^3)\). Indeed, the characters are distinct and have
+conductors at most \(4Z\). The product of two distinct characters
+is nonprincipal with period at most \(16Z^2\), so the scalar product
+of their rows is \(O(Z^2)\) by cancellation over complete periods.
+The operator norm of the Gram matrix is bounded by the maximum
+over its rows of the sum of the absolute values in that row.
+Thus the sum over \(h\) of the squares of the absolute values
+of these \(k\)-fold sums is \(O_k((\log Z)^{2k})\).
+Since the discarded terms are \(o((\log Z)^{-2k})\), only
+\((\log Z)^{O_\theta(1)}\) original sums can exceed
+\((\log Z)^{-2}\) in absolute value. Take the union of the exceptions
+over both signs, blocks and mesh intervals. The incomplete end cells
+cost \(O((\log Z)^{-4})\) per block. Summing over the blocks proves
+the character estimate and hence \eqref{eq:mean-dimension}.
+
+By partial summation, the product over the middle range satisfies
+\[
+ \prod_{\substack{w\le p<w'\\y\le p<z}}(1-g(p))^{-1}
+ \le\left(\frac{\log w'}{\log w}\right)^{1/2}
+             \left(1+\frac{K_0}{\log w}\right)
+       \qquad(2\le w<w')
+\]
+for an absolute \(K_0\). In particular, we have
+\(V_1\coloneqq\prod_{y\le p<z}(1-g(p))\gg\sqrt\theta\).
+
+\smallskip
+\noindent\emph{Primes below \(y\).}
+Below \(y\) we remove every prime divisor, so the dimension
+estimate just proved does not apply. The elementary bound \(g(p)\le2/p\)
+and Mertens' theorem give
+\(V_0\coloneqq\prod_{5\le p<y}(1-g(p))\gg(\log Z)^{-2}\).
+For a squarefree product \(m\) of medium sieving primes let
+\(A_m\) count the multiples of \(m\) remaining after sieving below
+\(y\). We need
+\begin{equation}\label{eq:mean-small}
+ A_m=NV_0g(m)\bigl(1+O(e^{-c/\theta})\bigr)
+            +O\bigl(2^{\omega(m)}Z^{1/16}\log Z\bigr)
+\end{equation}
+with an absolute \(c>0\).
+
+Divide \([5,y)\) into blocks
+\([y^{2^{-i-1}},y^{2^{-i}})\) intersected with \([5,y)\), \(i\ge0\).
+The sum of the \(g(p)\) in each block and the reciprocal of its
+local product are bounded absolutely. Let \(D\) be the largest even
+integer at most \(1/(64\theta)\). In each block truncate
+inclusion-exclusion at \(D+2i\) and \(D+2i+1\), obtaining upper
+and lower sums \(U_i,L_i\) for the indicator of avoiding the block.
+An upper and a lower bound for the joint indicator are
+\[
+             \prod_i U_i,\qquad
+             \prod_i U_i-\sum_i(U_i-L_i)\prod_{j\ne i}U_j .
+\]
+This follows by telescoping, since each upper bound is nonnegative.
+On replacing divisibility indicators by local densities, the gap
+in each block is bounded by \(C^{D+2i+1}/(D+2i+1)!\) with an
+absolute \(C\). The sum of these gaps divided by their respective
+local products is \(O(e^{-c/\theta})\), since \(D\) grows like
+\(1/\theta\). The two bounds for the joint indicator thus give the
+stated relative error. Every small modulus used is at most
+\[
+       Z^{\theta\sum_{i\ge0}2^{-i}(D+2i+1)}\le Z^{1/16},
+\]
+and coefficients have absolute value at most one since the extra
+terms exceed the upper cutoff in just one block. Summing the
+Chinese remainder errors proves \eqref{eq:mean-small}, using
+\(\sum_{n\le X}2^{\omega(n)}\le\sum_{n\le X}\tau(n)\ll X\log(2X)\).
+
+\smallskip
+\noindent\emph{The remaining primes.}
+Apply the half-dimensional lower sieve \cite[Lemma~2]{Matomaki}
+to the \(A_1\) distinct surviving values with level \(Q\) and
+sieving limit \(z\), using only primes in \([y,z)\) with \(g(p)>0\).
+The lower sieve function is positive at
+\(\log Q/\log z=9/8\) by the formula following that lemma.
+The main term is therefore \(\gg A_1 V_1\), and the total
+remainder, over squarefree products of these primes, is bounded by
+\[
+ \sum_{m<Q}|A_m-A_1g(m)|
+  \ll NV_0e^{-c/\theta}/V_1 + Z^{1/16}Q(\log Z)^2 .
+\]
+Here we have used
+\(\sum_m g(m)\le\prod_{y\le p<z}(1+g(p))\le V_1^{-1}\).
+Choose \(\theta\) small enough that the first term costs less
+than half the main term, using \(V_1^2\gg\theta\). The other error
+is \(o(NV_0V_1)\) by the bounds \(Z^{1/16}Q\ll VZ^{1/8}\) and
+\(W/V\gg Z^{1/6}\).
+
+Finally each positive \(B\ell-v^2<V^2\) has at most one prime
+factor at least \(z\). There are \(O(V)\) such primes in all.
+Discarding their multiples costs \(O(V(N/z+1))=o(N/(\log Z)^2)\),
+by counting at most two root classes for each. This proves the lemma.
+\end{proof}
+
+\subsection{Odd values}
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:grid}]
+We use Lemma~\ref{lem:manyinputs} for \(F=\{1\}\) and \(M=K=1\).
+Its row primes are the members of
+\(\mathcal L=\mathcal P\cap[P,2P]\), which have positive relative
+density among the primes \(\ell\equiv5\pmod{24}\) in \([P,2P]\).
+From now on we use only these rows. For them the count
+\(B_\ell(U)\) agrees with \(E_{\ell,1}(U)\). Put
+\(U_i\coloneqq4^{i-m}S\), \(0\le i\le m\). For any sufficiently
+small \(\eta>0\), all but a vanishing proportion of the rows satisfy
+\[
+       E_{\ell,1}(U_m)\le Z^{1/2-\eta},\qquad
+       E_{\ell,1}(U_0)\ge Z^{3/4-x-\eta}.
+\]
+The first assertion follows by applying \eqref{eq:mean-scarcity}
+with \(N_1(Z)<Z^{\rho-\eps}\) and taking
+\(\eta<\min(\eps,2x-1/2)\). If the second
+failed on a positive proportion, the sum over those rows would be
+\(O(Z^{3/4-\eta})\), contrary to Lemma~\ref{lem:manyinputs} with
+\(\delta=4^{-m}\).
+
+The point of the successive cutoffs is to find a single index \(i\)
+at which there are enough inputs to count and few enough to separate.
+At the last point \(v_m\), the value of \(g_\rho\) is \(1/2\).
+In each such row start
+at \(i=m\) with \(E_{\ell,1}(U_i)\le Z^{g_\rho(v_i)-\eta}\).
+Stop if \(E_{\ell,1}(U_i/4)\) is at least \(Z^{h_i-\eta}\).
+Otherwise the upper bound holds at \(i-1\), by the definition of
+\(h_i\). At \(i=1\) the lower bound at \(U_0\) ensures that we stop,
+since \(h_1\) equals \(3/4-x\). There is an \(i\) at which
+\(\gg P/\log Z\) rows stop.
+
+Set \(b\coloneqq(v_i-1)/2\), take \(B\) the largest power of four
+at most \(Z^b\), and put \(U\coloneqq U_i\). We have
+\(1/2-x\le b\le x\) and \(W\coloneqq\sqrt{BU}\asymp Z^{g_\rho(v_i)}\).
+Apply Lemma~\ref{lem:mean-sieve}. The difference \(h_i-(1-x)/2\)
+is at least \(1/4-x/2>1/12\). Taking \(\eta<1/12\) thus makes
+the exceptions negligible. For each remaining input \(t\le U/4\),
+\(\gg W/(\log Z)^2\) choices of \(u\) give
+\(d=Bt+u^2<BU/2\) as in that lemma.
+If a different nonzero input \(t'\) gives the same column
+\(d=Bt'+(u')^2\), then \(t'\) is at most \(U\) and we have
+\[
+                     (u-u')(u+u')=B(t'-t).
+\]
+Each \(t'\) excludes \(Z^{o(1)}\) choices of \(u\) by the divisor
+bound. The polar term in \eqref{eq:basicdil} would give
+\(d=B(-\ell)+(u')^2\), so the same calculation applies with \(t'=-\ell\). The total excluded per \(t\) is
+\(O(Z^{g_\rho(v_i)-\eta+o(1)})=o(W/(\log Z)^2)\).
+
+For every remaining \((\ell,d)\) exactly one input contributes.
+The second list therefore contains a one. By the coprimality in
+Lemma~\ref{lem:mean-sieve} and \eqref{eq:div} we obtain
+\(24n-1=d(B\ell-v^2)\) with \(p(n)\) odd. The bounds
+\(d<BS/2\) and \(B\ell\le2BP\) give \(n\le Z^{v_i}\).
+There are \(O_\theta(1)\) possible divisors \(d\) of \(24n-1\), since
+each uses only prime factors at least \(Z^\theta\), of which there
+are at most \(O_\theta(1)\), counted with multiplicity.
+The square root count used in the even case now gives
+\(O(\sqrt{P/B})\) pairs \((v,\ell)\) per \(d\), since \(B\) is at most \(P\).
+There are \(\gg P/\log Z\) rows, each with \(\gg Z^{h_i-\eta}\)
+inputs and \(\gg W/(\log Z)^2\) surviving columns per input.
+The distinct pairs \((\ell,d)\) thus give
+\[
+ N_1(Z^{v_i})
+   \gg \frac{P Z^{h_i-\eta} W}{(\log Z)^3\sqrt{P/B}}
+   \gg \frac{Z^{v_i/2+h_i-\eta}}{(\log Z)^3}.
+\]
+Take \(\eta<\xi\) to obtain \eqref{eq:grid-odd}.
+\end{proof}
+
+\section{Mean exponents}\label{sec:mean}
+
+Taking the one-element list \(v_1=2\rho\) in Lemma~\ref{lem:grid}
+lets us compare the exponent at two points a fixed distance apart.
+Recall that \(r_j(t)\) is the exponent of \(N_j(X)\) at
+\(X=\exp(\exp t)\). For fixed \(\eps>0\) and \(3/4<\rho<5/6\),
+the bound \(r_j(t)<\rho-\eps\) implies
+\begin{equation}\label{eq:mean-rule}
+ r_j(t+\log(2\rho))\ge
+ \begin{cases}
+ \displaystyle\frac12+\frac1{4\rho}-o(1)&(j=0),\\[4pt]
+ \displaystyle\frac5{8\rho}-o(1)&(j=1).
+ \end{cases}
+\end{equation}
+Here and below \(o(1)\) in such an implication means that an
+arbitrarily small fixed loss is allowed for all sufficiently large
+\(t\). We use \eqref{eq:mean-rule} first with a fixed parity and
+then with the parity giving the minimum. For \(j=0\) the rule
+holds throughout \(3/4<\rho<1\).
+
+\subsection{Even values}
+We first show that on average the excess above \(R\) compensates
+for the deficit below \(R\). Take any weak limit \(\nu\) of the
+distributions of \(r_0(t)\) for
+\(t\) uniform on \([1,T]\) as \(T\) tends to infinity. Subsequential limits
+exist by boundedness and are supported on \([3/4,1]\) by
+\eqref{eq:wang}. A fixed translation of \(t\) preserves the limit.
+For \(R<u<2R-3/4\), put \(B_0(u)\coloneqq1/2+1/(4u)\).
+The even case of \eqref{eq:mean-rule} gives
+\[
+                 \nu\{s<u\}\le\nu\{s\ge B_0(u)\}.
+\]
+Indeed, apply the rule to the open input interval \(s<u-\eps\)
+and the closed output interval \(s\ge B_0(u)-\xi\). Under weak
+convergence the mass of the former is at most the lower limit
+of the input masses, and the mass of the latter is at least the
+upper limit of the output masses. Now let \(\eps,\xi\) decrease
+to zero. Since \(B_0\) fixes \(R\) and its derivative has absolute
+value less than one here, we have \(B_0(u)\ge2R-u\).
+Taking complements therefore gives
+\(\nu\{s<2R-u\}\le\nu\{s\ge u\}\).
+Integrating in \(u\) shows that
+\(\int (R-s)_+\,d\nu\le\int(s-R)_+\,d\nu\), where
+we put \(y_+\coloneqq\max(y,0)\).
+This proves \(\av(r_0)\ge R\).
+
+\subsection{Changes of the less frequent parity}
+For \(r(t)\) there is an extra difficulty. The parity giving
+the minimum at \(t\) may cease to do so by \(t+\log(2\rho)\).
+We shall use \eqref{eq:mean-rule} on intervals where the same parity
+gives the minimum. Each change has a compensating advantage, since
+at that instant both counts are close to half the total.
+
+Both output bounds in \eqref{eq:mean-rule} are at least
+\(5/(8\rho)-o(1)\), since \(\rho\) exceeds \(3/4\). The product of the paired
+levels \(\rho\) and \(5/(8\rho)\) is constant, so their logarithms
+are symmetric about \(\log\sqrt{5/8}\). Put
+\[
+ l\coloneqq\log(3/2),\qquad b\coloneqq\log(10/9),\qquad
+ H\coloneqq\log(4/3),\qquad a_0\coloneqq\sqrt{5/8}.
+\]
+For fixed \(\eps>0\) set \(F(t)\coloneqq\log(r(t)/(3/4))+\eps\),
+which is nonnegative for all sufficiently large \(t\) by
+\eqref{eq:wang}. On any interval where the same parity gives the
+minimum, \eqref{eq:mean-rule} yields
+\begin{equation}\label{eq:mean-pair}
+       F(t)<w\quad\Longrightarrow\quad F(t+l+w)\ge b-w
+\end{equation}
+whenever both arguments are in the interval. Here we set \(\rho\coloneqq(3/4)e^w\) and take
+\(\delta\le w\le b/2\) for fixed \(0<\delta<b/2\). With this choice
+\(\log(2\rho)\) equals \(l+w\) and
+\(\log\bigl(5/(8\rho)\bigr)-\log(3/4)\) equals \(b-w\).
+
+The assertion is uniform over these \(w\) for large \(t\).
+Otherwise take a sequence of failures and pass to a subsequence
+on which \(w\) tends to \(w_0\) and the minimizing parity is fixed.
+Choose \(0<w'<w_0\) with \(w_0-w'<\eps/2\). Eventually \(w'\) is
+less than \(w\), and the inequality \(F(t)<w\) gives
+\(r(t)\le(3/4)e^{w'-\eps/4}\). This leaves a fixed positive
+margin for applying \eqref{eq:mean-rule} at \(\rho'\coloneqq(3/4)e^{w'}\).
+By monotonicity of the counts, moving from \(t+l+w'\) to \(t+l+w\)
+decreases the logarithm of the exponent by at most \(w-w'\).
+We thus obtain \(F(t+l+w)\ge b-w'-(w-w')+\eps-o(1)\),
+contradicting the assumed failure.
+
+Divide the range of \(t\) into intervals of constant minimizing
+parity, retaining the preceding parity through ties. There are
+finitely many changes in a bounded interval. At each change \(t_0\)
+the counts differ by at most one. Since both are nondecreasing,
+for large \(t_0\) we have
+\[
+                      F(t_0+y)\ge H-y\qquad(y\ge0).
+\]
+Indeed each count at \(t_0\) is \((1/2+o(1))\exp(\exp t_0)\).
+The resulting \(o(1)\) in \(\log r(t_0)\) is absorbed by \(\eps\).
+On an interval \(I\) of length \(A\) starting at such a change let
+\(G_I(z)\coloneqq|\{t\in I:F(t)\ge z\}|\), where the bars denote
+Lebesgue measure.
+For \(A\ge l+b/2\), translation in \eqref{eq:mean-pair} loses at
+most \(l+w\) in length at the right. Its image misses the initial
+segment of length \(H-b+w\), which also has \(F\ge b-w\). Hence
+\(G_I(b-w)\) is at least \(A-G_I(w)-(l+w)+(H-b+w)\), and we obtain
+\begin{equation}\label{eq:mean-window}
+           G_I(w)+G_I(b-w)\ge A-(l+b-H).
+\end{equation}
+The remaining loss \(l+b-H\) is independent of \(w\). We recover
+it by counting the time spent above the highest paired level \(b\).
+
+To treat both mean bounds at once, take \(\Phi\) to be the identity
+or the exponential function.
+Integrating \eqref{eq:mean-window} against \(\Phi'(w)\) from
+\(\delta\) to \(b/2\) gives
+\begin{align}
+ \int_I\Phi(F(t))\,dt
+ &\ge A\Phi(b/2)-O(\delta A) \notag\\
+ &\quad+\int_{b/2}^b
+             \bigl(\Phi'(z)-\Phi'(b-z)\bigr)G_I(z)\,dz .
+ \label{eq:mean-weight}
+\end{align}
+Indeed, write the left side as
+\(A\Phi(0)+\int_0^\infty\Phi'(z)G_I(z)\,dz\), and pair \(w\)
+with \(b-w\). Giving both terms the weight \(\Phi'(w)\) leaves
+the difference of weights displayed in \eqref{eq:mean-weight}.
+The calculation produces two further terms, which we have omitted
+from \eqref{eq:mean-weight}. They are the loss
+\(-(l+b-H)(\Phi(b/2)-\Phi(\delta))\) coming from
+\eqref{eq:mean-window} and the integral of \(\Phi'(z)G_I(z)\) over
+\(z>b\). Their sum is positive. Indeed, \(\Phi'\) is at least one
+and \(\Phi(b/2)-\Phi(\delta)\) is at most \(e^{b/2}-1\). The integral
+over \(z>b\) is at least
+\((H-b)^2/2\) from the initial segment, which exceeds
+\((l+b-H)(e^{b/2}-1)\) by more than \(0.004\).
+
+The bound \eqref{eq:mean-weight} also holds for \(A<l+b/2\).
+In this case the average of \(F\) over \(I\) is at least
+\(H^2/(2l+b)>0.09\) by integrating \((H-y)_+\).
+For either choice of \(\Phi\) we have
+\(\Phi(y)\ge\Phi(0)+y\) for \(y\ge0\), so the left side is at least
+\(A\Phi(0)+0.09A\). On the right
+of \eqref{eq:mean-weight}, using \(G_I(z)\le A\), the excess
+over \(A\Phi(0)\) is at most
+\(A(\Phi(b)-\Phi(b/2))\le A(e^b-e^{b/2})<0.058 A\).
+Start at a fixed \(t\) large enough for \(F\) to be nonnegative
+and \eqref{eq:mean-pair} to hold. The first interval may lack
+the initial segment. By the same translation argument without that
+segment, this costs only \(O(1)\).
+
+Sum \eqref{eq:mean-weight} over the intervals up to \(T\).
+For \(\Phi(y)=y\) the last integral vanishes. Divide by \(T\),
+take the lower limit, then let \(\delta,\eps\) tend to zero.
+This gives \(\av(\log r)\ge\log(3/4)+b/2=\log a_0\).
+
+For \(\Phi(y)=e^y\) the last integral improves the bound.
+By \eqref{eq:frequency}, the set with \(r(t)\ge R-\xi\) has lower
+density at least \(d_*\) in \(t\) for every \(\xi>0\).
+Indeed, in \(s=\log X\) its measure up to \(U\) is at least
+\((d_*-o(1))U\). Partial summation with weight \(1/s\) gives the
+claim. Choosing \(\xi\) sufficiently small in terms of \(\eps\),
+we thus have \(F(t)\ge z_*\coloneqq\log(R/(3/4))\) on a set of
+lower density at least \(d_*\). The level \(z_*\) lies between
+\(b/2\) and \(b\). Retaining the integral through \(z_*\) and
+letting \(\delta,\eps\) tend to zero, we obtain
+\begin{align*}
+ \av(r)&\ge a_0+\frac34d_*\int_{b/2}^{z_*}(e^z-e^{b-z})\,dz\\
+       &=a_0+d_*\left(R+\frac{5}{8R}-2a_0\right)
+        =0.79059686\ldots .
+\end{align*}
+This proves \eqref{eq:mean1}.
+
+\subsection{A stronger mean when the upper limit is small}
+An upper bound for \(\Lambda\) allows us to rule out some of the
+earliest outputs in Lemma~\ref{lem:grid}. This leaves more inputs
+available for later outputs and improves the estimate for the mean.
+
+Put \(L\coloneqq49/60\) and suppose that \(\Lambda\) is at most \(L\).
+The minimizing parity is eventually constant. Indeed, along any
+unbounded sequence of changes, \(r(t)\) would tend to one.
+By \eqref{eq:lim} we have
+\[
+                  \lambda\ge\lambda_0\coloneqq
+                  \frac{1}{4L-2}=\frac{15}{19}.
+\]
+Take a weak limit \(\nu\) of the distributions of \(r(t)\) as above.
+It is supported on \([\lambda_0,L]\). Write
+\(G(w)\coloneqq\nu([w,\infty))\). We use the following observation.
+If fixed translates \(t+\tau_i\) and levels \(w_i\) satisfy
+\[
+             \max_i\{r(t+\tau_i)-w_i\}\ge-o(1),
+\]
+then we have \(\sum_iG(w_i)\ge1\).
+Indeed, take a fixed positive loss at every threshold, integrate the
+indicators of the resulting closed half-lines, pass to the weak
+limit, then let the loss decrease to zero.
+
+\smallskip
+\noindent\emph{Omitting early scales.}
+For \(\lambda_0\le\rho\le L\) put
+\[
+ v_*\coloneqq \frac{15}{2}(1-\rho),\qquad c_0\coloneqq\frac{19}{16}.
+\]
+We have \(3-2\rho\le v_*\le2\rho\) and
+\(g_\rho(v_*)=2c_0(1-\rho)\).
+Suppose first that the minimizing parity is odd.
+For a list \(v_*\le v_1<\cdots<v_m=2\rho\) in Lemma~\ref{lem:grid}
+we may raise \(h_1\) to \(g_\rho(v_*)\), allowing an arbitrarily
+small loss. To see this, prepend a fine subdivision from \(3-2\rho\)
+to a point slightly below \(v_*\). The first original height
+\(5/4-\rho\) equals \(g_\rho(3-2\rho)\).
+At an added point \(v\) the output exponent relative to \(Z^v\)
+would therefore be at least
+\[
+ \frac12+\frac{g_\rho(v)}v-O(\text{mesh})-o(1)
+     =\frac34+\frac{1-\rho}{2v}-O(\text{mesh})-o(1).
+\]
+The main term exceeds \(L\) strictly for \(v<v_*\).
+Fixing the last added point first and choosing the mesh sufficiently
+small rules out all added points, since the minimizing parity is
+constant. Let this last point approach \(v_*\). The new first
+height tends to \(g_\rho(v_*)\), as claimed. Applying the observation
+to \(t\) and \(t+\log(2\rho)\) now gives
+\begin{equation}\label{eq:mean-curve}
+          1-G(\rho)\le G(B(\rho)),\qquad
+          B(\rho)\coloneqq\frac12+c_0\frac{1-\rho}{\rho}.
+\end{equation}
+This also holds if the minimizing parity is even, since the even
+output exponent \(1/2+1/(4\rho)\) is at least \(B(\rho)\) for
+\(\rho\ge\lambda_0\).
+
+\smallskip
+\noindent\emph{Two bounds for a lower tail.}
+We shall estimate the lower tail in two ways. One estimate uses a
+single output and the other allows two possible outputs, each
+above a fixed threshold. All terminating decimals below are exact. Put
+\[
+ A\coloneqq0.7989,\qquad J\coloneqq0.8065,\qquad
+ D\coloneqq A-\lambda_0.
+\]
+For \(0\le d\le D\) we claim the two bounds
+\begin{equation}\label{eq:mean-two-tails}
+  1-G(A-d)\le G(A+1.85d),\qquad 1-G(A-d)\le2G(J+d).
+\end{equation}
+The first follows from \eqref{eq:mean-curve}, since \(B(A)\) exceeds
+\(A\) and \(-B'(\rho)\) is at least \(c_0/A^2>1.85\) on
+\([\lambda_0,A]\).
+For the second, set
+\(\rho\coloneqq A-d\), \(z\coloneqq J+d\) and
+\(u\coloneqq g_\rho(v_*)/(z-1/2)\).
+The level \(z\) is less than \(L\) and \(g_\rho(v_*)/v_*\) equals
+\(L-1/2\), so \(u\) exceeds \(v_*\).
+If \(u\) is at least \(2\rho\), we have \(B(\rho)\ge z\), so one test suffices.
+Otherwise take the list \(u,2\rho\). Its first odd output threshold
+is \(z\), and the second is
+\[
+ \frac12+\frac{g_\rho(u)}{2\rho}
+   =\frac12+\frac{1-\rho}{4\rho}
+                   \left(1+\frac{c_0}{z-1/2}\right)\ge z.
+\]
+Indeed subtracting \(z\) and multiplying by \(4\rho(z-1/2)\) gives
+\[
+ 4d^3+\frac{641}{2500}d^2+\frac{559831}{5000000}d+
+                      \frac{2415459}{10^{10}}>0.
+\]
+The even threshold is also at least \(z\). Indeed, for
+\(0\le d<0.01\) we have \(1-4\rho(z-1/2)=4d^2-1.9696d+0.0205486>0\).
+Applying the observation on translates proves \eqref{eq:mean-two-tails}.
+
+\smallskip
+\noindent\emph{The contribution between \(A\) and \(J\).}
+In the second bound in \eqref{eq:mean-two-tails}, the argument of
+\(G\) on the right is at least \(J\). The interval from \(A\) to \(J\) can
+therefore contribute separately to our lower bound for the mean.
+We estimate \(G(w)\) at four intermediate levels. Starting with
+\(v^{(0)}\coloneqq(15/2)(1-w)\), iterate
+\[
+           v^{(i+1)}\coloneqq\frac{v^{(i)}+2-2w}{4w-2}
+\]
+until we reach \(v^{(k-1)}\ge2w\). Include the input exponent at
+\(Z\), then use \(v^{(1)},\ldots,v^{(k-1)}\) as the list of powers
+in Lemma~\ref{lem:grid}, replacing the last by \(2w\).
+The recurrence chooses the largest next power for which our
+bound still guarantees the odd output exponent \(w\), up to an
+arbitrarily small loss. Indeed,
+before replacement we have \(g_w(v^{(i)})=(w-1/2)v^{(i+1)}\).
+Shortening the last step can only raise its exponent.
+The even threshold is at least \(w\) since \(w\) is less than \(R\).
+The observation on translates applied to these \(k\) points gives
+\(kG(w)\ge1\).
+The fourth column gives strict lower bounds obtained by direct
+substitution before replacing the last term.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(w\)&\(v^{(0)}\)&\(k\)& \(v^{(k-1)}-2w\) exceeds & \(G(w)\) is at least\\
+\midrule
+\(0.8026\)&\(1.4805\)&3&\(0.00098\)&\(1/3\)\\
+\(0.8046\)&\(1.4655\)&4&\(0.00111\)&\(1/4\)\\
+\(0.8058\)&\(1.4565\)&5&\(0.00184\)&\(1/5\)\\
+\(0.8065\)&\(1.45125\)&6&\(0.00510\)&\(1/6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since \(G\) is nonincreasing, we obtain
+\[
+ E\coloneqq\int_A^J G(s)\,ds
+ \ge \frac{0.0037}3+\frac{0.0020}4+\frac{0.0012}5+\frac{0.0007}6
+ =0.00209 .
+\]
+Finally let \(P_+\coloneqq\int(s-A)_+\,d\nu(s)\) and
+\(P_-\coloneqq\int(A-s)_+\,d\nu(s)\).
+Integrating \eqref{eq:mean-two-tails} from \(0\) to \(D\) gives
+\[
+                  P_-\le\frac{20}{37}P_+,\qquad P_-\le2(P_+-E).
+\]
+Indeed, \(P_-\) is the integral of \(1-G(A-d)\) over this range,
+and \(P_+\) is the integral of \(G\) from \(A\) to infinity.
+In the second inequality the range of integration on the right
+begins at \(J\), which accounts for the subtraction of \(E\).
+Taking the larger of the two lower bounds gives
+\[
+       P_+-P_-\ge\max\left\{\frac{17}{37}P_+,2E-P_+\right\}
+                       \ge\frac{17}{27}E,
+\]
+where the maximum on the right is least when its entries agree.
+We conclude that every such measure satisfies
+\[
+ \int s\,d\nu(s)=A+P_+-P_-\ge 0.7989+\frac{17}{27}(0.00209)
+       =\frac{2160583}{2700000}.
+\]
+This holds for every weak limit, proving \eqref{eq:mean2} and
+completing the proof of Theorem~\ref{th:means}.
+
+\section{Translation of Frobenius and the parity of prime coefficients}
+\label{sec:translation}
+
+For primes $\ell\equiv5$ and $\ell'\equiv11\pmod{24}$, the term
+$M_{16}(\ell,\ell')$ in Wang's identity is $c_5(\ell)c_{11}(\ell')$.
+With a larger shift we must evaluate $M_a(\ell,\ell')$. If we
+fix $\ell$, this amounts to finding the coefficient of $q^{\ell'}$
+in a linear combination of powers of $C$. We give a sufficient
+condition for the two values of this coefficient to occur with
+equal frequency.
+
+Write
+\[
+ x\coloneqq T_7,\qquad y\coloneqq T_{13},\qquad Z\coloneqq T_5.
+\]
+Recall that a polynomial in $C$ has grade $b$ if its powers of $C$
+have exponents congruent to $b$ modulo~$24$. For such a polynomial
+the nonzero Fourier coefficients also have indices congruent to $b$.
+
+\begin{theorem}\label{thm:toggle}
+Let $f\in\F[C]$ have grade $b\in\{5,11\}$. If $xyf$ is nonzero,
+then we have
+\[
+ \lim_{X\to\infty}
+ \frac{\#\{\ell\le X:\ell\text{ prime},\ \ell\equiv b\pmod{24},\ [q^\ell]f=1\}}
+      {\#\{\ell\le X:\ell\text{ prime},\ \ell\equiv b\pmod{24}\}}
+ =\frac12.
+\]
+\end{theorem}
+
+Since the support of $f$ lies in one of the eight unit classes
+modulo $24$, the density among all primes is $1/16$.
+Charlton, Mauth and Medvedovsky \cite[Remark~6.4]{CMM} suggest
+this density for nonspecial graded forms of level~$9$, namely
+those outside the span of the abelian and dihedral forms.
+Our criterion uses only the action of two Hecke operators.
+Its usefulness for joint distributions comes from applying it to
+every linear combination outside the kernel of $xy$.
+
+\subsection{The Hecke algebra and its trace}
+For $i=1,5$ let $W_i$ be the span over $\F$ of the powers $C^{6v+i}$
+with $v\ge0$. Monsky denotes $C$ by $D$. By \cite[Theorems~2.17,
+4.14, 4.20, Corollary~4.21 and Theorems~5.3--5.5]{Monsky}, the
+completed Hecke algebra away from $6$ acting on $W_1\oplus W_5$ is
+\[
+ \mathcal H\coloneqq\mathcal R\oplus Z\mathcal R,\qquad
+ \mathcal R\coloneqq\F[[x,y]],\qquad
+ \m\coloneqq(x,y)\subset\mathcal R,\qquad Z^2\in\m^2 .
+\]
+Indeed, Monsky writes $Z$ as the sum of an element of $\m$ and a
+square-zero generator. Let $\pi$ denote the $\mathcal R$-linear
+projection $u+Zv\mapsto v$. It recovers the second coordinate
+even though $\mathcal H$ has zero divisors.
+
+There is a basis $m_{i,j}$ of $W_5$, indexed by $i,j\ge0$, with
+$m_{0,0}=C^5$ and
+\[
+ xm_{i,j}=m_{i-1,j},\qquad ym_{i,j}=m_{i,j-1},
+\]
+where a negative index gives zero. In particular the common kernel
+of $x,y$ on $W_5$ is spanned by $C^5$. The degree bound for $T_5$
+and the leading term of $C^5$ give $ZC^5=C$. Thus the functional
+$f\mapsto[q]Zf$ detects the nonzero element of this common kernel.
+
+Let $\G$ be the Galois group of the maximal pro-$2$ extension of
+$\mathbb Q$ unramified outside $2,3$ and infinity. Write $\G_b$ for
+the coset acting on the $24$th roots of unity by raising them to
+the power $b$. By \cite[Definition~3.7 and \S6.1(viii)--(ix)]{CMM}
+the level-$9$ pseudorepresentation restricts on $W_1\oplus W_5$ to
+a continuous trace $t\colon\G\to\mathcal H$ with
+\begin{align*}
+ t(1)&=0, & t(uv)&=t(vu),\\
+ t(uv)+t(u^{-1}v)&=t(u)t(v),&
+ t(\Frob_\ell)&=T_\ell\quad(\ell>3).
+\end{align*}
+Indeed, all these powers of $C$ lie in the space $K(9)$ of
+\cite{CMM}. For each degree bound their span up to that degree
+is stable under the Hecke operators by \cite[Theorem~2.17]{Monsky}.
+Restricting the trace to these finite spaces gives the asserted
+map. The $\m$-adic topology on $\mathcal H$ agrees with the
+topology of pointwise convergence on these spaces. In fact local
+nilpotence gives continuity in one direction, and compactness and
+faithfulness give the converse.
+
+In \cite{CMM} the pseudorepresentation is unramified at every prime
+$\ell>3$. It is therefore defined on the Galois group
+$\widetilde\G$ of the maximal extension of $\mathbb Q$ unramified
+outside $2$, $3$ and infinity, and we must check that it factors
+through the pro-$2$ quotient $\G$. Every value $t(u)$ lies in the
+maximal ideal $\m\mathcal H+Z\mathcal H$. Indeed, this ideal is
+closed, and it contains each $T_\ell=t(\Frob_\ell)$ because $T_\ell$
+acts locally nilpotently and so is not a unit. The Frobenius elements
+are dense. Since $Z^2$ lies in $\m^2$, the square of $t(u)$ belongs
+to $\m^2\mathcal H$. The trace identity gives
+\[
+ t(u^2)=t(u)^2,\qquad t(u^2v)+t(v)=t(u)\,t(uv)
+ \qquad(u,v\in\widetilde\G).
+\]
+For $k\ge2$ the sum $t(u^{2^k}v)+t(v)$ is therefore divisible by
+$t(u)^{2^{k-1}}$, which lies in $\m^{2^{k-1}}\mathcal H$.
+Fix $n\ge1$. The elements $u$ satisfying
+$t(uv)\equiv t(v)\pmod{\m^n\mathcal H}$ for all $v$ form a normal
+subgroup, and $t$ modulo $\m^n\mathcal H$ factors through the quotient.
+This subgroup is open because $t$ is continuous and
+$\mathcal H/\m^n\mathcal H$ is finite. By the divisibility just
+proved, every element of the quotient has order a power of two, so
+the quotient is a finite $2$-group. Letting $n$ grow, we see that
+$t$ factors through a pro-$2$ quotient of $\widetilde\G$, and hence
+through $\G$.
+
+By \eqref{eq:Tm} we have
+\[
+             [q]t(\Frob_\ell)f=[q^\ell]f.
+\]
+
+Set $\mathcal R_0\coloneqq\F[[x^2,y^2]]$. We shall use the inclusions
+\begin{equation}\label{eq:grades}
+\begin{array}{c|cccc}
+ b&1&7&13&19\\ \hline
+ t(\G_b)\subseteq&\mathcal R_0&x\mathcal R_0&y\mathcal R_0&xy\mathcal R_0\\[2pt]
+ t(\G_{5b})\subseteq&Z\mathcal R_0&Zx\mathcal R_0&Zy\mathcal R_0&Zxy\mathcal R_0 .
+\end{array}
+\end{equation}
+For $e=0,1$ the monomial $Z^e x^i y^j$ multiplies the grade by
+$5^e7^i13^j$ modulo~$24$. These multipliers distinguish the eight
+choices of $(e,i\bmod 2,j\bmod 2)$. On each homogeneous input
+the eight parts of $T_\ell$ therefore have disjoint supports.
+Since $T_\ell$ multiplies the grade by $\ell$, all parts of
+incorrect grade act as zero and vanish by faithfulness. The
+Chebotarev density theorem and continuity extend these inclusions
+from Frobenius elements to all of $\G$, since $t$ is central.
+
+For $h\in\G_5$ the constant term of $\pi(t(h))$ equals $[q]t(h)C^5$,
+since $x$ and $y$ kill $C^5$ and $Z$ takes $C^5$ to $C$. For primes
+$\ell\equiv5\pmod{24}$, Proposition~6.1 of \cite{CMM} gives
+$[q^\ell]C^5=1$. By the same density argument the constant term
+is therefore $1$ throughout $\G_5$.
+
+\subsection{Words in two Frobenius elements}
+We seek a word $U\in\G_1$ for which $[q]t(hU)f$ and $[q]t(h)f$
+differ for every $h\in\G_b$. Right translation by $U$ would then
+interchange the two values while preserving Haar measure.
+To compute the difference we extend $t$ by linearity to the group
+algebra $\mathcal H[\G]$.
+We work in the quotient by the ideal
+\[
+ \{B\in\mathcal H[\G]:t(BD')=0\text{ for every }D'\in\mathcal H[\G]\}.
+\]
+Centrality makes this ideal two-sided, and taking $D'=1$ shows
+that the trace descends to the quotient. For group elements $A,B$ we have
+\begin{align}
+ A+A^{-1}&=t(A)1,\label{eq:ch}\\
+ AB+BA&=t(A)B+t(B)A+\big(t(AB)+t(A)t(B)\big)1.\label{eq:polar}
+\end{align}
+To verify \eqref{eq:ch} it suffices to multiply both sides on the
+right by an arbitrary group element and compare their traces.
+They agree by the defining trace identity. Applying \eqref{eq:ch}
+to $AB$ and expanding $B^{-1}A^{-1}$ gives \eqref{eq:polar}.
+
+Fix Frobenius elements $H,G$ at $7,13$, respectively, and let
+$E$ denote the $\mathcal R$-subalgebra generated by $H,G$ in this quotient. Put
+\[
+ D\coloneqq HG+GH=xG+yH+\big(t(HG)+xy\big)1.
+\]
+The residue of $7\cdot13$ modulo $24$ is $19$, so \eqref{eq:grades}
+puts $t(HG)$ in $xy\mathcal R_0$. It follows that $D$ belongs to
+$\m E$ and $E/\m E$ is commutative. The relations
+\eqref{eq:ch} and \eqref{eq:polar} reduce every word to the
+$\mathcal R$-span of $1,H,G,HG$. For $W=H,G$ we have
+\begin{equation}\label{eq:D}
+                      WD+DW=t(W)D.
+\end{equation}
+For example, \eqref{eq:ch} gives $HD+DH=H^2G+GH^2=xD$.
+For $h\in\G_5\cup\G_{11}$, right multiplication by $H$ or $G$
+preserves the union of the four cosets in the second row of
+\eqref{eq:grades}. Thus $t(hE)$ lies in $Z\mathcal R$.
+For any ideal $I$ of $\mathcal R$ and any $B\in IE$, linearity
+therefore gives $\pi(t(hB))\in I$.
+
+\begin{lemma}\label{lem:words}
+For positive odd integers $r,s$ there is a word $U$ in $H,G$ and
+their inverses which belongs to $\G_1$ and satisfies
+\[
+ U+1\in xy E,\qquad
+ U+1\equiv x^r y^sD\pmod{\m^{r+s+2}E}.
+\]
+\end{lemma}
+\begin{proof}
+Write $[A,B]_{\rm grp}\coloneqq ABA^{-1}B^{-1}$.
+For $r=s=1$ take $U\coloneqq[H^2,G^2]_{\rm grp}$. Substituting
+$H^2=1+xH$ and $G^2=1+yG$ gives
+\[
+ U+1=xyD H^{-2}G^{-2}\equiv xyD\pmod{\m^4 E}.
+\]
+For the induction put $B\coloneqq U+1$ and $n\coloneqq r+s+1$.
+Then $B$ belongs to $\m^n E$. For $W=H$ or $G$ replace $U$ by
+\[
+                    (WUW^{-1})(W^{-1}UW).
+\]
+Its difference from $1$ is in $xyE$. The product of the two
+conjugates of $B$ lies in $\m^{2n}E\subseteq\m^{n+3}E$, and their
+sum equals $t(W)(WB+BW)$ by \eqref{eq:ch}. Since $E/\m E$ is
+commutative, $B'\mapsto WB'+B'W$ sends $\m^jE$ into $\m^{j+1}E$.
+By \eqref{eq:D} the new difference is therefore congruent to
+$t(W)^2x^ry^sD$ modulo $\m^{n+3}E$. This increases either $r$ or
+$s$ by two, preserving the cyclotomic residue~$1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:toggle}]
+Choose positive integers $i,j$ with $i+j$ maximal among those
+for which $x^iy^jf$ is nonzero. The hypothesis and the basis
+of $W_5$ guarantee that such a pair exists. By maximality
+$x^iy^jf$ lies in the common kernel of $x,y$, so it equals $C^5$.
+Comparing grades gives $7^i13^jb\equiv5\pmod{24}$. Thus $j$ is
+even, while $i$ is odd in grade $11$ and even in grade~$5$.
+
+First suppose that $f$ has grade $11$. For $h\in\G_{11}$ the
+elements $hH$ and $hG$ lie in $\G_5$ and $\G_{23}$, respectively.
+In the expression for $\pi(t(hD))$ only $y\pi(t(hH))$ contributes
+modulo $\m^2$, and its contribution is $y$.
+With $(r,s)=(i,j-1)$ the word
+of Lemma~\ref{lem:words} therefore satisfies
+\begin{equation}\label{eq:flip}
+ \pi\big(t(hU)+t(h)\big)\equiv x^iy^j\pmod{\m^{i+j+1}},
+ \qquad \pi\big(t(hU)+t(h)\big)\in xy\mathcal R .
+\end{equation}
+The second assertion is needed because maximality of $i+j$
+controls only the error terms divisible by both $x$ and $y$.
+
+In grade $5$ we need an even exponent of $x$. Take
+$(r,s)=(i-1,j-1)$ in Lemma~\ref{lem:words} and put
+$V\coloneqq[U,H]_{\rm grp}$. The map $B\mapsto BH+HB$ raises
+the $\m$-adic order by at least one. By \eqref{eq:D} we obtain
+\begin{align*}
+ V+1&=\big((U+1)H+H(U+1)\big)U^{-1}H^{-1}\\
+    &\equiv x^{r+1}y^s DH^{-1}\pmod{\m^{r+s+3}E},
+ \qquad V+1\in xyE .
+\end{align*}
+For $h\in\G_5$ the element $hGH^{-1}$ lies in $\G_{23}$,
+and $\pi(t(h))$ has constant term $1$. Now $y\pi(t(h))$ is the
+only contribution to $\pi(t(hDH^{-1}))$ modulo $\m^2$. We obtain
+\eqref{eq:flip} with $V$ in place of $U$.
+
+In either grade the chosen word is independent of $h$ and lies
+in $\G_1$. Since both traces in \eqref{eq:flip} belong to
+$Z\mathcal R$, their sum equals $Z$ times its projection. Each
+error monomial in that projection kills $f$, while the leading
+term gives $[q]Zx^iy^jf=1$. Right multiplication by our word
+therefore interchanges the values of $[q]t(h)f$ everywhere on
+$\G_b$ and preserves normalized Haar measure on this coset.
+The function is central and factors through a finite quotient,
+so the Chebotarev density theorem \cite{Chebotarev} proves the assertion.
+\end{proof}
+
+\subsection{Two independent primes}
+Let $V$ be a finite-dimensional subspace of $\F[C]$ of grade
+$b=5$ or $11$. Choose $h$ on $\G_b$ according to normalized Haar
+measure and define $\xi_b\in V^*$ by
+\[
+                     \xi_b(f)\coloneqq[q]t(h)f .
+\]
+This is the limiting distribution of $f\mapsto[q^\ell]f$ as
+$\ell$ runs over primes in the indicated residue class. We use the
+following consequence of the translation argument.
+
+\begin{corollary}\label{cor:cosetlaw}
+Put $K_V\coloneqq\ker(xy|_V)$. Conditional on a value of
+$\xi_b|_{K_V}$ of positive probability, $\xi_b$ is uniform among
+its extensions to $V$.
+
+Let $V_5,V_{11}$ be two such spaces of the indicated grades and
+choose $\xi_5,\xi_{11}$ independently. For $A\in V_5\otimes V_{11}$
+let $r$ denote the rank of $(xy\otimes xy)A$. Then we have
+\[
+ \left|\mathbb E(-1)^{(\xi_5\otimes\xi_{11})(A)}\right|\le 2^{-r}.
+\]
+\end{corollary}
+\begin{proof}
+For every $f\in V$ outside $K_V$ the expectation of
+$(-1)^{\xi_b(f)}$ is zero by Theorem~\ref{thm:toggle}.
+For each $\psi\in V^*$ Fourier inversion gives
+\[
+ \Pr(\xi_b=\psi)=
+  \frac1{|V|}\sum_{f\in K_V}(-1)^{\psi(f)}
+                      \mathbb E(-1)^{\xi_b(f)}.
+\]
+The right side depends only on the restriction of $\psi$ to $K_V$.
+
+Condition on the restrictions of the two functionals to their
+respective kernels. Their remaining coordinates are independent
+and uniform. Averaging the sign over the free coordinates of
+$\xi_5$ gives zero unless $(1\otimes\xi_{11})A$ belongs to
+$K_{V_5}$. This condition imposes affine equations on the free
+coordinates of $\xi_{11}$. Their coefficient matrix represents
+the image of $A$ in
+$(V_5/K_{V_5})\otimes(V_{11}/K_{V_{11}})$. Its rank is $r$,
+since $xy$ identifies each quotient with its image. The system
+therefore holds with probability at most $2^{-r}$, which bounds
+the absolute value of the conditional mean and hence of the mean.
+\end{proof}
+
+\section{The joint distribution in the residue class eleven}\label{sec:law}
+
+For primes $\ell\equiv11\pmod{24}$ only the powers $C^j$ with
+$j\equiv11\pmod{24}$ can contribute at $q^\ell$. Fix
+\[
+ a\coloneqq4^k,\quad k\ge3,\qquad L\coloneqq2^{k-1},\qquad
+ V_a\coloneqq\Span_{\F}\{C^j:0<j<a,\ j\equiv11\pmod{24}\}.
+\]
+We have $a=4L^2$ and $\dim V_a=(a+8)/24$. By
+Corollary~\ref{cor:cosetlaw} it suffices to determine the
+distribution on the kernel of $xy$ in $V_a$. We shall show that
+the ray class of a prime ideal above $\ell$ in $\mathbb Q(\sqrt{-6})$
+determines the coefficient of $q^\ell$ on this entire kernel.
+
+\subsection{The kernel of the Hecke operator at thirteen}\label{sec:degree}
+Put
+\begin{equation}\label{eq:kernelbasis}
+ E_a\coloneqq\ker(y|_{V_a}),\qquad g\coloneqq C^{2L^2+3},
+ \qquad g_j\coloneqq x^{2j}g\quad(0\le j<L/2).
+\end{equation}
+\begin{lemma}\label{lem:kerthirteen}
+The kernel of $xy$ on $V_a$ equals $E_a$, and the forms $g_j$ in
+\eqref{eq:kernelbasis} constitute a basis of this space.
+In particular, $E_a$ has dimension $\sqrt a/4$, and every
+nonzero element has degree at most $a/2+3$ in $C$.
+\end{lemma}
+\begin{proof}
+If $b$ has binary expansion $\sum b_i2^i$, put $w(b)\coloneqq\sum b_i4^i$.
+We use Monsky's monomials and filtration
+\[
+ [r,s]\coloneqq C^{5+6w(r)+12w(s)},\qquad
+ S_n\coloneqq\Span_{\F}\{[r,s]:r,s\ge0,\ r+s<n\}.
+\]
+The monomials enumerate the usual basis of $W_5$. Indeed the
+alternate binary digits of $(j-5)/6$ recover $r$ and $s$ for $C^j$.
+Call $r+s$ the height of $[r,s]$. Order the monomials first by
+height and then by $s$, both in increasing order.
+
+By \cite[Theorem~2.24, Lemma~4.8, Theorem~4.9, Corollary~4.13 and
+Theorem~4.14]{Monsky}, both $x$ and $y$ send $S_{n+1}$ into $S_n$,
+and $S_{n+1}$ has basis $m_{r,s}$ with $r+s\le n$. Furthermore,
+for $r>0$ the last monomial of $x[r,s]$ is $[r-1,s]$.
+Every monomial of grade $23$ has $r$ odd, so the images of
+these monomials under $x$ have distinct last terms. Thus $x$ is
+injective on this grade. Since $yV_a$ has grade $23$, the two
+kernels in the statement coincide.
+
+For $n>0$ the kernel of $y\colon S_{n+1}/S_n\to S_n/S_{n-1}$
+is one-dimensional by the action on $m_{r,s}$. We need its
+generator in the monomial basis to control the degree in $C$.
+Choose $b$ large enough that $N\coloneqq2^b-1$ is at least $n$.
+Frobenius and Jacobi's identity for the cube of the eta-function give
+\begin{equation}\label{eq:thetaker}
+ [N,0]=C^{2\cdot4^b+3}
+  =\sum_{\substack{u,v>0\\(u,6)=1,\ v\ {\rm odd}}}
+        q^{2\cdot4^b u^2+3v^2}.
+\end{equation}
+Since $-6$ is a nonsquare modulo~$13$, any representation of
+an index divisible by $13$ requires both $u$ and $v$ to be
+divisible by $13$. Dividing both by $13$ identifies the
+representations of $13m$ with those of $m/13$, where the latter
+set is empty unless $13$ divides $m$. Thus \eqref{eq:Tm} gives
+$y[N,0]=0$.
+Triangularity gives $x^{N-n}[N,0]\equiv[n,0]\pmod{S_n}$.
+Indeed $[j-1,0]$ is first at its height, so all earlier monomials
+have smaller height. Commutativity now identifies the kernel line
+with the class of $[n,0]$. The same conclusion at height zero
+follows from $S_1=\F C^5$.
+
+Let $f$ be a nonzero element of $E_a$, and let $n$ denote the
+largest height of its monomials.
+Then $[n,0]$ occurs in $f$. For $n\ge L$ we would have
+$w(n)\ge L^2$, so the degree of this monomial would exceed $a$.
+Thus $n$ is less than $L$, and the grade forces $n$ to be odd.
+At $N=L-1$ the monomial in \eqref{eq:thetaker} equals $g$.
+The form $x^{L-1-n}g$ is one of the $g_j$. It is
+killed by $y$, has grade $11$, and has degree at most $2L^2+3$
+by the degree bound for $T_7$. Its subtraction lowers the largest
+height. Induction proves that the $g_j$ span $E_a$, and their
+distinct largest heights prove independence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:etaintro}]
+By Lemma~\ref{lem:kerthirteen}, $E_a$ lies in the span of the
+monomials of grade $11$ of degree at most $a/2+3$. Extend its
+basis first to that span and then by the higher monomials to
+$V_a$. By Corollary~\ref{cor:cosetlaw}, even after we specify the
+values on the lower span, the values on the higher monomials are
+independent and uniform. The coefficients of other grades vanish
+at these primes.
+\end{proof}
+
+\subsection{The exceptional coefficients}
+Write $S$ for the operator on $\F$-valued functions on
+$\mathbb Z/L\mathbb Z$ given by $(SF)(h)\coloneqq F(h+1)$.
+\begin{theorem}\label{thm:law}
+Extend the $g_j$ in \eqref{eq:kernelbasis} to any basis of $V_a$.
+As $\ell$ ranges over primes congruent to $11$ modulo~$24$, the
+limiting distribution of $f\mapsto[q^\ell]f$ on $V_a$ is as follows.
+Choose $h$ uniformly in $\mathbb Z/L\mathbb Z$. The first $L/2$
+values in this basis are
+\begin{equation}\label{eq:cycliclaw}
+         \big((S+S^{-1})^j\mathbf1_{\{L/2\}}\big)(h),
+               \qquad 0\le j<L/2 .
+\end{equation}
+Choose each of the remaining values uniformly in $\F$, independently
+of the others and of $h$. The functions in \eqref{eq:cycliclaw} span
+the space of functions invariant under $h\mapsto-h$ that vanish
+at $0$.
+\end{theorem}
+
+This determines the joint law for any finite set of positive
+exponents. Choose $a$ larger than all of them, express the
+monomials of grade $11$ in the indicated basis, and assign zero
+to the coefficients of the other grades.
+
+\begin{example}\label{ex:sixtyfour}
+For $a=64$ we have $L=4$, $g_0=C^{35}$ and $g_1=C^{11}$.
+Indeed $x^2g$ has largest height one and grade $11$. In this
+case \eqref{eq:cycliclaw} gives
+\[
+\begin{array}{c|ccc}
+ (c_{11}(\ell),c_{35}(\ell))&(0,0)&(1,0)&(0,1)\\ \hline
+ \text{relative density}&1/4&1/2&1/4.
+\end{array}
+\]
+For each of these pairs, the two possible values of $c_{59}(\ell)$
+occur with equal limiting frequency.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:law}]
+By Corollary~\ref{cor:cosetlaw} and Lemma~\ref{lem:kerthirteen}
+it suffices to determine the law on $E_a$. We first describe
+a coordinate on ideals that converts the action of $T_7^2$ to
+$S+S^{-1}$.
+
+Let $K\coloneqq\mathbb Q(\omega)$ with $\omega\coloneqq\sqrt{-6}$.
+Its ring of integers is $\mathbb Z[\omega]$, with units $\{\pm1\}$
+and class number two. Indeed the Minkowski bound
+\cite[Theorem~4.3]{MilneANT} is $2\sqrt{24}/\pi<4$.
+The ramified prime ideals above $2,3$ have product $(\omega)$
+and principal squares, so they represent the same class. This
+class is nontrivial since no element has norm $2$. A prime
+$\ell\equiv11\pmod{24}$ splits in $K$ by quadratic reciprocity.
+Each prime ideal $\mathfrak l$ above it is nonprincipal, since a
+norm of the form $a^2+6b^2$ cannot be congruent to $2$ modulo $3$.
+Writing $\mathfrak p_2$ for the prime above $2$, we therefore have
+\[
+ \mathfrak p_2\mathfrak l=(2n+v\omega),\qquad
+                        \ell=2n^2+3v^2.
+\]
+Here $v$ is odd, $n$ is even and $n$ is prime to $3$.
+The coordinate $z\coloneqq n/v\pmod{2L}$ is well defined for
+$\mathfrak l$ because the choice of generator affects both
+signs together. Conjugation changes the sign of $z$.
+
+More generally, if $\mathfrak a$ is a nonprincipal integral ideal
+prime to $6$, then $\mathfrak p_2\mathfrak a$ has a generator
+$2n+v\omega$ with $v$ odd. Use the same coordinate for
+$\mathfrak a$. Multiplication by the ideal $(1+\omega)$ of
+norm $7$ sends $z$ to
+\[
+             Tz\coloneqq\frac{z-3}{1+2z}\pmod{2L}.
+\]
+The conjugate ideal acts by $T^{-1}$. The permutation $T$ is a
+single cycle. To see this, write $(1+\omega)^{2^i}=A_i+B_i\omega$.
+Successive squaring shows that $A_i$ is odd and $B_i$ has
+$2$-adic valuation $i$. For $z\in\mathbb Z_2$ we have
+\[
+             T^{2^i}z-z=\frac{-B_i(3+2z^2)}{A_i+2B_i z}.
+\]
+Thus $T^{2L}$ fixes every residue and $T^L$ fixes none.
+Since $2L$ is a power of two, every orbit has length $2L$.
+The permutation $T$ changes parity, so each even coordinate has
+the form $z=T^{2h}0$ for a unique $h$ modulo $L$. The identity
+$T(-z)=-T^{-1}(z)$ shows that negation takes $h$ to $-h$.
+The formula for $T^L0$ identifies the residue $z=L$ with the
+index $h=L/2$.
+
+Let $F(z)\coloneqq\mathbf1_{\{L\}}(z)$ on $\mathbb Z/(2L)\mathbb Z$.
+For $i\ge0$ we claim
+\begin{equation}\label{eq:ideal}
+ [q^{7^i\ell}]g=\sum_{b=0}^i F(T^{2b-i}z)\qquad\text{in }\F .
+\end{equation}
+By \eqref{eq:thetaker} with $N=L-1$, the coefficient counts
+positive representations of $7^i\ell$ as $2n^2+3v^2$, modulo
+two, in which $n$ has $2$-adic valuation $\log_2 L$.
+Coprimality to $6$ forces $v$ to be odd and $n$ to be prime
+to $3$. Before imposing the valuation condition, choose
+one of the two ideals $\mathfrak l$ above $\ell$. The ideals
+\[
+       \mathfrak p_2\mathfrak l(1+\omega)^b(1-\omega)^{i-b},
+                         \qquad 0\le b\le i,
+\]
+are principal and give all representations up to signs.
+Indeed, $(2n+v\omega)$ has norm $2\cdot7^i\ell$ and is divisible by
+exactly one prime ideal above $\ell$. Conjugation permits us to
+fix this factor, after which only simultaneous change of sign
+remains. Neither coordinate can vanish. Thus each ideal gives
+exactly one positive representation on taking absolute values.
+The valuation condition is precisely $z=L$ for its coordinate,
+which is unchanged by negation. This proves \eqref{eq:ideal}.
+
+The operator $T_7$ adds the expressions at $i+1$ and $i-1$,
+with the latter taken as zero for $i=0$. To see the effect on
+$F$, put $R_i(X)\coloneqq\sum_{b=0}^i X^{2b-i}$ and $R_{-1}\coloneqq0$.
+The identity
+\[
+         (X+X^{-1})R_i(X)=R_{i+1}(X)+R_{i-1}(X)
+\]
+shows that $T_7$ replaces $F$ in \eqref{eq:ideal} by
+$F\circ T+F\circ T^{-1}$. Squaring this operator in characteristic
+two and restricting to even coordinates gives $S+S^{-1}$ in the
+variable $h$. Iteration at $i=0$ proves \eqref{eq:cycliclaw} at
+the coordinate of the chosen prime ideal. Each of these functions
+is invariant under negation and vanishes at $0$, since fewer than
+$L/2$ steps cannot reach $0$ from $L/2$. The $j$th function equals
+$1$ at $h=L/2-j$, where the earlier ones vanish. These $L/2$
+independent functions span the asserted space, since negation
+has $L/2$ orbits on the nonzero residues.
+
+It remains to show that the coordinate $h$ is uniform when we count
+prime ideals. We use ray class reciprocity and the existence theorem
+\cite[Ch.~V, Theorems~3.5 and~3.6]{MilneCFT}. Take the ray class
+group of $K$ of modulus $24L\mathcal O_K$ and quotient it by the
+classes of rational principal ideals $(b)$ with $b$ prime to
+$24L$. Both the ordinary ideal class and the norm modulo $24$
+descend to this quotient, since the square of any unit modulo
+$24$ is $1$. The coordinate $z$ also descends on the classes
+whose ordinary ideal class is nonprincipal. Indeed, multiplying
+the generator of $\mathfrak p_2\mathfrak a$ by a $2$-adic unit
+$A+B\omega$ acts by $z\mapsto(Az-3B)/(A+2Bz)$. The denominator
+is odd and the action fixes $z$ modulo $2L$ for scalar units
+and for elements congruent to $1$ modulo the ray modulus.
+
+On the nonprincipal classes of norm $11$ modulo $24$ the coordinate
+is even. There is at least one such class, from a prime ideal above
+$11$. Multiplication by $(1+\omega)^2$ permutes these classes
+since its norm is congruent to $1$ modulo $24$. Its action on
+the even coordinates is transitive. Thus each even coordinate
+occurs equally often. Chebotarev in the abelian extension of $K$ corresponding
+to the quotient gives equal limiting frequencies. Nonprincipal prime
+ideals away from $2,3$ have degree one, and the two conjugates over
+$\ell$ give the same values in \eqref{eq:cycliclaw}. This gives
+the desired distribution on rational primes.
+\end{proof}
+
+We can now explain the missing pair in Example~\ref{ex:sixtyfour}.
+For each prime $\ell\equiv11\pmod{24}$, the coordinate $h$ of
+either ideal above $\ell$ determines both coefficients.
+By \eqref{eq:cycliclaw}, $c_{35}(\ell)$ equals one precisely when
+$h$ is congruent to $2$ modulo $4$, and $c_{11}(\ell)$ equals one
+precisely when $h$ is odd. Thus the two coefficients can never
+both be one.
+
+The lower endpoint in Theorem~\ref{th:etaintro} is sharp. By
+\eqref{eq:cycliclaw} the coefficient of $q^\ell$ in $C^{a/2+3}$
+is odd with relative density $1/L=2/\sqrt a$. This exponent
+belongs to the family $3+2^j$ singled out in \cite[Remark~6.4]{CMM}.
+
+\section{Prime coefficients with growing degree}\label{sec:prime}
+
+The preceding argument uses Chebotarev in fixed fields. To shorten
+the lists of square shifts as the prime interval grows, we now
+estimate the degrees and discriminants of fields determining all
+the required coefficients. Put
+\[
+ V_{a,b}\coloneqq\Span_{\F}\{C^j:0<j<a,\ j\equiv b\pmod{24}\}
+                        \qquad (b=5,11).
+\]
+In particular $V_{a,11}$ equals $V_a$. Let $M$ be fixed and prime to $6$.
+For $b=5,11$ choose a nonempty subset $B_b$ of the unit classes
+modulo $M$ and let
+\[
+ \prset_b(Y)\coloneqq
+   \{\ell\in[Y,2Y]:\ell\text{ prime},
+               \ell\equiv b\pmod{24},\ \ell\bmod M\in B_b\}.
+\]
+Choose $\ell_b$ in each of these sets, independently and uniformly.
+
+\begin{proposition}\label{prop:transfer}
+There is an absolute $\kappa>0$ with the following property.
+For $a=4^k$ with $64\le a\le\kappa\log Y$, the probability of
+any event on the two coefficient functionals
+\[
+           f\longmapsto[q^{\ell_b}]f\quad(f\in V_{a,b},\ b=5,11)
+\]
+is $(1+o_M(1))$ times its probability for the independent Haar
+functionals $\xi_5,\xi_{11}$ of Corollary~\ref{cor:cosetlaw}.
+The estimate is uniform in the event and in $a$.
+\end{proposition}
+
+\begin{proof}
+Put $h\coloneqq 2L=\sqrt a$. Each monomial in either space
+has the form $[r,s]$ with $r,s<L$, since $w(n)$ is at least
+$L^2$ for $n\ge L$. Thus both spaces lie in $S_h$, which
+$\m^h$ annihilates. By commutativity the required coefficients
+therefore depend only on the reduction of $t$ modulo
+$\m^h\mathcal H$. The ring
+\[
+              A_h\coloneqq\mathcal H/\m^h\mathcal H
+\]
+has dimension $h(h+1)$ over $\F$, since each of the two
+summands contributes one copy of the monomials of degree below
+$h$ in $x,y$.
+
+The trace need not be a homomorphism. To bound the order of a
+finite quotient of $\G$ through which the reduced trace $t_h$
+factors, we count its distinct translates.
+The quadratic characters of $\G$
+correspond to the square classes generated by $-1,2,3$. Hence
+$\G$ has three topological generators by the pro-$2$ Burnside
+basis theorem \cite[Propositions~1.9(iii) and~1.13]{DDMS}.
+Apply \eqref{eq:ch} and \eqref{eq:polar} in the trace algebra
+formed with $t_h$ over $A_h$. These relations remove inverses,
+interchange neighboring generators up to shorter words, and
+reduce squares. Every word therefore lies in the $A_h$-span of
+the eight ordered products in which each generator occurs at most
+once. In particular, the functions
+\[
+                      v\longmapsto t_h(uv)
+\]
+for these eight products $u$ span all translates by words in the
+generators. This span is finite and thus closed for pointwise
+convergence. By continuity it contains all translates by $u\in\G$.
+The stabilizer of $t_h$ under translation has index at most
+$|A_h|^8$ by the orbit-stabilizer formula. It is open because it
+is closed and has finite index. It is normal because $t_h$ is
+a class function.
+
+Let $K_a$ be the fixed field of this stabilizer with the $24$th
+roots of unity adjoined. It is unramified outside $2,3$ and infinity,
+and satisfies
+\begin{equation}\label{eq:degreefield}
+ n_a\coloneqq[K_a:\mathbb Q]\le8\cdot 2^{8h(h+1)},
+ \qquad \log|\operatorname{disc}(K_a)|\ll n_a\log(2n_a).
+\end{equation}
+Indeed, in a Galois number field of degree $n$ the exponent of
+$p$ in the discriminant is at most $n(1+v_p(n))$ by the bound for
+the local different \cite[Ch.~III, \S6, Remark~1 after
+Proposition~13]{LocalFields}. The same estimate for the logarithm
+of the discriminant, with an implied constant depending on $M$,
+holds for $K_a(\zeta_M)$ by the same argument. The fields $K_a$ and
+$\mathbb Q(\zeta_M)$ are linearly disjoint since their intersection
+is unramified at every finite prime and hence equals $\mathbb Q$
+by Minkowski's bound. Thus prescribing a class modulo $M$ leaves
+the distribution of the reduced trace on $\G_b$ unchanged.
+
+By Cureton and Thorner \cite[Theorem~1.1]{CT}, Dedekind zeta
+functions have no zeros in the half-plane $\Re s>31/32$. For a
+Galois extension $E/F$ fix a union of conjugacy classes of relative
+size $\beta$. Apply \cite[Theorem~1.1]{FSW} with $\delta=1/32$
+to each class and sum. The number of unramified prime ideals of
+$F$ of norm in $[Y,2Y]$ whose Frobenius belongs to this union is
+\begin{equation}\label{eq:chebeffective}
+ \beta\big(\Li(2Y)-\Li(Y)\big)
+ +O\left(\beta Y^{31/32}
+     \big(\log|\operatorname{disc}(E)|+[E:\mathbb Q]\log Y\big)\right).
+\end{equation}
+One may take a left limit at $Y$ to include the endpoint. The
+factor $\beta$ in the error is important since individual events
+can have small probabilities.
+
+Take $E=K_a(\zeta_M)$ and $F=\mathbb Q$. Choose $\kappa$ sufficiently
+small that \eqref{eq:degreefield} implies $n_a\le Y^{1/100}$.
+The relative error in \eqref{eq:chebeffective} for a nonempty
+union is $O_M(Y^{1/100-1/32}\log^2 Y)$. Apply this estimate both
+to an individual value of the functional with the prescribed
+residues and to the residue conditions alone. Values with zero
+Haar probability cannot occur since the function factors through
+a finite quotient. This proves the relative estimate for each
+value. Multiplying the estimates for the two independent samples
+and summing over pairs of values proves the proposition.
+\end{proof}
+
+\begin{remark}
+The degree bound in \eqref{eq:degreefield} has the correct
+exponential order in $a$. Indeed, by Theorem~\ref{thm:law} the evaluations on $V_a$
+alone realize at least $2^{(a+8)/24-\sqrt a/4}$ distinct vectors
+with positive limiting probability. A finite Galois extension
+whose Frobenius classes determine these evaluations must have
+at least that many conjugacy classes. For the exceptional
+coordinates alone a field of degree $O(\sqrt a)$ suffices.
+\end{remark}
+
+\begin{corollary}\label{cor:exceptionalrange}
+For primes in $[Y,2Y]$ congruent to $11$ modulo $24$, the probability
+of any event on the exceptional coefficients \eqref{eq:cycliclaw}
+of positive limiting probability agrees with the stated law up to
+a relative error $O(\sqrt a\,Y^{-1/32}\log^2Y)$, uniformly for
+powers of four $64\le a\le Y^{1/16}$. In particular the relative
+error tends to zero uniformly for $a\le Y^{1/16-\epsilon}$ for
+every fixed $\epsilon>0$.
+\end{corollary}
+\begin{proof}
+The quotient of the ray class group used in Theorem~\ref{thm:law}
+has order $O(L)$. Indeed, by the ray class exact sequence
+\cite[Ch.~V, Theorem~1.7]{MilneCFT}, its order is
+\[
+ h_K\,\frac{|(\mathcal O_K/24L\mathcal O_K)^\times|}
+                 {|(\mathbb Z/24L\mathbb Z)^\times|}
+ \ll \frac{L^2}{L},
+\]
+where the class number $h_K$ equals $2$ and the global units
+$\{\pm1\}$ are already scalar. The quotient is stable under
+conjugation, so the corresponding class field is Galois over $\mathbb Q$.
+Its absolute degree is $O(L)$ and it is unramified at finite
+primes outside $2,3$. Thus the logarithm of its absolute discriminant
+is $O(L\log(2L))$. Apply \eqref{eq:chebeffective} over
+$K=\mathbb Q(\sqrt{-6})$ to the classes giving the event. The
+two prime ideals over each rational prime contribute equally.
+Divide the resulting count by twice the number of rational primes
+in the residue class. Applying \eqref{eq:chebeffective} in
+$\mathbb Q(\zeta_{24})$ over $\mathbb Q$ for this denominator
+gives the asserted error.
+\end{proof}
+
+\section{The bound for every sufficiently large argument}\label{sec:log}
+
+Suppose that we evaluate \eqref{eq:primshift} at fixed multiples
+of two primes in \([Y,2Y]\) and obtain an odd sum for a positive
+proportion of the pairs. Each such pair supplies an argument
+\(n\) with \(\Delta_F(n)=1\). How many pairs can supply the same
+\(n\)? Write \(a\) for the power of four denoted by \(L\) in
+\eqref{eq:primshift}. The roots enter through \(au^2\), so
+increasing \(a\) from \(1\) shortens their range by a factor of
+\(\sqrt a\). We shall retain this entire factor in our count of
+distinct arguments.
+
+The difficulty is to keep a positive proportion of odd sums as
+\(a\) grows. We shall use the rank estimate of Theorem~\ref{lem:rank}
+and the translation argument of Section~\ref{sec:translation} to do
+this for \(a\) of order \(\log Y\). This is the source of the gain
+of \(\sqrt{\log X}\) in \eqref{eq:uniformnew}.
+
+\subsection{Primes represented by translates of squares}
+Fix a positive integer \(D\) and constants \(C_0>0\) and
+\(0<\delta<1\). Suppose that \(c\) is a power of two with
+\(1\le c\le Y^{(1-\delta)/2}\). For
+an integer \(1\le b\le C_0Y\) let \(\pi_c(b)\) be the number of primes
+\(r\in[Y,2Y]\) satisfying
+\[
+                       Dr=b+c^2u^2
+                    \qquad\text{for some integer }u\ge1.
+\]
+In our application \(c\) will be \(\sqrt a\). The key observation
+is that multiplication by \(c\) permutes the residues modulo every
+odd prime. Thus shortening the range of \(u\) leaves the local
+densities in the sieve unchanged. This gives the following variant
+of the estimate of Bella\"iche, Green and Soundararajan.
+
+\begin{lemma}\label{lem:scaled}
+Uniformly in \(b,c\) as above, we have
+\[
+              \pi_c(b)\ll_{D,C_0,\delta}
+                 \frac{\sqrt Y\log\log Y}{c\log Y}.
+\]
+\end{lemma}
+\begin{proof}
+We adapt the proof of \cite[Lemmas~6 and~7]{BGS}. Put
+\(z\coloneqq Y^{\delta/100}\) and \(U\coloneqq\lfloor\sqrt{2DY}/c\rfloor\).
+We sift the integers \(1\le u\le U\) by primes \(p<z\) not
+dividing \(2D\). At every such prime
+the congruence \(b+c^2u^2\equiv0\pmod p\) has
+\(\nu_b(p)\coloneqq1+\chi_p(-4b)\) roots, including just one root
+when \(p\) divides \(b\). Extend \(\nu_b\) multiplicatively to
+squarefree products of these primes. By the Chinese remainder
+theorem the number of \(u\) for which \(m\) divides \(b+c^2u^2\)
+is \(U\nu_b(m)/m+O(\nu_b(m))\).
+
+We give the Selberg sieve argument (cf.\ \cite{HR}) to check
+that the error is small even for the shortest range of \(u\).
+Let \(\mathcal P_z\) be the product of the
+sieving primes with \(\nu_b(p)>0\). For \(d\mid\mathcal P_z\)
+put \(h(d)\coloneqq\nu_b(d)/d\), and extend
+\(g(p)\coloneqq h(p)/(1-h(p))\) multiplicatively.
+With \(D_0\coloneqq z^4\) set
+\[
+ G\coloneqq\sum_{\substack{m\mid\mathcal P_z\\m\le D_0}}g(m),
+ \qquad
+ \lambda_d\coloneqq\frac{\mu_{\rm M}(d)}G
+       \prod_{p\mid d}(1+g(p))
+       \sum_{\substack{m\mid\mathcal P_z,\ (m,d)=1\\md\le D_0}}g(m),
+\]
+where \(\mu_{\rm M}\) is the M\"obius function.
+The definition gives \(\lambda_1=1\). Expanding the product over
+divisors of \(d\) gives distinct terms of \(G\) in the numerator,
+up to sign, so we have \(|\lambda_d|\le1\). For any prime \(r\)
+counted by \(\pi_c(b)\), the integer \(Dr=b+c^2u^2\) is coprime
+to \(\mathcal P_z\). Thus the sum of the weights over the common
+divisors equals one. Summing
+\(\big(\sum_{d\mid(b+c^2u^2,\mathcal P_z)}\lambda_d\big)^2\)
+over all \(1\le u\le U\) gives
+\[
+ \pi_c(b)\le U\sum_{d,e\mid\mathcal P_z}\lambda_d\lambda_e h([d,e])
+           +O\left(\sum_{\substack{m\mid\mathcal P_z\\m\le D_0^2}}
+                                     3^{\omega(m)}\nu_b(m)\right),
+\]
+where \([d,e]\) denotes the least common multiple of \(d,e\). Each prime
+factor of \(m\) divides \(d\) alone, \(e\) alone, or both, giving
+the factor \(3^{\omega(m)}\). For squarefree \(m\) the sixfold
+divisor function equals \(6^{\omega(m)}\), which dominates
+\(3^{\omega(m)}\nu_b(m)\). Its summatory bound gives an error of
+\(O(z^8(\log z)^5)\). To evaluate the main term we use
+\[
+ h([d,e])=h(d)h(e)\sum_{j\mid(d,e)}\frac1{g(j)},\qquad
+ \sum_{\substack{d\mid\mathcal P_z\\j\mid d}}\lambda_d h(d)
+     =\frac{\mu_{\rm M}(j)g(j)}G\quad(j\mid\mathcal P_z,\ j\le D_0).
+\]
+For the second identity, substitute the weights and use
+\(h(d)\prod_{p\mid d}(1+g(p))=g(d)\). On grouping the terms by
+\(n=dm\), the sum of \(\mu_{\rm M}(d)\) over \(j\mid d\mid n\)
+vanishes unless \(n=j\). Thus the main term equals
+\((U/G^2)\sum_{j\mid\mathcal P_z,\,j\le D_0}g(j)=U/G\).
+
+Under the probability distribution on divisors \(m\mid\mathcal P_z\)
+proportional to \(g(m)\), the mean of \(\log m\) is
+\(\sum_{p\mid\mathcal P_z}\nu_b(p)(\log p)/p\le2\log z+O(1)\).
+By Markov's inequality the divisors up to \(z^4\) therefore
+account for a positive proportion of \(\prod_{p\mid\mathcal P_z}(1+g(p))\).
+We therefore obtain
+\[
+ \pi_c(b)\ll U\prod_{\substack{p<z\\p\nmid 2D}}
+       \left(1-\frac{\nu_b(p)}p\right)+O\bigl(z^8(\log z)^5\bigr).
+\]
+Each factor is at least \(1-2/p\), so Mertens' theorem gives
+a lower bound of order \((\log z)^{-2}\) for the product.
+The error is negligible even for the shortest interval, since
+\(z^8\) equals \(Y^{2\delta/25}\) and \(U\) is at least a
+constant times \(Y^{\delta/2}\).
+
+Set \(T\coloneqq\lceil\max(C_0,2D,2)Y\rceil\). For each sieving
+prime we have
+\[
+ 1-\frac{\nu_b(p)}p
+   =\left(1-\frac1p\right)\left(1-\frac{\chi_p(-4b)}{p-1}\right).
+\]
+Replacing \(p-1\) by \(p\) in the second factor introduces a
+relative error of \(O(p^{-2})\). Mertens' theorem estimates the
+product of the first factors and bounds the cost of extending the
+second product from \(z\) to \(T^{1/4}\). Inserting the missing
+odd primes dividing \(D\) costs a bounded factor. We obtain
+\[
+ \pi_c(b)\ll_{D,C_0,\delta}
+ \frac{\sqrt Y}{c\log Y}
+       \prod_{2<p\le T^{1/4}}\left(1-\frac{\chi_p(-4b)}p\right).
+\]
+Let \(d\) be the fundamental discriminant of
+\(\mathbb Q(\sqrt{-b})\). By \cite[Corollary~1.2]{CT}, the
+primitive quadratic \(L\)-function of discriminant
+\(d\) has no zero in \(\Re s>31/32\). In particular \(d\)
+is good in the terminology of \cite[\S3]{BGS}, which only requires
+nonvanishing in \(\Re s>99/100\) up to height \(|d|\).
+Lemma~7 of \cite{BGS}, including its treatment of the square
+factor in \(-4b\), bounds the last product by \(O(\log\log T)\).
+\end{proof}
+
+\subsection{Counting distinct arguments}
+Return to the restricted data of Lemma~\ref{lem:dom}. Fix positive
+integers \(d_0,s_0\) prime to \(6M\) and a real number \(0<\delta<1\).
+For a power of four
+\(a\le Y^{1-\delta}\), write \(W_a(Y;d_0,s_0)\) for the number of
+ordered pairs of primes \(\ell,\ell'\in[Y,2Y]\) satisfying
+\[
+ \chi_p(d_0\ell)=\chi_p(s_0\ell')=\sigma_p\quad(p\mid M),
+ \qquad \mathcal R_{F,a}(d_0\ell,s_0\ell')=1.
+\]
+
+By Theorem~\ref{th:primshift}, every pair counted by \(W_a\) gives
+an odd sum. We bound the multiplicity of each resulting \(n\) by
+recovering one prime from a divisor of \(n\) and counting the
+other by Lemma~\ref{lem:scaled}.
+
+\begin{proposition}\label{prop:count}
+Recall that \(J\) denotes the largest member of \(\mathcal J_F\).
+Put \(C_1\coloneqq4d_0s_0J\). Uniformly in \(a\) we have
+\begin{equation}\label{eq:count}
+ W_a(Y;d_0,s_0)\ll
+     \frac{\sqrt Y\log\log Y}{\sqrt a\log Y} A(C_1Y^2)
+           +\frac{Y^{3/2}}{\sqrt a}.
+\end{equation}
+The implied constant depends only on the fixed data and \(\delta\).
+\end{proposition}
+\begin{proof}
+In the first sum of \eqref{eq:primshift} write
+\(w\coloneqq js_0\ell'-au^2>0\). We first discard pairs for
+which \(\ell\) divides any such \(w\), since a common divisor
+could cancel \(\ell\). There are \(O(Y)\) choices of \(\ell'\),
+a bounded number of \(j\), and \(O(\sqrt{Y/a})\) choices of \(u\).
+Each resulting \(w\) is \(O(Y)\) and therefore has a bounded
+number of prime factors in \([Y,2Y]\).
+The same argument applies to the other sum. This accounts for the
+last term in \eqref{eq:count}.
+
+For each remaining pair choose a summand equal to one and a
+divisor contributing one to it. In the first sum we obtain
+\[
+        n\coloneqq\frac{d_0\ell w}{e^2},\qquad
+        e\mid(d_0,w),\qquad \Delta_F(n)=1.
+\]
+As \(w\) is at most \(2Js_0Y\), Theorem~\ref{th:primshift}
+shows that \(n\) is counted in \(A(C_1Y^2)\). Given \(n\), there
+are only \(O(1)\) possibilities for \(\ell\), since \(\ell\)
+divides \(n\) and is at least \(Y\). Once we choose \(\ell\)
+and a divisor \(e\) of \(d_0\), we recover \(w\). For each
+\(j\in\mathcal J_F\) the other prime satisfies
+\[
+                       js_0\ell'=w+au^2 .
+\]
+Lemma~\ref{lem:scaled} with \(c=\sqrt a\), \(b=w\) and \(D=js_0\)
+bounds the number of choices for \(\ell'\) by
+\(O(\sqrt Y\log\log Y/(\sqrt a\log Y))\).
+Interchanging the two sides gives the same bound for the
+second sum. Summing over \(n\) proves \eqref{eq:count}.
+\end{proof}
+
+\begin{remark}
+A fixed \(a\) already suffices to extend Wang's bound
+\eqref{eq:wang} to every comparison, without using the zero-free
+half-plane of Cureton and Thorner. Take the fixed shift \(a=L\)
+of Section~\ref{sec:seed} and put \(d_0=d_1\), \(s_0=s_1\).
+Then \eqref{eq:firstseed} gives
+\(W_L(Y;d_1,s_1)\gg Y^2/(\log Y)^2\).
+After the same deletion of \(O(Y^{3/2})\) pairs, collect for each
+\(\ell,j,e\) the distinct \(w\) above in a set \(\mathcal B_{\ell,j,e}\),
+using separate sets for the two sums. Writing \(W\coloneqq A(C_1Y^2)\),
+we have \(\sum|\mathcal B_{\ell,j,e}|\ll W\) by the same divisor
+count. Applying \cite[Theorem~2]{BGS} with fixed multiplier
+\(js_0\) or \(jd_0\) to each set and using Cauchy--Schwarz over
+\(O(Y/\log Y)\) sets gives
+\[
+ \frac{Y^{3/2}}{\log Y}
+       \ll W\log\log Y+Y^{3/4}\sqrt{W/\log Y}.
+\]
+At least one term on the right accounts for half the required
+lower bound, and either one yields \(W\gg Y^{3/2}/(\log Y\log\log Y)\).
+The claim follows from \eqref{eq:major}.
+\end{remark}
+
+\subsection{Choosing the shift}
+\begin{proof}[Completion of the proofs of Theorems~\ref{th:comparison}
+and~\ref{th:local}]
+Section~\ref{sec:frequency} proves the assertions about the exponents
+and the frequency. To obtain the uniform bound we shall apply
+Proposition~\ref{prop:count} with \(\delta=1/2\).
+Let \(g\) again denote the common class
+modulo \(24\) of the restricted multipliers. Choose a fixed positive integer
+\(k_0\equiv g\pmod{24}\) with \((k_0,6M)=1\). Let \(a\) be the
+largest power of four at most \(\kappa\log Y\), with \(\kappa\)
+as in Proposition~\ref{prop:transfer}. This choice gives
+\(\kappa\log Y/4<a\le\kappa\log Y\), so the shift lies in the
+range of both propositions for large \(Y\). We shall prove the bound
+\begin{equation}\label{eq:goodpairs}
+                    W_a(Y;k_0,k_0)\gg Y^2/(\log Y)^2 .
+\end{equation}
+In fact, among the pairs satisfying the local conditions and
+the two congruences
+\[
+             \ell\equiv5\pmod{24},\qquad \ell'\equiv11\pmod{24},
+\]
+the proportion for which \(\mathcal R_{F,a}(k_0\ell,k_0\ell')\)
+equals one tends to \(1/2\).
+
+For each prime \(p\) dividing \(M\) impose the conditions
+\(\chi_p(k_0\ell)=\chi_p(k_0\ell')=\sigma_p\).
+By the prime number theorem in arithmetic progressions, the
+number of choices in \([Y,2Y]\) for each of \(\ell,\ell'\) is
+of order \(Y/\log Y\).
+At these indices \(\mathcal R_{F,a}(k_0\ell,k_0\ell')\)
+is the coefficient at \((\ell,\ell')\)
+of the tensor
+\[
+ \mathcal V_a\coloneqq
+ (T_{k_0}\otimes T_{k_0})\mathcal W_F
+ \sum_{\substack{0<j<a\\j\equiv5\ (24)}} C^j\otimes C^{a-j}
+      \ \in\ V_{a,5}\otimes V_{a,11}.
+\]
+Indeed, the primes \(\ell,\ell'\) avoid \(k_0M\) for large \(Y\).
+Each index in the support of \(\mathcal W_F\) has grade \(g\),
+and \(k_0g\) is congruent to \(1\) modulo \(24\). Hence
+\((T_{k_0}\otimes T_{k_0})\mathcal W_F\) preserves both grades.
+Only the indicated grades of \(M_a\) can therefore contribute.
+Monsky's degree bounds for primes
+\cite[Theorem~2.17]{Monsky}, together with the Hecke relations
+\eqref{eq:heckeprod}, give the asserted inclusion.
+
+Corollary~\ref{cor:cosetlaw} reduces the problem to estimating
+the rank after applying \(xy\) to each factor. Recall that
+\(x\) and \(y\) denote \(T_7\) and \(T_{13}\), respectively.
+The formal tensor
+\[
+                     (xyT_{k_0}\otimes xyT_{k_0})\mathcal W_F
+\]
+is nonzero. Indeed, its lexicographically largest pair
+\((91k_0J,91k_0\max F)\) comes only from \((J,\max F)\) in
+\(\mathcal W_F\) and the largest term of each Hecke product.
+Both indices in every term have grade \(19\), the residue of
+\(7\cdot13\) modulo \(24\).
+Applying Theorem~\ref{lem:rank} with these grades, we obtain
+\[
+                   \operatorname{rank}((xy\otimes xy)\mathcal V_a)
+                                      \gg a .
+\]
+Indeed, the theorem gives a matrix of rank \(\gg a\) on rows
+of grade \(23\) and columns of grade \(17\). Multiplication by
+\(19\) modulo \(24\) takes the original grades \(5,11\) to
+\(23,17\), respectively. Thus this matrix is obtained from
+\((xy\otimes xy)\mathcal V_a\) by extracting Fourier coefficients,
+an operation that cannot increase rank.
+
+For independent Haar functionals \(\xi_5,\xi_{11}\) the difference
+between the probabilities of zero and one is the mean of
+\((-1)^{(\xi_5\otimes\xi_{11})(\mathcal V_a)}\). By
+Corollary~\ref{cor:cosetlaw} this mean has absolute value at most
+\(2^{-c_2a}\) for some \(c_2>0\). Thus the probability of one tends
+to \(1/2\). The local conditions prescribe sets of unit classes
+modulo \(M\), so Proposition~\ref{prop:transfer} gives the same
+limit for the prime pairs. This proves \eqref{eq:goodpairs}.
+
+The last term in \eqref{eq:count} is negligible in comparison with
+\eqref{eq:goodpairs}. Using \eqref{eq:major} and the choice of \(a\),
+we obtain
+\[
+ K H(KC_1Y^2)\ \ge\ A(C_1Y^2)
+       \gg\frac{Y^{3/2}\sqrt a}{\log Y\log\log Y}
+       \gg\frac{Y^{3/2}}{\sqrt{\log Y}\log\log Y}.
+\]
+Take \(Y=\sqrt{X/(KC_1)}\). This proves the uniform bound for
+\(H(X)\). For the unrestricted comparison with \(F=\{1\}\), the
+count \(N(X)\) is at least \(H(X)\), giving \eqref{eq:uniformnew}.
+\end{proof}
+
+\section{Parity patterns and a question about larger shifts}
+\label{sec:questions}
+
+\subsection{Simultaneous parity patterns}
+Knowing how often \(p(k)\) and \(p(25k-1)\) agree in parity leaves
+open how often both are even or both are odd. How many of the
+four possible pairs must occur frequently? We can answer a more
+general question about vectors of parities.
+
+Let \(m_1,\ldots,m_d\) be distinct positive integers congruent to a
+unit \(g\) modulo \(24\). For \(n\in\mathcal N_g\) write
+\[
+ \mathbf p(n)\coloneqq
+ \left(p\left(\frac{m_1n+1}{24}\right),\ldots,
+       p\left(\frac{m_dn+1}{24}\right)\right)\pmod2.
+\]
+Each nonzero linear form on this vector gives one of the sums
+in Theorem~\ref{th:comparison}. Because the lower bounds hold
+simultaneously, even the frequently occurring vectors must span
+the whole space affinely.
+
+\begin{corollary}\label{cor:patterns}
+For every sufficiently large \(X\), there are \(d+1\) affinely
+independent vectors in \(\F^d\), each attained by \(\mathbf p(n)\)
+for at least
+\[
+                      c_0
+                   \frac{X^{3/4}}{\sqrt{\log X}\log\log X}
+\]
+indices \(n\le X\), where \(c_0>0\) depends only on the
+multipliers. On a set of lower logarithmic density at least
+\(d_*\), this last bound may be replaced by \(X^{R-c/\log\log X}\)
+for a suitable \(c>0\). The vectors may depend on \(X\).
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:comparison} to the \(2^d-1\) nonzero
+linear forms on \(\F^d\) evaluated at \(\mathbf p(n)\).
+Let \(H(X)\) be the minimum of the resulting counts for the
+two parities. The vectors occurring at least \(H(X)/2^d\) times
+affinely span \(\F^d\). Otherwise some nonzero linear form would
+be constant on these vectors, so its other value would occur
+fewer than \(H(X)\) times. Extract an affine basis and absorb the
+factor \(2^d\) into the constants.
+\end{proof}
+
+Taking \(m_1=1\), \(m_2=25\) and \(n=24k-1\), we find that at least
+three of the four parity pairs for \(p(k)\) and \(p(25k-1)\)
+satisfy the stated lower bounds. To see the limitation of this argument,
+consider the three pairs \((0,0),(0,1),(1,0)\). The two coordinates
+and their sum all take both values on this set, even though the pair
+\((1,1)\) is missing.
+
+\subsection{A sufficient estimate for a larger uniform exponent}
+How many prime pairs could we afford to lose by increasing the
+shift \(a\)? Proposition~\ref{prop:count} gives a gain of \(\sqrt a\)
+in the count of distinct arguments. If \(a\) grows like a power of \(Y\),
+a proportion as small as \(a^{-1/2+\epsilon}\) would therefore
+suffice to improve the exponent \(3/4\).
+
+Return to \(F=\{1,25\}\), \(M=5\) and \(\sigma_5=-1\).
+Each \(n\) counted by \(A_F(X)\) gives two partition numbers of
+opposite parity at the indices \((n+1)/24\) and \((25n+1)/24\).
+The pairs are disjoint. Both index maps are injective, and
+\(24k-1\) is divisible by \(5\) only for indices \(k\) of the
+second kind, since \(n\) is prime to \(5\). Both indices are at
+most \(2X\), so we have \(A_F(X)\le N(2X)\) for \(X\ge1\).
+
+In this case \(W_a(Y;1,1)\) counts ordered pairs of primes in
+\([Y,2Y]\) that are both nonsquares modulo \(5\) and at which
+\[
+                  (T_5^4\otimes T_5^2+T_5^2\otimes T_5^4)M_a
+\]
+has coefficient one. For the logarithmic choice of \(a\), the proof of
+\eqref{eq:goodpairs} applies with \(k_0=1\), since the two grades
+are unchanged. At a larger shift we ask only for the following
+lower bound, which involves positive powers of the eta-function
+alone.
+
+\begin{problem}{Problem}
+Do there exist constants \(0<\theta<1\) and \(0<\epsilon<1/2\)
+such that, for every sufficiently large \(Y\) and the largest
+power of four \(a\le Y^\theta\), we have
+\[
+ W_a(Y;1,1)\gg
+              \frac{Y^2}{(\log Y)^2}\,a^{-1/2+\epsilon}\,?
+\]
+\end{problem}
+
+The last term of \eqref{eq:count} divided by the proposed lower
+bound is \(O(Y^{-1/2}a^{-\epsilon}(\log Y)^2)\), so it would be
+negligible. The gain of \(\sqrt a\) would leave a factor of
+\(a^\epsilon\). Taking \(\delta=1-\theta\) and \(X=2C_1Y^2\)
+in Proposition~\ref{prop:count} would therefore give
+\[
+                   N(X)\gg
+     \frac{X^{3/4+\theta\epsilon/2}}{\log X\log\log X}.
+\]
+The degree of a Galois extension whose Frobenius classes determine
+the entire coefficient vector grows at least exponentially in \(a\),
+as we saw after
+Proposition~\ref{prop:transfer}. The question requires information
+about just one bilinear expression in the two vectors. Can we
+estimate directly how often that expression equals one?
+
+\section*{Declaration concerning the use of artificial intelligence}
+AI tools assisted in developing and checking the mathematical
+arguments, carrying out numerical tests, checking references,
+and drafting and editing the manuscript.
+Axiom Math's AxiomProver has formalized the results in this paper in Lean, and
+the GitHub repository is
+\begin{center}
+\url{https://github.com/AxiomMath/PartitionParityEtaPowers}.
+\end{center}
+
+\begingroup
+\renewcommand{\bibliofont}{\normalfont\small}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{Ahlgren}
+S. Ahlgren, \refdoi{10.1016/S0019-3577(99)80014-7}{\emph{Distribution
+of parity of the partition function in arithmetic progressions}},
+Indag. Math. (N.S.) \textbf{10} (1999), 173--181.
+
+\bibitem{BGS}
+J. Bella\"iche, B. Green and K. Soundararajan,
+\refdoi{10.1007/s40687-018-0123-7}{\emph{Nonzero coefficients of half-integral
+weight modular forms mod \(\ell\)}}, Res. Math. Sci. \textbf{5} (2018),
+Paper No.~6. Numbering follows
+\href{https://arxiv.org/abs/1704.07440}{arXiv:1704.07440}.
+
+\bibitem{BN}
+J. Bella\"iche and J.-L. Nicolas,
+\refdoi{10.1007/s11139-014-9645-9}{\emph{Parit\'e des coefficients de formes
+modulaires}}, Ramanujan J. \textbf{40} (2016), 1--44.
+
+\bibitem{CMM}
+S. Charlton, L. Mauth and A. Medvedovsky,
+\refdoi{10.1007/s40687-025-00507-9}{\emph{On the parity of coefficients of
+eta powers}}, Res. Math. Sci. \textbf{12} (2025), Paper No.~56.
+
+\bibitem{CT}
+D. Cureton and J. Thorner, \emph{A quasi-Riemann hypothesis for Dedekind
+zeta functions}, \href{https://hexagonmath.org/2610.00200?version=2}
+{Hexagon 2610.00200v2} (2026).
+
+\bibitem{DI}
+F. Diamond and J. Im,
+\href{https://wstein.org/edu/Fall2003/252/references/diamond-im/Diamond-Im-Modular_forms_and_modular_curves.pdf}
+{\emph{Modular forms and modular curves}}, in \emph{Seminar on Fermat's Last
+Theorem} (Toronto, 1993--1994), CMS Conf. Proc. \textbf{17}, Amer. Math.
+Soc., Providence, RI, 1995, 39--133.
+
+\bibitem{DDMS}
+J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal,
+\refdoi{10.1017/CBO9780511470882}{\emph{Analytic pro-\(p\) Groups}},
+2nd ed., Cambridge Stud. Adv. Math. \textbf{61}, Cambridge University
+Press, Cambridge, 1999.
+
+\bibitem{ET}
+P. Erd\H{o}s and P. Tur\'an, \emph{On a problem in the theory of
+uniform distribution}, \href{https://users.renyi.hu/~p_erdos/1948-02.pdf}{I}
+and \href{https://users.renyi.hu/~p_erdos/1948-03.pdf}{II}, Nederl. Akad.
+Wetensch. Proc. \textbf{51} (1948), 1146--1154 and 1262--1269.
+
+\bibitem{FSW}
+C. Frei, E. Sofos and M. Widmer, \emph{Some applications of the
+quasi-Riemann hypothesis to class groups and small generators of number
+fields}, \href{https://arxiv.org/abs/2610.18491v2}{arXiv:2610.18491v2} (2026).
+
+\bibitem{GriffinOno}
+M. Griffin and K. Ono,
+\refdoi{10.1007/s00013-024-01999-7}{\emph{A note on odd partition numbers}},
+Arch. Math. (Basel) \textbf{123} (2024), 39--48.
+
+\bibitem{HR}
+H. Halberstam and H.-E. Richert,
+\href{https://books.google.com/books/about/Sieve_methods.html?id=pwXvAAAAMAAJ}{\emph{Sieve Methods}},
+London Math. Soc. Monogr. \textbf{4}, Academic Press, London, 1974.
+
+\bibitem{IK}
+H. Iwaniec and E. Kowalski,
+\refdoi{10.1090/coll/053}{\emph{Analytic Number Theory}},
+Amer. Math. Soc. Colloq. Publ. \textbf{53}, Amer. Math. Soc.,
+Providence, RI, 2004.
+
+\bibitem{Kolberg}
+O. Kolberg,
+\refdoi{10.7146/math.scand.a-10584}{\emph{Note on the parity of the
+partition functions}}, Math. Scand. \textbf{7} (1959), 377--378.
+
+\bibitem{LO}
+J. C. Lagarias and A. M. Odlyzko,
+\href{https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf}
+{\emph{Effective versions of the Chebotarev density theorem}}, in
+\emph{Algebraic Number Fields} (A. Fr\"ohlich, ed.), Academic Press,
+London, 1977, 409--464.
+
+\bibitem{Matomaki}
+K. Matom\"aki,
+\refdoi{10.1016/j.jnt.2007.01.013}{\emph{The binary Goldbach problem
+with one prime of the form \(p=k^2+l^2+1\)}},
+J. Number Theory \textbf{128} (2008), 1195--1210.
+
+\bibitem{MilneANT}
+J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}
+{\emph{Algebraic Number Theory}}, course notes, version 3.08, 2020.
+
+\bibitem{MilneCFT}
+J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}
+{\emph{Class Field Theory}}, course notes, version 4.03, 2020.
+
+\bibitem{Monsky}
+P. Monsky, \emph{A Hecke algebra attached to mod \(2\) modular forms
+of level \(3\)}, \href{https://arxiv.org/abs/1508.07523v2}
+{arXiv:1508.07523v2} (2016).
+
+\bibitem{NRS}
+J.-L. Nicolas, I. Z. Ruzsa and A. S\'ark\"ozy,
+\refdoi{10.1006/jnth.1998.2288}{\emph{On the parity of additive
+representation functions}}, with an appendix by J.-P. Serre,
+J. Number Theory \textbf{73} (1998), 292--317.
+
+\bibitem{Ono}
+K. Ono, \refdoi{10.1515/crll.1996.472.1}{\emph{Parity of the partition
+function in arithmetic progressions}}, J. Reine Angew. Math.
+\textbf{472} (1996), 1--15.
+
+\bibitem{OS}
+K. Ono and A. Swaminathan, \emph{Parity of the partition function in
+quadratic progressions}, with an appendix by Q.-Y. Zheng,
+\href{https://arxiv.org/abs/2509.09553v4}{arXiv:2509.09553v4} (2026).
+
+\bibitem{Parkin}
+T. R. Parkin and D. Shanks,
+\refdoi{10.1090/S0025-5718-1967-0227126-9}{\emph{On the distribution
+of parity in the partition function}}, Math. Comp. \textbf{21} (1967),
+466--480.
+
+\bibitem{Radu}
+C.-S. Radu, \refdoi{10.1515/crelle.2011.165}{\emph{A proof of Subbarao's
+conjecture}}, J. Reine Angew. Math. \textbf{672} (2012), 161--175.
+
+\bibitem{LocalFields}
+J.-P. Serre, \refdoi{10.1007/978-1-4757-5673-9}{\emph{Local Fields}},
+translated by M. J. Greenberg, Grad. Texts in Math. \textbf{67},
+Springer, New York, 1979.
+
+\bibitem{Sturm}
+J. Sturm, \refdoi{10.1007/BFb0072985}{\emph{On the congruence of modular
+forms}}, in \emph{Number Theory} (New York, 1984--1985), Lecture Notes
+in Math. \textbf{1240}, Springer, Berlin, 1987, 275--280.
+
+\bibitem{Subbarao}
+M. V. Subbarao, \refdoi{10.2307/2314179}{\emph{Some remarks on the
+partition function}}, Amer. Math. Monthly \textbf{73} (1966), 851--854.
+
+\bibitem{Chebotarev}
+N. Tschebotareff,
+\refdoi{10.1007/BF01206606}{\emph{Die Bestimmung der Dichtigkeit einer
+Menge von Primzahlen, welche zu einer gegebenen Substitutionsklasse
+geh\"oren}}, Math. Ann. \textbf{95} (1926), 191--228.
+
+\bibitem{Wang}
+L. Wang, \emph{New lower bounds for even and odd values of the partition
+function}, \href{https://arxiv.org/abs/2611.10899v2}{arXiv:2611.10899v2}
+(2026).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -60,6 +60,7 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 
 | Title | Authors | Venue | Date | Files |
 |---|---|---|---|---|
+| [Non-square primitive Pell factors at indices 5q](diophantine-and-elementary-number-theory/non-square-pell-factors/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
 | [A sum formula for finite subspaces in function fields and extensions of the abc-conjecture](diophantine-and-elementary-number-theory/abc-function-field-sum-formula/) | A. Granville | [arXiv:2611.39170v1](https://arxiv.org/abs/2611.39170v1) | Nov 29, 2026 | PDF+src |
 | [Explicit positive lower density for the Collatz Conjecture](diophantine-and-elementary-number-theory/collatz-lower-density/) | K. Lau | [hexagon:2610.00249v2](https://hexagonmath.org/2610.00249v2) | Oct 14, 2026 | PDF+src |
 | [Integer values of tan(arctan 1 + arctan 2 + ⋯ + arctan n) are rare](diophantine-and-elementary-number-theory/tan-arctan-integer-values/) | K. Ono | [arXiv:2607.05739v1](https://arxiv.org/abs/2607.05739v1) | Jul 7, 2026 | link |
@@ -103,6 +104,11 @@ Papers posted under CC BY or CC0 have a folder with the posted PDF, the posted s
 | [The exact threshold for the multiplicative permutation Tutte inequality on simple graphs](combinatorics/permutation-tutte-threshold/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
 | [The sharp 9/8 projection-area inequality for convex bodies in three and five dimensions](combinatorics/projection-area-inequality/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
 | [An explicit rational window-and-table pair with αβ < 89377/100000](combinatorics/window-and-table-pair/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [Three-dimensional faces of order polytopes of planar orbit posets](combinatorics/planar-orbit-order-polytopes/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [Failure of two-direction sufficiency for coordinate projections in dimension six](combinatorics/two-direction-sufficiency-dimension-six/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [Superlinear lower bounds for height-two color-avoiding Ramsey numbers](combinatorics/color-avoiding-ramsey-height-two/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [Odd induced subgraphs with many edges](combinatorics/odd-induced-subgraphs-edges/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
+| [Hamilton cycles and long cycle intervals in linearized Wenger graphs](combinatorics/linearized-wenger-cycles/) | Axiom Math | This repository | Jan 1, 2027 | PDF+src |
 | [The achromatic number of cubic residue graphs](combinatorics/achromatic-cubic-residue-graphs/) | Axiom Math | [hexagon:2612.07689v1](https://hexagonmath.org/2612.07689v1) | Dec 25, 2026 | PDF+src |
 | [Cyclotomic orthomorphisms and the spectrum of maximally nonassociative quasigroups](combinatorics/cyclotomic-orthomorphisms/) | Axiom Math | [hexagon:2612.07688v1](https://hexagonmath.org/2612.07688v1) | Dec 25, 2026 | PDF+src |
 | [Permutations destroying arithmetic progressions in finite abelian groups](combinatorics/progression-destroying-permutations/) | Axiom Math | [hexagon:2612.07644v1](https://hexagonmath.org/2612.07644v1) | Dec 25, 2026 | PDF+src |
